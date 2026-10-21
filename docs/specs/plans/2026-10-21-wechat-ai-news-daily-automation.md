@@ -49,7 +49,7 @@ Octop 平台（octop-src）                      freellm 仓库（GitHub Actions
 | D2 | 公众号源 | wechat2rss.xlab.app 免费公共源（约 400 个技术/AI 账号，收录延迟约 6 小时），Task 0 验证目标账号可订阅性后定稿清单 | 自建 WeRSS（Docker 一键，需微信扫码授权，可订任意账号，多一台服务器成本） |
 | D3 | LLM 写文章 | workflow 内调 LLM API（复用仓库已有 secret：`SILICONFLOW_API_KEY` 或 `ZHIPU_API_KEY`，中文内容友好），schema 强校验 + 失败不出文章 | Octop agent 用平台 LLM 生成后经 GitHub API 提交（链路更长，且依赖本地在线） |
 | D4 | 发版门槛 | dev 全量门禁绿 → 自动 PR（dev→main）→ 轮询 dev 上 daily-check 绿 → `gh pr merge --squash`；日后可开分支保护改 `--auto` | 人工确认 PR 后合并（更稳但非全自动） |
-| D5 | 文章落地位置 | 新建 `/news/YYYY-MM-DD/` 详情页 + `/news/` 列表页，导航加"日报"入口 | 并入 `/guides/`（体裁是日报不是教程，不建议） |
+| D5 | 文章落地位置 | 新建 `/news/YYYY-MM-DD/` 详情页 + `/news/` 列表页；入口放 `/logs/` 页首（**实施时调整**：主侧栏已 8 项且导航计数测试仍在修复中，v1 不再加第 9 项，改用 `/logs/` 页首入口 + sitemap + feed） | 并入 `/guides/`（体裁是日报不是教程，不建议） |
 
 ---
 
@@ -254,8 +254,45 @@ octop cron create --agent freellm-news-bot --trigger "0 0 * * *" \
 
 ---
 
-## 附录：源可用性实测记录（Task 0 填写）
+## 附录 A：源可用性实测记录（Task 0，2026-10-21 完成）
 
-| 公众号 | wechat2rss 可订阅 | feed URL | 最近文章数 | 时间精度 | 备注 |
-|---|---|---|---|---|---|
-| （待填） | | | | | |
+wechat2rss.xlab.app 列表页（`/list/all`）共 395 个公众号，其中 AI 相关 10 个已收录进 `data/wechat-news-sources.json`，全部实测可拉取（近 3 天窗口内共 46 条）：
+
+| 公众号 | feed 可用 | 近 3 天条数 | 备注 |
+|---|---|---|---|
+| 机器之心 | 是 | 5 | 模型发布 / 产业 |
+| 新智元 | 是 | 6 | 模型发布 / 论文 |
+| 量子位 | 是 | 16 | 产品 / 产业 |
+| 夕小瑶科技说 | 是 | 2 | 模型 / 开源 |
+| PaperWeekly | 是 | 4 | 论文 / 开源 |
+| Datawhale | 是 | 3 | 开源 / 教程 |
+| 集智俱乐部 | 是 | 4 | 研究 / 复杂系统 |
+| 机器学习初学者 | 是 | 0 | 更新频率低，保留观察 |
+| 我爱计算机视觉 | 是 | 4 | CV / 论文 |
+| 腾讯技术工程 | 是 | 2 | 工程 / 云 |
+
+源格式：RSS 2.0 + `content:encoded` 全文、`pubDate` 为 RFC 2822（+0800，精确到分钟）、每源约 20 条、单源约 700 KB。抓取上限 4 MB / 源，15s 超时。
+
+同一份 46 条的实测评分结果：接受 15 条、拒绝 31 条（黑名单命中 1 条：大会征集；其余为车企/财经/与站点无关的论文），阈值（score ≥ 3 且 ≥1 实体或 ≥2 关键词）与 `maxAcceptedItems = 15` 保持。
+
+## 附录 B：实施状态（2026-10-21）
+
+已完成并本地验证：
+
+- Task 1 采集器 `crawler/wechat_news.py`（15 单测）
+- Task 2 相关性评分 `crawler/wechat_relevance.py`（13 单测，真实数据校准过）
+- Task 3 文章生成 `scripts/generate_news_article.py`（18 单测，LLM 打桩）
+- Task 4 页面渲染接入 `scripts/build_seo_pages.py`（`/news/` 列表 + 详情 + `sitemap-news.xml` + feed + `--check`，15 单测；空态 noindex 且不带广告）
+- Task 5 工作流 `.github/workflows/wechat-news.yml`（9 契约测试）+ daily-check paths 扩展
+- Task 6 发版：workflow 提交目标 = 触发分支；schedule 落在默认分支、Octop dispatch 落在 dev
+
+待办：
+
+- Task 7 平台侧 cron：需要先给 Octop 配一个能调 GitHub 的连接器（GitHub PAT），步骤见 `octop-src/docs/freellm-wechat-news-cron.md`
+- Task 8 端到端观察 3 天（阈值/黑名单校准、AdSense 表现）
+
+已知遗留（**非本功能引入**，dev 分支既有）：
+
+- `prompts/` 页面未提交（提示词库是未上线 WIP），但导航与 sitemap 已引用它 → `check_internal_links.py`、`check_adsense.py` 在 dev 上为红
+- `test_p0_convergence.test_primary_navigation_has_exactly_seven_items` 与 `test_e2e_static.test_mobile_navigation_keeps_core_directory_entries_visible` 断言侧栏 7 项，实际生成 8 项（提示词入口）→ dev 上已失败
+- 因此日报工作流的门禁按 news 范围设计（单元测试 + `--check` + news 页 audit + sitemap 解析），站点级门禁等 `prompts/` 落地后恢复
