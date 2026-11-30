@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T03:35:06+00:00",
+  "checkedAt": "2026-11-30T04:00:47+00:00",
   "sourceCount": 7,
   "okCount": 7,
   "changedCount": 5,
@@ -35,8 +35,8 @@
       "httpStatus": 200,
       "finalUrl": "https://openai.com/news/",
       "title": "OpenAI News | OpenAI",
-      "bytes": 388403,
-      "sha256": "7ccc735a077964d30f9a49eebcfadedac44d5ab54dac130372fdbfbea6f12e54",
+      "bytes": 388402,
+      "sha256": "cbb8b12f30fc578d5d07cfd3d922c02c5b11793a899743a890588495261cd7b9",
       "matchedKeywords": [
         "Product",
         "Research",
@@ -45,7 +45,7 @@
         "API"
       ],
       "changed": true,
-      "previousSha256": "a46a3035fee499133a129484e0ef4e6a0aefe1fe47e051f4a4ea44b5234393a0"
+      "previousSha256": "7ccc735a077964d30f9a49eebcfadedac44d5ab54dac130372fdbfbea6f12e54"
     },
     {
       "id": "anthropic-news",
@@ -56,8 +56,8 @@
       "httpStatus": 200,
       "finalUrl": "https://www.anthropic.com/news",
       "title": "Newsroom \\ Anthropic",
-      "bytes": 344000,
-      "sha256": "c93a7a4913f1b06268811551cbacc211ea31b79d52cd1e3b8d7ae09cea5e89e6",
+      "bytes": 343914,
+      "sha256": "d1092bff521c384119b078a09d1a8f9ab9d12c308356a2fbd09f8deb433ffdbe",
       "matchedKeywords": [
         "Claude",
         "Agent",
@@ -66,7 +66,7 @@
         "model"
       ],
       "changed": true,
-      "previousSha256": "7146074ba341f3dc4d2ecb2510903e6ec21f81afc8bcc6b367eb8e6e337d8eac"
+      "previousSha256": "c93a7a4913f1b06268811551cbacc211ea31b79d52cd1e3b8d7ae09cea5e89e6"
     },
     {
       "id": "gemini-api-changelog",
@@ -77,8 +77,8 @@
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/changelog",
       "title": "Release notes - Gemini API | Google AI Studio",
-      "bytes": 110338,
-      "sha256": "82861f4eb007db2f0afc62fa940b753b2e0e5d928611e981d6cdad79974f7bd7",
+      "bytes": 110336,
+      "sha256": "ba5c0b2b7dbdf8b486b886e9abaec784c16ce8e50294973b192b08b938c2dd41",
       "matchedKeywords": [
         "Computer Use",
         "Managed Agents",
@@ -88,7 +88,7 @@
         "Gemini"
       ],
       "changed": true,
-      "previousSha256": "200b1f6935fc6f3863fd0eebb4093729cd780da00fb8b251df039cad0d826298"
+      "previousSha256": "82861f4eb007db2f0afc62fa940b753b2e0e5d928611e981d6cdad79974f7bd7"
     },
     {
       "id": "deepseek-api-changelog",
@@ -121,7 +121,7 @@
       "finalUrl": "https://help.aliyun.com/en/model-studio/newly-released-models",
       "title": "Model releases and updates_Alibaba Cloud Model Studio(Model Studio)-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
       "bytes": 1388768,
-      "sha256": "27f5c02e1e4c0f61ad8e736ec1f26cda0fa9953471f90f785ef75762c66693cc",
+      "sha256": "66f1027a2521e062c3a3054df4b7043f12b046ec6255defd8b2fb9dbbc7cd787",
       "matchedKeywords": [
         "Agent",
         "Visual understanding",
@@ -129,7 +129,7 @@
         "release"
       ],
       "changed": true,
-      "previousSha256": "6500cdd23aeb75efe3da2e5557ebc0b8b4aaecf3b910b0b6fc889ac75a5fb44b"
+      "previousSha256": "27f5c02e1e4c0f61ad8e736ec1f26cda0fa9953471f90f785ef75762c66693cc"
     },
     {
       "id": "alibaba-model-studio-release-notes",
@@ -141,7 +141,7 @@
       "finalUrl": "https://help.aliyun.com/en/model-studio/model-release-notes",
       "title": "Model Studio release notes and feature updates - Model Studio-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
       "bytes": 180408,
-      "sha256": "b7d44532e9e1570d45ae398bb2efff03cec51079883e560384e9dcab7224b19c",
+      "sha256": "3a135758a4a4be3504d058c4dabcb5abaffc306a6f4138870a825f5810bebf11",
       "matchedKeywords": [
         "Feature updates",
         "model",
@@ -149,7 +149,7 @@
         "Agent"
       ],
       "changed": true,
-      "previousSha256": "6f722bf9150be3fe39c0c7dc5bc0a3c51a9f1cae3e1b3e8650e26803c3bdb035"
+      "previousSha256": "b7d44532e9e1570d45ae398bb2efff03cec51079883e560384e9dcab7224b19c"
     }
   ]
 }
