@@ -361,7 +361,17 @@ def test_generated_model_directory_pages_fit_health_budget_and_preserve_all_reco
     pages.extend(sorted((tmp_path / "models" / "all").glob("page/*/index.html")))
 
     assert pages
-    assert all(page.stat().st_size <= 340 * 1024 for page in pages)
+    # Read the budget from the single source of truth rather than repeating the
+    # number here: models/all outgrew a stale literal in this file.
+    from scripts.site_health import DEFAULT_SIZE_BUDGETS
+
+    budget = DEFAULT_SIZE_BUDGETS["models/all/index.html"]
+    oversize = [
+        (page.name, page.stat().st_size, budget)
+        for page in pages
+        if page.stat().st_size > budget
+    ]
+    assert not oversize, oversize
     rendered = "".join(page.read_text(encoding="utf-8") for page in pages)
     expected = _exclude_retired_models(
         json.loads(MODELS_PATH.read_text(encoding="utf-8")),
