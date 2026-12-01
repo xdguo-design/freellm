@@ -55,11 +55,16 @@ def bundled_offer_data() -> list:
 
 
 def active_offers():
-    """Default views exclude ended promotions; the ended tab remains available."""
+    """Offers the catalog shows before the viewer asks for held or ended rows.
+
+    Homepage and /about/ count a resource as active only when it is verified and
+    not past its end date (see scripts/site_counts.py). Review-held entries stay
+    browsable behind their own tab, so they are not part of the default count.
+    """
     from datetime import datetime, timezone, timedelta
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     return [item for item in read_offers()
-            if item.get("status") != "expired"
+            if item.get("status") not in ("expired", "needs_review")
             and not (item.get("expires_at") and item["expires_at"] < today)]
 
 
@@ -1280,7 +1285,8 @@ class BrowserPageTests(unittest.TestCase):
         page.goto(f"{self.site.url}/offers/tinyfish-search-fetch-free/")
         page.wait_for_selector("main")
         self.assertIn("TinyFish", page.locator("main").inner_text())
-        self.assertIn("Search and Fetch free", page.locator("main").inner_text())
+        # Offer pages are Chinese-first since the 2026-10 Chinese copy pass.
+        self.assertIn("Search 和 Fetch", page.locator("main").inner_text())
         self.assertGreater(page.locator("main a[href^='https://']").count(), 0)
         page.close()
 
