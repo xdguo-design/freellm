@@ -17,6 +17,10 @@ design/updates.html
 
 # Research captures and local verification artifacts.
 data/snapshots/
+# Daily change-log raw JSON is build input only: /logs/ is generated with the
+# data inlined and nothing fetches these files at runtime. They are 24 MB of
+# the 71.6 MB payload that pushed the deploy over its 60 MB budget.
+data/daily-log/
 design/prototypes/
 design/verification/
 design/visual-directions/
