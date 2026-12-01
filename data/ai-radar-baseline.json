@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-10-17T01:11:01+00:00",
+  "checkedAt": "2026-11-30T04:00:47+00:00",
   "sourceCount": 7,
-  "okCount": 6,
+  "okCount": 7,
   "changedCount": 5,
   "sources": [
     {
@@ -13,8 +13,8 @@
       "httpStatus": 200,
       "finalUrl": "https://developers.openai.com/api/docs/changelog",
       "title": "Changelog | OpenAI API",
-      "bytes": 540112,
-      "sha256": "1220e65a829c88ed0d16c0216aeabd6bf6fed5298d991ee9c2031aca95d0dedf",
+      "bytes": 596430,
+      "sha256": "2523690d337313af66c041f20f0fe02f6f51053bef553ed8a17ed82654df4fb7",
       "matchedKeywords": [
         "Agents API",
         "computer use",
@@ -23,19 +23,29 @@
         "model",
         "deprecation"
       ],
-      "changed": true,
-      "previousSha256": "013abf2963fc40b92ceeed7b2dac20c28bad114a663e4d3d6ba07ea77a804d20"
+      "changed": false,
+      "previousSha256": "2523690d337313af66c041f20f0fe02f6f51053bef553ed8a17ed82654df4fb7"
     },
     {
       "id": "openai-news",
       "vendor": "OpenAI",
       "kind": "news",
       "url": "https://openai.com/news/",
-      "status": "http_error",
-      "httpStatus": 403,
-      "error": "HTTP Error 403: Forbidden",
-      "changed": false,
-      "previousSha256": null
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://openai.com/news/",
+      "title": "OpenAI News | OpenAI",
+      "bytes": 388402,
+      "sha256": "cbb8b12f30fc578d5d07cfd3d922c02c5b11793a899743a890588495261cd7b9",
+      "matchedKeywords": [
+        "Product",
+        "Research",
+        "Codex",
+        "Agent",
+        "API"
+      ],
+      "changed": true,
+      "previousSha256": "7ccc735a077964d30f9a49eebcfadedac44d5ab54dac130372fdbfbea6f12e54"
     },
     {
       "id": "anthropic-news",
@@ -46,8 +56,8 @@
       "httpStatus": 200,
       "finalUrl": "https://www.anthropic.com/news",
       "title": "Newsroom \\ Anthropic",
-      "bytes": 433034,
-      "sha256": "2a4cee7ae796022ca1f1bbf0fffc0595b708c278a6bb9aca5aca3825316af6da",
+      "bytes": 343914,
+      "sha256": "d1092bff521c384119b078a09d1a8f9ab9d12c308356a2fbd09f8deb433ffdbe",
       "matchedKeywords": [
         "Claude",
         "Agent",
@@ -56,7 +66,7 @@
         "model"
       ],
       "changed": true,
-      "previousSha256": "8326f101122886f6f408b3442d4e47af0dcc2f6c8f133494c6103e8a5dfedbe9"
+      "previousSha256": "c93a7a4913f1b06268811551cbacc211ea31b79d52cd1e3b8d7ae09cea5e89e6"
     },
     {
       "id": "gemini-api-changelog",
@@ -65,10 +75,10 @@
       "url": "https://ai.google.dev/gemini-api/docs/changelog",
       "status": "ok",
       "httpStatus": 200,
-      "finalUrl": "https://ai.google.dev/gemini-api/docs/changelog",
-      "title": "Release notes  |  Gemini API  |  Google AI for Developers",
-      "bytes": 174879,
-      "sha256": "d30bb7970e8d9247fb5c0ca3e7752fc494d6b15ccb9dd8c673ab0987667e8875",
+      "finalUrl": "https://aistudio.google.com/docs/changelog",
+      "title": "Release notes - Gemini API | Google AI Studio",
+      "bytes": 110336,
+      "sha256": "ba5c0b2b7dbdf8b486b886e9abaec784c16ce8e50294973b192b08b938c2dd41",
       "matchedKeywords": [
         "Computer Use",
         "Managed Agents",
@@ -78,7 +88,7 @@
         "Gemini"
       ],
       "changed": true,
-      "previousSha256": "8846d7fd9c6dfadf59abe4c97928acb9535a7f1b98c7024716e87520fa9131d2"
+      "previousSha256": "82861f4eb007db2f0afc62fa940b753b2e0e5d928611e981d6cdad79974f7bd7"
     },
     {
       "id": "deepseek-api-changelog",
@@ -89,8 +99,8 @@
       "httpStatus": 200,
       "finalUrl": "https://api-docs.deepseek.com/updates/",
       "title": "Change Log | DeepSeek API Docs",
-      "bytes": 48079,
-      "sha256": "94baa49975bc0994ccc3d2fcf09931788b79693045ee0a82f6ec67b3cd0b34e8",
+      "bytes": 57661,
+      "sha256": "836bc697bbae7b2681f6bf4a674b18f8906f62268df9ddae5d548d78c6f9e86b",
       "matchedKeywords": [
         "Release",
         "Agent",
@@ -99,7 +109,7 @@
         "retired"
       ],
       "changed": false,
-      "previousSha256": "94baa49975bc0994ccc3d2fcf09931788b79693045ee0a82f6ec67b3cd0b34e8"
+      "previousSha256": "836bc697bbae7b2681f6bf4a674b18f8906f62268df9ddae5d548d78c6f9e86b"
     },
     {
       "id": "alibaba-model-lifecycle",
@@ -109,9 +119,9 @@
       "status": "ok",
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/en/model-studio/newly-released-models",
-      "title": "Model lifecycle and updates_Alibaba Cloud Model Studio(Model Studio)-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
-      "bytes": 1001778,
-      "sha256": "a891c5bc2c9cc5e44b465515d66fbd099ef70dc7b8c83606c0554a124372572b",
+      "title": "Model releases and updates_Alibaba Cloud Model Studio(Model Studio)-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
+      "bytes": 1388768,
+      "sha256": "66f1027a2521e062c3a3054df4b7043f12b046ec6255defd8b2fb9dbbc7cd787",
       "matchedKeywords": [
         "Agent",
         "Visual understanding",
@@ -119,7 +129,7 @@
         "release"
       ],
       "changed": true,
-      "previousSha256": "046437b8513e81f38bf9ac8496c060ef4ec71d3dcc86bec5ee38811e1fbc301b"
+      "previousSha256": "27f5c02e1e4c0f61ad8e736ec1f26cda0fa9953471f90f785ef75762c66693cc"
     },
     {
       "id": "alibaba-model-studio-release-notes",
@@ -130,17 +140,16 @@
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/en/model-studio/model-release-notes",
       "title": "Model Studio release notes and feature updates - Model Studio-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
-      "bytes": 149714,
-      "sha256": "76c732e917198ea201b53057b402951c346641956414cdd600c253000ce56eda",
+      "bytes": 180408,
+      "sha256": "3a135758a4a4be3504d058c4dabcb5abaffc306a6f4138870a825f5810bebf11",
       "matchedKeywords": [
         "Feature updates",
-        "free quota",
         "model",
         "evaluation",
         "Agent"
       ],
       "changed": true,
-      "previousSha256": "1853be89454b5716e56ace54f4985700431124bb9d2d31e67af2842e729d1693"
+      "previousSha256": "b7d44532e9e1570d45ae398bb2efff03cec51079883e560384e9dcab7224b19c"
     }
   ]
 }

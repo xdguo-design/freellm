@@ -94,6 +94,29 @@ def test_offer_quick_start_matches_product_type():
     assert "GROQ_API_KEY" in groq_quick
 
 
+def test_offer_locale_prefers_chinese_copy_and_avoids_duplicate_ide_quick_start():
+    offers = read_offers()
+    codebuddy = next(offer for offer in offers if offer["id"] == "codebuddy")
+
+    localized = render_offer_page(codebuddy, offers, "https://freellm.top")
+    assert "腾讯云 CodeBuddy 个人体验计划价格为 ¥0" in localized
+    assert "The official personal experience plan is priced at ¥0" in localized
+
+    operations = [{
+        "offerIds": ["codebuddy"],
+        "paths": [{
+            "label": "CodeBuddy setup",
+            "prerequisites": ["CodeBuddy account"],
+            "steps": [{"title": "Install", "detail": "Install from the official product page."}],
+            "validation": "Confirm the plan in the account page.",
+            "sourceUrls": ["https://www.codebuddy.cn/"],
+        }],
+    }]
+    with_operations = render_offer_page(codebuddy, offers, "https://freellm.top", operations=operations)
+    assert '<section id="operation-guides">' in with_operations
+    assert '<section class="quick-start">' not in with_operations
+
+
 def test_ling_model_page_renders_its_registration_prerequisites_and_steps():
     offers = read_offers()
     ling = next(offer for offer in offers if offer["id"] == "ant-ling-3-1-flash-free")
@@ -479,7 +502,9 @@ def test_build_site_generates_indexable_detail_category_pages_and_sitemap(tmp_pa
     assert "https://freellm.top/offers/codebuddy/" in sitemap
     assert "https://freellm.top/offers/agnes-ai-free/" in sitemap
     assert "https://freellm.top/category/free-ide/" in sitemap
-    assert "https://freellm.top/guides/free-llm/" in sitemap
+    assert "https://freellm.top/guides/free-llm/" not in sitemap
+    reference_guide = (tmp_path / "guides" / "free-llm" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex,follow">' in reference_guide
     assert "https://freellm.top/guides/free-openai-api-alternatives/" in sitemap
     assert "https://freellm.top/guides/claude-code-free-alternatives/" in sitemap
     assert "https://freellm.top/models/" in sitemap
@@ -1324,3 +1349,62 @@ def test_category_threshold_still_sits_in_a_real_gap():
     assert indexable_category_slugs(read_offers()) == healthy
     if thin and healthy:
         assert max(counts[slug] for slug in thin) < min(counts[slug] for slug in healthy)
+
+def test_offer_locale_pair_prefers_explicit_chinese_overlay():
+    from scripts.build_seo_pages import _offer_locale_pair
+
+    markup = _offer_locale_pair(
+        {
+            "why": "The official plan includes a limited monthly allowance.",
+            "whyZh": "官方方案包含有限的每月使用额度。",
+            "whyEn": "The official plan includes a limited monthly allowance.",
+        },
+        ("why",),
+    )
+    assert '<span lang="zh-CN">官方方案包含有限的每月使用额度。</span>' in markup
+    assert '<span lang="en">The official plan includes a limited monthly allowance.</span>' in markup
+
+
+def test_non_current_offers_are_noindex_and_absent_from_sitemaps(tmp_path):
+    build_site(OFFERS_PATH, tmp_path, site_url="https://freellm.top")
+    offers = read_offers()
+    non_current = [offer for offer in offers if offer.get("status") in {"expired", "needs_review"}]
+    assert non_current, "test fixture should include expired and review-held offers"
+
+    sitemap_urls = set()
+    for sitemap_path in tmp_path.glob("sitemap-*.xml"):
+        sitemap_urls.update(re.findall(r"<loc>(.*?)</loc>", sitemap_path.read_text(encoding="utf-8")))
+
+    for offer in non_current:
+        page = (tmp_path / "offers" / offer["id"] / "index.html").read_text(encoding="utf-8")
+        assert '<meta name="robots" content="noindex,follow">' in page
+        assert "adsbygoogle.js?client=ca-pub-2461062743308239" not in page
+        assert f"https://freellm.top/offers/{offer['id']}/" not in sitemap_urls
+
+def test_paid_payg_reference_is_not_indexable_or_advertised_as_free_offer(tmp_path):
+    build_site(OFFERS_PATH, tmp_path, site_url="https://freellm.top")
+    offers = read_offers()
+    deepseek = next(offer for offer in offers if offer["id"] == "deepseek")
+    assert deepseek["productType"] == "payg"
+    assert deepseek["freeMechanism"] == "not_confirmed"
+
+    page = (tmp_path / "offers" / "deepseek" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex,follow">' in page
+    assert "adsbygoogle.js?client=ca-pub-2461062743308239" not in page
+
+    sitemap_urls = set()
+    for sitemap_path in tmp_path.glob("sitemap-*.xml"):
+        sitemap_urls.update(re.findall(r"<loc>(.*?)</loc>", sitemap_path.read_text(encoding="utf-8")))
+    assert "https://freellm.top/offers/deepseek/" not in sitemap_urls
+
+
+def test_about_summary_separates_ended_and_review_held_counts(tmp_path):
+    build_site(OFFERS_PATH, tmp_path, site_url="https://freellm.top")
+    about = (tmp_path / "about" / "index.html").read_text(encoding="utf-8")
+    summary = json.loads((tmp_path / "data" / "scan-summary.json").read_text(encoding="utf-8"))
+    assert summary["offers"] == 73
+    assert summary["offersExpired"] == 5
+    assert summary["offersNeedsReview"] == 3
+    assert 'data-scan-stat="offersExpired">5</strong> 条已结束' in about
+    assert 'data-scan-stat="offersNeedsReview">3</strong> 条待核验' in about
+

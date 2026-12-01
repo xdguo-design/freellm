@@ -4,100 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeLLM 如何核验免费 AI 资源：官方来源、证据分级与实测流程｜FreeLLM</title>
-<meta name="description" content="公开 FreeLLM 的核验流程：如何区分官方来源与二手信息、免费机制如何标注、什么情况下才标记「已实测」，以及使用前自查清单。">
+<meta name="description" content="公开 FreeLLM 的核验流程：如何区分官方来源与二手信息、免费机制如何标注、什么情况下才标记「已实测」，以及你在使用前应自己复核的清单。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://freellm.top/guides/how-we-verify/">
+<link rel="alternate" type="application/atom+xml" title="FreeLLM 免费 AI 资源新增" href="https://freellm.top/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FreeLLM 如何核验免费 AI 资源：官方来源、证据分级与实测流程">
-<meta property="og:description" content="公开 FreeLLM 的核验流程：如何区分官方来源与二手信息、免费机制如何标注、什么情况下才标记「已实测」，以及使用前自查清单。">
+<meta property="og:description" content="公开 FreeLLM 的核验流程：如何区分官方来源与二手信息、免费机制如何标注、什么情况下才标记「已实测」，以及你在使用前应自己复核的清单。">
 <meta property="og:url" content="https://freellm.top/guides/how-we-verify/">
+<meta property="og:image" content="https://freellm.top/freellm-06-faq.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FreeLLM 如何核验免费 AI 资源：官方来源、证据分级与实测流程">
+<meta name="twitter:description" content="公开 FreeLLM 的核验流程：如何区分官方来源与二手信息、免费机制如何标注、什么情况下才标记「已实测」，以及你在使用前应自己复核的清单。">
 <link rel="stylesheet" href="/css/freellm-pastel-ui.css?v=20260920c">
 <link rel="stylesheet" href="/css/shared-navigation.css?v=20261001b">
 <link rel="stylesheet" href="/css/about-linked-pages.css?v=20261001a">
-<script src="/js/site-navigation.js?v=20261013-overflow"></script>
+<script src="/js/site-navigation.js?v=20261012-daily-discovery"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2461062743308239" crossorigin="anonymous"></script>
 </head>
 <body class="fl-ui-v2" data-fl-section="about">
 <aside class="fl-site-rail" aria-label="FreeLLM 主导航"></aside>
-<div class="fl-site-ribbon"><span class="fl-site-ribbon-title">FREE AI INDEX / 使用指南</span><span class="fl-site-ribbon-actions"><a href="/guide/">全部指南</a><a href="/submit/">提交资源 ↗</a></span></div>
+<div class="fl-site-ribbon"><span class="fl-site-ribbon-title">FREE AI INDEX / 使用指南</span><span class="fl-site-ribbon-actions"><a href="/guides/free-llm/">指南总览</a><a href="/about/">关于 FreeLLM</a></span></div>
+
 <header class="info-page-header">
-<p class="info-eyebrow">FREELLM / GUIDE / HOW WE VERIFY</p>
+<p class="info-eyebrow">FREELLM / GUIDE / 核验方法论</p>
 <h1>FreeLLM 如何核验免费 AI 资源</h1>
-<p class="info-lead">我们不销售模型，也不替任何平台背书。目录里的「免费」必须能对应到可核对的机制：官方文档、价格页、活动规则或可复现的实测记录。本文说明核验标准、证据分级与使用前自查清单。</p>
-<div class="info-links"><a href="/about/">关于 FreeLLM →</a><a href="/insights/">AI 实用观察 →</a><a href="/evaluations/">实测榜 →</a></div>
+<p class="info-lead">免费额度、试用与「限时活动」变化很快。本页公开我们收录与核验时使用的标准，方便你判断一条记录能信到什么程度，以及在使用前应自己再确认什么。</p>
+<div class="info-links"><a href="/about/">关于我们的原则 →</a><a href="/evaluations/">查看实测榜 →</a><a href="/logs/">每日发现日志 →</a></div>
 </header>
+
 <main class="info-page-main">
 <article style="max-width:880px;line-height:1.8;">
 
-<section>
-<h2>1. 我们在核验什么</h2>
-<p>FreeLLM 收录的是「可公开使用的免费或限免 AI 能力」：网页工具、API 额度、开放权重模型、限时活动等。核验目标不是证明某产品永远免费，而是在<strong>某个时间点</strong>说明：免费机制是什么、边界在哪里、证据来自哪里。</p>
+<p>FreeLLM 不是模型厂商，也不替任何服务商背书。我们做的是<strong>信息整理与条件核验</strong>：尽量把「官方说了什么」「我们什么时候看过」「有没有真实调用过」分开写清楚。下面说明具体怎么做。</p>
+
+<h2>1. 为什么需要独立核验</h2>
+<p>免费 AI 资源常见三类问题：</p>
 <ul>
-<li><strong>可访问性</strong>：公开入口是否仍可打开，是否需要付费墙或地区限制。</li>
-<li><strong>免费机制</strong>：免费层、新人额度、活动期限、速率限制是否写清楚。</li>
-<li><strong>可复核性</strong>：关键结论能否对应到官方页面、changelog 或可复现测试。</li>
+<li><strong>过期仍被传播：</strong>社区帖、旧榜单和截图里的「永久免费」可能已经改成限时或需绑卡。</li>
+<li><strong>条件被简化：</strong>「免费 API」可能只对特定地区、特定模型或新用户有效，且有 RPM / 日额度上限。</li>
+<li><strong>演示 ≠ 产品承诺：</strong>企业发布会、Agent 演示和评测分数，不能直接等同于个人账号的免费资格。</li>
 </ul>
-</section>
+<p>因此我们把每条记录拆成：来源链接、免费机制类型、额度与限制、地区/账号要求、最近核验日期。缺少官方依据的条目不会标记为「已验证」。</p>
 
-<section>
-<h2>2. 证据分级</h2>
+<h2>2. 官方来源优先</h2>
+<p>收录时优先采信以下来源（按可信度大致从高到低）：</p>
 <ol>
-<li><strong>一级（优先）</strong>：厂商官方文档、定价页、产品更新公告、GitHub README/Release。</li>
-<li><strong>二级</strong>：官方博客、可核对的产品内界面截图（注明日期与账号类型）。</li>
-<li><strong>三级（仅作线索）</strong>：第三方汇总、社群截图；不会单独作为「已确认免费」的依据。</li>
+<li>厂商定价页、文档、控制台说明中的免费额度段落</li>
+<li>厂商官方博客或公告中明确写明的试用 / 免费计划</li>
+<li>可公开访问的 API 文档中的 rate limit 与 pricing 表</li>
+<li>GitHub 官方仓库 README 中与免费配额直接相关的说明（需与官网交叉核对）</li>
 </ol>
-<p>若只有三级线索，我们会标注「待核验」或暂缓收录，而不是写成确定结论。</p>
-</section>
+<p>二手汇总站、未注明出处的截图、仅出现在社群转发里的「内部名额」，默认<strong>不作为单独收录依据</strong>。若你提交资源，请尽量附上可点击的官方 URL。</p>
 
-<section>
-<h2>3. 「已实测」如何标注</h2>
-<p>只有在我们用自有账号完成最小可复现步骤后，才会标记「已实测」：</p>
+<h2>3. 免费机制如何标注</h2>
+<p>我们不会把所有「能白嫖一下」的东西都写成「永久免费」。常见标签包括：</p>
 <ul>
-<li>注册/登录路径可走通；</li>
-<li>至少完成一次目标能力调用（例如一次对话、一次 API 请求）；</li>
-<li>记录日期、模型/产品 ID、平台与可见限制（RPM、日额度等）。</li>
+<li><strong>长期免费 / Ongoing free tier：</strong>官方写明持续提供的免费额度或免费档，但仍可能改规则。</li>
+<li><strong>试用 / Trial：</strong>有明确期限或一次性额度。</li>
+<li><strong>限时活动 / Promo：</strong>活动页或公告有起止时间；过期后应变更为已结束或下线。</li>
+<li><strong>学生 / 教育优惠：</strong>需要学生认证或教育邮箱，资格以官方审核为准。</li>
+<li><strong>开源权重可下载：</strong>模型权重本身可下载，不等于推理、托管或 API 调用免费。</li>
 </ul>
-<p>没有完成上述步骤的条目，最多写「来源已核对」，不会冒充实测。</p>
-</section>
+<p>「模型免费」与「调用免费」必须分开看：本地跑开源模型仍有硬件与电费成本；第三方网关的免费层往往有模型子集、速率与地区限制。</p>
 
-<section>
-<h2>4. 评分与榜单</h2>
-<p>公开评分必须绑定：测试集或任务说明、模型/产品精确 ID、平台、日期与原始结果摘要。宣传分、模糊「体验很好」不会进入实测榜。</p>
-</section>
+<h2>4. 证据分级：写了什么 vs 测过什么</h2>
+<p>目录里的状态大致分三层：</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+<thead>
+<tr style="background:#f8fafc;text-align:left;">
+<th style="padding:10px;border-bottom:1px solid #e2e8f0;">状态</th>
+<th style="padding:10px;border-bottom:1px solid #e2e8f0;">含义</th>
+<th style="padding:10px;border-bottom:1px solid #e2e8f0;">你应该怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;"><strong>官网已验证</strong></td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">我们核对过官方页面上的免费条件与入口，并记录核验日期。</td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">适合作为「去哪看规则」的起点；注册前仍应打开官方页确认。</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;"><strong>已实测 / 接口已验证</strong></td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">在标注的环境与日期下，实际完成过调用或可用性检查。</td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">说明「当时能通」，不保证你现在的账号与地区仍然一样。</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;"><strong>待复核 / 来源异常</strong></td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">官方页打不开、条件表述冲突，或距上次核验已过久。</td>
+<td style="padding:10px;border-bottom:1px solid #e2e8f0;">请以官方最新说明为准，或通过联系页反馈。</td>
+</tr>
+</tbody>
+</table>
+<p>完整评测（例如 <a href="/evaluations/">免费大模型 API 实测榜</a>）只会在<strong>真实调用同一套固定题目</strong>后发布分数，并保留测试日期、运行环境与原始结果结构。没有跑过的模型不会凭宣传材料给分。</p>
 
-<section>
-<h2>5. 使用前自查清单（给读者）</h2>
+<h2>5. 实测流程（以文本 API 为例）</h2>
+<p>当前公开的文本评测套件大致遵循：</p>
 <ol>
-<li>打开官方定价/文档，确认免费档是否仍存在。</li>
-<li>核对地区、账号类型、模型白名单与速率限制。</li>
-<li>用自己的账号发最小请求，观察鉴权与计费行为。</li>
-<li>不要把「限时活动」理解成「永久免费」；活动结束后以官方最新说明为准。</li>
-<li>向未知条款的端点提交密钥或保密代码前，先读隐私与数据条款。</li>
+<li><strong>固定题集：</strong>同一组题目覆盖中文知识、推理、代码、指令格式、长文本、工具调用与防幻觉等维度。</li>
+<li><strong>统一参数：</strong>如 temperature、max tokens 等保持一致，便于横向比较。</li>
+<li><strong>可自动判定的题：</strong>代码题尽量实际跑测试；工具调用检查函数名与参数；防幻觉题检查是否拒绝编造。</li>
+<li><strong>延迟与速度：</strong>记录首 token 延迟与生成速度，作为体验参考，不单独等同于「更聪明」。</li>
+<li><strong>公开方法：</strong>方法说明与维度定义写在评测页；排名会随新一轮运行更新。</li>
 </ol>
-</section>
+<p>注意：评测环境（例如托管运行器所在地区）可能与你本机不同，跨区延迟与可用性会有差异。分数用于比较「同一天、同一套题」下的相对表现，不是终身质量证书。</p>
 
-<section>
-<h2>6. 错误与更新</h2>
-<p>免费政策变化很快。若你发现目录与官方不一致，欢迎通过 <a href="/submit/">提交资源</a> 告知；我们会按证据分级更新或下架，并在日志中保留变更痕迹。</p>
-</section>
+<h2>6. 每日发现与变更日志</h2>
+<p><a href="/logs/">每日发现</a>记录我们扫描到的新增、恢复、下线与来源异常。原则是：</p>
+<ul>
+<li>同一资源首次出现的日期计入「新发现」，避免同一条反复刷「新增」。</li>
+<li>下线或额度变更以可核查的官方信号或复测失败为依据，并在日志中保留痕迹。</li>
+<li>没有当天扫描结果时，不会伪造「今日已扫完」的数据。</li>
+</ul>
 
-<section style="margin-top:28px;padding:18px;border:1px solid #dbeafe;border-radius:12px;background:#f8fafc;">
-<h2 style="margin-top:0;">相关入口</h2>
+<h2>7. 你在使用前应自己复核的清单</h2>
+<p>即使条目显示「官网已验证」或「已实测」，在依赖它做生产或课程作业前，建议快速过一遍：</p>
+<ol>
+<li>打开官方定价 / 文档页，确认免费档是否仍存在。</li>
+<li>核对地区、手机号、实名或学生认证要求。</li>
+<li>看清 RPM、日请求数、token 上限，以及是否仅限部分模型。</li>
+<li>用你自己的账号发一条最小请求，确认鉴权与计费行为。</li>
+<li>把 API Key 等凭证只放在本地或密钥管理服务，不要发到公共仓库或邮件。</li>
+</ol>
+
+<h2>8. 我们不会做的事</h2>
+<ul>
+<li>不会为付费排名或广告客户单独抬高目录排序权重（排序因子在 <a href="/about/">关于页</a> 公开）。</li>
+<li>不会把未跑过的模型标成「已实测」。</li>
+<li>不会收集你的 API Key；联系邮箱仅用于纠错与合作沟通。</li>
+<li>不会保证任何第三方服务持续免费或零故障。</li>
+</ul>
+
+<h2>9. 如何反馈错误</h2>
+<p>发现过期活动、404、额度变化或重复条目时，请通过 <a href="/contact/">联系页</a> 或公开邮箱反馈，并尽量附上：</p>
+<ul>
+<li>FreeLLM 上的条目链接</li>
+<li>对应的官方页面 URL</li>
+<li>你看到异常的大致日期与截图/原文要点（勿发送密钥）</li>
+</ul>
+<p>我们会根据可核查来源修订记录，并在更新日志中保留必要痕迹。</p>
+
+<section style="margin-top:32px;padding:18px;border:1px solid #dbeafe;border-radius:12px;background:#f8fafc;">
+<h2 style="margin-top:0;">相关页面</h2>
 <p class="info-links">
-<a href="/about/">关于与原则 →</a> ·
+<a href="/about/">关于 FreeLLM →</a> ·
 <a href="/evaluations/">实测榜 →</a> ·
-<a href="/logs/">资源更新日志 →</a> ·
-<a href="/insights/">AI 实用观察 →</a>
+<a href="/logs/">每日发现 →</a> ·
+<a href="/guides/free-openai-compatible-apis/">OpenAI 兼容免费 API 指南 →</a> ·
+<a href="/contact/">联系与纠错 →</a>
 </p>
 </section>
 
+<p style="margin-top:28px;color:#64748b;font-size:14px;">本页描述的是 FreeLLM 当前的核验与发布习惯，会随流程改进更新。第三方服务的最终规则以各厂商官方说明为准。</p>
 </article>
 </main>
-<footer class="info-page-footer">
-<a href="/">FreeLLM 首页</a>
-<a href="/about/">关于</a>
-<a href="/guide/">使用教程</a>
-<a href="/terms/">使用条款</a>
+
+<footer class="info-page-footer" style="margin:24px 20px;padding:16px 0;border-top:1px solid #e2e8f0;font-size:13px;color:#64748b;">
+<p><a href="/">FreeLLM 首页</a> · <a href="/about/">关于</a> · <a href="/privacy/">隐私政策</a> · <a href="/terms/">服务条款</a> · <a href="/contact/">联系</a></p>
+<p>© 2026 FreeLLM · 信息整理站点，不代表被收录服务商</p>
 </footer>
-<script src="/js/freellm-sync.js?v=20261012-daily-discovery"></script>
 </body>
 </html>

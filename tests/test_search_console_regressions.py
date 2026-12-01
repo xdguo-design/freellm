@@ -195,13 +195,16 @@ class SearchConsoleRegressionTests(unittest.TestCase):
         # 2026-10-17 reviewed expansion: Requesty adds one evidence-led
         # offer, one provider and two indexable model aggregations; the
         # 24-template /prompts/ page is now fully generated and indexable.
-        # Reviewed inventory: pages=60, offers=79, providers=51,
-        # models=37, english=9; total=236. A bounded 250-page ceiling
-        # leaves small headroom but prevents unreviewed SEO mass expansion.
+        # 2026-12-01 reviewed expansion: the catalog refresh took the model
+        # directory from 292 to 377 records and added 20 model landing pages,
+        # each a free-tier or GA release with an official source. Reviewed
+        # inventory: pages=62, offers=73, providers=51, models=57, english=9;
+        # total=252. The ceiling moves by the same 10 to keep the small
+        # headroom that stops unreviewed SEO mass expansion.
         self.assertLessEqual(
             len(all_urls),
-            250,
-            f"sitemap crawl target budget exceeded ({len(all_urls)} > 250): {section_counts}; inspect generator output before release",
+            260,
+            f"sitemap crawl target budget exceeded ({len(all_urls)} > 260): {section_counts}; inspect generator output before release",
         )
         self.assertLessEqual(
             len(model_urls),

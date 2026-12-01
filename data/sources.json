@@ -1,70 +1,37 @@
 [
   {
-    "offerId": "codebuddy",
-    "providerId": "china-ai-ides",
+    "offerId": "agnes-ai-free",
+    "providerId": "agnes-ai-free",
     "urls": [
-      "https://www.codebuddy.cn/docs/ide/Account/pricing",
-      "https://www.codebuddy.cn/"
+      "https://agnes-ai.cn/zh-Hans/docs/overview",
+      "https://agnes-ai.cn/zh-Hans/docs/pricing",
+      "https://agnes-ai.cn/zh-Hans/docs/tokenplan"
     ],
     "allowedDomains": [
-      "www.codebuddy.cn"
+      "agnes-ai.cn"
     ]
   },
   {
-    "offerId": "cnb-ai",
-    "providerId": "cnb",
+    "offerId": "alibaba-model-studio-intl-free-quota",
+    "providerId": "alibaba-model-studio-intl-free-quota",
     "urls": [
-      "https://docs.cnb.cool/zh/ai/intro.html",
-      "https://docs.cnb.cool/en/workspaces/codebuddy-web.html"
+      "https://www.alibabacloud.com/help/zh/model-studio/new-free-quota",
+      "https://www.alibabacloud.com/help/zh/model-studio/new-free-quota-validity-adjustment"
     ],
     "allowedDomains": [
-      "docs.cnb.cool"
+      "www.alibabacloud.com"
     ]
   },
   {
-    "offerId": "qoder",
-    "providerId": "china-ai-ides",
+    "offerId": "aliyun-decision-model-preview-free",
+    "providerId": "aliyun-decision-model-preview-free",
     "urls": [
-      "https://docs.qoder.com/zh/account/pricing",
-      "https://qoder.com/"
+      "https://help.aliyun.com/zh/model-studio/decision-model-preview",
+      "https://help.aliyun.com/zh/model-studio/decision-model-api",
+      "https://help.aliyun.com/zh/model-studio/newly-released-models"
     ],
     "allowedDomains": [
-      "docs.qoder.com",
-      "qoder.com"
-    ]
-  },
-  {
-    "offerId": "trae",
-    "providerId": "china-ai-ides",
-    "urls": [
-      "https://www.trae.cn/pricing",
-      "https://www.trae.cn/"
-    ],
-    "allowedDomains": [
-      "www.trae.cn"
-    ]
-  },
-  {
-    "offerId": "comate",
-    "providerId": "china-ai-ides",
-    "urls": [
-      "https://comate.baidu.com/zh/pricing/payment?type=vip",
-      "https://comate.baidu.com/zh"
-    ],
-    "allowedDomains": [
-      "comate.baidu.com"
-    ]
-  },
-  {
-    "offerId": "doubao",
-    "providerId": "volcengine-ark",
-    "urls": [
-      "https://developer.volcengine.com/articles/7575446945372897322",
-      "https://www.volcengine.com/activity/codingplan"
-    ],
-    "allowedDomains": [
-      "developer.volcengine.com",
-      "www.volcengine.com"
+      "help.aliyun.com"
     ]
   },
   {
@@ -80,6 +47,269 @@
     ]
   },
   {
+    "offerId": "amazon-q-free",
+    "providerId": "amazon-q-developer",
+    "urls": [
+      "https://aws.amazon.com/q/developer/pricing/",
+      "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-tiers.html"
+    ],
+    "allowedDomains": [
+      "aws.amazon.com",
+      "docs.aws.amazon.com"
+    ]
+  },
+  {
+    "offerId": "amd-radeon-cloud-free",
+    "providerId": "amd-radeon-cloud",
+    "urls": [
+      "https://developer.amd.com.cn/radeon/tokenfactory",
+      "https://amd-aim.github.io/radeon-cloud-docs/api/overview/",
+      "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/"
+    ],
+    "allowedDomains": [
+      "developer.amd.com.cn",
+      "amd-aim.github.io"
+    ]
+  },
+  {
+    "offerId": "astudio",
+    "providerId": "iflytek-spark",
+    "urls": [
+      "https://agent.xfyun.cn/studio-guide/intro",
+      "https://agent.xfyun.cn/studio-guide/quickstart"
+    ],
+    "allowedDomains": [
+      "agent.xfyun.cn"
+    ]
+  },
+  {
+    "offerId": "atria-dawn-preview",
+    "providerId": "atria-dawn-preview",
+    "urls": [
+      "https://discovery.intern-ai.org.cn/token-plan/home"
+    ],
+    "allowedDomains": [
+      "discovery.intern-ai.org.cn"
+    ]
+  },
+  {
+    "offerId": "baichuan-m3-plus-medical-free",
+    "providerId": "baichuan-m3-plus-medical-free",
+    "urls": [
+      "https://www.baichuan-ai.com/",
+      "https://platform.baichuan-ai.com/docs-v2/api",
+      "https://platform.baichuan-ai.com/prices"
+    ],
+    "allowedDomains": [
+      "platform.baichuan-ai.com",
+      "www.baichuan-ai.com"
+    ]
+  },
+  {
+    "offerId": "baidu-ai-studio-llm-free-1m",
+    "providerId": "baidu-ai-studio-llm-free-1m",
+    "urls": [
+      "https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns",
+      "https://ai.baidu.com/ai-doc/index/AISTUDIO"
+    ],
+    "allowedDomains": [
+      "ai.baidu.com"
+    ]
+  },
+  {
+    "offerId": "baidu-qianfan-new-user-free",
+    "providerId": "baidu-qianfan-new-user-free",
+    "urls": [
+      "https://cloud.baidu.com/product/qianfan.html",
+      "https://cloud.baidu.com/doc/qianfan-docs/s/Fm9l6ocai"
+    ],
+    "allowedDomains": [
+      "cloud.baidu.com"
+    ]
+  },
+  {
+    "offerId": "brave-search-free-credits",
+    "providerId": "brave-search",
+    "urls": [
+      "https://brave.com/search/api/"
+    ],
+    "allowedDomains": [
+      "brave.com"
+    ]
+  },
+  {
+    "offerId": "browserbase-free-tier",
+    "providerId": "browserbase",
+    "urls": [
+      "https://www.browserbase.com/pricing"
+    ],
+    "allowedDomains": [
+      "www.browserbase.com"
+    ]
+  },
+  {
+    "offerId": "cerebras-free",
+    "providerId": "cerebras-free",
+    "urls": [
+      "https://www.cerebras.ai/pricing",
+      "https://inference-docs.cerebras.ai/quickstart"
+    ],
+    "allowedDomains": [
+      "inference-docs.cerebras.ai",
+      "www.cerebras.ai"
+    ]
+  },
+  {
+    "offerId": "claude-max-team-api-credits",
+    "providerId": "claude-max-team-api-credits",
+    "urls": [
+      "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+    ],
+    "allowedDomains": [
+      "platform.claude.com"
+    ]
+  },
+  {
+    "offerId": "cnb-ai",
+    "providerId": "cnb",
+    "urls": [
+      "https://docs.cnb.cool/zh/ai/intro.html",
+      "https://docs.cnb.cool/en/workspaces/codebuddy-web.html"
+    ],
+    "allowedDomains": [
+      "docs.cnb.cool"
+    ]
+  },
+  {
+    "offerId": "codebuddy",
+    "providerId": "china-ai-ides",
+    "urls": [
+      "https://www.codebuddy.cn/docs/ide/Account/pricing",
+      "https://www.codebuddy.cn/"
+    ],
+    "allowedDomains": [
+      "www.codebuddy.cn"
+    ]
+  },
+  {
+    "offerId": "cohere-trial-key",
+    "providerId": "cohere-trial-key",
+    "urls": [
+      "https://cohere.com/pricing",
+      "https://docs.cohere.com/docs/rate-limits",
+      "https://docs.cohere.com/reference/chat"
+    ],
+    "allowedDomains": [
+      "cohere.com",
+      "docs.cohere.com"
+    ]
+  },
+  {
+    "offerId": "comate",
+    "providerId": "china-ai-ides",
+    "urls": [
+      "https://comate.baidu.com/zh/pricing/payment?type=vip",
+      "https://comate.baidu.com/zh"
+    ],
+    "allowedDomains": [
+      "comate.baidu.com"
+    ]
+  },
+  {
+    "offerId": "ctyun-tokenhub-free-trial",
+    "providerId": "ctyun-tokenhub-free-trial",
+    "urls": [
+      "https://www.ctyun.cn/document/11061839/11097250",
+      "https://www.ctyun.cn/document/11061839/11062271",
+      "https://www.ctyun.cn/document/11061839/11062379"
+    ],
+    "allowedDomains": [
+      "www.ctyun.cn"
+    ]
+  },
+  {
+    "offerId": "cursor-hobby",
+    "providerId": "cursor",
+    "urls": [
+      "https://cursor.com/pricing",
+      "https://prod.cursor.com/help/account-and-billing/pricing"
+    ],
+    "allowedDomains": [
+      "cursor.com",
+      "prod.cursor.com"
+    ]
+  },
+  {
+    "offerId": "deepseek",
+    "providerId": "deepseek",
+    "urls": [
+      "https://api-docs.deepseek.com/quick_start/pricing",
+      "https://api-docs.deepseek.com/"
+    ],
+    "allowedDomains": [
+      "api-docs.deepseek.com",
+      "platform.deepseek.com"
+    ]
+  },
+  {
+    "offerId": "dots-api-free",
+    "providerId": "dots-api-free",
+    "urls": [
+      "https://dots.ai/platform",
+      "https://dots.ai/platform/docs"
+    ],
+    "allowedDomains": [
+      "dots.ai"
+    ]
+  },
+  {
+    "offerId": "doubao",
+    "providerId": "volcengine-ark",
+    "urls": [
+      "https://developer.volcengine.com/articles/7575446945372897322",
+      "https://www.volcengine.com/activity/codingplan"
+    ],
+    "allowedDomains": [
+      "developer.volcengine.com",
+      "www.volcengine.com"
+    ]
+  },
+  {
+    "offerId": "exa-web-free-credits",
+    "providerId": "exa",
+    "urls": [
+      "https://exa.ai/pricing"
+    ],
+    "allowedDomains": [
+      "exa.ai"
+    ]
+  },
+  {
+    "offerId": "firecrawl-web-free-credits",
+    "providerId": "firecrawl",
+    "urls": [
+      "https://www.firecrawl.dev/pricing",
+      "https://docs.firecrawl.dev"
+    ],
+    "allowedDomains": [
+      "www.firecrawl.dev",
+      "docs.firecrawl.dev"
+    ]
+  },
+  {
+    "offerId": "github-copilot-free",
+    "providerId": "github-copilot",
+    "urls": [
+      "https://github.com/features/copilot/plans",
+      "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-self"
+    ],
+    "allowedDomains": [
+      "github.com",
+      "docs.github.com"
+    ]
+  },
+  {
     "offerId": "glm",
     "providerId": "zhipu-glm",
     "urls": [
@@ -89,6 +319,132 @@
     "allowedDomains": [
       "docs.bigmodel.cn",
       "open.bigmodel.cn"
+    ]
+  },
+  {
+    "offerId": "glm-download",
+    "providerId": "zhipu-glm",
+    "urls": [
+      "https://huggingface.co/zai-org/GLM-4.7-Flash",
+      "https://github.com/zai-org/GLM-4.5"
+    ],
+    "allowedDomains": [
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  {
+    "offerId": "google-ai-studio-free",
+    "providerId": "google-ai-studio-free",
+    "urls": [
+      "https://discuss.ai.google.dev/t/daily-usage-limits-for-models-in-ai-studio/185935"
+    ],
+    "allowedDomains": [
+      "discuss.ai.google.dev"
+    ]
+  },
+  {
+    "offerId": "google-antigravity-free",
+    "providerId": "google-antigravity",
+    "urls": [
+      "https://antigravity.google/pricing",
+      "https://antigravity.google/docs/plans",
+      "https://antigravity.google/docs/ide/extensions/"
+    ],
+    "allowedDomains": [
+      "antigravity.google"
+    ]
+  },
+  {
+    "offerId": "huawei-modelarts-maas-free-service",
+    "providerId": "huawei-modelarts-maas-free-service",
+    "urls": [
+      "https://support.huaweicloud.com/model-call-maas/model-call-020.html"
+    ],
+    "allowedDomains": [
+      "support.huaweicloud.com"
+    ]
+  },
+  {
+    "offerId": "iflytek-spark-lite-free",
+    "providerId": "iflytek-spark-lite-free",
+    "urls": [
+      "https://www.xfyun.cn/doc/spark/Web.html"
+    ],
+    "allowedDomains": [
+      "www.xfyun.cn"
+    ]
+  },
+  {
+    "offerId": "infini-genstudio-embedding-rerank-free",
+    "providerId": "infini-genstudio-embedding-rerank-free",
+    "urls": [
+      "https://docs.infini-ai.com/support/faq.html",
+      "https://docs.infini-ai.com/gen-studio/api/retrieval/tutorial-embeddings.html",
+      "https://docs.infini-ai.com/gen-studio/api/retrieval/tutorial-rerank.html"
+    ],
+    "allowedDomains": [
+      "docs.infini-ai.com"
+    ]
+  },
+  {
+    "offerId": "intern-inkstone-token-plan-free",
+    "providerId": "intern-inkstone-token-plan-free",
+    "urls": [
+      "https://www.shlab.org.cn/news/5444294",
+      "https://discovery.intern-ai.org.cn/token-plan/home?tabIndex=0"
+    ],
+    "allowedDomains": [
+      "discovery.intern-ai.org.cn",
+      "www.shlab.org.cn"
+    ]
+  },
+  {
+    "offerId": "intern-s2-free-api",
+    "providerId": "intern-s2-free-api",
+    "urls": [
+      "https://www.shlab.org.cn/news/5444298",
+      "https://internlm.intern-ai.org.cn/doc/docs/%E6%A8%A1%E5%9E%8B%E5%88%97%E8%A1%A8/",
+      "https://internlm.intern-ai.org.cn/doc/docs/Chat/"
+    ],
+    "allowedDomains": [
+      "internlm.intern-ai.org.cn",
+      "www.shlab.org.cn"
+    ]
+  },
+  {
+    "offerId": "joycode",
+    "providerId": "joycode",
+    "urls": [
+      "https://joycode.jd.com/",
+      "https://joycode.jd.com/pricing/"
+    ],
+    "allowedDomains": [
+      "joycode.jd.com"
+    ]
+  },
+  {
+    "offerId": "keenable-search-free",
+    "providerId": "keenable",
+    "urls": [
+      "https://keenable.ai/pricing",
+      "https://docs.keenable.ai/cli"
+    ],
+    "allowedDomains": [
+      "keenable.ai",
+      "docs.keenable.ai"
+    ]
+  },
+  {
+    "offerId": "longcat-2-0",
+    "providerId": "longcat-2-0",
+    "urls": [
+      "https://longcat.chat/platform/docs/zh/",
+      "https://longcat.chat/platform/docs/zh/FAQ.html",
+      "https://longcat.chat/platform/docs/zh/ChangeLog.html"
+    ],
+    "allowedDomains": [
+      "longcat.chat"
     ]
   },
   {
@@ -115,51 +471,38 @@
     ]
   },
   {
-    "offerId": "qwen-download",
-    "providerId": "qwen",
+    "offerId": "manus-free-agent",
+    "providerId": "manus",
     "urls": [
-      "https://huggingface.co/Qwen/Qwen3-4B",
-      "https://github.com/QwenLM/Qwen3"
+      "https://manus.im/login?type=signUp",
+      "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus"
     ],
     "allowedDomains": [
-      "huggingface.co",
-      "github.com"
+      "help.manus.im",
+      "manus.im"
     ]
   },
   {
-    "offerId": "glm-download",
-    "providerId": "zhipu-glm",
+    "offerId": "modelscope-api-inference-free",
+    "providerId": "modelscope-api-inference-free",
     "urls": [
-      "https://huggingface.co/zai-org/GLM-4.7-Flash",
-      "https://github.com/zai-org/GLM-4.5"
+      "https://modelscope.cn/docs/model-service/API-Inference/intro",
+      "https://modelscope.cn/docs/model-service/API-Inference/limits"
     ],
     "allowedDomains": [
-      "huggingface.co",
-      "github.com"
+      "modelscope.cn"
     ]
   },
   {
-    "offerId": "sensecore",
-    "providerId": "sensecore",
+    "offerId": "nvidia-nim-free-endpoints",
+    "providerId": "nvidia-nim-free-endpoints",
     "urls": [
-      "https://www.sensecore.cn/help/docs/model-as-a-service/nova",
-      "https://console.sensecore.cn/"
+      "https://build.nvidia.com/models",
+      "https://docs.api.nvidia.com/nim/docs/product"
     ],
     "allowedDomains": [
-      "www.sensecore.cn",
-      "console.sensecore.cn"
-    ]
-  },
-  {
-    "offerId": "deepseek",
-    "providerId": "deepseek",
-    "urls": [
-      "https://api-docs.deepseek.com/quick_start/pricing",
-      "https://api-docs.deepseek.com/"
-    ],
-    "allowedDomains": [
-      "api-docs.deepseek.com",
-      "platform.deepseek.com"
+      "build.nvidia.com",
+      "docs.api.nvidia.com"
     ]
   },
   {
@@ -175,200 +518,63 @@
     ]
   },
   {
-    "offerId": "github-copilot-free",
-    "providerId": "github-copilot",
+    "offerId": "openrouter-free",
+    "providerId": "openrouter-free",
     "urls": [
-      "https://github.com/features/copilot/plans",
-      "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-self"
+      "https://openrouter.ai/docs/api_reference/limits",
+      "https://openrouter.ai/docs/quickstart"
     ],
     "allowedDomains": [
-      "github.com",
-      "docs.github.com"
+      "openrouter.ai"
     ]
   },
   {
-    "offerId": "cursor-hobby",
-    "providerId": "cursor",
+    "offerId": "ppio-invite-new-user-5cny",
+    "providerId": "ppio-invite-new-user-5cny",
     "urls": [
-      "https://cursor.com/pricing",
-      "https://prod.cursor.com/help/account-and-billing/pricing"
+      "https://ppio.com/user/register",
+      "https://ppio.com/user/login",
+      "https://ppio.com/ai-computing/llm-api"
     ],
     "allowedDomains": [
-      "cursor.com",
-      "prod.cursor.com"
+      "ppio.com"
     ]
   },
   {
-    "offerId": "amazon-q-free",
-    "providerId": "amazon-q-developer",
+    "offerId": "puter-mimo-v2-6-flash-free",
+    "providerId": "puter-mimo-v2-6-flash-free",
     "urls": [
-      "https://aws.amazon.com/q/developer/pricing/",
-      "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-tiers.html"
+      "https://developer.puter.com/ai/xiaomi/mimo-v2.6-flash/",
+      "https://developer.puter.com/pricing/",
+      "https://docs.puter.com/rate-limits-and-quotas/"
     ],
     "allowedDomains": [
-      "aws.amazon.com",
-      "docs.aws.amazon.com"
+      "developer.puter.com",
+      "docs.puter.com"
     ]
   },
   {
-    "offerId": "google-antigravity-free",
-    "providerId": "google-antigravity",
+    "offerId": "qoder",
+    "providerId": "china-ai-ides",
     "urls": [
-      "https://antigravity.google/pricing",
-      "https://antigravity.google/docs/plans",
-      "https://antigravity.google/docs/ide/extensions/"
+      "https://docs.qoder.com/zh/account/pricing",
+      "https://qoder.com/"
     ],
     "allowedDomains": [
-      "antigravity.google"
+      "docs.qoder.com",
+      "qoder.com"
     ]
   },
   {
-    "offerId": "keenable-search-free",
-    "providerId": "keenable",
+    "offerId": "qwen-download",
+    "providerId": "qwen",
     "urls": [
-      "https://keenable.ai/pricing",
-      "https://docs.keenable.ai/cli"
+      "https://huggingface.co/Qwen/Qwen3-4B",
+      "https://github.com/QwenLM/Qwen3"
     ],
     "allowedDomains": [
-      "keenable.ai",
-      "docs.keenable.ai"
-    ]
-  },
-  {
-    "offerId": "tinyfish-search-fetch-free",
-    "providerId": "tinyfish",
-    "urls": [
-      "https://future.tinyfish.io/pricing"
-    ],
-    "allowedDomains": [
-      "future.tinyfish.io"
-    ]
-  },
-  {
-    "offerId": "tinyfish-agent-browser-metered",
-    "providerId": "tinyfish",
-    "urls": [
-      "https://future.tinyfish.io/pricing"
-    ],
-    "allowedDomains": [
-      "future.tinyfish.io"
-    ]
-  },
-  {
-    "offerId": "tavily-web-free-credits",
-    "providerId": "tavily",
-    "urls": [
-      "https://www.tavily.com/pricing",
-      "https://docs.tavily.com/documentation/api-credits",
-      "https://docs.tavily.com/documentation/api-reference/introduction"
-    ],
-    "allowedDomains": [
-      "www.tavily.com",
-      "docs.tavily.com"
-    ]
-  },
-  {
-    "offerId": "exa-web-free-credits",
-    "providerId": "exa",
-    "urls": [
-      "https://exa.ai/pricing"
-    ],
-    "allowedDomains": [
-      "exa.ai"
-    ]
-  },
-  {
-    "offerId": "you-web-free-tier",
-    "providerId": "you-com",
-    "urls": [
-      "https://about.you.com/pricing",
-      "https://you.com/docs/quickstart"
-    ],
-    "allowedDomains": [
-      "about.you.com",
-      "you.com"
-    ]
-  },
-  {
-    "offerId": "firecrawl-web-free-credits",
-    "providerId": "firecrawl",
-    "urls": [
-      "https://www.firecrawl.dev/pricing",
-      "https://docs.firecrawl.dev"
-    ],
-    "allowedDomains": [
-      "www.firecrawl.dev",
-      "docs.firecrawl.dev"
-    ]
-  },
-  {
-    "offerId": "brave-search-free-credits",
-    "providerId": "brave-search",
-    "urls": [
-      "https://brave.com/search/api/"
-    ],
-    "allowedDomains": [
-      "brave.com"
-    ]
-  },
-  {
-    "offerId": "browserbase-free-tier",
-    "providerId": "browserbase",
-    "urls": [
-      "https://www.browserbase.com/pricing"
-    ],
-    "allowedDomains": [
-      "www.browserbase.com"
-    ]
-  },
-  {
-    "offerId": "stepfun-limited-time-free",
-    "providerId": "stepfun",
-    "urls": [
-      "https://platform.stepfun.com/docs/zh/guides/pricing/details",
-      "https://platform.stepfun.com/docs/zh/quickstart/overview",
-      "https://platform.stepfun.com/docs/zh/api-reference/chat/chat-completion-create"
-    ],
-    "allowedDomains": [
-      "platform.stepfun.com",
-      "api.stepfun.com"
-    ]
-  },
-  {
-    "offerId": "astudio",
-    "providerId": "iflytek-spark",
-    "urls": [
-      "https://agent.xfyun.cn/studio-guide/intro",
-      "https://agent.xfyun.cn/studio-guide/quickstart"
-    ],
-    "allowedDomains": [
-      "agent.xfyun.cn"
-    ]
-  },
-  {
-    "offerId": "amd-radeon-cloud-free",
-    "providerId": "amd-radeon-cloud",
-    "urls": [
-      "https://developer.amd.com.cn/radeon/tokenfactory",
-      "https://amd-aim.github.io/radeon-cloud-docs/api/overview/",
-      "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
-      "https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/"
-    ],
-    "allowedDomains": [
-      "developer.amd.com.cn",
-      "amd-aim.github.io"
-    ]
-  },
-  {
-    "offerId": "wusrouter-free-routes-candidate",
-    "providerId": "wusrouter",
-    "urls": [
-      "https://api.wusrouter.com/",
-      "https://api.wusrouter.com/api/pricing",
-      "https://api.wusrouter.com/api/status"
-    ],
-    "allowedDomains": [
-      "api.wusrouter.com"
+      "huggingface.co",
+      "github.com"
     ]
   },
   {
@@ -385,6 +591,288 @@
       "docs.requesty.ai",
       "www.requesty.ai",
       "router.requesty.ai"
+    ]
+  },
+  {
+    "offerId": "scnet-doc-parsing-api-free",
+    "providerId": "scnet-doc-parsing-api-free",
+    "urls": [
+      "https://www1.scnet.cn/home/news/133595.html",
+      "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/api/ocrdoc.html",
+      "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/tutorial/apikeymgt.html"
+    ],
+    "allowedDomains": [
+      "www.scnet.cn",
+      "www1.scnet.cn"
+    ]
+  },
+  {
+    "offerId": "sensecore",
+    "providerId": "sensecore",
+    "urls": [
+      "https://www.sensecore.cn/help/docs/model-as-a-service/nova",
+      "https://console.sensecore.cn/"
+    ],
+    "allowedDomains": [
+      "www.sensecore.cn",
+      "console.sensecore.cn"
+    ]
+  },
+  {
+    "offerId": "siliconflow-free-models",
+    "providerId": "siliconflow-free-models",
+    "urls": [
+      "https://siliconflow.cn/pricing",
+      "https://docs.siliconflow.cn/cn/userguide/quickstart",
+      "https://cloud.siliconflow.cn/models"
+    ],
+    "allowedDomains": [
+      "cloud.siliconflow.cn",
+      "docs.siliconflow.cn",
+      "siliconflow.cn"
+    ]
+  },
+  {
+    "offerId": "stepfun-limited-time-free",
+    "providerId": "stepfun",
+    "urls": [
+      "https://platform.stepfun.com/docs/zh/guides/pricing/details",
+      "https://platform.stepfun.com/docs/zh/quickstart/overview",
+      "https://platform.stepfun.com/docs/zh/api-reference/chat/chat-completion-create"
+    ],
+    "allowedDomains": [
+      "platform.stepfun.com",
+      "api.stepfun.com"
+    ]
+  },
+  {
+    "offerId": "streamlake-wanqing-free-models",
+    "providerId": "streamlake-wanqing-free-models",
+    "urls": [
+      "https://streamlake.com/document/WANQING/mdsorb4ejjptsmfyrn",
+      "https://www.streamlake.com/document/WANQING/me6yi4shauyxx5fhdtv",
+      "https://streamlake.com/document/WANQING/mdsoumbcut9ukas6bb"
+    ],
+    "allowedDomains": [
+      "streamlake.com",
+      "www.streamlake.com"
+    ]
+  },
+  {
+    "offerId": "tavily-web-free-credits",
+    "providerId": "tavily",
+    "urls": [
+      "https://www.tavily.com/pricing",
+      "https://docs.tavily.com/documentation/api-credits",
+      "https://docs.tavily.com/documentation/api-reference/introduction"
+    ],
+    "allowedDomains": [
+      "www.tavily.com",
+      "docs.tavily.com"
+    ]
+  },
+  {
+    "offerId": "teleai-telechat3-438b-free-trial",
+    "providerId": "teleai-telechat3-438b-free-trial",
+    "urls": [
+      "https://www.teleai.com.cn/doc/Db1uOUi4PRXb2ZXtHaNv/cbJTcY905Q1b3lIA8FZV",
+      "https://www.teleai.com.cn/doc/Z0NYbElFeHijOtnPenj6/jBs54Z3VaFXvQ5jr2oXh"
+    ],
+    "allowedDomains": [
+      "www.teleai.com.cn"
+    ]
+  },
+  {
+    "offerId": "tencent-tokenhub-free-trial",
+    "providerId": "tencent-tokenhub-free-trial",
+    "urls": [
+      "https://cloud.tencent.com/document/product/1823/130053",
+      "https://cloud.tencent.com/document/product/1823/130058",
+      "https://cloud.tencent.com/document/product/1823/130078"
+    ],
+    "allowedDomains": [
+      "cloud.tencent.com"
+    ]
+  },
+  {
+    "offerId": "tinyfish-agent-browser-metered",
+    "providerId": "tinyfish",
+    "urls": [
+      "https://future.tinyfish.io/pricing"
+    ],
+    "allowedDomains": [
+      "future.tinyfish.io"
+    ]
+  },
+  {
+    "offerId": "tinyfish-search-fetch-free",
+    "providerId": "tinyfish",
+    "urls": [
+      "https://future.tinyfish.io/pricing"
+    ],
+    "allowedDomains": [
+      "future.tinyfish.io"
+    ]
+  },
+  {
+    "offerId": "trae",
+    "providerId": "china-ai-ides",
+    "urls": [
+      "https://www.trae.cn/pricing",
+      "https://www.trae.cn/"
+    ],
+    "allowedDomains": [
+      "www.trae.cn"
+    ]
+  },
+  {
+    "offerId": "vibex-runninghub-daily",
+    "providerId": "runninghub",
+    "urls": [
+      "https://vibex.runninghub.cn/",
+      "https://rhtv.runninghub.cn/blog/ai-applications/blogvibex-ai-app-builder-guide",
+      "https://www.runninghub.cn/creator-reward"
+    ],
+    "allowedDomains": [
+      "rhtv.runninghub.cn",
+      "vibex.runninghub.cn",
+      "www.runninghub.cn"
+    ]
+  },
+  {
+    "offerId": "volcengine-ark-new-user-500k",
+    "providerId": "volcengine-ark-new-user-500k",
+    "urls": [
+      "https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh",
+      "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
+      "https://docs.volcengine.com/docs/82379/1355331"
+    ],
+    "allowedDomains": [
+      "docs.volcengine.com"
+    ]
+  },
+  {
+    "offerId": "workbuddy",
+    "providerId": "workbuddy",
+    "urls": [
+      "https://www.codebuddy.ai/docs/workbuddy/",
+      "https://www.codebuddy.ai/docs/workbuddy/Overview",
+      "https://www.codebuddy.cn/docs/ide/Account/pricing"
+    ],
+    "allowedDomains": [
+      "www.codebuddy.ai",
+      "www.codebuddy.cn"
+    ]
+  },
+  {
+    "offerId": "workbuddy-intl",
+    "providerId": "workbuddy-intl",
+    "urls": [
+      "https://www.workbuddy.ai/",
+      "https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model",
+      "https://www.xmsumi.com/detail/4135"
+    ],
+    "allowedDomains": [
+      "www.workbuddy.ai",
+      "www.xmsumi.com"
+    ]
+  },
+  {
+    "offerId": "wusrouter-free-routes-candidate",
+    "providerId": "wusrouter",
+    "urls": [
+      "https://api.wusrouter.com/"
+    ],
+    "allowedDomains": [
+      "api.wusrouter.com"
+    ]
+  },
+  {
+    "offerId": "xiaomi-mimo-desktop",
+    "providerId": "xiaomi-mimo-desktop",
+    "urls": [
+      "https://mimo.mi.com/docs/en-US/news/latest/mimo-desktop",
+      "https://mimo.xiaomimimo.com/desktop/invite/",
+      "https://mimo-ai.xiaomimimo.com/desktop/invite/"
+    ],
+    "allowedDomains": [
+      "mimo-ai.xiaomimimo.com",
+      "mimo.mi.com",
+      "mimo.xiaomimimo.com"
+    ]
+  },
+  {
+    "offerId": "xiaomi-mimo-new-user-10cny-credit",
+    "providerId": "xiaomi-mimo-new-user-10cny-credit",
+    "urls": [
+      "https://mimo.mi.com/docs/zh-CN/quick-start/faq/promotions",
+      "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer",
+      "https://mimo.mi.com/docs/zh-CN/updates/feature"
+    ],
+    "allowedDomains": [
+      "mimo.mi.com"
+    ]
+  },
+  {
+    "offerId": "xiaomi-mimo-v2-5-tts-free",
+    "providerId": "xiaomi-mimo-v2-5-tts-free",
+    "urls": [
+      "https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release",
+      "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+      "https://mimo.mi.com/models/zh-CN/mimo-v2.5-tts"
+    ],
+    "allowedDomains": [
+      "mimo.mi.com"
+    ]
+  },
+  {
+    "offerId": "you-web-free-tier",
+    "providerId": "you-com",
+    "urls": [
+      "https://about.you.com/pricing",
+      "https://you.com/docs/quickstart"
+    ],
+    "allowedDomains": [
+      "about.you.com",
+      "you.com"
+    ]
+  },
+  {
+    "offerId": "yuanjing-maas-trial-account",
+    "providerId": "yuanjing-maas-trial-account",
+    "urls": [
+      "https://maas.ai-yuanjing.com/doc/pages/216556925/",
+      "https://maas.ai-yuanjing.com/doc/pages/216543069/",
+      "https://maas.ai-yuanjing.com/doc/pages/216556886/"
+    ],
+    "allowedDomains": [
+      "maas.ai-yuanjing.com"
+    ]
+  },
+  {
+    "offerId": "zhipu-bigmodel-new-user-20m",
+    "providerId": "zhipu-bigmodel-new-user-20m",
+    "urls": [
+      "https://open.bigmodel.cn/console",
+      "https://bigmodel.cn/activity/trial-card/GBG6IX0OID",
+      "https://docs.bigmodel.cn/"
+    ],
+    "allowedDomains": [
+      "bigmodel.cn",
+      "docs.bigmodel.cn",
+      "open.bigmodel.cn"
+    ]
+  },
+  {
+    "offerId": "zhipu-glm-4-7-flash-free-api",
+    "providerId": "zhipu-glm-4-7-flash-free-api",
+    "urls": [
+      "https://www.zhipuai.cn/zh/news/148",
+      "https://docs.bigmodel.cn/"
+    ],
+    "allowedDomains": [
+      "docs.bigmodel.cn",
+      "www.zhipuai.cn"
     ]
   }
 ]

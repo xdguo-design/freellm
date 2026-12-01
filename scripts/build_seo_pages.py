@@ -413,6 +413,19 @@ def _slug(value: object) -> str:
 def offer_url(offer: dict) -> str:
     return f"/offers/{_slug(offer['id'])}/"
 
+def _offer_is_indexable(offer: dict) -> bool:
+    """Index only current, verified entries that genuinely belong in the free-resource directory.
+
+    Paid-as-you-go references can remain accessible to users, but must not be
+    advertised as indexable free offers when the record explicitly says there
+    is no free quota.
+    """
+    if offer.get("status") in {"needs_review", "expired"}:
+        return False
+    if offer.get("productType") == "payg" and offer.get("freeMechanism") == "not_confirmed":
+        return False
+    return True
+
 
 def category_url(category: str) -> str:
     return f"/category/{_slug(category)}/"
@@ -743,12 +756,27 @@ def _locale_pair(zh: object, en: object, fallback_en: str = "See official terms"
 
 
 def _offer_locale_pair(offer: dict, fields: tuple[str, ...], fallback_en: str = "See official terms") -> str:
-    zh = next((offer.get(field) for field in fields if offer.get(field)), None)
+    """Render localized offer facts from explicit Zh/En fields before generic values.
+
+    Several records keep the legacy base field in English and store the actual
+    Chinese copy in a field ending in Zh. Prefer that Chinese copy; otherwise
+    the Chinese page silently renders English prose and looks machine-generated.
+    """
+    zh = next((offer.get(f"{field}Zh") for field in fields if offer.get(f"{field}Zh")), None)
+    if not zh:
+        zh = next(
+            (offer.get(field) for field in fields
+             if offer.get(field) and re.search(r"[\u3400-\u9fff]", str(offer.get(field)))),
+            None,
+        )
     en = next((offer.get(f"{field}En") for field in fields if offer.get(f"{field}En")), None)
     if not en:
-        en = next((offer.get(field) for field in fields if offer.get(field) and not re.search(r"[\u3400-\u9fff]", str(offer.get(field)))), None)
-    return _locale_pair(zh, en or zh, fallback_en)
-
+        en = next(
+            (offer.get(field) for field in fields
+             if offer.get(field) and not re.search(r"[\u3400-\u9fff]", str(offer.get(field)))),
+            None,
+        )
+    return _locale_pair(zh or "中文说明待补充，请核对官方来源。", en or zh or fallback_en, fallback_en)
 
 def _static_locale_nav() -> str:
     return '<nav class="static-locale-nav" aria-label="Language"><button type="button" data-locale-switch="zh-CN">中文</button><span aria-hidden="true">·</span><button type="button" data-locale-switch="en">English</button></nav>'
@@ -1543,7 +1571,7 @@ def _operation_guides_markup(guides: list[dict], reference_command: str = "") ->
             sources = "".join(f'<li><a href="{_esc(url)}" target="_blank" rel="nofollow noopener">{_esc(url)} ↗</a></li>' for url in path.get("sourceUrls") or [])
             paths.append(f'''<article class="operation-path"><h3>{_esc(path.get("label") or path.get("id"))}</h3><p class="operation-type">{_esc(path.get("productType") or "operation")}</p>{endpoint_markup}{limits_markup}<h4>{_locale_pair("前置条件", "Prerequisites")}</h4>{prerequisite_markup}<h4>{_locale_pair("操作步骤", "Steps")}</h4><ol class="operation-steps">{"".join(steps)}</ol><div class="operation-validation"><strong>{_locale_pair("验证动作", "Validation")}</strong><p>{_esc(path.get("validation") or "")}</p></div>{issues_markup}<h4>{_locale_pair("官方来源", "Official sources")}</h4><ul class="link-list">{sources}</ul></article>''')
         rendered_guides.append("".join(paths))
-    return f'''<section id="operation-guides"><h2>{_locale_pair("详细操作步骤", "Detailed operation paths")}</h2><p class="muted">{_locale_pair("每条路径都拆成前置条件、步骤、可复制命令和验证动作；免费条件仍以官方页面实时状态为准。curl 命令按 macOS / Linux shell 编写，Windows 用户可使用同页的 Python 或 Node.js 示例。", "Each path includes prerequisites, steps, copyable commands and a validation action; free terms still follow the provider's live official policy. The curl examples use a macOS/Linux shell; Windows users can run the Python or Node.js examples on this page.")}</p>{"".join(rendered_guides)}<script>(() => {{ document.querySelectorAll('.operation-path .copy-command').forEach(button => button.addEventListener('click', async () => {{ const target = document.getElementById(button.dataset.copyTarget); if (!target) return; await navigator.clipboard.writeText(target.innerText); button.textContent = {json.dumps('已复制', ensure_ascii=False)}; setTimeout(() => button.textContent = {json.dumps('复制命令', ensure_ascii=False)}, 1400); }})); }})();</script></section>'''
+    return f'''<section id="operation-guides"><h2>{_locale_pair("详细操作步骤", "Detailed operation paths")}</h2><p class="muted">{_locale_pair("以下按具体产品整理操作路径，并区分官方说明与本站实测。未明确标记为实测的步骤属于使用指引，不代表我们已完成登录态验证；免费条件以官方页面为准。", "The paths below are tailored to each product and distinguish official instructions from FreeLLM tests. Steps not explicitly marked as tested are guidance, not proof of signed-in verification; confirm free terms on the official page.")}</p>{"".join(rendered_guides)}<script>(() => {{ document.querySelectorAll('.operation-path .copy-command').forEach(button => button.addEventListener('click', async () => {{ const target = document.getElementById(button.dataset.copyTarget); if (!target) return; await navigator.clipboard.writeText(target.innerText); button.textContent = {json.dumps('已复制', ensure_ascii=False)}; setTimeout(() => button.textContent = {json.dumps('复制命令', ensure_ascii=False)}, 1400); }})); }})();</script></section>'''
 
 
 def render_legacy_offer_redirect(legacy_id: str, target_id: str, site_url: str) -> str:
@@ -1888,7 +1916,8 @@ def render_offer_page(offer: dict, offers: list[dict], site_url: str, operations
     title = offer.get("title") or offer.get("name")
     description = _description(offer)
     page_title = f"{title} · FreeLLM 免费 AI 资源索引"
-    indexable = offer.get("status") != "needs_review"
+    # Expired promotions are historical records, not current free offers.
+    indexable = _offer_is_indexable(offer)
     social_meta = _social_meta(site_url, path, page_title, description, "article", indexable=indexable)
     guide = offer.get("usageGuide") or {}
     categories = categorize_offer(offer)
@@ -2140,7 +2169,7 @@ def render_offer_page(offer: dict, offers: list[dict], site_url: str, operations
         <div class="fact"><strong>{_locale_pair("最后核验", "Last checked")}</strong><span>{_esc(offer.get('lastVerifiedAt'))}</span></div>
       </div>
     </section>
-{_quick_start_markup(offer)}
+{"" if offer.get("productType") == "free_ide" and operation_guides_markup else _quick_start_markup(offer)}
 {context_window_markup}
 {access_paths_markup}
 {operation_guides_markup}
@@ -2370,9 +2399,8 @@ def render_guide_page(site_url: str, offers: list[dict] | None = None) -> str:
   <title>{_esc(title)} · Free AI Index</title>
   <meta name="description" content="{_esc(description)}">
   <link rel="canonical" href="{_esc(_absolute(site_url, path))}">
-  {_social_meta(site_url, path, f'{title} · Free AI Index', description, 'article')}
+  {_social_meta(site_url, path, f'{title} · Free AI Index', description, 'article', indexable=False)}
   {_analytics_script()}
-  {ADSENSE_SCRIPT}
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
   {SKILLS_THEME_ASSETS}
   <style>
@@ -6547,7 +6575,8 @@ def sitemap_section_paths(
         "/health/",
         "/public-api/",
         *public_api_review_urls(),
-        guide_url(),
+        # This page is a dated derivative snapshot of an external README; keep it reachable,
+        # but do not present it as an index-worthy original FreeLLM editorial page.
         GETTING_STARTED_GUIDE_PATH,
         *[GETTING_STARTED_GUIDE_PATH + provider_id + "/" for provider_id in GETTING_STARTED_PROVIDER_IDS],
         OPENAI_ALTERNATIVES_GUIDE_PATH,
@@ -6572,7 +6601,7 @@ def sitemap_section_paths(
     indexable_slugs = indexable_model_slugs(models or [])
     sections = {
         "pages": page_paths,
-        "offers": ["/offers/", *[offer_url(offer) for offer in offers if offer.get("status") != "needs_review"]],
+        "offers": ["/offers/", *[offer_url(offer) for offer in offers if _offer_is_indexable(offer)]],
         "providers": [provider_url(provider) for provider in (providers or [])],
         "models": [f"/models/{slug}/" for slug in sorted(indexable_slugs)],
     }
@@ -6793,6 +6822,8 @@ def _expected_files(offers: list[dict], site_url: str, models: list[dict] | None
         "offers": site_counts["offers"],
         "offersTotal": site_counts["offersTotal"],
         "offersExpired": site_counts["offersExpired"],
+        "offersNeedsReview": site_counts["offersNeedsReview"],
+        "offersInactive": site_counts["offersInactive"],
         "scannedModels": len(observed.get("models") or []),
         "scannedOffers": len(observed.get("offers") or []),
         "newCount": len(new_events),
@@ -6878,7 +6909,7 @@ def _expected_files(offers: list[dict], site_url: str, models: list[dict] | None
             f'<p>数据日期：<time data-scan-date>{_esc(scan_label)}</time> · 今日发现 <strong data-scan-stat="newCount">{scan_summary["newCount"]}</strong>'
             f' · 模型目录 <strong data-scan-stat="models">{scan_summary["models"]}</strong> 条'
             f' · 当前有效资源 <strong data-scan-stat="offers">{scan_summary["offers"]}</strong> 条'
-            f'（存档共 <strong data-scan-stat="offersTotal">{scan_summary["offersTotal"]}</strong> 条，其中 <strong data-scan-stat="offersExpired">{scan_summary["offersExpired"]}</strong> 条已结束；<a href="/logs/">查看每日更新</a>）</p>'
+            f'（存档共 <strong data-scan-stat="offersTotal">{scan_summary["offersTotal"]}</strong> 条，其中 <strong data-scan-stat="offersExpired">{scan_summary["offersExpired"]}</strong> 条已结束、<strong data-scan-stat="offersNeedsReview">{scan_summary["offersNeedsReview"]}</strong> 条待核验；<a href="/logs/">查看每日更新</a>）</p>'
             '<p style="margin:6px 0 0;color:#5b6475;font-size:13px">口径：模型目录 = /models/all/ 列出的全部记录；当前有效资源 = 未结束的优惠记录（与首页“全部”一致）。全站这些数字由同一份构建数据生成。</p>'
             '</section>'
         )
@@ -6886,7 +6917,7 @@ def _expected_files(offers: list[dict], site_url: str, models: list[dict] | None
         # Update the unhydrated About statistics as well: runtime JS is not
         # a substitute for accurate first-paint numbers.
         about = re.sub(
-            r'(<strong data-scan-stat="(newCount|newModels|models|offers|offersTotal|offersExpired)">)[^<]*(</strong>)',
+            r'(<strong data-scan-stat="(newCount|newModels|models|offers|offersTotal|offersExpired|offersNeedsReview|offersInactive)">)[^<]*(</strong>)',
             lambda m: m.group(1) + str(scan_summary[m.group(2)]) + m.group(3),
             about,
         )

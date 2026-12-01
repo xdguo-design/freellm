@@ -9,16 +9,19 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-discovery-log-dev
+  group: daily-discovery-log-main
   cancel-in-progress: false
 
 jobs:
   log:
     runs-on: ubuntu-latest
     steps:
+      # Production is served from main, so the daily refresh must land there.
+      # Before 2026-12-01 this pushed only to dev, which left the live site
+      # frozen at 2026-10-17 while the workflow still reported success.
       - uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -164,7 +167,15 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update daily discovery log"
-          git push origin HEAD:dev
+          git push origin HEAD:main
+
+      # Keep the staging branch aligned so dev never drifts six weeks behind
+      # production again. The merge is a no-op fast-forward when dev has no
+      # local commits of its own.
+      - name: Fast-forward dev to the published main
+        if: success()
+        continue-on-error: true
+        run: git push origin HEAD:dev
 
       # The 2026-10-03..10-09 scans produced an identical snapshot every day
       # while sourceHealth said "ok". This gate runs last (after the commit, so

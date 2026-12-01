@@ -131,11 +131,32 @@ def main(argv: list[str] | None = None) -> int:
                     **fetch_public_page(url, source["allowedDomains"], timeout=args.timeout),
                 })
         _write_json(args.out, results)
-        fatal_statuses = {"failed", "rejected"}
-        failed = sum(1 for result in results if result["status"] in fatal_statuses)
-        limited = sum(1 for result in results if result["status"] not in fatal_statuses | {"ok"})
-        print(f"scan: {len(results)} sources, {failed} fatal, {limited} blocked or limited")
-        return 1 if failed else 0
+        # Separate what we can fix from what a third party broke.
+        #  - "rejected"  our own config is wrong (non-HTTPS, foreign domain,
+        #                unsupported content type) -> must fail the gate.
+        #  - 4xx         the source URL is dead, which is also ours to fix.
+        #  - timeout/5xx the site is down or slow today. Recording it in
+        #                data/coverage.json is the signal; failing the whole
+        #                daily job only taught everyone to ignore a red run.
+        def _is_actionable(result: dict) -> bool:
+            if result["status"] == "rejected":
+                return True
+            reason = str(result.get("reason") or "")
+            code = reason.removeprefix("HTTP ").strip()
+            return result["status"] == "failed" and code[:1] == "4"
+
+        fatal = sum(1 for result in results if _is_actionable(result))
+        unreachable = sum(
+            1
+            for result in results
+            if result["status"] == "failed" and not _is_actionable(result)
+        )
+        limited = sum(1 for result in results if result["status"] not in {"ok", "failed", "rejected"})
+        print(
+            f"scan: {len(results)} sources, {fatal} actionable failures, "
+            f"{unreachable} unreachable today, {limited} blocked or limited"
+        )
+        return 1 if fatal else 0
     if args.command == "discover":
         providers = _read_json(args.providers)
         registry_errors = validate_provider_registry(providers)
