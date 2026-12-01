@@ -1579,7 +1579,7 @@
       "cnMs": 536,
       "intlMs": 79
     },
-    "lastObservedAt": "2026-11-30",
+    "lastObservedAt": "2026-12-01",
     "whyZh": "Cursor 官方定价和计划文档列出价格为 $0 的 Hobby 计划，包含有限的 Agent 请求、Chat 和 Tab 补全。官方没有稳定公布固定数值上限，因此这里不编造具体次数。",
     "freeSummaryZh": "Hobby 免费计划 · Agent、Chat 与 Tab 用量有限"
   },
@@ -2752,7 +2752,7 @@
       "cnMs": null,
       "intlMs": 2491
     },
-    "lastObservedAt": "2026-11-30",
+    "lastObservedAt": "2026-12-01",
     "whyZh": "You.com 同时提供无需 API Key 的每日 Search 免费额度，以及按美元计价的 API 赠送额度和低成本 Contents 提取服务。这是两种不同的访问路径。",
     "freeSummaryZh": "每日 100 次 Search 查询 · 另有 $100 API 赠送额度"
   },
@@ -3027,7 +3027,7 @@
       "cnMs": 4311,
       "intlMs": 27
     },
-    "lastObservedAt": "2026-11-30",
+    "lastObservedAt": "2026-12-01",
     "whyZh": "Brave Search API 每月提供价值 $5 的免费额度，并公布每秒查询能力上限。订阅免费计划仍需要绑定信用卡，但免费档本身不会因此自动变成付费档。",
     "freeSummaryZh": "每月 $5 免费额度"
   },
