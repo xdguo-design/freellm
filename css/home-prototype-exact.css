@@ -92,19 +92,20 @@ html.fl-pastel-ui body.fl-ui-v2[data-reference-style="v1"][data-fl-section="home
   body[data-reference-style="v1"][data-fl-section="home"] .prototype-theme-toggle .active{
     color:#fff;background:linear-gradient(180deg,#619cf1,#356bc7);box-shadow:0 6px 14px rgba(23,89,184,.38);
   }
+  /* The handwriting used to be pinned to bottom:123px, which is where the
+     last nav rows sit on a 900px-tall viewport: "每日发现" and "关于" were
+     painted over by the slogan. Anchor it to the flow after the nav instead
+     of to a fixed offset, so it can never cover a clickable row. */
   body[data-reference-style="v1"][data-fl-section="home"] .fl-site-rail-note{
-    position:absolute!important;left:0!important;right:0!important;bottom:123px!important;height:265px!important;
+    position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
+    height:auto!important;min-height:52px!important;margin-top:14px!important;
     display:block!important;z-index:1!important;pointer-events:none!important;
-    background:
-      linear-gradient(180deg,transparent 0 18%,rgba(7,25,53,.10) 45%,rgba(7,25,53,.48) 100%),
-      radial-gradient(ellipse at 48% 102%,#173d67 0 18%,transparent 19%),
-      linear-gradient(153deg,transparent 0 58%,#123557 59% 65%,transparent 66%) bottom/100% 72% no-repeat,
-      linear-gradient(28deg,transparent 0 51%,#0a2b50 52% 64%,transparent 65%) bottom/100% 68% no-repeat!important;
     opacity:1!important;
   }
   body[data-reference-style="v1"][data-fl-section="home"] .fl-site-rail-note::before{
-    content:"More AI\A A Brighter You...";white-space:pre;position:absolute;left:28px;top:8px;
-    color:#b7ccef;font:italic 18px/1.35 "Segoe Print","Comic Sans MS",cursive;transform:rotate(-10deg);
+    content:"More AI\A A Brighter You...";white-space:pre;position:relative;display:block;left:0;top:0;padding-left:14px;
+    color:#b7ccef;font:italic 18px/1.35 "Segoe Print","Comic Sans MS",cursive;transform:rotate(-7deg);
+    transform-origin:left center;
     text-shadow:0 0 15px rgba(91,153,255,.2);
   }
   body[data-reference-style="v1"][data-fl-section="home"] .prototype-rail-footer{

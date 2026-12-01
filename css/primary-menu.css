@@ -35,9 +35,24 @@ body[data-fl-section] {
 #fl-shared-site-menu::before { content: none !important; display: none !important; }
 #fl-shared-site-menu::after {
   content: "" !important; position: absolute !important; inset: auto 0 0 !important; z-index: 0 !important;
-  display: block !important; width: 100% !important; height: clamp(220px,50vh,460px) !important;
+  /* The art is anchored to the rail bottom, so its height decides where the
+     ridge line starts. The nav is a fixed pixel block while any vh-based
+     height follows the viewport, so every ratio we tried still covered the
+     last row on some laptop size. Tie the art to the available space below
+     the nav instead: it may only occupy what is left after the brand block,
+     the nine nav rows and the theme toggle. */
+  display: block !important; width: 100% !important;
+  /* 549px = brand 57 + nine nav rows 464 + rail padding 28, measured at
+     1440x900. The 16px slack keeps the ridge clear of the last row. */
+  height: min(200px, calc(100vh - 565px)) !important;
+  min-height: 0 !important;
   background: url("../assets/reference/rail-bottom.png") center bottom / 100% 100% no-repeat !important;
   clip-path: none !important; opacity: 1 !important; transform: none !important; filter: none !important; pointer-events: none !important;
+}
+/* Below the height where the rail chrome no longer fits, drop the art rather
+   than let the peaks sit on a nav row. */
+@media (max-height: 719px) {
+  #fl-shared-site-menu::after { display: none !important; }
 }
 
 #fl-shared-site-menu > .fl-site-brand {
@@ -341,7 +356,11 @@ html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-nav { gap: 6px !
 html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-nav > a { height: 26px !important; min-height: 26px !important; }
 html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-theme-toggle { width: 68px !important; height: 28px !important; min-height: 28px !important; margin: 33px 0 0 6px !important; padding: 3px !important; }
 html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-theme-toggle span::after { width: 14px !important; height: 14px !important; margin: -7px 0 0 -7px !important; }
-html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-rail-note { position: absolute !important; top: 350px !important; left: 0 !important; z-index: 1 !important; display: block !important; width: 100% !important; height: 294px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; transform: none !important; background: url("../assets/reference/rail-bottom.png") center / 100% 100% no-repeat !important; color: transparent !important; font-size: 0 !important; }
+/* The logs board used to paint rail-bottom.png into .fl-site-rail-note at
+   top:350px while #fl-shared-site-menu::after already paints the same art at
+   the rail bottom, so the mountains and the footer copy appeared twice. The
+   shared ::after block is the single source for that decoration now. */
+html body[data-fl-section="logs"] #fl-shared-site-menu .fl-site-rail-note { display: none !important; }
 html body[data-reference-style="v1"][data-fl-section="logs"] .ref-topbar.ref-topbar.ref-topbar { left: calc(var(--fl-menu-rail-width) + 16px) !important; }
 html body[data-reference-style="v1"][data-fl-section="logs"] .ref-search.ref-search.ref-search { max-width: 440px !important; }
 html body[data-reference-style="v1"][data-fl-section="logs"] .ref-top-actions .ref-auth-button.ref-auth-button,
