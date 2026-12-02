@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "titleZh": "2026年11月28日：Gemini 4 Carbon 103分钟解数学难题",
+  "summaryZh": "今日AI领域亮点：谷歌Gemini 4 Carbon首次提示即解数学难题，OpenAI推出隐私推理模式，Grok Bot爆火用法公开，蚂蚁灵波发布空间记忆双模型。",
+  "items": [
+    {
+      "newsId": "xinzhiyuan:7c9334f88161",
+      "title": "Astra、Fable轮番没拿下的题，Carbon一个提示，103分钟交出43页证明",
+      "account": "新智元",
+      "publishedAt": "2026-11-28T12:06:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745576&idx=3&sn=a49245a39f77280484e491ad288684d2",
+      "summaryZh": "谷歌Gemini 4 Carbon仅用103分钟完成43页数学证明，随后由四台AI复核。数学家Scott Armstrong首次使用即解难题，X平台帖子获27万浏览。",
+      "tags": [
+        "数学证明",
+        "Gemini",
+        "AI研究"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:e0dbe2a7fc06",
+      "title": "奥特曼宣布：OpenAI推出隐私推理！GPT-6.2修正额度错误，开发者却怒了",
+      "account": "新智元",
+      "publishedAt": "2026-11-28T12:06:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745576&idx=2&sn=46f3c08c790a24b5ebca7731e8518434",
+      "summaryZh": "OpenAI推出隐私推理模式，GPT-6.2修正额度计算错误，但开发者因消耗加快40%不满。ZDR机制实现数据阅后即焚，瞄准企业隐私需求。",
+      "tags": [
+        "隐私保护",
+        "GPT-6.2",
+        "OpenAI"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:82287e42af54",
+      "title": "整理了最新Grok Bot的全网爆火用法！",
+      "account": "Datawhale",
+      "publishedAt": "2026-11-27T23:25:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247730684&idx=1&sn=592128a596b371c818f6a81686262be0",
+      "summaryZh": "Grok Bot工程负责人Lauren Tan分享5套提示词模板，指导如何拆解工作流程让AI接管。帖子浏览量314万，收藏数3.38万。",
+      "tags": [
+        "Grok Bot",
+        "自动化",
+        "AI工具"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:70ee33b7a984",
+      "title": "1.9万Star中国开源神作2.0来了！灵波发布「空间记忆」双王炸",
+      "account": "新智元",
+      "publishedAt": "2026-11-27T11:29:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745406&idx=1&sn=478c549c3277053997cc115dbce4d4fc",
+      "summaryZh": "蚂蚁灵波发布LingBot-Map 2.0与LingBot-Navi，解决机器人空间记忆难题。1.0版本GitHub星标达1.9万，被多领域研究者采用。",
+      "tags": [
+        "机器人",
+        "开源",
+        "空间记忆"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:934a74aea9ee",
+      "title": "GPT-6.2正式接班！OpenAI官宣淘汰GPT-5.6",
+      "account": "新智元",
+      "publishedAt": "2026-11-26T11:08:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745240&idx=3&sn=6db0d8f2621561054778cdef72220067",
+      "summaryZh": "OpenAI宣布12月23日淘汰GPT-5.6，GPT-6.2 Sol聊天版上线，图像理解力从47.4%提升至71%，API价格维持不变。",
+      "tags": [
+        "GPT-6.2",
+        "模型迭代",
+        "OpenAI"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:8905debbb8ed",
+      "title": "震撼：OpenAI破解矩阵乘法指数，答案是9/4！连破8大世纪数学悬案",
+      "account": "新智元",
+      "publishedAt": "2026-11-26T11:08:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745240&idx=2&sn=cfe1c7eee43670ea2c70f225973fef5b",
+      "summaryZh": "OpenAI宣布矩阵乘法指数为9/4，连破8大数学难题，包括困扰57年的矩阵乘法极限与斯梅尔第九问题，同步公布Lean证明。",
+      "tags": [
+        "数学突破",
+        "矩阵乘法",
+        "OpenAI"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:393dc94f35ce",
+      "title": "黎曼猜想那份1740万行的证明，被砍掉了99.5%！",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-11-26T10:45:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247623769&idx=1&sn=794e09d3a6a4ad72d905c0e2b5aaab57",
+      "summaryZh": "Anthropic研究员将黎曼猜想1740万行证明压缩至7.6万行，提供可读版与紧凑版，均由Claude完成。",
+      "tags": [
+        "黎曼猜想",
+        "证明压缩",
+        "Claude"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:fda6a4313b08",
+      "title": "重磅！OpenAI 首次公开内部核心指标！",
+      "account": "Datawhale",
+      "publishedAt": "2026-11-25T23:12:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247730572&idx=1&sn=e1ad5a2e2c6588e91e6224a20913fde1",
+      "summaryZh": "OpenAI首次公开预训练核心指标“困惑度”，展示从GPT-3.5到最新模型的变化曲线，旨在推动行业安全标准。",
+      "tags": [
+        "OpenAI",
+        "预训练",
+        "核心指标"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:3ca77f0da1d5",
+      "title": "Gemini 4 Neon登顶LiveBench！长流程榜甩开Claude和GPT",
+      "account": "新智元",
+      "publishedAt": "2026-11-25T17:40:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745183&idx=2&sn=9e2398515e5d4f23adafd26dd399519e",
+      "summaryZh": "Gemini 4 Neon登顶LiveBench长流程榜，领先Claude和GPT 2.5分，但单任务成本仍高于Astra。",
+      "tags": [
+        "Gemini",
+        "基准测试",
+        "谷歌"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:d3552cac20cc",
+      "title": "一手体验豆包 Personal Agent「小豆」：比价购物、代打电话，它开始真的办事了",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-11-25T11:28:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247623739&idx=1&sn=e790d9a3ae7ead26b1da3ca971e05b2b",
+      "summaryZh": "豆包Personal Agent“小豆”开启公测，支持比价购物、代打电话，需连接抖音、短信等应用，主打长期记忆与主动跟进。",
+      "tags": [
+        "个人智能体",
+        "豆包",
+        "AI助手"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-02.json",
+  "windowDays": 7,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-02T10:08:33+08:00"
+}
