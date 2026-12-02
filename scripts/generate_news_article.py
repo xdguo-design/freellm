@@ -269,7 +269,7 @@ def generate_article(
 
     last_errors: list[str] = []
     attempt_prompt = prompt
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         try:
             raw = strip_code_fences(client(attempt_prompt, config))
             payload = json.loads(raw)
@@ -278,6 +278,20 @@ def generate_article(
             print(f"::warning::{last_errors[0]}")
             continue
         errors = validate_article(payload, accepted, candidates, config)
+        if errors:
+            # Log the actual shapes: "must be 8-40 characters" alone does not
+            # say whether the model overran or truncated, which cost two live
+            # debugging rounds.
+            payload_dict = payload if isinstance(payload, dict) else {}
+            title_value = payload_dict.get("titleZh")
+            summary_value = payload_dict.get("summaryZh")
+            items_value = payload_dict.get("items")
+            print(
+                "::warning::shape "
+                f"title={len(title_value) if isinstance(title_value, str) else 'n/a'} "
+                f"summary={len(summary_value) if isinstance(summary_value, str) else 'n/a'} "
+                f"items={len(items_value) if isinstance(items_value, list) else 'n/a'}"
+            )
         if not errors:
             by_id = {str(item.get("newsId")): item for item in accepted}
             items = []

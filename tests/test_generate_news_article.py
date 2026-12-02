@@ -191,7 +191,7 @@ class GenerateTests(unittest.TestCase):
 
         article, reason = generate_article(_digest(), CONFIG, PROVIDERS, REPO_ROOT, llm_client=broken)
         self.assertIsNone(article)
-        self.assertIn("attempt 2", reason)
+        self.assertIn("attempt 3", reason)
 
     def test_validation_failure_twice_produces_no_article(self):
         payload = json.loads(json.dumps(VALID_PAYLOAD))
@@ -230,7 +230,7 @@ class GenerateTests(unittest.TestCase):
 
         article, reason = generate_article(_digest(), CONFIG, PROVIDERS, REPO_ROOT, llm_client=one_shot)
         self.assertIsNone(article)
-        self.assertEqual(len(prompts), 2)
+        self.assertEqual(len(prompts), 3)
         self.assertNotEqual(prompts[0], prompts[1], "the retry must not resend the identical prompt")
         self.assertIn("没有通过校验", prompts[1])
         self.assertIn("missing from the article", prompts[1])
