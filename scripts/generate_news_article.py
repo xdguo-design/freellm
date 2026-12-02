@@ -97,7 +97,13 @@ def published_news_ids(news_dir: str | Path) -> set[str]:
     return ids
 
 
-def build_prompt(config: dict, digest: dict, candidates: list[dict]) -> str:
+COVERAGE_RULE = (
+    "\n\n硬性要求：下面每一条新闻都必须出现在 items 里，一条都不能少，"
+    "每条只出现一次，newsId 必须原样照抄。"
+)
+
+
+def build_prompt(config: dict, digest: dict, candidates: list[dict], repair_note: str = "") -> str:
     payload = [
         {
             "newsId": item.get("newsId"),
@@ -109,11 +115,22 @@ def build_prompt(config: dict, digest: dict, candidates: list[dict]) -> str:
         for item in digest.get("accepted") or []
     ]
     template = str(config.get("promptTemplate") or "")
-    return (
+    prompt = (
         template.replace("{digest_json}", json.dumps(payload, ensure_ascii=False, indent=1))
         .replace("{related_links_json}", json.dumps(candidates, ensure_ascii=False, indent=1))
         .replace("{window_days}", str(digest.get("windowDays") or 3))
     )
+    # The validator rejects an article that drops any accepted item, and the
+    # template never said so: the first real run omitted 10 of 15 items and
+    # wrote nothing. State the rule next to the data, not only in the template,
+    # so a config edit cannot quietly reintroduce the deadlock.
+    prompt += COVERAGE_RULE
+    if repair_note:
+        prompt += (
+            "\n\n上一次输出没有通过校验，原因如下。请只输出修正后的完整 JSON：\n"
+            + repair_note
+        )
+    return prompt
 
 
 def strip_code_fences(text: str) -> str:
@@ -251,9 +268,10 @@ def generate_article(
     client = llm_client or default_llm_client
 
     last_errors: list[str] = []
+    attempt_prompt = prompt
     for attempt in (1, 2):
         try:
-            raw = strip_code_fences(client(prompt, config))
+            raw = strip_code_fences(client(attempt_prompt, config))
             payload = json.loads(raw)
         except Exception as error:  # noqa: BLE001 - any LLM failure must fail closed
             last_errors = [f"attempt {attempt}: unusable LLM output ({error})"]
@@ -292,6 +310,8 @@ def generate_article(
             }, ""
         last_errors = [f"attempt {attempt}: {error}" for error in errors]
         print(f"::warning::article validation failed: {last_errors[0]}")
+        # Retry with the actual complaint instead of the identical prompt.
+        attempt_prompt = build_prompt(config, work, candidates, repair_note="; ".join(errors))
     return None, "; ".join(last_errors[:3])
 
 

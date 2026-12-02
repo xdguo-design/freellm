@@ -207,6 +207,34 @@ class GenerateTests(unittest.TestCase):
         self.assertIn("/models/", prompt)
         self.assertIn("近 3 天", prompt)
 
+    def test_prompt_states_the_full_coverage_requirement(self):
+        """The validator drops any article that omits an accepted item.
+
+        The template never said so, so the first live run omitted 10 of 15
+        items and published nothing. The rule has to sit next to the data.
+        """
+        candidates = build_related_link_candidates(PROVIDERS, _digest(), REPO_ROOT)
+        prompt = build_prompt(CONFIG, _digest(), candidates)
+        self.assertIn("都必须出现在 items 里", prompt)
+
+    def test_retry_carries_the_validation_errors(self):
+        """A blind second attempt wastes the only retry we get."""
+        partial = {"titleZh": "足够长的标题文字", "summaryZh": "摘要" * 20, "items": [
+            dict(VALID_PAYLOAD["items"][0]),
+        ]}
+        prompts = []
+
+        def one_shot(prompt, config):
+            prompts.append(prompt)
+            return json.dumps(partial, ensure_ascii=False)
+
+        article, reason = generate_article(_digest(), CONFIG, PROVIDERS, REPO_ROOT, llm_client=one_shot)
+        self.assertIsNone(article)
+        self.assertEqual(len(prompts), 2)
+        self.assertNotEqual(prompts[0], prompts[1], "the retry must not resend the identical prompt")
+        self.assertIn("没有通过校验", prompts[1])
+        self.assertIn("missing from the article", prompts[1])
+
 
 class CliTests(unittest.TestCase):
     def test_existing_article_is_skipped_without_force(self):
