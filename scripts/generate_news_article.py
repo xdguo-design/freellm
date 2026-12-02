@@ -284,6 +284,9 @@ def generate_article(
                 "summaryZh": payload["summaryZh"].strip(),
                 "items": items,
                 "digestRef": f"data/news-digest/{digest.get('date')}.json",
+                # Recorded so the rendered copy ("近 N 天") can follow the data
+                # instead of a literal that a backfill run would contradict.
+                "windowDays": digest.get("windowDays"),
                 "generatedBy": generated_by,
                 "createdAt": now.astimezone(BEIJING).replace(microsecond=0).isoformat(),
             }, ""

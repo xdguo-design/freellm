@@ -22,6 +22,10 @@ on:
         description: "Branch to commit the article to (empty = the branch this run was started on)"
         required: false
         default: ""
+      window_days:
+        description: "How many days back to collect (default 3; raise it to backfill a missed stretch)"
+        required: false
+        default: "3"
 
 permissions:
   contents: write
@@ -72,13 +76,17 @@ jobs:
         if: steps.guard.outputs.exists != 'true'
         run: python -m pip install --disable-pip-version-check pytest
 
-      - name: Collect WeChat AI news (last 3 days)
+      - name: Collect WeChat AI news
         if: steps.guard.outputs.exists != 'true'
+        env:
+          # Scheduled runs keep the 3-day window. A manual dispatch can widen it
+          # to backfill a stretch the schedule missed (first run, outage).
+          WINDOW_DAYS: ${{ inputs.window_days || '3' }}
         run: >-
           python -m crawler.cli wechat-scan
           --sources data/wechat-news-sources.json
           --out "data/news-digest/${{ steps.ctx.outputs.today }}-raw.json"
-          --window-days 3
+          --window-days "$WINDOW_DAYS"
           --timeout 15
 
       - name: Score against the FreeLLM topic
@@ -124,6 +132,13 @@ jobs:
       - name: Build static pages (renders /news/, sitemaps and feed)
         if: steps.article.outputs.written == 'true'
         run: python scripts/build_seo_pages.py --data data/offers.json --output . --site-url "$SITE_URL"
+
+      # The homepage hotspot board reads data/news/*.json, so the same run must
+      # rebuild it. Without this step a fresh brief only reached /news/ and the
+      # homepage kept the previous board until the next daily-log run (~19h).
+      - name: Refresh the homepage hotspot board
+        if: steps.article.outputs.written == 'true'
+        run: python scripts/build_static.py --data data/offers.json --html design/free-china-ai-index.html
 
       - name: Gate - news pipeline unit tests
         if: steps.article.outputs.written == 'true'
@@ -193,8 +208,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "data/news/${TODAY}.json" news sitemap-news.xml sitemap.xml sitemap-pages.xml feed.xml \
-            offers category guides models providers logs skills
+          git add -- "data/news/${TODAY}.json" news sitemap-news.xml sitemap.xml sitemap-pages.xml feed.xml
+          git add -- design/free-china-ai-index.html data/offers.js data/offers-ranked.json
+          git add -- offers category guides models providers logs skills
           if git diff --cached --quiet; then
             echo "No content changes to commit."
             exit 0

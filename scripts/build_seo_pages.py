@@ -5239,11 +5239,31 @@ def _news_item_markup(index: int, item: dict, site_url: str) -> str:
     )
 
 
+def _news_window_label(news: list[dict]) -> str:
+    """Describe the collection window from the data instead of hardcoding it.
+
+    A backfill run can widen the window (see the workflow's window_days input),
+    so a literal "近 3 天" in the copy would start contradicting the articles
+    it sits next to.
+    """
+    windows = sorted({
+        int(record.get("windowDays") or 0)
+        for record in news
+        if str(record.get("windowDays") or "").isdigit()
+    })
+    if not windows:
+        return "近 3 天"
+    if len(windows) == 1:
+        return f"近 {windows[0]} 天"
+    return f"近 {windows[-1]} 天"
+
+
 def render_news_index_page(news: list[dict], site_url: str) -> str:
     """List every published daily article, newest first."""
     page_url = _absolute(site_url, NEWS_PAGE_PATH)
     sorted_news = sorted(news, key=lambda record: str(record.get("date") or ""), reverse=True)
     indexable = bool(sorted_news)
+    window_label = _news_window_label(sorted_news)
     days = []
     for record in sorted_news:
         items = record.get("items") or []
@@ -5255,15 +5275,15 @@ def render_news_index_page(news: list[dict], site_url: str) -> str:
         )
     body = "".join(days) or (
         '<div class="news-empty"><strong>日报即将开始 / The daily brief has not started yet.</strong>'
-        '<p>每个工作日自动汇总微信公众号近 3 天的 AI 新闻，只收录与免费额度、开源模型和 AI 工具有关的内容。</p></div>'
+        f'<p>每个工作日自动汇总微信公众号{window_label}的 AI 新闻，只收录与免费额度、开源模型和 AI 工具有关的内容。</p></div>'
     )
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "FreeLLM AI 日报", "url": page_url, "inLanguage": ["zh-CN"], "dateModified": sorted_news[0].get("date") if sorted_news else None}
     title = "AI 日报 · FreeLLM"
-    description = "每日汇总微信公众号近 3 天的 AI 新闻：免费额度、开源模型与 AI 工具动态，逐条附来源链接。"
+    description = f"每日汇总微信公众号{window_label}的 AI 新闻：免费额度、开源模型与 AI 工具动态，逐条附来源链接。"
     robots = '<meta name="robots" content="index,follow,max-image-preview:large">' if indexable else '<meta name="robots" content="noindex,follow">'
     adsense = ADSENSE_SCRIPT if indexable else ""
     page = f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content="{description}">{robots}<link rel="canonical" href="{_esc(page_url)}">{_hreflang_links(site_url, NEWS_PAGE_PATH)}<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>{adsense}{VERCEL_ANALYTICS_SCRIPT}{GA4_SCRIPT}{STATIC_LOCALE_STYLE}</head><body data-static-locale="true"><main class="news-daily"><header class="news-hero"><div class="news-kicker">DAILY AI BRIEF / AI 日报</div><h1>每天读过的 AI 新闻，<br>替你汇成一页</h1><p class="lead"><span lang="zh-CN">每个工作日自动抓取微信公众号近 3 天的 AI 报道，按 FreeLLM 的主题（免费额度、开源模型、AI 工具）筛选后写成中文日报；每条都带原文链接，额度与条款以官方页面为准。</span><span lang="en">A daily Chinese brief of WeChat AI coverage from the last three days, filtered for free quotas, open-weight models and AI tools, with source links.</span></p><div class="news-hero-meta"><span>{len(sorted_news)} 期日报</span><span>近 3 天窗口</span><span>来源：微信公众号</span></div><p style="margin:14px 0 0"><a href="{_esc(_absolute(site_url, CHANGE_LOG_PAGE_PATH))}">查看官方来源每日发现 →</a></p></header><ul class="news-list">{body}</ul><footer class="news-footer"><p>日报内容由公开报道经 AI 摘要整理生成，仅作事实归纳与外链导航，不构成全文转载。</p>{_static_locale_nav()}</footer></main>{NEWS_PAGE_STYLE}</body></html>'''
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content="{description}">{robots}<link rel="canonical" href="{_esc(page_url)}">{_hreflang_links(site_url, NEWS_PAGE_PATH)}<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>{adsense}{VERCEL_ANALYTICS_SCRIPT}{GA4_SCRIPT}{STATIC_LOCALE_STYLE}</head><body data-static-locale="true"><main class="news-daily"><header class="news-hero"><div class="news-kicker">DAILY AI BRIEF / AI 日报</div><h1>每天读过的 AI 新闻，<br>替你汇成一页</h1><p class="lead"><span lang="zh-CN">每个工作日自动抓取微信公众号{window_label}的 AI 报道，按 FreeLLM 的主题（免费额度、开源模型、AI 工具）筛选后写成中文日报；每条都带原文链接，额度与条款以官方页面为准。</span><span lang="en">A daily Chinese brief of recent WeChat AI coverage, filtered for free quotas, open-weight models and AI tools, with source links.</span></p><div class="news-hero-meta"><span>{len(sorted_news)} 期日报</span><span>{window_label}窗口</span><span>来源：微信公众号</span></div><p style="margin:14px 0 0"><a href="{_esc(_absolute(site_url, CHANGE_LOG_PAGE_PATH))}">查看官方来源每日发现 →</a></p></header><ul class="news-list">{body}</ul><footer class="news-footer"><p>日报内容由公开报道经 AI 摘要整理生成，仅作事实归纳与外链导航，不构成全文转载。</p>{_static_locale_nav()}</footer></main>{NEWS_PAGE_STYLE}</body></html>'''
     social = _social_meta(site_url, page_url, title, description, "website", indexable=indexable)
     canonical = f'<link rel="canonical" href="{_esc(page_url)}">'
     return page.replace(canonical, canonical + social, 1)
