@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.build_static import (
     build,
     normalize_home_section_priority,
+    update_home_hotspots,
     update_home_latest_discovery,
     update_trust_copy,
 )
@@ -352,3 +353,99 @@ if __name__ == "__main__":
         self.assertNotIn("REVIEW-ONLY-TITLE", rendered)
         self.assertNotIn("ENDED-ONLY-TITLE", rendered)
 
+
+
+class HomeHotspotTests(unittest.TestCase):
+    """The hotspot board must follow the daily brief instead of ageing in place."""
+
+    SECTION = (
+        '<section class="prototype-hot" aria-labelledby="prototype-hot-title">'
+        '<div class="prototype-hot-head">'
+        '<div class="prototype-hot-title"><h2 id="prototype-hot-title">近期 AI 热点</h2>'
+        '<p>公众号精选 · 1 篇，发布于 2026-10-11</p></div>'
+        '<div class="prototype-hot-metrics"><span>1 篇公众号精选</span></div>'
+        '</div>'
+        '<div class="prototype-hot-grid">'
+        '<article class="prototype-hot-card"><h3>手写旧卡</h3>'
+        '<a href="https://mp.weixin.qq.com/s/OLD" target="_blank">阅读原文 →</a></article>'
+        '</div>'
+        '</section>'
+    )
+
+    def _brief(self, root: Path, date: str = "2026-12-02") -> None:
+        news_dir = root / "news"
+        news_dir.mkdir(exist_ok=True)
+        (news_dir / f"{date}.json").write_text(json.dumps({
+            "schemaVersion": 1,
+            "date": date,
+            "titleZh": "测试日报标题足够长",
+            "summaryZh": "摘要" * 20,
+            "items": [
+                {
+                    "newsId": f"n{index}",
+                    "title": f"日报文章 {index}",
+                    "account": "量子位",
+                    "publishedAt": f"{date}T09:0{index}:00+08:00",
+                    "url": f"https://mp.weixin.qq.com/s/LIVE{index}",
+                    "summaryZh": "这条新闻讲了一件与免费额度有关的事。",
+                    "tags": ["模型发布"],
+                    "relatedLinks": [],
+                }
+                for index in range(1, 5)
+            ],
+        }, ensure_ascii=False), encoding="utf-8")
+
+    def test_brief_replaces_the_hand_written_cards(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "offers.json").write_text("[]", encoding="utf-8")
+            self._brief(root)
+
+            rendered = update_home_hotspots(self.SECTION, root / "offers.json")
+
+            self.assertIn("fl-hotspot-live", rendered)
+            self.assertIn("https://mp.weixin.qq.com/s/LIVE1", rendered)
+            self.assertIn("每日 AI 日报 · 最近一期 2026-12-02", rendered)
+            # Only the rendered grid counts; the hand-written cards live on
+            # inside the fallback template and must not be injected into it.
+            grid = rendered.split("<template", 1)[0]
+            self.assertEqual(grid.count('class="prototype-hot-card'), 4)
+            self.assertNotIn("手写旧卡", grid)
+
+    def test_brief_is_wrapped_in_an_inert_fallback_template(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "offers.json").write_text("[]", encoding="utf-8")
+            self._brief(root)
+
+            rendered = update_home_hotspots(self.SECTION, root / "offers.json")
+
+            # The hand-written board has to survive for days without a brief.
+            self.assertIn("<template data-hotspot-fallback>", rendered)
+            self.assertIn("手写旧卡", rendered)
+
+    def test_board_restores_when_the_brief_disappears(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "offers.json").write_text("[]", encoding="utf-8")
+            self._brief(root)
+            live = update_home_hotspots(self.SECTION, root / "offers.json")
+
+            (root / "news" / "2026-12-02.json").unlink()
+            restored = update_home_hotspots(live, root / "offers.json")
+
+            self.assertIn("手写旧卡", restored)
+            self.assertNotIn("fl-hotspot-live", restored)
+            self.assertNotIn("data-hotspot-fallback", restored)
+            self.assertIn("公众号精选 · 1 篇，发布于 2026-10-11", restored)
+
+    def test_live_builds_are_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "offers.json").write_text("[]", encoding="utf-8")
+            self._brief(root)
+
+            once = update_home_hotspots(self.SECTION, root / "offers.json")
+            twice = update_home_hotspots(once, root / "offers.json")
+
+            self.assertEqual(once, twice)

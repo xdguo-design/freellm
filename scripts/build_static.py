@@ -836,6 +836,148 @@ def update_eval_leaderboard(html: str) -> str:
     return html.replace(anchor, block + anchor, 1)
 
 
+# The whole section is the unit of replacement: the heading, the metric chips
+# and the grid all describe the same board, and patching only the grid left a
+# live-mode heading behind after the brief went away.
+HOTSPOT_ANCHOR_RE = re.compile(
+    r'(<section class="prototype-hot"[^>]*>)(.*?)(</section>)',
+    re.S,
+)
+# The grid holds nested <div>s, so a non-greedy match stopped at the first
+# card's inner </div> and appended live cards on top of the static ones. The
+# grid is the section's last child, so anchor the close to the end of the body.
+HOTSPOT_GRID_RE = re.compile(r'(<div class="prototype-hot-grid">).*?(</div>)\s*$', re.S)
+HOTSPOT_FALLBACK_RE = re.compile(r"<!--fl-hotspot-static-->(.*?)<!--/fl-hotspot-static-->", re.S)
+HOTSPOT_TEMPLATE_RE = re.compile(r"<template data-hotspot-fallback>(.*?)</template>", re.S)
+HOTSPOT_COVER_CLASSES = ("cover-1", "cover-2", "cover-3", "cover-4")
+HOTSPOT_META_CLASSES = ("pm-1", "pm-2", "pm-2", "pm-1")
+
+
+def _hotspot_month_day(value: object) -> str:
+    """Render a published date the way the board labels its covers (10 月 11 日)."""
+    text = str(value or "")[:10]
+    try:
+        month, day = int(text[5:7]), int(text[8:10])
+    except ValueError:
+        return ""
+    return f"{month} 月 {day} 日"
+
+
+def _hotspot_cards_markup(record: dict) -> str:
+    from html import escape
+
+    items = [item for item in (record.get("items") or []) if isinstance(item, dict)][:4]
+    cards = []
+    for index, item in enumerate(items):
+        title = str(item.get("title") or "").strip()
+        account = str(item.get("account") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if not title or not url:
+            continue
+        day = _hotspot_month_day(item.get("publishedAt"))
+        tags = [str(tag).strip() for tag in (item.get("tags") or []) if str(tag).strip()][:3]
+        cover_class = HOTSPOT_COVER_CLASSES[index % len(HOTSPOT_COVER_CLASSES)]
+        meta_class = HOTSPOT_META_CLASSES[index % len(HOTSPOT_META_CLASSES)]
+        # The cover is a display slot, not a second title: the approved board
+        # puts a short brand line there and the full headline in <h3>. Repeating
+        # the title above itself read as a duplicate and cut words mid-phrase,
+        # so the cover carries the account name and the <h3> carries the story.
+        tag_markup = "".join(
+            f'<span class="{"tp" if offset == 0 else "tb" if offset == 1 else "tgr"}">{escape(tag)}</span>'
+            for offset, tag in enumerate(tags)
+        )
+        cards.append(
+            f'<article class="prototype-hot-card{" is-featured" if index == 0 else ""}">'
+            f'<div class="prototype-hot-cover {cover_class}">'
+            f'<span class="prototype-heat">{escape(day)} · {escape(account)}</span>'
+            f"<strong>{escape(account)}</strong></div>"
+            f"<h3>{escape(title)}</h3>"
+            f'<div class="prototype-meta"><span class="pm {meta_class}">{escape(account[:1])}</span>'
+            f"公众号 · {escape(account)} · {escape(str(item.get('publishedAt') or '')[:10])}</div>"
+            f'<p>{escape(str(item.get("summaryZh") or "")[:120])}</p>'
+            f'<div class="prototype-tags">{tag_markup}</div>'
+            f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article>'
+        )
+    return "".join(cards)
+
+
+def update_home_hotspots(html: str, data_path: Path) -> str:
+    """Drive the homepage hotspot board from the newest daily brief.
+
+    Before 2026-12-02 the four cards were hand-written markup that aged with
+    the site: the board still advertised 2026-10-11 articles under a "近期"
+    heading. The daily brief (data/news/*.json) already carries verified
+    titles, accounts and original links, so render straight from it.
+
+    The hand-written board stays available as a fallback for days with no
+    brief. It is kept inside a <template data-hotspot-fallback> that ships with
+    every live build -- template content is inert, so it never renders, is
+    never matched by .prototype-hot-card selectors, and survives the next
+    build. Storing the snapshot anywhere else let a live board overwrite it.
+    """
+    match = HOTSPOT_ANCHOR_RE.search(html)
+    if not match:
+        return html
+    current = match.group(2)
+
+    template_match = HOTSPOT_TEMPLATE_RE.search(current)
+    if template_match:
+        fallback = template_match.group(1)
+    elif "<!--fl-hotspot-static-->" in current:
+        fallback = HOTSPOT_FALLBACK_RE.search(current).group(1)
+    else:
+        fallback = current
+
+    news_dir = data_path.parent / "news"
+    records = []
+    if news_dir.is_dir():
+        for path in sorted(news_dir.glob("*.json"), reverse=True):
+            try:
+                value = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(value, dict) and value.get("items"):
+                records.append(value)
+    cards = _hotspot_cards_markup(records[0]) if records else ""
+
+    if not cards:
+        # No brief today: restore the hand-written board untouched.
+        return HOTSPOT_ANCHOR_RE.sub(lambda m: m.group(1) + fallback + m.group(3), html, count=1)
+
+    body = HOTSPOT_GRID_RE.sub(
+        lambda m: m.group(1) + f"<!--fl-hotspot-live-->{cards}<!--/fl-hotspot-live-->" + m.group(2),
+        fallback,
+        count=1,
+    )
+    latest = str(records[0].get("date") or "")[:10]
+    body = re.sub(
+        r'(<h2 id="prototype-hot-title">)[^<]*(</h2><p>)[^<]*(</p>)',
+        lambda m: m.group(1)
+        + "近期 AI 热点"
+        + m.group(2)
+        + f"每日 AI 日报 · 最近一期 {latest}"
+        + m.group(3),
+        body,
+        count=1,
+    )
+    # The metric chips described the old hand-picked board; with a live brief
+    # they would keep asserting a stale count and topic split.
+    shown = len([item for item in (records[0].get("items") or []) if isinstance(item, dict)][:4])
+    body = re.sub(
+        r'(<div class="prototype-hot-metrics">).*?(</div>)',
+        lambda m: m.group(1)
+        + f"<span>{shown} 条日报摘要</span>"
+        + "<span>微信公众号</span>"
+        + "<span>每条带原文</span>"
+        + m.group(2),
+        body,
+        count=1,
+        flags=re.S,
+    )
+    body = f'{body}<template data-hotspot-fallback>{fallback}</template>'
+    return HOTSPOT_ANCHOR_RE.sub(lambda m: m.group(1) + body + m.group(3), html, count=1)
+
+
 def build(data_path: Path, html_path: Path, check: bool = False) -> bool:
     errors = validate_offers(data_path)
     if errors:
@@ -868,6 +1010,7 @@ def build(data_path: Path, html_path: Path, check: bool = False) -> bool:
     updated = update_home_latest_discovery(updated, data_path)
     updated = update_prototype_updates_table(updated, data_path)
     updated = update_eval_leaderboard(updated)
+    updated = update_home_hotspots(updated, data_path)
     if scan_path.exists():
         updated = sync_home_scan_snapshot(updated, scan_summary)
     updated = ensure_pastel_shell(remove_legacy_global_nav(updated))
