@@ -156,13 +156,24 @@ class BuildIntegrationTests(unittest.TestCase):
                 seo.build_site(Path("data/offers.json"), output, site_url=SITE_URL)
             index = (output / "news" / "index.html").read_text(encoding="utf-8")
             article = (output / "news" / "2026-10-22" / "index.html").read_text(encoding="utf-8")
-            # The rail contract stays untouched (no ninth entry); /news/ is
-            # reachable from the daily-log hero, the sitemap and the feed.
+            # The rail contract stays untouched: /news/ is reachable from the
+            # daily-log hero, the sitemap and the feed, so it must not add a
+            # news-specific nav entry. Read the expected count from a page the
+            # news builder does not own, so this keeps tracking the shared rail
+            # as entries are added elsewhere.
+            shared_nav_count = re.findall(
+                r'<nav class="fl-site-nav">(.*?)</nav>',
+                (output / "logs" / "index.html").read_text(encoding="utf-8"),
+                re.S,
+            )[0].count("<a ")
             for page in (index, article):
                 self.assertIn('class="fl-site-rail"', page)
                 self.assertIn("/js/site-navigation.js", page)
                 self.assertIn("/css/freellm-pastel-ui.css", page)
-                self.assertEqual(re.findall(r'<nav class="fl-site-nav">(.*?)</nav>', page, re.S)[0].count("<a "), 8)
+                self.assertEqual(
+                    re.findall(r'<nav class="fl-site-nav">(.*?)</nav>', page, re.S)[0].count("<a "),
+                    shared_nav_count,
+                )
             logs = (output / "logs" / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="https://freellm.top/news/"', logs)
             sitemap = (output / "sitemap-news.xml").read_text(encoding="utf-8")
