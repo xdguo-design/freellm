@@ -977,8 +977,8 @@
     "providerMark": "商汤",
     "provider": "SenseNova",
     "providerMeta": "SenseTime · China",
-    "model": "SenseNova 6.8 Flash Lite · SenseNova U1 Fast",
-    "modelMeta": "Token Plan Free public beta · OpenAI-compatible API",
+    "model": "SenseNova 6.8 Flash · 6.8 Flash Lite · U1.6 Lite 生图 · Kimi K3 · DeepSeek Flash · GLM-5.3",
+    "modelMeta": "Token Plan Free 公测 · OpenAI 兼容 API · 6 个免费模型",
     "type": [
       "free"
     ],
@@ -1011,13 +1011,13 @@
       "API CONFIRMED",
       "NO CARD"
     ],
-    "freeSummary": "公测期完全免费：Free 档 ¥0/月，60,000 积分 / 5 小时；特殊模型除外；最多 20 个 API Key。",
+    "freeSummary": "公测期完全免费：Free 档 ¥0/月，60,000 积分 / 5 小时（2026-09 官方口径，当前官方页已不再公布具体数字）；6 个免费模型，含 1M 上下文与生图；不绑卡，手机号注册即用。",
     "validitySummary": "Public beta · paid Lite / Pro tiers are not yet live",
     "accessSummary": "SenseNova account + API Key · public-beta quota",
-    "checkedSummary": "2026-09-29 / official SenseNova Token Plan",
+    "checkedSummary": "2026-12-03 / official page + live API test",
     "title": "SenseNova · Token Plan 公测免费",
-    "why": "SenseNova 官方 Token Plan 页面当前仍明确显示“公测期完全免费开放”：Free 档 ¥0/月、60,000 积分 / 5 小时，特殊模型除外，支持 SenseNova 6.8 Flash Lite 与 SenseNova U1 Fast，并允许最多 20 个 API Key。当前页面没有说明两个模型各自独立获得 60,000 积分，因此 FreeLLM 将它记录为 Free 档的 5 小时积分池，而不再写成每模型独立 60,000。",
-    "mechanism": "Token Plan public-beta Free tier with a 60,000-credit / 5-hour plan quota",
+    "why": "官方 Token Plan 页面（2026-12-03 复核）显示 Free 档 ¥0/月、限时放量，付费 Lite / Pro 仍为“即将上线”，页面当前主推 SenseNova 6.8 Flash 与 U1.6 Lite。实际 /v1/models 公开 6 个 tokenplan 模型：6.8 Flash（1M）、6.8 Flash Lite（262K）、DeepSeek Flash（1M/384K 输出）、Kimi K3（1M）、GLM-5.3（1M）、U1.6 Lite（生图）。",
+    "mechanism": "Token Plan public-beta Free tier: 60,000 credits per 5-hour window (Sept 2026 official wording; current page no longer publishes numbers)",
     "validity": "限时免费公测；付费档位标注即将上线",
     "access": "China account",
     "command": "在 platform.sensenova.cn/token-plan 领取 Free 公测档，创建 API Key 后用 OpenAI 兼容接口调用免费模型。",
@@ -1040,8 +1040,8 @@
     "originCountry": "China",
     "availability": "China account",
     "freeMechanism": "trial",
-    "quota": "60,000 credits / 5 hours on the Free public-beta tier; special models excluded",
-    "renewal": "5-hour public-beta quota window; paid Lite/Pro tiers are marked coming soon",
+    "quota": "60,000 credits / 5 hours on the Free public-beta tier (Sept 2026 official wording; the current page no longer publishes credit numbers); 6 free models incl. 1M context and image generation",
+    "renewal": "5-hour rolling quota window; paid Lite/Pro tiers marked coming soon",
     "phoneRequired": "yes",
     "cardRequired": "no",
     "commercialUse": "check provider terms",
@@ -1050,13 +1050,13 @@
       "https://www.sensenova.cn/models",
       "https://www.sensecore.cn/help/docs/model-as-a-service/nova"
     ],
-    "evidence": "SenseNova 官方 Token Plan 页面（2026-09-29 复核）显示 Free 公测档 ¥0/月、60,000 积分 / 5 小时、最多 20 个 API Key，并列出 SenseNova 6.8 Flash Lite 与 SenseNova U1 Fast；付费 Lite / Pro 仍标记“即将上线”。",
+    "evidence": "2026-12-03 实测：用公测体验 Key 调 /v1/chat/completions（sensenova-6.8-flash-lite，1.3s）与 /v1/images/generations（sensenova-u1.6-lite，约 22s 出图）均返回 200；/v1/models 列出上表 6 个模型及上下文/输出上限。官方页 Free 档 ¥0/月（限时放量），付费 Lite / Pro 仍标记“即将上线”，页面已不再公布具体积分数字。",
     "status": "verified",
     "confidence": "high",
-    "lastVerifiedAt": "2026-09-29",
+    "lastVerifiedAt": "2026-12-03",
     "checkedBy": "manual",
-    "notes": "积分是 Free 档窗口额度；官方公开页面未说明每个模型分别拥有独立 60,000 积分。特殊模型可能被排除，实际模型 ID 与剩余额度以控制台为准。",
-    "freeSummaryEn": "Completely free during public beta: 60,000 credits per 5 hours on the Free tier; no top-up or card required",
+    "notes": "公测期配额按 5 小时窗口滚动，官方页不再公布具体积分数字；高峰时段（约晚 8-11 点）可能限流或超时，属共享资源池的正常现象。特殊模型可能被排除，实际模型 ID 与剩余额度以控制台为准。",
+    "freeSummaryEn": "Completely free during public beta: Free tier CNY0/month, 60,000 credits per 5 hours (Sept 2026 official wording; the current page no longer publishes credit numbers); 6 free models including 1M context and image generation; no card required",
     "pricingModel": "trial",
     "freePolicy": {
       "type": "public_beta_credit_window",
@@ -1066,25 +1066,53 @@
     },
     "freeModels": [
       {
-        "model": "sensenova-6.8-flash-lite",
-        "label": "SenseNova 6.8 Flash Lite",
-        "quota": "Uses the Free plan 60,000 credits / 5h pool",
-        "note": "Official Token Plan lists this model on the Free public-beta tier; special-model exclusions still apply.",
+        "model": "sensenova-6.8-flash",
+        "label": "SenseNova 6.8 Flash",
+        "quota": "1M 上下文 · 128K 输出 · 图文输入",
+        "note": "官方 Token Plan 页当前主推的默认模型；2026-12-03 实测 chat completions 可用。",
         "sourceUrl": "https://www.sensenova.cn/token-plan"
       },
       {
-        "model": "sensenova-u1-fast",
-        "label": "SenseNova U1 Fast",
-        "quota": "Uses the Free plan 60,000 credits / 5h pool",
-        "note": "Official Token Plan lists this model on the Free public-beta tier; model availability may change.",
+        "model": "sensenova-6.8-flash-lite",
+        "label": "SenseNova 6.8 Flash Lite",
+        "quota": "262K 上下文 · 64K 输出 · 图文输入",
+        "note": "轻量档，速度快，适合当默认模型；2026-12-03 实测可用。",
         "sourceUrl": "https://www.sensenova.cn/token-plan"
+      },
+      {
+        "model": "deepseek-flash",
+        "label": "DeepSeek Flash",
+        "quota": "1M 上下文 · 384K 输出",
+        "note": "推理/代码向；免费档中单次输出上限最高。",
+        "sourceUrl": "https://token.sensenova.cn/v1/models"
+      },
+      {
+        "model": "kimi-k3",
+        "label": "Kimi K3",
+        "quota": "1M 上下文 · 128K 输出",
+        "note": "长文档检索与交叉比对。",
+        "sourceUrl": "https://token.sensenova.cn/v1/models"
+      },
+      {
+        "model": "glm-5.3",
+        "label": "GLM-5.3",
+        "quota": "1M 上下文 · 128K 输出",
+        "note": "中文长文输出。",
+        "sourceUrl": "https://token.sensenova.cn/v1/models"
+      },
+      {
+        "model": "sensenova-u1.6-lite",
+        "label": "SenseNova U1.6 Lite",
+        "quota": "生图专用 · 支持参考图编辑输入",
+        "note": "2026-12-03 实测 /v1/images/generations 约 22 秒出图；取代此前的 U1 Fast / U1.5 Lite。",
+        "sourceUrl": "https://token.sensenova.cn/v1/models"
       }
     ],
     "endpointCheck": {
-      "checkedAt": "2026-09-19",
+      "checkedAt": "2026-12-03",
       "verdict": "NEEDS_KEY",
-      "note": "接口存活，鉴权正常，需注册 API Key",
-      "ms": 205
+      "note": "接口存活，鉴权正常（探测中位数 155ms）；2026-12-03 另用公测体验 Key 实测 chat 与生图接口均 200",
+      "ms": 155
     },
     "networkCheck": {
       "checkedAt": "2026-09-19",
@@ -1095,11 +1123,11 @@
     },
     "featured": {
       "since": "2026-09-19",
-      "speedMs": 205,
-      "speedTier": "fast",
+      "speedMs": 155,
+      "speedTier": "very_fast",
       "quotaTier": "high",
-      "reason": "实测 205ms · 免费额度 60,000 积分",
-      "reasonEn": "205 ms measured · free quota 60,000 credits"
+      "reason": "实测 155ms · 免费额度 60,000 积分",
+      "reasonEn": "155 ms measured · free quota 60,000 credits"
     },
     "lastObservedAt": "2026-12-03"
   },

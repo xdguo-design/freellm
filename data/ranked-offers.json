@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-12-03",
   "weights": {
     "freshness": 0.35,
     "freeValue": 0.3,
@@ -11,126 +11,6 @@
   "items": [
     {
       "rank": 1,
-      "id": "requesty-free",
-      "provider": "Requesty",
-      "sourceOrder": 81,
-      "effectiveEventAt": "2026-10-17",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 85,
-        "freeValueScore": 87,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 70.85
-    },
-    {
-      "rank": 2,
-      "id": "claude-max-team-api-credits",
-      "provider": "Anthropic",
-      "sourceOrder": 77,
-      "effectiveEventAt": "2026-10-10",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 76.5,
-        "freeValueScore": 71,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 63.08
-    },
-    {
-      "rank": 3,
-      "id": "zhipu-glm-4-7-flash-free-api",
-      "provider": "Zhipu BigModel",
-      "sourceOrder": 74,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 85.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 62.96
-    },
-    {
-      "rank": 4,
-      "id": "amd-radeon-cloud-free",
-      "provider": "AMD Radeon Cloud",
-      "sourceOrder": 48,
-      "effectiveEventAt": "2026-09-22",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 87.5,
-        "popularityScore": 70,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 61.61
-    },
-    {
-      "rank": 5,
-      "id": "intern-inkstone-token-plan-free",
-      "provider": "Intern InkStone",
-      "sourceOrder": 73,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 79,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 61.01
-    },
-    {
-      "rank": 6,
-      "id": "joycode",
-      "provider": "京东云 JoyCode",
-      "sourceOrder": 80,
-      "effectiveEventAt": "2026-10-11",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 76.5,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 60.97
-    },
-    {
-      "rank": 7,
       "id": "google-ai-studio-free",
       "provider": "Google AI Studio",
       "sourceOrder": 28,
@@ -141,56 +21,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 88.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 84.5,
         "popularityScore": 90,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 58.48
+      "rankingScore": 52.81
     },
     {
-      "rank": 8,
-      "id": "baichuan-m3-plus-medical-free",
-      "provider": "Baichuan AI",
-      "sourceOrder": 67,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 87.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 57.61
-    },
-    {
-      "rank": 9,
-      "id": "aliyun-decision-model-preview-free",
-      "provider": "Alibaba Cloud Model Studio / 阿里云百炼",
-      "sourceOrder": 58,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 85,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 57.26
-    },
-    {
-      "rank": 10,
+      "rank": 2,
       "id": "trae",
       "provider": "TraeCode CN",
       "sourceOrder": 3,
@@ -201,16 +41,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 90.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 87.5,
         "popularityScore": 78,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 56.67
+      "rankingScore": 51.31
     },
     {
-      "rank": 11,
+      "rank": 3,
       "id": "github-copilot-free",
       "provider": "GitHub Copilot",
       "sourceOrder": 14,
@@ -221,96 +61,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 82,
+        "freshnessScore": 12.75,
+        "freeValueScore": 78,
         "popularityScore": 88,
         "behaviorScore": 50,
         "specialOfferScore": 10
       },
-      "rankingScore": 56.63
+      "rankingScore": 50.96
     },
     {
-      "rank": 12,
-      "id": "stepfun-step-5-preview-free-week",
-      "provider": "OpenCode Zen",
-      "sourceOrder": 74,
-      "effectiveEventAt": "2026-10-09",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 56.51
-    },
-    {
-      "rank": 13,
-      "id": "unisound-u2-flash-free-month",
-      "provider": "Unisound MaaS",
-      "sourceOrder": 72,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 56.51
-    },
-    {
-      "rank": 14,
-      "id": "autoclaw-glm-5-3-flash-oct-2026",
-      "provider": "Z.ai · AutoClaw",
-      "sourceOrder": 73,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 56.51
-    },
-    {
-      "rank": 15,
-      "id": "vercel-laya-free",
-      "provider": "Vercel AI Gateway",
-      "sourceOrder": 71,
-      "effectiveEventAt": "2026-10-03",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 56.51
-    },
-    {
-      "rank": 16,
+      "rank": 4,
       "id": "cursor-hobby",
       "provider": "Cursor",
       "sourceOrder": 15,
@@ -321,36 +81,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 82,
+        "freshnessScore": 12.75,
+        "freeValueScore": 78,
         "popularityScore": 85,
         "behaviorScore": 50,
         "specialOfferScore": 10
       },
-      "rankingScore": 56.02
+      "rankingScore": 50.36
     },
     {
-      "rank": 17,
-      "id": "huawei-codearts-daily-token",
-      "provider": "Huawei Cloud CodeArts",
-      "sourceOrder": 47,
-      "effectiveEventAt": "2026-09-20",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 82,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 55.96
-    },
-    {
-      "rank": 18,
+      "rank": 5,
       "id": "groq-free",
       "provider": "Groq",
       "sourceOrder": 29,
@@ -361,16 +101,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 89.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 85.5,
         "popularityScore": 75,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 55.77
+      "rankingScore": 50.11
     },
     {
-      "rank": 19,
+      "rank": 6,
       "id": "siliconflow-free-models",
       "provider": "SiliconFlow",
       "sourceOrder": 35,
@@ -381,16 +121,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 89.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 85.5,
         "popularityScore": 75,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 55.77
+      "rankingScore": 50.11
     },
     {
-      "rank": 20,
+      "rank": 7,
       "id": "mistral-free-mode",
       "provider": "Mistral AI",
       "sourceOrder": 32,
@@ -401,16 +141,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 88.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 84.5,
         "popularityScore": 75,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 55.48
+      "rankingScore": 49.81
     },
     {
-      "rank": 21,
+      "rank": 8,
       "id": "openrouter-free",
       "provider": "OpenRouter",
       "sourceOrder": 31,
@@ -421,360 +161,20 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 85,
+        "freshnessScore": 12.75,
+        "freeValueScore": 81,
         "popularityScore": 80,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 55.42
+      "rankingScore": 49.76
     },
     {
-      "rank": 22,
-      "id": "xiaomi-mimo-new-user-10cny-credit",
-      "provider": "Xiaomi MiMo",
-      "sourceOrder": 75,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 54,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 53.51
-    },
-    {
-      "rank": 23,
-      "id": "hf-inference-free",
-      "provider": "Hugging Face",
-      "sourceOrder": 34,
-      "effectiveEventAt": "2026-09-07",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 77,
-        "popularityScore": 80,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 53.02
-    },
-    {
-      "rank": 24,
-      "id": "atria-dawn-preview",
-      "provider": "Shanghai AI Laboratory",
-      "sourceOrder": 46,
-      "effectiveEventAt": "2026-09-17",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 69,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 52.06
-    },
-    {
-      "rank": 25,
-      "id": "nvidia-nim-free-endpoints",
-      "provider": "NVIDIA NIM",
-      "sourceOrder": 57,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 67,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 51.46
-    },
-    {
-      "rank": 26,
-      "id": "opencode-zen-free",
-      "provider": "OpenCode Zen",
-      "sourceOrder": 13,
-      "effectiveEventAt": "2026-09-23",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 67,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 51.46
-    },
-    {
-      "rank": 27,
-      "id": "agnes-ai-free",
-      "provider": "Agnes AI",
-      "sourceOrder": 37,
-      "effectiveEventAt": "2026-09-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 90.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 51.07
-    },
-    {
-      "rank": 28,
-      "id": "comate",
-      "provider": "Baidu Comate",
-      "sourceOrder": 4,
-      "effectiveEventAt": "2026-09-06",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 90.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 51.07
-    },
-    {
-      "rank": 29,
-      "id": "ant-ling-3-1-flash-free",
-      "provider": "Vercel AI Gateway",
-      "sourceOrder": 70,
-      "effectiveEventAt": "2026-10-02",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.56
-    },
-    {
-      "rank": 30,
-      "id": "xiaomi-mimo-v2-5-tts-free",
-      "provider": "Xiaomi MiMo",
-      "sourceOrder": 56,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.56
-    },
-    {
-      "rank": 31,
-      "id": "cnb-ai",
-      "provider": "CNB",
-      "sourceOrder": 42,
-      "effectiveEventAt": "2026-09-15",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 88.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.48
-    },
-    {
-      "rank": 32,
-      "id": "modelscope-api-inference-free",
-      "provider": "ModelScope",
-      "sourceOrder": 36,
-      "effectiveEventAt": "2026-09-07",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 88.5,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.48
-    },
-    {
-      "rank": 33,
-      "id": "streamlake-wanqing-free-models",
-      "provider": "StreamLake Vanchin",
-      "sourceOrder": 53,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 34,
-      "id": "iflytek-spark-lite-free",
-      "provider": "iFlytek Spark",
-      "sourceOrder": 61,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 35,
-      "id": "huawei-modelarts-maas-free-service",
-      "provider": "Huawei Cloud ModelArts Studio (MaaS)",
-      "sourceOrder": 63,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 36,
-      "id": "scnet-doc-parsing-api-free",
-      "provider": "SCNet 国家超算互联网",
-      "sourceOrder": 65,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 37,
-      "id": "infini-genstudio-embedding-rerank-free",
-      "provider": "Infini-AI GenStudio / 无问芯穹",
-      "sourceOrder": 69,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 38,
-      "id": "stepfun-step-plan-promo",
-      "provider": "StepFun",
-      "sourceOrder": 49,
-      "effectiveEventAt": "2026-09-20",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 63,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 50.26
-    },
-    {
-      "rank": 39,
-      "id": "manus-free-agent",
-      "provider": "Manus AI",
-      "sourceOrder": 40,
-      "effectiveEventAt": "2026-09-10",
+      "rank": 9,
+      "id": "requesty-free",
+      "provider": "Requesty",
+      "sourceOrder": 81,
+      "effectiveEventAt": "2026-10-17",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
@@ -790,7 +190,227 @@
       "rankingScore": 49.13
     },
     {
-      "rank": 40,
+      "rank": 10,
+      "id": "zhipu-glm-4-7-flash-free-api",
+      "provider": "Zhipu BigModel",
+      "sourceOrder": 74,
+      "effectiveEventAt": "2026-10-08",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 25.5,
+        "freeValueScore": 83.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 48.98
+    },
+    {
+      "rank": 11,
+      "id": "amd-radeon-cloud-free",
+      "provider": "AMD Radeon Cloud",
+      "sourceOrder": 48,
+      "effectiveEventAt": "2026-09-22",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 83.5,
+        "popularityScore": 70,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 48.51
+    },
+    {
+      "rank": 12,
+      "id": "hf-inference-free",
+      "provider": "Hugging Face",
+      "sourceOrder": 34,
+      "effectiveEventAt": "2026-09-07",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 73,
+        "popularityScore": 80,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 47.36
+    },
+    {
+      "rank": 13,
+      "id": "intern-inkstone-token-plan-free",
+      "provider": "Intern InkStone",
+      "sourceOrder": 73,
+      "effectiveEventAt": "2026-10-08",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 25.5,
+        "freeValueScore": 77,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 47.02
+    },
+    {
+      "rank": 14,
+      "id": "agnes-ai-free",
+      "provider": "Agnes AI",
+      "sourceOrder": 37,
+      "effectiveEventAt": "2026-09-08",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 87.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 45.71
+    },
+    {
+      "rank": 15,
+      "id": "cnb-ai",
+      "provider": "CNB",
+      "sourceOrder": 42,
+      "effectiveEventAt": "2026-09-15",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 86.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 45.41
+    },
+    {
+      "rank": 16,
+      "id": "comate",
+      "provider": "Baidu Comate",
+      "sourceOrder": 4,
+      "effectiveEventAt": "2026-09-06",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 86.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 45.41
+    },
+    {
+      "rank": 17,
+      "id": "modelscope-api-inference-free",
+      "provider": "ModelScope",
+      "sourceOrder": 36,
+      "effectiveEventAt": "2026-09-07",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 84.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 44.81
+    },
+    {
+      "rank": 18,
+      "id": "baichuan-m3-plus-medical-free",
+      "provider": "Baichuan AI",
+      "sourceOrder": 67,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 83.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 44.51
+    },
+    {
+      "rank": 19,
+      "id": "claude-max-team-api-credits",
+      "provider": "Anthropic",
+      "sourceOrder": 77,
+      "effectiveEventAt": "2026-10-10",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 25.5,
+        "freeValueScore": 68,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 44.32
+    },
+    {
+      "rank": 20,
+      "id": "aliyun-decision-model-preview-free",
+      "provider": "Alibaba Cloud Model Studio / 阿里云百炼",
+      "sourceOrder": 58,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 85,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 44.16
+    },
+    {
+      "rank": 21,
       "id": "astudio",
       "provider": "iFlytek AStudio",
       "sourceOrder": 43,
@@ -801,16 +421,36 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 83,
+        "freshnessScore": 12.75,
+        "freeValueScore": 81,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.82
+      "rankingScore": 43.76
     },
     {
-      "rank": 41,
+      "rank": 22,
+      "id": "manus-free-agent",
+      "provider": "Manus AI",
+      "sourceOrder": 40,
+      "effectiveEventAt": "2026-09-10",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 80,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 43.46
+    },
+    {
+      "rank": 23,
       "id": "you-web-free-tier",
       "provider": "You.com",
       "sourceOrder": 24,
@@ -821,36 +461,36 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 83,
+        "freshnessScore": 12.75,
+        "freeValueScore": 79,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.82
+      "rankingScore": 43.16
     },
     {
-      "rank": 42,
-      "id": "baidu-ai-studio-llm-free-1m",
-      "provider": "Baidu AI Studio / 星河社区",
-      "sourceOrder": 62,
-      "effectiveEventAt": "2026-09-29",
+      "rank": 24,
+      "id": "huawei-codearts-daily-token",
+      "provider": "Huawei Cloud CodeArts",
+      "sourceOrder": 47,
+      "effectiveEventAt": "2026-09-20",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 58,
+        "freshnessScore": 12.75,
+        "freeValueScore": 78,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.76
+      "rankingScore": 42.86
     },
     {
-      "rank": 43,
+      "rank": 25,
       "id": "keenable-search-free",
       "provider": "Keenable",
       "sourceOrder": 19,
@@ -861,16 +501,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 81,
+        "freshnessScore": 12.75,
+        "freeValueScore": 77,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.23
+      "rankingScore": 42.56
     },
     {
-      "rank": 44,
+      "rank": 26,
       "id": "tavily-web-free-credits",
       "provider": "Tavily",
       "sourceOrder": 22,
@@ -881,16 +521,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 81,
+        "freshnessScore": 12.75,
+        "freeValueScore": 77,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.23
+      "rankingScore": 42.56
     },
     {
-      "rank": 45,
+      "rank": 27,
       "id": "exa-web-free-credits",
       "provider": "Exa",
       "sourceOrder": 23,
@@ -901,16 +541,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 81,
+        "freshnessScore": 12.75,
+        "freeValueScore": 77,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.23
+      "rankingScore": 42.56
     },
     {
-      "rank": 46,
+      "rank": 28,
       "id": "firecrawl-web-free-credits",
       "provider": "Firecrawl",
       "sourceOrder": 25,
@@ -921,16 +561,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 81,
+        "freshnessScore": 12.75,
+        "freeValueScore": 77,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.23
+      "rankingScore": 42.56
     },
     {
-      "rank": 47,
+      "rank": 29,
       "id": "google-antigravity-free",
       "provider": "Google Antigravity",
       "sourceOrder": 17,
@@ -941,176 +581,116 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 76.5,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 42.41
+    },
+    {
+      "rank": 30,
+      "id": "joycode",
+      "provider": "京东云 JoyCode",
+      "sourceOrder": 80,
+      "effectiveEventAt": "2026-10-11",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
         "freshnessScore": 25.5,
-        "freeValueScore": 80.5,
+        "freeValueScore": 61,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 48.07
+      "rankingScore": 42.23
     },
     {
-      "rank": 48,
-      "id": "volcengine-ark-new-user-500k",
-      "provider": "Volcengine Ark",
-      "sourceOrder": 59,
-      "effectiveEventAt": "2026-09-29",
+      "rank": 31,
+      "id": "stepfun-step-5-preview-free-week",
+      "provider": "OpenCode Zen",
+      "sourceOrder": 74,
+      "effectiveEventAt": "2026-10-09",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 55,
+        "freshnessScore": 25.5,
+        "freeValueScore": 61,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.86
+      "rankingScore": 42.23
     },
     {
-      "rank": 49,
-      "id": "alibaba-model-studio-intl-free-quota",
-      "provider": "Alibaba Cloud Model Studio International",
-      "sourceOrder": 60,
-      "effectiveEventAt": "2026-09-29",
+      "rank": 32,
+      "id": "unisound-u2-flash-free-month",
+      "provider": "Unisound MaaS",
+      "sourceOrder": 72,
+      "effectiveEventAt": "2026-10-08",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 55,
+        "freshnessScore": 25.5,
+        "freeValueScore": 61,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.86
+      "rankingScore": 42.23
     },
     {
-      "rank": 50,
-      "id": "tencent-tokenhub-free-trial",
-      "provider": "Tencent Cloud TokenHub",
-      "sourceOrder": 51,
-      "effectiveEventAt": "2026-09-29",
+      "rank": 33,
+      "id": "autoclaw-glm-5-3-flash-oct-2026",
+      "provider": "Z.ai · AutoClaw",
+      "sourceOrder": 73,
+      "effectiveEventAt": "2026-10-08",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
+        "freshnessScore": 25.5,
+        "freeValueScore": 61,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.56
+      "rankingScore": 42.23
     },
     {
-      "rank": 51,
-      "id": "baidu-qianfan-new-user-free",
-      "provider": "Baidu Qianfan",
-      "sourceOrder": 52,
-      "effectiveEventAt": "2026-09-29",
+      "rank": 34,
+      "id": "workbuddy",
+      "provider": "WorkBuddy",
+      "sourceOrder": 44,
+      "effectiveEventAt": "2026-09-16",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
+        "freshnessScore": 12.75,
+        "freeValueScore": 74,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.56
+      "rankingScore": 41.66
     },
     {
-      "rank": 52,
-      "id": "ctyun-tokenhub-free-trial",
-      "provider": "China Telecom Xingchen TokenHub",
-      "sourceOrder": 54,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 47.56
-    },
-    {
-      "rank": 53,
-      "id": "teleai-telechat3-438b-free-trial",
-      "provider": "China Telecom TeleAI",
-      "sourceOrder": 64,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 47.56
-    },
-    {
-      "rank": 54,
-      "id": "yuanjing-maas-trial-account",
-      "provider": "China Unicom Yuanjing MaaS",
-      "sourceOrder": 66,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 47.56
-    },
-    {
-      "rank": 55,
-      "id": "puter-mimo-v2-6-flash-free",
-      "provider": "Puter.js",
-      "sourceOrder": 50,
-      "effectiveEventAt": "2026-09-23",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 54,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 47.56
-    },
-    {
-      "rank": 56,
+      "rank": 35,
       "id": "amazon-q-free",
       "provider": "Amazon Q Developer",
       "sourceOrder": 16,
@@ -1121,16 +701,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 78,
+        "freshnessScore": 12.75,
+        "freeValueScore": 74,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.32
+      "rankingScore": 41.66
     },
     {
-      "rank": 57,
+      "rank": 36,
       "id": "codebuddy",
       "provider": "CodeBuddy",
       "sourceOrder": 1,
@@ -1141,16 +721,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 78,
+        "freshnessScore": 12.75,
+        "freeValueScore": 74,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.32
+      "rankingScore": 41.66
     },
     {
-      "rank": 58,
+      "rank": 37,
       "id": "browserbase-free-tier",
       "provider": "Browserbase",
       "sourceOrder": 27,
@@ -1161,16 +741,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 77,
+        "freshnessScore": 12.75,
+        "freeValueScore": 73,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.02
+      "rankingScore": 41.36
     },
     {
-      "rank": 59,
+      "rank": 38,
       "id": "qwen-download",
       "provider": "Alibaba Qwen3-4B / 通义千问",
       "sourceOrder": 9,
@@ -1181,16 +761,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 77,
+        "freshnessScore": 12.75,
+        "freeValueScore": 73,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.02
+      "rankingScore": 41.36
     },
     {
-      "rank": 60,
+      "rank": 39,
       "id": "glm-download",
       "provider": "GLM-4.7-Flash",
       "sourceOrder": 10,
@@ -1201,16 +781,16 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 77,
+        "freshnessScore": 12.75,
+        "freeValueScore": 73,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 47.02
+      "rankingScore": 41.36
     },
     {
-      "rank": 61,
+      "rank": 40,
       "id": "tinyfish-search-fetch-free",
       "provider": "TinyFish",
       "sourceOrder": 20,
@@ -1223,76 +803,16 @@
         "dead_targets"
       ],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 93.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 89.5,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 46.98
+      "rankingScore": 41.31
     },
     {
-      "rank": 62,
-      "id": "zhipu-bigmodel-new-user-20m",
-      "provider": "Zhipu BigModel",
-      "sourceOrder": 55,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 52,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 46.96
-    },
-    {
-      "rank": 63,
-      "id": "ppio-invite-new-user-5cny",
-      "provider": "PPIO",
-      "sourceOrder": 68,
-      "effectiveEventAt": "2026-09-29",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 46.75,
-        "freeValueScore": 52,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 46.96
-    },
-    {
-      "rank": 64,
-      "id": "workbuddy",
-      "provider": "WorkBuddy",
-      "sourceOrder": 44,
-      "effectiveEventAt": "2026-09-16",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 76,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 46.73
-    },
-    {
-      "rank": 65,
+      "rank": 41,
       "id": "brave-search-free-credits",
       "provider": "Brave Search",
       "sourceOrder": 26,
@@ -1303,180 +823,20 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 73,
+        "freshnessScore": 12.75,
+        "freeValueScore": 69,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 45.82
+      "rankingScore": 40.16
     },
     {
-      "rank": 66,
-      "id": "xiaomi-mimo-desktop",
+      "rank": 42,
+      "id": "xiaomi-mimo-new-user-10cny-credit",
       "provider": "Xiaomi MiMo",
-      "sourceOrder": 41,
-      "effectiveEventAt": "2026-09-11",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 66,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 43.73
-    },
-    {
-      "rank": 67,
-      "id": "dots-api-free",
-      "provider": "Dots API（国内）",
-      "sourceOrder": 39,
-      "effectiveEventAt": "2026-09-10",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 66,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 43.73
-    },
-    {
-      "rank": 68,
-      "id": "stepfun-limited-time-free",
-      "provider": "StepFun",
-      "sourceOrder": 38,
-      "effectiveEventAt": "2026-09-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 66,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 43.73
-    },
-    {
-      "rank": 69,
-      "id": "workbuddy-intl",
-      "provider": "WorkBuddy",
-      "sourceOrder": 45,
-      "effectiveEventAt": "2026-09-16",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 64,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 43.13
-    },
-    {
-      "rank": 70,
-      "id": "doubao",
-      "provider": "Doubao Seed Code",
-      "sourceOrder": 5,
-      "effectiveEventAt": "2026-09-06",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 41.5,
-        "popularityScore": 80,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 42.38
-    },
-    {
-      "rank": 71,
-      "id": "sensecore",
-      "provider": "SenseNova",
-      "sourceOrder": 11,
-      "effectiveEventAt": "2026-09-06",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 58,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 41.32
-    },
-    {
-      "rank": 72,
-      "id": "aliyun-qwen-free-quota",
-      "provider": "Alibaba Cloud Model Studio CN / 阿里云百炼",
-      "sourceOrder": 18,
-      "effectiveEventAt": "2026-09-07",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 56,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 40.73
-    },
-    {
-      "rank": 73,
-      "id": "cohere-trial-key",
-      "provider": "Cohere",
-      "sourceOrder": 33,
-      "effectiveEventAt": "2026-09-07",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 0,
-      "penalties": [],
-      "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 56,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 40.73
-    },
-    {
-      "rank": 74,
-      "id": "cerebras-free",
-      "provider": "Cerebras",
-      "sourceOrder": 30,
-      "effectiveEventAt": "2026-09-07",
+      "sourceOrder": 75,
+      "effectiveEventAt": "2026-10-08",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
@@ -1492,6 +852,646 @@
       "rankingScore": 39.52
     },
     {
+      "rank": 43,
+      "id": "atria-dawn-preview",
+      "provider": "Shanghai AI Laboratory",
+      "sourceOrder": 46,
+      "effectiveEventAt": "2026-09-17",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 65,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.96
+    },
+    {
+      "rank": 44,
+      "id": "opencode-zen-free",
+      "provider": "OpenCode Zen",
+      "sourceOrder": 13,
+      "effectiveEventAt": "2026-09-23",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 64,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.66
+    },
+    {
+      "rank": 45,
+      "id": "nvidia-nim-free-endpoints",
+      "provider": "NVIDIA NIM",
+      "sourceOrder": 57,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 63,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.36
+    },
+    {
+      "rank": 46,
+      "id": "stepfun-limited-time-free",
+      "provider": "StepFun",
+      "sourceOrder": 38,
+      "effectiveEventAt": "2026-09-08",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 63,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.36
+    },
+    {
+      "rank": 47,
+      "id": "workbuddy-intl",
+      "provider": "WorkBuddy",
+      "sourceOrder": 45,
+      "effectiveEventAt": "2026-09-16",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 62,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.06
+    },
+    {
+      "rank": 48,
+      "id": "xiaomi-mimo-desktop",
+      "provider": "Xiaomi MiMo",
+      "sourceOrder": 41,
+      "effectiveEventAt": "2026-09-11",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 62,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.06
+    },
+    {
+      "rank": 49,
+      "id": "dots-api-free",
+      "provider": "Dots API（国内）",
+      "sourceOrder": 39,
+      "effectiveEventAt": "2026-09-10",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 62,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 38.06
+    },
+    {
+      "rank": 50,
+      "id": "vercel-laya-free",
+      "provider": "Vercel AI Gateway",
+      "sourceOrder": 71,
+      "effectiveEventAt": "2026-10-03",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 61,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.76
+    },
+    {
+      "rank": 51,
+      "id": "ant-ling-3-1-flash-free",
+      "provider": "Vercel AI Gateway",
+      "sourceOrder": 70,
+      "effectiveEventAt": "2026-10-02",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 61,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.76
+    },
+    {
+      "rank": 52,
+      "id": "xiaomi-mimo-v2-5-tts-free",
+      "provider": "Xiaomi MiMo",
+      "sourceOrder": 56,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 61,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.76
+    },
+    {
+      "rank": 53,
+      "id": "stepfun-step-plan-promo",
+      "provider": "StepFun",
+      "sourceOrder": 49,
+      "effectiveEventAt": "2026-09-20",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 61,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.76
+    },
+    {
+      "rank": 54,
+      "id": "streamlake-wanqing-free-models",
+      "provider": "StreamLake Vanchin",
+      "sourceOrder": 53,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 55,
+      "id": "iflytek-spark-lite-free",
+      "provider": "iFlytek Spark",
+      "sourceOrder": 61,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 56,
+      "id": "huawei-modelarts-maas-free-service",
+      "provider": "Huawei Cloud ModelArts Studio (MaaS)",
+      "sourceOrder": 63,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 57,
+      "id": "scnet-doc-parsing-api-free",
+      "provider": "SCNet 国家超算互联网",
+      "sourceOrder": 65,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 58,
+      "id": "infini-genstudio-embedding-rerank-free",
+      "provider": "Infini-AI GenStudio / 无问芯穹",
+      "sourceOrder": 69,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 59,
+      "id": "sensecore",
+      "provider": "SenseNova",
+      "sourceOrder": 11,
+      "effectiveEventAt": "2026-09-06",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 59,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 37.16
+    },
+    {
+      "rank": 60,
+      "id": "doubao",
+      "provider": "Doubao Seed Code",
+      "sourceOrder": 5,
+      "effectiveEventAt": "2026-09-06",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 37.5,
+        "popularityScore": 80,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 36.71
+    },
+    {
+      "rank": 61,
+      "id": "baidu-ai-studio-llm-free-1m",
+      "provider": "Baidu AI Studio / 星河社区",
+      "sourceOrder": 62,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 54,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 35.66
+    },
+    {
+      "rank": 62,
+      "id": "volcengine-ark-new-user-500k",
+      "provider": "Volcengine Ark",
+      "sourceOrder": 59,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 52,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 35.06
+    },
+    {
+      "rank": 63,
+      "id": "alibaba-model-studio-intl-free-quota",
+      "provider": "Alibaba Cloud Model Studio International",
+      "sourceOrder": 60,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 52,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 35.06
+    },
+    {
+      "rank": 64,
+      "id": "aliyun-qwen-free-quota",
+      "provider": "Alibaba Cloud Model Studio CN / 阿里云百炼",
+      "sourceOrder": 18,
+      "effectiveEventAt": "2026-09-07",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 52,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 35.06
+    },
+    {
+      "rank": 65,
+      "id": "cohere-trial-key",
+      "provider": "Cohere",
+      "sourceOrder": 33,
+      "effectiveEventAt": "2026-09-07",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 52,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 35.06
+    },
+    {
+      "rank": 66,
+      "id": "tencent-tokenhub-free-trial",
+      "provider": "Tencent Cloud TokenHub",
+      "sourceOrder": 51,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 67,
+      "id": "baidu-qianfan-new-user-free",
+      "provider": "Baidu Qianfan",
+      "sourceOrder": 52,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 68,
+      "id": "ctyun-tokenhub-free-trial",
+      "provider": "China Telecom Xingchen TokenHub",
+      "sourceOrder": 54,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 69,
+      "id": "teleai-telechat3-438b-free-trial",
+      "provider": "China Telecom TeleAI",
+      "sourceOrder": 64,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 70,
+      "id": "yuanjing-maas-trial-account",
+      "provider": "China Unicom Yuanjing MaaS",
+      "sourceOrder": 66,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 71,
+      "id": "puter-mimo-v2-6-flash-free",
+      "provider": "Puter.js",
+      "sourceOrder": 50,
+      "effectiveEventAt": "2026-09-23",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 50,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.46
+    },
+    {
+      "rank": 72,
+      "id": "cerebras-free",
+      "provider": "Cerebras",
+      "sourceOrder": 30,
+      "effectiveEventAt": "2026-09-07",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 49,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 34.16
+    },
+    {
+      "rank": 73,
+      "id": "zhipu-bigmodel-new-user-20m",
+      "provider": "Zhipu BigModel",
+      "sourceOrder": 55,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 48,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 33.86
+    },
+    {
+      "rank": 74,
+      "id": "ppio-invite-new-user-5cny",
+      "provider": "PPIO",
+      "sourceOrder": 68,
+      "effectiveEventAt": "2026-09-29",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 0,
+      "penalties": [],
+      "components": {
+        "freshnessScore": 12.75,
+        "freeValueScore": 48,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 33.86
+    },
+    {
       "rank": 75,
       "id": "glm",
       "provider": "GLM Coding Plan",
@@ -1503,13 +1503,13 @@
       "penaltyScore": 0,
       "penalties": [],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 41.5,
+        "freshnessScore": 12.75,
+        "freeValueScore": 39.5,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 36.38
+      "rankingScore": 31.31
     },
     {
       "rank": 76,
@@ -1525,38 +1525,16 @@
         "needs_review"
       ],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 54,
+        "freshnessScore": 12.75,
+        "freeValueScore": 51,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 25.13
+      "rankingScore": 19.76
     },
     {
       "rank": 77,
-      "id": "intern-s2-free-api",
-      "provider": "Shanghai AI Laboratory · Intern AI",
-      "sourceOrder": 72,
-      "effectiveEventAt": "2026-10-08",
-      "studentOnly": false,
-      "pinned": false,
-      "manualBoost": 0,
-      "penaltyScore": 20,
-      "penalties": [
-        "free_not_confirmed"
-      ],
-      "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 19,
-        "popularityScore": 50,
-        "behaviorScore": 50,
-        "specialOfferScore": 0
-      },
-      "rankingScore": 23.01
-    },
-    {
-      "rank": 78,
       "id": "deepseek",
       "provider": "DeepSeek API",
       "sourceOrder": 12,
@@ -1569,39 +1547,38 @@
         "free_not_confirmed"
       ],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 21,
+        "freshnessScore": 12.75,
+        "freeValueScore": 17,
         "popularityScore": 90,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 18.22
+      "rankingScore": 12.56
     },
     {
-      "rank": 79,
-      "id": "vibex-runninghub-daily",
-      "provider": "RunningHub",
-      "sourceOrder": 76,
-      "effectiveEventAt": "2026-10-09",
+      "rank": 78,
+      "id": "intern-s2-free-api",
+      "provider": "Shanghai AI Laboratory · Intern AI",
+      "sourceOrder": 72,
+      "effectiveEventAt": "2026-10-08",
       "studentOnly": false,
       "pinned": false,
       "manualBoost": 0,
-      "penaltyScore": 35,
+      "penaltyScore": 20,
       "penalties": [
-        "needs_review",
         "free_not_confirmed"
       ],
       "components": {
-        "freshnessScore": 63.75,
-        "freeValueScore": 15,
+        "freshnessScore": 25.5,
+        "freeValueScore": 17,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 6.81
+      "rankingScore": 9.02
     },
     {
-      "rank": 80,
+      "rank": 79,
       "id": "tinyfish-agent-browser-metered",
       "provider": "TinyFish",
       "sourceOrder": 21,
@@ -1615,13 +1592,36 @@
         "dead_targets"
       ],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 25,
+        "freshnessScore": 12.75,
+        "freeValueScore": 21,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
       },
-      "rankingScore": 6.42
+      "rankingScore": 0.76
+    },
+    {
+      "rank": 80,
+      "id": "vibex-runninghub-daily",
+      "provider": "RunningHub",
+      "sourceOrder": 76,
+      "effectiveEventAt": "2026-10-09",
+      "studentOnly": false,
+      "pinned": false,
+      "manualBoost": 0,
+      "penaltyScore": 35,
+      "penalties": [
+        "needs_review",
+        "free_not_confirmed"
+      ],
+      "components": {
+        "freshnessScore": 25.5,
+        "freeValueScore": 13,
+        "popularityScore": 50,
+        "behaviorScore": 50,
+        "specialOfferScore": 0
+      },
+      "rankingScore": 0
     },
     {
       "rank": 81,
@@ -1638,8 +1638,8 @@
         "free_not_confirmed"
       ],
       "components": {
-        "freshnessScore": 25.5,
-        "freeValueScore": 17,
+        "freshnessScore": 12.75,
+        "freeValueScore": 13,
         "popularityScore": 50,
         "behaviorScore": 50,
         "specialOfferScore": 0
