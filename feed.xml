@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-02T00:00:00+08:00</updated>
+  <updated>2026-12-03T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月2日：谷歌多智能体架构升级与DeepSeek开源</title>
+    <link href="https://freellm.top/news/2026-12-03/"/>
+    <id>https://freellm.top/news/2026-12-03/</id>
+    <updated>2026-12-03T00:00:00+08:00</updated>
+    <summary>谷歌升级多智能体架构，DeepSeek开源高性能推理框架，百度发布0.5B视觉模型，AI领域持续创新。</summary>
+  </entry>
   <entry>
     <title>2026年11月28日：Gemini 4 Carbon 103分钟解数学难题</title>
     <link href="https://freellm.top/news/2026-12-02/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/puter-mimo-v2-6-flash-free/</id>
     <updated>2026-09-25T00:00:00+08:00</updated>
     <summary>Puter 账号自带免费 AI allowance；MiMo-V2.6-Flash 可在官方浏览器 Playground 免费试用</summary>
-  </entry>
-  <entry>
-    <title>阶跃星辰 Step Plan · 免费体验已结束</title>
-    <link href="https://freellm.top/offers/stepfun-step-plan-promo/"/>
-    <id>https://freellm.top/offers/stepfun-step-plan-promo/</id>
-    <updated>2026-09-23T00:00:00+08:00</updated>
-    <summary>已结束：Step Plan 官网已挂出“关于免费体验及 Plan 购买名额调整的通知”，新增免费体验领取通道已关闭；“最高 75 天”攻略不再适用。</summary>
   </entry>
 </feed>

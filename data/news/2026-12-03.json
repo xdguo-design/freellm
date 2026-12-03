@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "titleZh": "2026年12月2日：谷歌多智能体架构升级与DeepSeek开源",
+  "summaryZh": "谷歌升级多智能体架构，DeepSeek开源高性能推理框架，百度发布0.5B视觉模型，AI领域持续创新。",
+  "items": [
+    {
+      "newsId": "datawhale:2962f56eeda8",
+      "title": "Google悄悄大改了多智能体架构！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-02T23:56:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731028&idx=1&sn=aa9d50f99d2edbb8cb74f74db4bf4f49",
+      "summaryZh": "谷歌近期升级了多智能体架构Swarm，在Google Antigravity平台中，复杂软件工程基准测试得分从12.8%提升至39.0%。该架构解决了子智能体信息过载和代码冲突问题，11月中旬已推出三项核心更新。",
+      "tags": [
+        "谷歌",
+        "多智能体",
+        "架构升级"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "qbitai:27c8f7ac7820",
+      "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+      "account": "量子位",
+      "publishedAt": "2026-12-02T10:45:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247958000&idx=1&sn=6e4f5c669ad8fafcecec7d918e6ae9d5",
+      "summaryZh": "云计算巨头发布首个开源大模型，参数规模达万亿级别，生成速度2200 Token/s，性能接近DeepSeek。",
+      "tags": [
+        "开源大模型",
+        "云计算"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:3b74c2570c6b",
+      "title": "DeepSeek重磅开源！一张卡年入百万的秘诀",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-01T23:59:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247730971&idx=1&sn=a737469962fd198bb470f6c62cdf1ba8",
+      "summaryZh": "DeepSeek开源了昇腾平台上的推理框架DeepInfer，单卡每小时收入可达118元，首Token延迟中位数277毫秒，输出速度138 Token/s。",
+      "tags": [
+        "DeepSeek",
+        "开源",
+        "推理框架"
+      ],
+      "relatedLinks": [
+        {
+          "label": "DeepSeek 模型页",
+          "url": "/providers/deepseek/"
+        }
+      ]
+    },
+    {
+      "newsId": "jiqizhixin:06fb98dbf8dc",
+      "title": "刚刚，DeepSeek开源！国产芯片扛起AI推理",
+      "account": "机器之心",
+      "publishedAt": "2026-12-01T23:28:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077466&idx=1&sn=64b030e7cc4b7fddb26fc361f5f2b81d",
+      "summaryZh": "DeepSeek开源高性能推理框架DeepInfer，支持昇腾950 NPU，实测首字延迟277ms，输出速度137.9 Token/s，单卡每小时收入117.9元。",
+      "tags": [
+        "DeepSeek",
+        "开源",
+        "推理优化"
+      ],
+      "relatedLinks": [
+        {
+          "label": "DeepSeek 模型页",
+          "url": "/providers/deepseek/"
+        }
+      ]
+    },
+    {
+      "newsId": "qbitai:e654fc238f39",
+      "title": "把GPT-6.2级视觉能力塞进0.5B模型！百度开源新作卷疯了",
+      "account": "量子位",
+      "publishedAt": "2026-12-01T16:59:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247957804&idx=1&sn=6e6e6fddb0a9665ff9b3a53401f4d9ff",
+      "summaryZh": "百度开源0.5B视觉模型，具备GPT-6.2级视觉能力，支持梗图、论文、CAD工程图重绘与修改。",
+      "tags": [
+        "百度",
+        "视觉模型",
+        "开源"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:da5f7503922a",
+      "title": "前沿模型的Robot-Use，成功率仅13%！离真正可用还有多远？",
+      "account": "新智元",
+      "publishedAt": "2026-12-01T16:22:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746280&idx=3&sn=c12d5e80d999646b8efd34a9ab1f48a6",
+      "summaryZh": "前沿模型的Robot-Use成功率仅13%，OpenAI的GPT-6 Astra在RoboDojo基准测试中得分为29分，Claude Fable 5.2提升至64.9分。",
+      "tags": [
+        "机器人",
+        "AI基准测试"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "jiqizhixin:2d86d672d05e",
+      "title": "比DSpark再提速40%！jetspec++让投机解码学会预判与自我修正",
+      "account": "机器之心",
+      "publishedAt": "2026-12-01T11:36:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077389&idx=3&sn=1da4ce6e26c108ec5f8ee54c6f864afe",
+      "summaryZh": "jetspec++投机解码技术比DSpark提速40%，实现草稿与验证并行，突破推理瓶颈。",
+      "tags": [
+        "推理加速",
+        "投机解码"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:b7e5930f8285",
+      "title": "突发！Dario刚刚官宣推迟下一代Claude训练",
+      "account": "Datawhale",
+      "publishedAt": "2026-11-30T23:32:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247730912&idx=1&sn=2d438f35612572d6b72f075730c561d2",
+      "summaryZh": "Anthropic CEO Dario Amodei宣布推迟下一代Claude训练6周，抽调100多名研发转岗安全，并呼吁美国收紧对华芯片出口。",
+      "tags": [
+        "Anthropic",
+        "AI安全"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "qbitai:a491f1ed0af4",
+      "title": "物理智能进入Scaling时间！物原科技发布物理世界模拟器TensorOrbit，10秒生成AI自主进化训练场",
+      "account": "量子位",
+      "publishedAt": "2026-11-30T13:10:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247950054&idx=1&sn=7d965bd64384a6388c6efb79a36e83c7",
+      "summaryZh": "物原科技发布物理世界模拟器TensorOrbit，10秒生成AI自主进化训练场，无需传统仿真器或真机。",
+      "tags": [
+        "物理模拟",
+        "AI训练"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:e2ea4c391206",
+      "title": "科研的「珍妮纺纱机」RSI时刻！社区级Agent网络科研",
+      "account": "新智元",
+      "publishedAt": "2026-11-30T12:39:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746005&idx=3&sn=736dea3b8723e2efcdbf6d87ac3872a3",
+      "summaryZh": "Anthropic数学家与Claude合作提出黎曼猜想证明，说明文稿超25万页，形式化证明代码约1700万行。",
+      "tags": [
+        "AI科研",
+        "数学证明"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-03.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-03T11:27:09+08:00"
+}
