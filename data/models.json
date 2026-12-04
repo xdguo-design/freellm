@@ -689,6 +689,26 @@
   {
     "providerId": "chutes-ai",
     "provider": "Chutes",
+    "model": "GLM-5.2-TEE-H200",
+    "context": "",
+    "maxOutput": "",
+    "modality": [
+      "unknown"
+    ],
+    "rateLimit": "",
+    "released": "",
+    "usageActivity": "",
+    "status": "online",
+    "sourceUrl": "https://chutes.ai/app",
+    "sourceKind": "official",
+    "sourceEndpoint": "https://llm.chutes.ai/v1/models",
+    "id": "chutes-ai/glm-5-2-tee-h200",
+    "lastSeenAt": "2026-12-04",
+    "freshnessStatus": "new"
+  },
+  {
+    "providerId": "chutes-ai",
+    "provider": "Chutes",
     "model": "GLM-5.3",
     "context": "",
     "maxOutput": "",
@@ -1788,8 +1808,8 @@
     "accessEndpoint": "https://api.kilo.ai/api/gateway/v1",
     "id": "kilo/nvidia-nemotron-3-5-lightning-free",
     "lastSeenAt": "2026-12-04",
-    "lastVerifiedAt": "2026-09-18",
     "canonicalModelId": "nvidia/nemotron-3.5-lightning:free",
+    "lastVerifiedAt": "2026-09-18",
     "manualNote": "Kilo (kilo.ai) is an OpenRouter white-label: same upstream free pool, anonymous access with a dummy key, no signup required. Verified 2026-09-18 by probing the official gateway (api.kilo.ai/api/gateway/v1) for each model. Free routes may become paid and free-tier prompts may be used for upstream training.",
     "freshnessStatus": "current"
   },
@@ -1844,8 +1864,8 @@
     "accessEndpoint": "https://api.kilo.ai/api/gateway/v1",
     "id": "kilo/nvidia-nemotron-3-nano-omni-30b-a3b-reasoning-free",
     "lastSeenAt": "2026-12-04",
-    "lastVerifiedAt": "2026-09-18",
     "canonicalModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "lastVerifiedAt": "2026-09-18",
     "manualNote": "Kilo (kilo.ai) is an OpenRouter white-label: same upstream free pool, anonymous access with a dummy key, no signup required. Verified 2026-09-18 by probing the official gateway (api.kilo.ai/api/gateway/v1) for each model. Free routes may become paid and free-tier prompts may be used for upstream training.",
     "freshnessStatus": "current"
   },
@@ -1899,8 +1919,8 @@
     "accessEndpoint": "https://api.kilo.ai/api/gateway/v1",
     "id": "kilo/nvidia-nemotron-3-ultra-550b-a55b-free",
     "lastSeenAt": "2026-12-04",
-    "lastVerifiedAt": "2026-09-18",
     "canonicalModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "lastVerifiedAt": "2026-09-18",
     "manualNote": "Kilo (kilo.ai) is an OpenRouter white-label: same upstream free pool, anonymous access with a dummy key, no signup required. Verified 2026-09-18 by probing the official gateway (api.kilo.ai/api/gateway/v1) for each model. Free routes may become paid and free-tier prompts may be used for upstream training.",
     "freshnessStatus": "current"
   },
@@ -3083,9 +3103,8 @@
     "sourceKind": "official",
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/gemini-4-argon",
-    "lastSeenAt": "2026-12-03",
-    "freshnessStatus": "stale",
-    "staleSince": "2026-12-04"
+    "lastSeenAt": "2026-12-04",
+    "freshnessStatus": "current"
   },
   {
     "providerId": "llm7-io",
@@ -3105,7 +3124,8 @@
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/gemini-4-carbon",
     "lastSeenAt": "2026-12-04",
-    "freshnessStatus": "current"
+    "freshnessStatus": "stale",
+    "staleSince": "2026-12-04"
   },
   {
     "providerId": "llm7-io",
@@ -3125,7 +3145,8 @@
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/gemini-4-hydrogen",
     "lastSeenAt": "2026-12-04",
-    "freshnessStatus": "current"
+    "freshnessStatus": "stale",
+    "staleSince": "2026-12-04"
   },
   {
     "providerId": "llm7-io",
@@ -3145,7 +3166,8 @@
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/gemini-4-neon",
     "lastSeenAt": "2026-12-04",
-    "freshnessStatus": "current"
+    "freshnessStatus": "stale",
+    "staleSince": "2026-12-04"
   },
   {
     "providerId": "llm7-io",
@@ -3976,9 +3998,8 @@
     "sourceKind": "official",
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/kling-v3-standard-image-to-video",
-    "lastSeenAt": "2026-12-03",
-    "freshnessStatus": "stale",
-    "staleSince": "2026-12-04"
+    "lastSeenAt": "2026-12-04",
+    "freshnessStatus": "current"
   },
   {
     "providerId": "llm7-io",
@@ -4148,9 +4169,8 @@
     "sourceKind": "official",
     "sourceEndpoint": "https://api.llm7.io/v1/models",
     "id": "llm7-io/minimax-h3-max-image-to-video",
-    "lastSeenAt": "2026-12-03",
-    "freshnessStatus": "stale",
-    "staleSince": "2026-12-04"
+    "lastSeenAt": "2026-12-04",
+    "freshnessStatus": "current"
   },
   {
     "providerId": "llm7-io",
@@ -6632,6 +6652,26 @@
     "id": "ollama-cloud/deepseek-v4-pro-0813",
     "lastSeenAt": "2026-12-04",
     "freshnessStatus": "current"
+  },
+  {
+    "providerId": "ollama-cloud",
+    "provider": "Ollama",
+    "model": "ergo",
+    "context": "",
+    "maxOutput": "",
+    "modality": [
+      "unknown"
+    ],
+    "rateLimit": "",
+    "released": "",
+    "usageActivity": "",
+    "status": "online",
+    "sourceUrl": "https://ollama.com/library/ergo",
+    "sourceKind": "official",
+    "sourceEndpoint": "https://ollama.com/api/tags",
+    "id": "ollama-cloud/ergo",
+    "lastSeenAt": "2026-12-04",
+    "freshnessStatus": "new"
   },
   {
     "providerId": "ollama-cloud",

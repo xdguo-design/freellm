@@ -6,6 +6,33 @@
     {
       "kind": "model",
       "eventType": "new",
+      "id": "chutes-ai/glm-5-2-tee-h200",
+      "title": "GLM-5.2-TEE-H200",
+      "asOf": "2026-12-04",
+      "details": {
+        "providerId": "chutes-ai",
+        "provider": "Chutes",
+        "model": "GLM-5.2-TEE-H200",
+        "context": "",
+        "maxOutput": "",
+        "modality": [
+          "unknown"
+        ],
+        "rateLimit": "",
+        "released": "",
+        "usageActivity": "",
+        "status": "online",
+        "sourceUrl": "https://chutes.ai/app",
+        "sourceKind": "official",
+        "sourceEndpoint": "https://llm.chutes.ai/v1/models",
+        "id": "chutes-ai/glm-5-2-tee-h200",
+        "lastSeenAt": "2026-12-04"
+      },
+      "reason": "not present in the previous successful snapshot"
+    },
+    {
+      "kind": "model",
+      "eventType": "new",
       "id": "kilo/recursive-flint-v1-1-free",
       "title": "Recursive: Flint 1.1 (free)",
       "asOf": "2026-12-04",
@@ -64,6 +91,33 @@
         "id": "kilo/reflection-beam-contributor",
         "lastSeenAt": "2026-12-04",
         "sourceTier": "third_party_relay"
+      },
+      "reason": "not present in the previous successful snapshot"
+    },
+    {
+      "kind": "model",
+      "eventType": "new",
+      "id": "ollama-cloud/ergo",
+      "title": "ergo",
+      "asOf": "2026-12-04",
+      "details": {
+        "providerId": "ollama-cloud",
+        "provider": "Ollama",
+        "model": "ergo",
+        "context": "",
+        "maxOutput": "",
+        "modality": [
+          "unknown"
+        ],
+        "rateLimit": "",
+        "released": "",
+        "usageActivity": "",
+        "status": "online",
+        "sourceUrl": "https://ollama.com/library/ergo",
+        "sourceKind": "official",
+        "sourceEndpoint": "https://ollama.com/api/tags",
+        "id": "ollama-cloud/ergo",
+        "lastSeenAt": "2026-12-04"
       },
       "reason": "not present in the previous successful snapshot"
     },
@@ -207,6 +261,57 @@
         "providerId": "llm7-io",
         "provider": "LLM7",
         "model": "gemini-4-argon",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online",
+        "sourceTier": "third_party_relay"
+      },
+      "reason": "missing from the successful snapshot"
+    },
+    {
+      "kind": "model",
+      "eventType": "offline",
+      "id": "llm7-io/gemini-4-carbon",
+      "title": "gemini-4-carbon",
+      "asOf": "2026-12-04",
+      "details": {
+        "id": "llm7-io/gemini-4-carbon",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "gemini-4-carbon",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online",
+        "sourceTier": "third_party_relay"
+      },
+      "reason": "missing from the successful snapshot"
+    },
+    {
+      "kind": "model",
+      "eventType": "offline",
+      "id": "llm7-io/gemini-4-hydrogen",
+      "title": "gemini-4-hydrogen",
+      "asOf": "2026-12-04",
+      "details": {
+        "id": "llm7-io/gemini-4-hydrogen",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "gemini-4-hydrogen",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online",
+        "sourceTier": "third_party_relay"
+      },
+      "reason": "missing from the successful snapshot"
+    },
+    {
+      "kind": "model",
+      "eventType": "offline",
+      "id": "llm7-io/gemini-4-neon",
+      "title": "gemini-4-neon",
+      "asOf": "2026-12-04",
+      "details": {
+        "id": "llm7-io/gemini-4-neon",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "gemini-4-neon",
         "sourceUrl": "https://llm7.io/models",
         "status": "online",
         "sourceTier": "third_party_relay"
@@ -582,6 +687,14 @@
         "providerId": "chutes-ai",
         "provider": "Chutes",
         "model": "GLM-5.2-TEE",
+        "sourceUrl": "https://chutes.ai/app",
+        "status": "online"
+      },
+      {
+        "id": "chutes-ai/glm-5-2-tee-h200",
+        "providerId": "chutes-ai",
+        "provider": "Chutes",
+        "model": "GLM-5.2-TEE-H200",
         "sourceUrl": "https://chutes.ai/app",
         "status": "online"
       },
@@ -1090,26 +1203,10 @@
         "status": "online"
       },
       {
-        "id": "llm7-io/gemini-4-carbon",
+        "id": "llm7-io/gemini-4-argon",
         "providerId": "llm7-io",
         "provider": "LLM7",
-        "model": "gemini-4-carbon",
-        "sourceUrl": "https://llm7.io/models",
-        "status": "online"
-      },
-      {
-        "id": "llm7-io/gemini-4-hydrogen",
-        "providerId": "llm7-io",
-        "provider": "LLM7",
-        "model": "gemini-4-hydrogen",
-        "sourceUrl": "https://llm7.io/models",
-        "status": "online"
-      },
-      {
-        "id": "llm7-io/gemini-4-neon",
-        "providerId": "llm7-io",
-        "provider": "LLM7",
-        "model": "gemini-4-neon",
+        "model": "gemini-4-argon",
         "sourceUrl": "https://llm7.io/models",
         "status": "online"
       },
@@ -1370,6 +1467,14 @@
         "status": "online"
       },
       {
+        "id": "llm7-io/kling-v3-standard-image-to-video",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "kling-v3-standard-image-to-video",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online"
+      },
+      {
         "id": "llm7-io/llama-4-maverick",
         "providerId": "llm7-io",
         "provider": "LLM7",
@@ -1398,6 +1503,14 @@
         "providerId": "llm7-io",
         "provider": "LLM7",
         "model": "minimax-h3-image",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online"
+      },
+      {
+        "id": "llm7-io/minimax-h3-max-image-to-video",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "minimax-h3-max-image-to-video",
         "sourceUrl": "https://llm7.io/models",
         "status": "online"
       },
@@ -1783,6 +1896,14 @@
         "provider": "Ollama",
         "model": "deepseek-v4-pro:0813",
         "sourceUrl": "https://ollama.com/library/deepseek-v4-pro:0813",
+        "status": "online"
+      },
+      {
+        "id": "ollama-cloud/ergo",
+        "providerId": "ollama-cloud",
+        "provider": "Ollama",
+        "model": "ergo",
+        "sourceUrl": "https://ollama.com/library/ergo",
         "status": "online"
       },
       {
@@ -6622,10 +6743,26 @@
         "status": "online"
       },
       {
-        "id": "llm7-io/gemini-4-argon",
+        "id": "llm7-io/gemini-4-carbon",
         "providerId": "llm7-io",
         "provider": "LLM7",
-        "model": "gemini-4-argon",
+        "model": "gemini-4-carbon",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online"
+      },
+      {
+        "id": "llm7-io/gemini-4-hydrogen",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "gemini-4-hydrogen",
+        "sourceUrl": "https://llm7.io/models",
+        "status": "online"
+      },
+      {
+        "id": "llm7-io/gemini-4-neon",
+        "providerId": "llm7-io",
+        "provider": "LLM7",
+        "model": "gemini-4-neon",
         "sourceUrl": "https://llm7.io/models",
         "status": "online"
       },
@@ -6694,14 +6831,6 @@
         "status": "online"
       },
       {
-        "id": "llm7-io/kling-v3-standard-image-to-video",
-        "providerId": "llm7-io",
-        "provider": "LLM7",
-        "model": "kling-v3-standard-image-to-video",
-        "sourceUrl": "https://llm7.io/models",
-        "status": "online"
-      },
-      {
         "id": "llm7-io/l3-8b-lunaris-v1-turbo",
         "providerId": "llm7-io",
         "provider": "LLM7",
@@ -6722,14 +6851,6 @@
         "providerId": "llm7-io",
         "provider": "LLM7",
         "model": "MiMo-V2.5-Pro",
-        "sourceUrl": "https://llm7.io/models",
-        "status": "online"
-      },
-      {
-        "id": "llm7-io/minimax-h3-max-image-to-video",
-        "providerId": "llm7-io",
-        "provider": "LLM7",
-        "model": "minimax-h3-max-image-to-video",
         "sourceUrl": "https://llm7.io/models",
         "status": "online"
       },
