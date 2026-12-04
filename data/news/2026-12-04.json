@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "titleZh": "2026年12月3日：DeepSeek首次明确开源条件",
+  "summaryZh": "DeepSeek首次明确开源条件；中国网友用AI挑战哥德巴赫猜想；Agent在物理世界学习成功率仅26%；GPT-6引发具身智能行业变革。",
+  "items": [
+    {
+      "newsId": "datawhale:df171346f0a0",
+      "title": "刚刚！DeepSeek首次写明：什么时候不开源！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-03T23:57:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731071&idx=1&sn=169be2bb35f907b514743931fcd854aa",
+      "summaryZh": "DeepSeek更新官网透明度中心，首次明确开源条件。模型分发分为开源权重下载和网页与API服务两条独立审批通道，权重开源需通过参考模型对标法评估。",
+      "tags": [
+        "DeepSeek",
+        "开源政策",
+        "大模型"
+      ],
+      "relatedLinks": [
+        {
+          "label": "DeepSeek 模型页",
+          "url": "/providers/deepseek/"
+        }
+      ]
+    },
+    {
+      "newsId": "paperweekly:73192136d99c",
+      "title": "GLM-5.4引爆Loop架构之后，流水线并行瓶颈怎么破？",
+      "account": "PaperWeekly",
+      "publishedAt": "2026-12-03T12:34:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724314&idx=2&sn=dd6c3524f03723b5ce879079cbb5acfb",
+      "summaryZh": "腾讯优图提出Loop-PP架构，解决GLM-5.4流水线并行瓶颈问题。",
+      "tags": [
+        "GLM",
+        "并行计算",
+        "腾讯优图"
+      ],
+      "relatedLinks": [
+        {
+          "label": "zhipu-glm 模型页",
+          "url": "/providers/zhipu-glm/"
+        }
+      ]
+    },
+    {
+      "newsId": "xinzhiyuan:105dda8fcd0b",
+      "title": "中国网友集结AI军团，正式挑战哥德巴赫猜想！进度条已过半",
+      "account": "新智元",
+      "publishedAt": "2026-12-03T10:15:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746647&idx=2&sn=5f7ee6c4fdc5e0a4d6170088937f5863",
+      "summaryZh": "中国网友集结AI军团挑战哥德巴赫猜想，已通过2500条路线引理核验，部分成果改进已有数学估计。参与者使用分散的算力和AI工具协同攻关。",
+      "tags": [
+        "哥德巴赫猜想",
+        "AI协作",
+        "数学"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:c0bd7d2d12c5",
+      "title": "成功率仅26%！从屏幕到机器人，Agent从上下文中学会新规则了吗？",
+      "account": "新智元",
+      "publishedAt": "2026-12-02T19:27:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746541&idx=3&sn=50f9879d647089341b597a0fd374ac1f",
+      "summaryZh": "清华大学团队提出ICLWorld基准，评测Agent在数字与物理世界的上下文学习能力。实验显示，Claude Opus 5.5和GPT-6 Astra在物理世界任务成功率仅26%-27%。",
+      "tags": [
+        "Agent",
+        "上下文学习",
+        "清华大学"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:549e3d571e94",
+      "title": "全行业被GPT-6掀翻，国产黑马带队硬刚！量产万台把成本打穿",
+      "account": "新智元",
+      "publishedAt": "2026-12-02T19:27:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746541&idx=1&sn=b66147f61eba1eeb96ec2cbb858c0383",
+      "summaryZh": "GPT-6 Astra引发具身智能行业变革，启元机器人量产万台并推出低成本后训练系统SteerUMI，展示具身全局版图。",
+      "tags": [
+        "GPT-6",
+        "具身智能",
+        "启元机器人"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-04.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-04T12:58:01+08:00"
+}

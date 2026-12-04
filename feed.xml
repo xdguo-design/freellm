@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-03T00:00:00+08:00</updated>
+  <updated>2026-12-04T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月3日：DeepSeek首次明确开源条件</title>
+    <link href="https://freellm.top/news/2026-12-04/"/>
+    <id>https://freellm.top/news/2026-12-04/</id>
+    <updated>2026-12-04T00:00:00+08:00</updated>
+    <summary>DeepSeek首次明确开源条件；中国网友用AI挑战哥德巴赫猜想；Agent在物理世界学习成功率仅26%；GPT-6引发具身智能行业变革。</summary>
+  </entry>
   <entry>
     <title>2026年12月2日：谷歌多智能体架构升级与DeepSeek开源</title>
     <link href="https://freellm.top/news/2026-12-03/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/alibaba-model-studio-intl-free-quota/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>国际站：首次开通 Model Studio 新加坡地域后，平台自动发放各模型新人免费额度；仅新加坡地域享该免费额度，其他国际地域无此新人额度。</summary>
-  </entry>
-  <entry>
-    <title>Puter.js · MiMo-V2.6-Flash 免费 Playground</title>
-    <link href="https://freellm.top/offers/puter-mimo-v2-6-flash-free/"/>
-    <id>https://freellm.top/offers/puter-mimo-v2-6-flash-free/</id>
-    <updated>2026-09-25T00:00:00+08:00</updated>
-    <summary>Puter 账号自带免费 AI allowance；MiMo-V2.6-Flash 可在官方浏览器 Playground 免费试用</summary>
   </entry>
 </feed>
