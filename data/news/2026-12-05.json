@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "titleZh": "2026年12月4日：国产3T大模型MiniMax-M4发布，对标GPT-6.2",
+  "summaryZh": "今日AI领域热点包括国产3T大模型MiniMax-M4发布、视觉智能体进化路径分析、AI生成视频检测新方法等。",
+  "items": [
+    {
+      "newsId": "cvzone:6a776fd0d281",
+      "title": "拆解视觉智能体进化路径：模型与执行框架视角的 L1–L3 三层分类",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-04T18:23:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668190&idx=1&sn=1d7922c7b9234eed02c50c8512e26039",
+      "summaryZh": "论文提出视觉智能体三层改进框架：任务内自适应、自演化与递归自我改进。覆盖视觉理解、生成、计算机操作与具身交互，并梳理评测基准。",
+      "tags": [
+        "视觉智能体",
+        "AI研究",
+        "计算机视觉"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:04ab035c6399",
+      "title": "用解码节律识别AI生成视频：19个检测器全部涨点，平均10%",
+      "account": "新智元",
+      "publishedAt": "2026-12-04T13:49:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746868&idx=3&sn=c11d6f5399ebd4fe48e9d2daffa97779",
+      "summaryZh": "新加坡国立大学团队提出VAE Rhythm方法，通过检测视频解码节律识别AI生成内容，19个检测器平均提升10%准确率。",
+      "tags": [
+        "AI检测",
+        "视频生成",
+        "计算机视觉"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:5967d3ddc717",
+      "title": "中国纯血AI已闭环！「国芯训国模」太火了，国产算力「喂」出超强大脑",
+      "account": "新智元",
+      "publishedAt": "2026-12-04T13:49:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746868&idx=2&sn=a0ac188928aff40238afcf8460f323aa",
+      "summaryZh": "中国电信天翼AI研发的10000号客服AI大脑上线，AI独立接话占比达80%，采用国产大模型与算力驱动。",
+      "tags": [
+        "智能客服",
+        "国产AI",
+        "大模型应用"
+      ],
+      "relatedLinks": [
+        {
+          "label": "China Telecom TeleAI 模型页",
+          "url": "/providers/teleai/"
+        }
+      ]
+    },
+    {
+      "newsId": "qbitai:9a472f1ff4e0",
+      "title": "奥特曼马斯克握手言和！Grok Build重获全系GPT-6",
+      "account": "量子位",
+      "publishedAt": "2026-12-04T12:00:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247959721&idx=3&sn=6446ce0dfffc9890cfc799f64d88101b",
+      "summaryZh": "OpenAI与马斯克达成和解，Grok Build重新获得全系GPT-6模型访问权限。",
+      "tags": [
+        "OpenAI",
+        "GPT-6",
+        "商业合作"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:7ddece373f86",
+      "title": "实测MiniMax-M4：5小时一次直出3D声场，3T国模把前端手感拉满了",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-04T10:50:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624012&idx=1&sn=e2cb65bc1620508ddbcd88bfdda4a1a6",
+      "summaryZh": "MiniMax发布3万亿参数开源大模型M4，支持大规模强化学习，能力对标GPT-6.2和Claude Opus5.5。",
+      "tags": [
+        "开源模型",
+        "大模型",
+        "国产AI"
+      ],
+      "relatedLinks": [
+        {
+          "label": "免费模型目录",
+          "url": "/models/"
+        }
+      ]
+    },
+    {
+      "newsId": "jiqizhixin:37ac2a19d6b6",
+      "title": "逼近GPT-6.1！魔芯VideoRSI让27B开源模型在自我进化中学会当导演",
+      "account": "机器之心",
+      "publishedAt": "2026-12-03T14:59:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077872&idx=3&sn=7b45d1cb71a0d9e837fcf76266260992",
+      "summaryZh": "魔芯VideoRSI让27B开源模型通过自我进化获得复杂视觉编程能力，逼近GPT-6.1水平。",
+      "tags": [
+        "开源模型",
+        "视频生成",
+        "AI进化"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-05.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-05T20:55:32+08:00"
+}

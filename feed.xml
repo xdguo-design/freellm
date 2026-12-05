@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-04T00:00:00+08:00</updated>
+  <updated>2026-12-05T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月4日：国产3T大模型MiniMax-M4发布，对标GPT-6.2</title>
+    <link href="https://freellm.top/news/2026-12-05/"/>
+    <id>https://freellm.top/news/2026-12-05/</id>
+    <updated>2026-12-05T00:00:00+08:00</updated>
+    <summary>今日AI领域热点包括国产3T大模型MiniMax-M4发布、视觉智能体进化路径分析、AI生成视频检测新方法等。</summary>
+  </entry>
   <entry>
     <title>2026年12月3日：DeepSeek首次明确开源条件</title>
     <link href="https://freellm.top/news/2026-12-04/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/aliyun-decision-model-preview-free/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>百炼官方模型页当前将 decision-model-preview 在北京和新加坡的调用价格都标为“限时免费”。</summary>
-  </entry>
-  <entry>
-    <title>Alibaba Cloud Model Studio 国际站 · 新加坡新人免费额度</title>
-    <link href="https://freellm.top/offers/alibaba-model-studio-intl-free-quota/"/>
-    <id>https://freellm.top/offers/alibaba-model-studio-intl-free-quota/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>国际站：首次开通 Model Studio 新加坡地域后，平台自动发放各模型新人免费额度；仅新加坡地域享该免费额度，其他国际地域无此新人额度。</summary>
   </entry>
 </feed>
