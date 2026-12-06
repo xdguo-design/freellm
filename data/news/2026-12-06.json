@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "titleZh": "12月5日AI日报：国产千亿模型开源与Gemini崛起",
+  "summaryZh": "今日聚焦国产千亿参数模型开源与Gemini对Claude的市场冲击，同时关注具身AI评估基准与MiniMax的RL技术路线。",
+  "items": [
+    {
+      "newsId": "xinzhiyuan:22f282bb011b",
+      "title": "机器人说做完，不算数！NUS发布具身AI基准：如何、何时才算完？",
+      "account": "新智元",
+      "publishedAt": "2026-12-05T18:04:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747035&idx=3&sn=6da2aec4e58e2ba8cb7317c9b0e19a6e",
+      "summaryZh": "新加坡国立大学发布WorldLeague基准，评估具身AI系统在60项任务中的表现。测试显示，8个模型在480回合中仅41次通过物理验收。",
+      "tags": [
+        "具身AI",
+        "评估基准",
+        "机器人"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:a820a66a555c",
+      "title": "谷歌两周抢走Claude 14%调用！200刀月卡实测，旗舰直接反超",
+      "account": "新智元",
+      "publishedAt": "2026-12-05T18:04:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747035&idx=2&sn=b5e3c43914394eee35aa7569b02c7cbd",
+      "summaryZh": "Gemini 4 Neon上线两周内，在T3 Code平台的调用占比从1%升至15%，同时Claude份额从75%降至61%。实测显示Gemini在代码优化任务中表现优异。",
+      "tags": [
+        "Gemini",
+        "Claude",
+        "编程工具"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:9cc1a49f8208",
+      "title": "零英伟达、零CUDA！纯国产千亿「实干派黑马」来了",
+      "account": "新智元",
+      "publishedAt": "2026-12-05T18:04:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747035&idx=1&sn=f43b000da18bdfd12f79fe3ff8001999",
+      "summaryZh": "中国电信开源2850亿参数Xing4.1-Preview模型，全程使用8192张华为昇腾NPU训练。平台提供每人10亿Tokens免费额度。",
+      "tags": [
+        "国产模型",
+        "开源",
+        "昇腾"
+      ],
+      "relatedLinks": [
+        {
+          "label": "China Telecom TeleAI 模型页",
+          "url": "/providers/teleai/"
+        }
+      ]
+    },
+    {
+      "newsId": "paperweekly:21899a970f0a",
+      "title": "大模型的下一轮Scaling，MiniMax M4押注RL",
+      "account": "PaperWeekly",
+      "publishedAt": "2026-12-05T09:04:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&mid=2247724381&idx=1&sn=2f6e446237d17c3804787a17472647cb",
+      "summaryZh": "MiniMax在M4模型中采用强化学习技术路线，探索大模型能力提升的新方向。",
+      "tags": [
+        "MiniMax",
+        "强化学习",
+        "大模型"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-06.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-06T20:53:31+08:00"
+}

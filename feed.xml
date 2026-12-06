@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-05T00:00:00+08:00</updated>
+  <updated>2026-12-06T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>12月5日AI日报：国产千亿模型开源与Gemini崛起</title>
+    <link href="https://freellm.top/news/2026-12-06/"/>
+    <id>https://freellm.top/news/2026-12-06/</id>
+    <updated>2026-12-06T00:00:00+08:00</updated>
+    <summary>今日聚焦国产千亿参数模型开源与Gemini对Claude的市场冲击，同时关注具身AI评估基准与MiniMax的RL技术路线。</summary>
+  </entry>
   <entry>
     <title>2026年12月4日：国产3T大模型MiniMax-M4发布，对标GPT-6.2</title>
     <link href="https://freellm.top/news/2026-12-05/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/baichuan-m3-plus-medical-free/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>百川“海纳百川计划”对符合准入条件的医疗服务机构提供 Baichuan-M3 Plus API 永久免费调用。</summary>
-  </entry>
-  <entry>
-    <title>阿里云百炼 decision-model-preview · 北京/新加坡限时免费</title>
-    <link href="https://freellm.top/offers/aliyun-decision-model-preview-free/"/>
-    <id>https://freellm.top/offers/aliyun-decision-model-preview-free/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>百炼官方模型页当前将 decision-model-preview 在北京和新加坡的调用价格都标为“限时免费”。</summary>
   </entry>
 </feed>
