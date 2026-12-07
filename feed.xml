@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-06T00:00:00+08:00</updated>
+  <updated>2026-12-07T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月6日AI日报：3D视觉与多智能体突破</title>
+    <link href="https://freellm.top/news/2026-12-07/"/>
+    <id>https://freellm.top/news/2026-12-07/</id>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <summary>今日聚焦港科大华为开源4K渲染技术、GPT-6挑战3D视觉、中山大学多智能体框架及物理启发的视觉AI特刊。</summary>
+  </entry>
   <entry>
     <title>12月5日AI日报：国产千亿模型开源与Gemini崛起</title>
     <link href="https://freellm.top/news/2026-12-06/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/baidu-ai-studio-llm-free-1m/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>百度 AI Studio 星河大模型 API 官方文档：每个开发者提供 1,000,000 免费 Tokens，共享用于不同模型调用。</summary>
-  </entry>
-  <entry>
-    <title>百川 Baichuan-M3 Plus · 医疗机构定向永久免费 API</title>
-    <link href="https://freellm.top/offers/baichuan-m3-plus-medical-free/"/>
-    <id>https://freellm.top/offers/baichuan-m3-plus-medical-free/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>百川“海纳百川计划”对符合准入条件的医疗服务机构提供 Baichuan-M3 Plus API 永久免费调用。</summary>
   </entry>
 </feed>

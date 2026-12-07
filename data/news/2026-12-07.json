@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "titleZh": "2026年12月6日AI日报：3D视觉与多智能体突破",
+  "summaryZh": "今日聚焦港科大华为开源4K渲染技术、GPT-6挑战3D视觉、中山大学多智能体框架及物理启发的视觉AI特刊。",
+  "items": [
+    {
+      "newsId": "cvzone:9bb117e0e9b9",
+      "title": "港科大 × 华为开源 4K4World：前馈式高斯也能实现 4K 照片级渲染？～2s，让随手拍变成高清 3D Photo",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-06T23:48:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668261&idx=1&sn=b54f8ee8bf3bde658002bba1892dd502",
+      "summaryZh": "港科大与华为开源4K4World，实现2秒内将照片转为4K级3D场景。该技术基于前馈式高斯方法，支持多角度高清渲染，已在GitHub和HuggingFace发布。",
+      "tags": [
+        "3D渲染",
+        "开源",
+        "计算机视觉"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "jiqizhixin:3cc4d8accfd9",
+      "title": "GPT-6 Astra挑战3D视觉最强方法！16项测试赢下15项",
+      "account": "机器之心",
+      "publishedAt": "2026-12-06T17:03:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=2&sn=93564b678b50e517ed0b8e95b5057763",
+      "summaryZh": "GPT-6 Astra在16项3D视觉测试中赢得15项，展示通用大模型在专业领域的潜力。具体测试细节未公开，但结果引发对跨领域能力的讨论。",
+      "tags": [
+        "GPT-6",
+        "3D视觉",
+        "大模型"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:c948a6255e1e",
+      "title": "世界首个！中山大学开源，多智能体具身智能迈入「后训练时代」",
+      "account": "新智元",
+      "publishedAt": "2026-12-06T08:06:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747091&idx=3&sn=38b0fc83b3357027c742ef2e5a982e0e",
+      "summaryZh": "中山大学开源TeamFlowRL框架，实现多智能体具身智能的在线强化学习后训练。该技术在多机械臂协作场景验证成功，代码和模型已公开。",
+      "tags": [
+        "多智能体",
+        "开源",
+        "强化学习"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:d73ccb3cafb9",
+      "title": "终于！我们把DeepSeek超级Agent用明白了",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-05T23:43:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731106&idx=1&sn=65d98cfb318789ec366a9d2b6c042cd7",
+      "summaryZh": "DeepSeek团队提出Super-agent架构，解决多任务并行时人工切换会话的瓶颈。实际测试表明需数周调优才能与业务深度整合。",
+      "tags": [
+        "DeepSeek",
+        "Agent系统",
+        "生产力工具"
+      ],
+      "relatedLinks": [
+        {
+          "label": "DeepSeek 模型页",
+          "url": "/providers/deepseek/"
+        }
+      ]
+    },
+    {
+      "newsId": "cvzone:b0b38b65a10d",
+      "title": "IJCV 特刊征稿｜Physics-Inspired Visual AI：让视觉大模型不止“看起来对”，而是“物理上也对”",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-05T22:39:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668207&idx=2&sn=fd9839fcf729b5e9a810240411120c1b",
+      "summaryZh": "IJCV推出物理启发视觉AI特刊，征稿至2027年7月31日。重点关注生成内容是否符合物理规律，涉及具身智能、自动驾驶等领域。",
+      "tags": [
+        "学术期刊",
+        "物理仿真",
+        "计算机视觉"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "cvzone:2768162d0caa",
+      "title": "NeurIPS 2026 Spotlight | 前馈式3D重建的Scaling边界：北大清华等提出3R-Adapter应对长尾分布",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-05T22:39:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668207&idx=1&sn=7c6999e5176cc1a1b3279447251b829e",
+      "summaryZh": "北大清华团队在NeurIPS 2026提出3R-Adapter，解决前馈式3D重建在长尾场景的性能下降问题。通过改进跨视图匹配提升重建精度。",
+      "tags": [
+        "3D重建",
+        "NeurIPS",
+        "域适应"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-07.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-07T22:41:10+08:00"
+}
