@@ -88,7 +88,7 @@
       "cnMs": 309,
       "intlMs": 413
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "腾讯云 CodeBuddy 个人体验计划价格为 ¥0，包含每月积分和代码补全次数。它属于 IDE 产品订阅，不是不限量的通用 API Key。",
     "freeSummaryZh": "每月 500 积分 · 5,000 次代码补全"
   },
@@ -195,7 +195,7 @@
         "sourceUrl": "https://docs.qoder.com/zh/events/flashoffer"
       }
     ],
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "目前可查到的 Qoder 官方活动页标注 Qwen3.8-Flash 免费活动于 2026 年 9 月 30 日结束，与此前记录的“活动已延期”存在冲突。在找到更新的官方延期公告前，应将该免费权益标记为待核验。"
   },
   {
@@ -396,7 +396,7 @@
       "reason": "实测 191ms · 官方长期免费",
       "reasonEn": "191 ms measured · permanently free"
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "百度 Comate 官方定价页列有 Auto-Free 免费兜底模式，可在常规模型额度不足时继续使用，但该模式有单独的每小时额度限制。",
     "freeSummaryZh": "Auto-Free 兜底模式每小时 15 万 Token"
   },
@@ -492,7 +492,7 @@
       "cnMs": 327,
       "intlMs": 953
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "这是首月优惠而非永久免费方案。页面同时列出首月价格和续费价格，避免把促销误认为长期免费。",
     "freeSummaryZh": "首月 ¥9.9 · 续费 ¥40 / 月"
   },
@@ -590,7 +590,7 @@
     },
     "expires_at": "2026-10-07",
     "expired_scope": "promotion",
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "GLM-5.3-Flash 的夜间活动及错峰活动均已结束。本条仅保留为已结束活动的历史记录，不再将其描述为当前免费入口；现行 Coding Plan 价格和额度请以官方 FAQ 为准。"
   },
   {
@@ -760,7 +760,7 @@
       "intlMs": 578
     },
     "whyZh": "美团 LongCat 官方文档列出 LongCat-2.5-Preview 和 LongCat-2.0，支持兼容 OpenAI / Anthropic 的接口并提供 100 万上下文。官方 API 需要账户余额或 Token 资源包，未见长期免费额度规则；LongCat-2.0 开放权重下载是另一条独立的免费路径。",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "qwen-download",
@@ -863,7 +863,7 @@
       "cnMs": 1516,
       "intlMs": 39
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "阿里巴巴官方 Hugging Face 模型卡提供了直接的模型仓库和下载入口。对于开发者笔记本或小型云 GPU，本地运行这个规模的模型通常比超大参数模型更实际。",
     "freeSummaryZh": "开放权重可免费下载；本地推理需自行准备算力"
   },
@@ -965,7 +965,7 @@
       "cnMs": 1328,
       "intlMs": 506
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "智谱官方仓库提供 GLM-4.7-Flash 的 Hugging Face 与 ModelScope 下载入口。页面同时列出两者，方便不同网络环境的用户选择。",
     "freeSummaryZh": "提供 Hugging Face 与 ModelScope 下载入口"
   },
@@ -1129,7 +1129,7 @@
       "reason": "实测 155ms · 免费额度 60,000 积分",
       "reasonEn": "155 ms measured · free quota 60,000 credits"
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "deepseek",
@@ -1237,7 +1237,7 @@
       "urlsPerMinute": null,
       "concurrency": 2500
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "DeepSeek V4.1 Flash 是当前的 Flash API 模型。官方更新日志要求使用 model=deepseek-flash；旧 V4 Flash 别名已退役，目前暂时转发到 V4.1 Flash。该入口按量计费，并非免费额度。",
     "freeSummaryZh": "按量付费，不属于免费额度；V4.1 Flash 已替代旧 V4 Flash"
   },
@@ -1378,7 +1378,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "freeModels": [
       {
         "model": "exo-free",
@@ -1496,7 +1496,7 @@
       "cnMs": 1864,
       "intlMs": 394
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "GitHub Copilot Free 为支持的编辑器、GitHub 和 Copilot CLI 提供每月代码补全额度，并限制聊天及 Agent 使用量。它是有额度限制的开发者免费计划，不是不限量模型访问。",
     "freeSummaryZh": "每月 2,000 次代码补全 · 聊天和 Agent 用量受限"
   },
@@ -1607,7 +1607,7 @@
       "cnMs": 536,
       "intlMs": 79
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Cursor 官方定价和计划文档列出价格为 $0 的 Hobby 计划，包含有限的 Agent 请求、Chat 和 Tab 补全。官方没有稳定公布固定数值上限，因此这里不编造具体次数。",
     "freeSummaryZh": "Hobby 免费计划 · Agent、Chat 与 Tab 用量有限"
   },
@@ -1706,7 +1706,7 @@
       "cnMs": 1046,
       "intlMs": 218
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "AWS 提供持续可用的 Amazon Q Developer Free 层，包含 IDE 和 CLI 使用额度。官方定价页列出每月 50 次 Agentic 请求，以及 Java 升级每月 1,000 行代码的额度。",
     "freeSummaryZh": "每月 50 次 Agentic 请求"
   },
@@ -1806,7 +1806,7 @@
       "cnMs": null,
       "intlMs": 89
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Google Antigravity 官方定价页列出每月 $0 的个人计划，提供 Tab 补全和命令请求，并受基础每周速率限制约束。Google 将其作为原消费者版 Gemini Code Assist 与 Gemini CLI 用户的迁移路径。",
     "freeSummaryZh": "个人计划 ¥0 · Tab 补全和命令请求不单独计次，但受每周速率限制"
   },
@@ -1948,7 +1948,7 @@
       "prices": []
     },
     "edition": "cn",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "keenable-search-free",
@@ -2093,7 +2093,7 @@
       "cnMs": 1646,
       "intlMs": 117
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Keenable 公布每月免费请求额度，并说明免费额度用完后按请求计费。",
     "freeSummaryZh": "每月 100,000 次请求免费 · 无需绑卡"
   },
@@ -2221,7 +2221,7 @@
         "https://api.tinyfish.io/search"
       ]
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "TinyFish 的 Search 和 Fetch 能力免费使用，并通过速率限制控制用量，不直接扣减钱包余额。",
     "freeSummaryZh": "Search 每分钟 30 次 · Fetch 每分钟 150 个 URL"
   },
@@ -2352,7 +2352,7 @@
         "https://api.tinyfish.io/agent"
       ]
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "TinyFish 将付费的网页 Agent 与 Browser 执行能力和免费的 Search / Fetch 基础能力分开计费。",
     "freeSummaryZh": "未列出免费执行额度；Agent 按步骤、Browser 按分钟计费"
   },
@@ -2496,7 +2496,7 @@
       "cnMs": 1858,
       "intlMs": 419
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Tavily 使用统一的积分体系覆盖 Search、Extract、Crawl 和 Map，并提供无需绑卡的每月免费额度；不同接口的积分消耗不同。",
     "freeSummaryZh": "每月 1,000 API 积分"
   },
@@ -2637,7 +2637,7 @@
       "cnMs": 1062,
       "intlMs": 154
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Exa 提供按美元计价的注册赠送额度和每月额度，支持 Search、Contents 与 Agent 接口，并分别公布请求速率和单价。",
     "freeSummaryZh": "每月 $10 额度 · 注册赠送 $20"
   },
@@ -2780,7 +2780,7 @@
       "cnMs": null,
       "intlMs": 2491
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "You.com 同时提供无需 API Key 的每日 Search 免费额度，以及按美元计价的 API 赠送额度和低成本 Contents 提取服务。这是两种不同的访问路径。",
     "freeSummaryZh": "每日 100 次 Search 查询 · 另有 $100 API 赠送额度"
   },
@@ -2924,7 +2924,7 @@
       "cnMs": 2517,
       "intlMs": 271
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Firecrawl 用统一积分余额覆盖 Search、Scrape、Crawl、Map 等能力，并公布免费额度、并发数和速率限制。Agent 的预览额度应与 Search 积分分开理解。",
     "freeSummaryZh": "每月 1,000 积分 · 约 500 次搜索或 1,000 个页面"
   },
@@ -3055,7 +3055,7 @@
       "cnMs": 4311,
       "intlMs": 27
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Brave Search API 每月提供价值 $5 的免费额度，并公布每秒查询能力上限。订阅免费计划仍需要绑定信用卡，但免费档本身不会因此自动变成付费档。",
     "freeSummaryZh": "每月 $5 免费额度"
   },
@@ -3191,7 +3191,7 @@
       "cnMs": 1211,
       "intlMs": 449
     },
-    "lastObservedAt": "2026-12-07",
+    "lastObservedAt": "2026-12-08",
     "whyZh": "Browserbase 将浏览器运行时与 Search、Fetch、Agent 额度组合在同一个免费计划中；浏览器时长、搜索次数和抓取次数是不同的计量单位，不应直接等同。",
     "freeSummaryZh": "1 小时浏览器时长 + 1,000 次 Search + 1,000 次 Fetch"
   },
@@ -3302,7 +3302,7 @@
     },
     "whyZh": "Google Gemini API 官方价格页将免费层的输入、输出和上下文缓存价格列为免费。该免费层仍有速率限制；官方也说明免费层数据可能用于改进 Google 产品，数据使用规则与付费层不同。",
     "freeSummaryZh": "Gemini API 免费层：输入、输出和上下文缓存标价免费",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-07",
@@ -3605,7 +3605,7 @@
       "intlMs": 172
     },
     "whyZh": "Cerebras 当前定价说明：添加有效支付方式后可获得一次性 $5 促销额度，激活 30 天后到期；不会自动转入付费使用。额度耗尽或到期后，API 和 Playground 会暂停，除非另行购买 PayGo 额度。",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-07",
@@ -3710,7 +3710,7 @@
     },
     "whyZh": "OpenRouter 官方文档规定，模型 ID 以 :free 结尾的免费变体每分钟最多 20 次请求；日请求上限取决于累计购买额度：累计购买不足 10 美元时为 50 次，达到 10 美元及以上时为 1,000 次。",
     "freeSummaryZh": ":free 模型每分钟 20 次；每日 50 或 1,000 次，取决于累计购买额度",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-07",
@@ -3919,7 +3919,7 @@
     },
     "whyZh": "Cohere 官方定价 FAQ 说明，Trial API Key 的调用免费但有速率限制，不允许用于生产或商业用途。新账户可获得试用访问。",
     "freeSummaryZh": "Trial API Key 免费但限流，不允许用于生产或商业用途",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-07",
@@ -4185,7 +4185,7 @@
     },
     "whyZh": "硅基流动当前官方价格与模型页面将 XingChenAGI/Xing4.0-29B 等部分模型列为输入、输出均为 ¥0 的模型，并提供 OCR、Embedding、Reranker 和图像模型。免费清单可能变化，应以官方价格页为准。",
     "freeSummaryZh": "部分官方模型价格为 ¥0，覆盖推理、OCR、Embedding、Reranker 与图像能力",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-07",
@@ -4301,7 +4301,7 @@
       "reason": "实测 170ms · 官方长期免费",
       "reasonEn": "170 ms measured · permanently free"
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-08",
@@ -4524,7 +4524,7 @@
       }
     ],
     "freeSummaryZh": "部分 Agnes 模型提供免费 / 默认 API 访问，按接口与模型限流",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-08",
@@ -4669,7 +4669,7 @@
       "cnMs": 214,
       "intlMs": 993
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-10",
@@ -4784,7 +4784,7 @@
       "reason": "实测 248ms · 免费额度 1,500,000 tokens",
       "reasonEn": "248 ms measured · free quota 1,500,000 tokens"
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-10",
@@ -4924,7 +4924,7 @@
       "cnMs": 956,
       "intlMs": 430
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-11",
@@ -5046,7 +5046,7 @@
       "cnMs": 142,
       "intlMs": 744
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "cnb-ai",
@@ -5174,7 +5174,7 @@
       "cnMs": 310,
       "intlMs": 858
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "astudio",
@@ -5304,7 +5304,7 @@
       "cnMs": 135,
       "intlMs": 573
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "workbuddy",
@@ -5433,7 +5433,7 @@
       "cnMs": 430,
       "intlMs": 728
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "workbuddy-intl",
@@ -5573,7 +5573,7 @@
       "cnMs": 520,
       "intlMs": 447
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-17",
@@ -5714,7 +5714,7 @@
       "reason": "实测 216ms · 免费额度 100,000,000 tokens",
       "reasonEn": "216 ms measured · free quota 100,000,000 tokens"
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "huawei-codearts-daily-token",
@@ -6066,7 +6066,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "date": "2026-09-20",
@@ -6391,7 +6391,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "tencent-tokenhub-free-trial",
@@ -6536,7 +6536,7 @@
     },
     "whyZh": "腾讯云 TokenHub 官方文档说明，语言模型和多模态理解模型均提供新用户 100 万 Token 试用包，每个主账号每个模型可领取一次，领取后有效期一年。免费额度耗尽后默认停止服务，除非用户明确启用后付费。",
     "freeSummaryZh": "每个语言或多模态理解模型提供 100 万新用户 Token 试用包",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "baidu-qianfan-new-user-free",
@@ -6672,7 +6672,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "streamlake-wanqing-free-models",
@@ -6829,7 +6829,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "ctyun-tokenhub-free-trial",
@@ -6975,7 +6975,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "zhipu-bigmodel-new-user-20m",
@@ -7112,7 +7112,7 @@
       ]
     },
     "freeModels": null,
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "xiaomi-mimo-v2-5-tts-free",
@@ -7286,7 +7286,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "nvidia-nim-free-endpoints",
@@ -7457,7 +7457,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "aliyun-decision-model-preview-free",
@@ -7597,7 +7597,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "volcengine-ark-new-user-500k",
@@ -7744,7 +7744,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "alibaba-model-studio-intl-free-quota",
@@ -7878,7 +7878,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "iflytek-spark-lite-free",
@@ -8007,7 +8007,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "baidu-ai-studio-llm-free-1m",
@@ -8135,7 +8135,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "huawei-modelarts-maas-free-service",
@@ -8270,7 +8270,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "teleai-telechat3-438b-free-trial",
@@ -8406,7 +8406,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "scnet-doc-parsing-api-free",
@@ -8553,7 +8553,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "yuanjing-maas-trial-account",
@@ -8728,7 +8728,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "baichuan-m3-plus-medical-free",
@@ -8873,7 +8873,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "ppio-invite-new-user-5cny",
@@ -9020,7 +9020,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "infini-genstudio-embedding-rerank-free",
@@ -9181,7 +9181,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "ant-ling-3-1-flash-free",
@@ -9742,7 +9742,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "stepfun-step-5-preview-free-week",
@@ -10014,7 +10014,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "autoclaw-glm-5-3-flash-oct-2026",
@@ -10244,7 +10244,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "xiaomi-mimo-new-user-10cny-credit",
@@ -10384,7 +10384,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "vibex-runninghub-daily",
@@ -10484,7 +10484,7 @@
     "lastVerifiedAt": "2026-10-09",
     "checkedBy": "public_sources",
     "notes": "事实：官方支持网页端以自然语言创建项目。宣传/未实测：每天 100 亿 Token。UNKNOWN：每账号额度、模型倍率、刷新时间、可用地区、是否需付费、部署/运行收费。禁止将其标成 100 亿免费 API Token、无限免费或收益保证。VibeX 不支持导入已有项目的限制来自文章描述，尚需官方文档复核。",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "claude-max-team-api-credits",
@@ -10592,7 +10592,7 @@
     },
     "notes": "收录日期 2026-10-10。宣布日期 2026-10-07 来自 10-10 新闻缺口审核，官方文档页本身未写日期。这是付费订阅附送的 API 额度，不是免费档；FreeLLM 未实测领取流程。",
     "whyZh": "Claude Platform 文档说明，Max 与 Team 付费计划包含每月 Claude API 额度：Max 5x 为 100 美元、Max 20x 为 200 美元，Team 共享额度最高 500 美元。额度可用于 Claude API、Managed Agents、Agent SDK 和 Playground，不适用于 Claude Code；每个账期结束清零，不结转。Free、Pro 和 Enterprise 不符合资格，因此这不是免费档。",
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "joycode",
@@ -10706,7 +10706,7 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   },
   {
     "id": "requesty-free",
@@ -10956,6 +10956,6 @@
         }
       ]
     },
-    "lastObservedAt": "2026-12-07"
+    "lastObservedAt": "2026-12-08"
   }
 ]
