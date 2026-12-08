@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "titleZh": "2026年12月7日：AI Agent效率瓶颈与认知偏差研究",
+  "summaryZh": "今日AI领域聚焦Agent效率瓶颈、认知偏差与全球AI发展速度争议，同时关注模型评测新基准与内部复盘。",
+  "items": [
+    {
+      "newsId": "datawhale:b6749be1aa35",
+      "title": "这几天，硅谷这篇讲Agent的文章刷屏了！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-07T23:49:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731189&idx=1&sn=cc19ec9acdabadef5d9e2aa0118dcb6c",
+      "summaryZh": "Anthropic工程师Addy Osmani指出，当前AI Agent的瓶颈在于项目规划与验证流程未适配代码生成速度的提升。他提出从2倍到100倍效率提升的不同挑战与解决方案。",
+      "tags": [
+        "AI Agent",
+        "效率优化",
+        "Anthropic"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "cvzone:e475119ecd39",
+      "title": "答对≠高效！首个基于「证据图」的 Agent 效率基准 TAE-Bench：用「有效交互率」全面评测主流前沿大模型",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-07T22:39:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668314&idx=2&sn=5aae76b1b7fc26f56e18f76957d36a9b",
+      "summaryZh": "TAE-Bench基准首次引入「有效交互率」指标，评测显示GPT-6.1 Sol在43道策略推理任务中有效交互率达52.4%，显著高于Kimi-K3.1-Pro的33.9%。",
+      "tags": [
+        "评测基准",
+        "交互效率",
+        "GPT-6"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "cvzone:fcac1ac8cc29",
+      "title": "Nature旗下重要期刊npj AI｜北航等揭示大模型可信问题：LLM也会“想岔了”，超七成推理失误源于类人认知偏差",
+      "account": "我爱计算机视觉",
+      "publishedAt": "2026-12-07T22:39:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwMTE1NjQxMQ==&mid=2247668314&idx=1&sn=54fece1f0465d8ddee14618a0f8fe7aa",
+      "summaryZh": "北航等团队研究发现，大模型超七成推理错误源于类人认知偏差，如锚定效应和典型性启发，该成果发表于Nature旗下npj AI期刊。",
+      "tags": [
+        "认知偏差",
+        "可信AI",
+        "大模型"
+      ],
+      "relatedLinks": [
+        {
+          "label": "zhipu-glm 模型页",
+          "url": "/providers/zhipu-glm/"
+        }
+      ]
+    },
+    {
+      "newsId": "xixiaoyao:b430ca318279",
+      "title": "你的野心，才是 Agent 的瓶颈 ｜Claude Code 工程师万字长文分享",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-07T18:50:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624044&idx=1&sn=8618f9eed7624c569d3a68a3714efcbe",
+      "summaryZh": "Claude Code工程师Addy Osmani警告，仅压缩工期而不改进验证流程将导致「规模化垃圾」，建议重构AI时代的项目方法论。",
+      "tags": [
+        "AI工程",
+        "Claude",
+        "方法论"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:8bff112df684",
+      "title": "Anthropic CEO最新暴论：全球AI都该一起踩刹车！",
+      "account": "新智元",
+      "publishedAt": "2026-12-07T17:33:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747424&idx=2&sn=c8fa5ac19e25d28ca8a76a53978f04a6",
+      "summaryZh": "Anthropic CEO呼吁全球AI研发暂停，已推迟下一代模型训练6周，同时OpenAI正推动为AI智力设限。",
+      "tags": [
+        "AI安全",
+        "Anthropic",
+        "政策"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "qbitai:9cb4d36e5fe8",
+      "title": "MiniMax闫俊杰复盘：内部给M4打分不及格，模型RL仅用两成算力",
+      "account": "量子位",
+      "publishedAt": "2026-12-06T17:51:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247967801&idx=2&sn=5390042a7397b3a4c05f86d9c6b7b190",
+      "summaryZh": "MiniMax CEO闫俊杰透露，M4模型RL训练仅用20%算力，下一代将提升至50%，目前内部评分不及格。",
+      "tags": [
+        "模型训练",
+        "MiniMax",
+        "强化学习"
+      ],
+      "relatedLinks": [
+        {
+          "label": "免费模型目录",
+          "url": "/models/"
+        }
+      ]
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-08.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-08T23:10:38+08:00"
+}
