@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "titleZh": "2026-12-09：谷歌发布Nano Banana 3，AI生图进入专业修图",
+  "summaryZh": "谷歌发布Nano Banana 3，AI生图功能升级，支持专业修图工作流；斯坦福研究显示AI智能体日常任务完成率仅50%；Claude开发者分享AI写作技巧；初创公司开源大模型框架。",
+  "items": [
+    {
+      "newsId": "xixiaoyao:35f9af929279",
+      "title": "谷歌 Nano Banana 3 终于发了！AI生图正式杀入专业修图圈",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-09T14:03:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624099&idx=1&sn=ac5fda2f29d2e7882b9251e83794e4c5",
+      "summaryZh": "谷歌发布Nano Banana 3，AI生图模型，重点转向专业修图工作流而非单张图画质。API定价与上一代相同，每张1K图约0.034美元。支持Gemini App、Google AI Studio等多平台。",
+      "tags": [
+        "谷歌",
+        "AI生图",
+        "专业修图",
+        "API"
+      ],
+      "relatedLinks": [
+        {
+          "label": "google-ai-studio 模型页",
+          "url": "/providers/google-ai-studio/"
+        }
+      ]
+    },
+    {
+      "newsId": "datawhale:6b24c63cd556",
+      "title": "Nano Banana 3 正式发布，支持图层编辑！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-09T11:48:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731284&idx=1&sn=ff9ef80aaca6e1a7f53b2bdd2a18cab2",
+      "summaryZh": "Nano Banana 3支持SVG可编辑图层、透明背景、多轮编辑等功能，最高支持8K图像导出。已在Gemini App、Google AI Studio等平台推出。",
+      "tags": [
+        "谷歌",
+        "AI生图",
+        "图层编辑",
+        "8K"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:324d6b50dd35",
+      "title": "Agent日常任务靠得住吗？斯坦福实测23款，最强只能完成一半",
+      "account": "新智元",
+      "publishedAt": "2026-12-07T17:33:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747424&idx=3&sn=18995732ad439431fb4a78cdee4f41b9",
+      "summaryZh": "斯坦福大学等机构研究发现，AI智能体在日常数字任务中仅能完成50%。新基准EverydayBench旨在评估任务完成度，考虑答案多样性和时效性。",
+      "tags": [
+        "AI智能体",
+        "斯坦福",
+        "任务评估",
+        "基准"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "qbitai:b3c6a9877a7e",
+      "title": "Claude开发者亲授AI写作秘籍！五步告别AI味儿",
+      "account": "量子位",
+      "publishedAt": "2026-12-07T12:06:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247967985&idx=3&sn=93f13d51fad7cc7824bb61d0d4800322",
+      "summaryZh": "Claude开发者分享五步AI写作技巧，帮助用户减少AI生成的文本痕迹，提升写作质量。",
+      "tags": [
+        "Claude",
+        "AI写作",
+        "技巧"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "qbitai:aab3e98a8d31",
+      "title": "百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+      "account": "量子位",
+      "publishedAt": "2026-12-07T12:06:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247967985&idx=1&sn=f262a4b79ab4d020176dc6ec571a81eb",
+      "summaryZh": "一家AI初创公司开源模型、数据和训练框架，旨在降低大模型开发门槛，不再局限于大厂。",
+      "tags": [
+        "AI初创",
+        "开源",
+        "大模型"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-10.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-10T01:38:27+08:00"
+}

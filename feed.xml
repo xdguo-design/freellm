@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-08T00:00:00+08:00</updated>
+  <updated>2026-12-10T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026-12-09：谷歌发布Nano Banana 3，AI生图进入专业修图</title>
+    <link href="https://freellm.top/news/2026-12-10/"/>
+    <id>https://freellm.top/news/2026-12-10/</id>
+    <updated>2026-12-10T00:00:00+08:00</updated>
+    <summary>谷歌发布Nano Banana 3，AI生图功能升级，支持专业修图工作流；斯坦福研究显示AI智能体日常任务完成率仅50%；Claude开发者分享AI写作技巧；初创公司开源大模型框架。</summary>
+  </entry>
   <entry>
     <title>2026年12月7日：AI Agent效率瓶颈与认知偏差研究</title>
     <link href="https://freellm.top/news/2026-12-08/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/ctyun-tokenhub-free-trial/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>平台升级后的官方规则：支持免费体验的模型赠送 500,000 Tokens 免费推理额度，自领取起 14 天有效。</summary>
-  </entry>
-  <entry>
-    <title>百度千帆 · 新客最高 100 万+ Tokens 免费调用</title>
-    <link href="https://freellm.top/offers/baidu-qianfan-new-user-free/"/>
-    <id>https://freellm.top/offers/baidu-qianfan-new-user-free/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>百度千帆当前产品页明确标注：新客开通可免费领取最高 1,000,000+ Tokens 调用量；具体模型与额度以控制台为准。</summary>
   </entry>
 </feed>
