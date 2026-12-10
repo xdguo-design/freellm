@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://freellm.top/sitemap-pages.xml</loc></sitemap>
-  <sitemap><loc>https://freellm.top/sitemap-news.xml</loc></sitemap>
-  <sitemap><loc>https://freellm.top/sitemap-offers.xml</loc></sitemap>
-  <sitemap><loc>https://freellm.top/sitemap-providers.xml</loc></sitemap>
-  <sitemap><loc>https://freellm.top/sitemap-models.xml</loc></sitemap>
-  <sitemap><loc>https://freellm.top/sitemap-english.xml</loc></sitemap>
+  <sitemap>
+    <loc>https://freellm.top/sitemap-zh.xml</loc>
+    <lastmod>2026-12-09</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://freellm.top/sitemap-en.xml</loc>
+    <lastmod>2026-12-09</lastmod>
+  </sitemap>
 </sitemapindex>

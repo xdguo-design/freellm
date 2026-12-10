@@ -1,20 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /tools/tools/
 
-# OpenAI ChatGPT search indexer — required to appear in ChatGPT search results
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /tools/tools/
 
-# OpenAI on-demand fetcher — fetches pages when a ChatGPT user asks about them
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /tools/tools/
 
-# OpenAI training crawler — set to Disallow: / to opt out of training while keeping search
-User-agent: GPTBot
-Allow: /
-
-# Perplexity search and answer engine
 User-agent: PerplexityBot
 Allow: /
+Disallow: /tools/tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools/tools/
 
 Sitemap: https://freellm.top/sitemap.xml

@@ -1,0 +1,41 @@
+name: Strict Tier-1 Freshness & Endpoint Verification
+
+on:
+  schedule:
+    - cron: '0 2 * * 1,4' # Run every Monday and Thursday at 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify-core-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify Tier-1 endpoints & enforce strict 14-day freshness policy
+        run: |
+          node scripts/verify-tier1-freshness.mjs --max-age-days=14 --fail-on-source-error
+
+      - name: Auto-archive expired entries & regenerate llms.txt + sitemaps
+        run: |
+          node scripts/prune-and-build-sitemaps.mjs
+
+      - name: Create Automated Freshness PR if catalog changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/freshness-sync
+          title: 'chore(data): automated Tier-1 freshness verification & stale archival'
+          body: |
+            Automated verification run against official pricing pages and OpenAI-compatible health endpoints.
+            - Fails loudly (non-zero exit) if any Tier-1 source check errors.
+            - Demotes entries >14 days without verification from `current` to `needs_review`.
+            - Rebuilds clean bilingual sitemaps and `llms.txt`.
