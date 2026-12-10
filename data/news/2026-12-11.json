@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "titleZh": "2026年12月10日：GPT-6.3发布倒计时，Gemini 4破解数学猜想",
+  "summaryZh": "今日AI热点：GPT-6.3即将发布，Gemini 4成功证明南开博导数学猜想，Claude连破数论难题，吴恩达推出Agent Harness新课。",
+  "items": [
+    {
+      "newsId": "qbitai:15a3c168ff57",
+      "title": "南开博导提出的数学猜想，被谷歌用Gemini 4证出来了！",
+      "account": "量子位",
+      "publishedAt": "2026-12-10T18:08:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247969125&idx=3&sn=3853733d1166ab144c3114f8e536346a",
+      "summaryZh": "南开大学博导提出的数学猜想被谷歌Gemini 4成功证明，ChatGPT也参与了相同猜想的证明工作。",
+      "tags": [
+        "数学",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:b418600430ed",
+      "title": "GPT-6.3进入发布倒计时，神秘代码代号曝光！",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-10T09:30:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624122&idx=1&sn=8ce065e03a8a43f98dfdde28bbcd3419",
+      "summaryZh": "GPT-6.3 Astra和Sol版本将于今晚凌晨1点上线，开发者已发现灰度测试案例，生成效果显著优于6.2版本。",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "发布"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:bfa6e59d6b76",
+      "title": "3个月36篇！港中文等18校综述：视频模型集体变「生成式渲染器」",
+      "account": "新智元",
+      "publishedAt": "2026-12-10T07:13:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747955&idx=3&sn=6f3e97e31c30b55ba7aac722b6f88f48",
+      "summaryZh": "港中文等18校联合发布82页综述，盘点36个生成式渲染器，涵盖347篇文献和72个代表系统。",
+      "tags": [
+        "视频生成",
+        "综述",
+        "学术"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:138165a2e434",
+      "title": "GPT-6.3猛龙出洞！OpenAl首曝下一代内部模型，跑分惊人",
+      "account": "新智元",
+      "publishedAt": "2026-12-10T07:13:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747955&idx=1&sn=1fcf0868b92eabab02932504825e0747",
+      "summaryZh": "OpenAI内部神秘模型跑分达GPT-6.2 Astra的1.8倍，GPT-6.3代号曝光，预计近期发布。",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "跑分"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:f0b6318362b7",
+      "title": "吴恩达开新课了！1小时上手 Agent Harness！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-08T23:53:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731266&idx=1&sn=462262d99f812a4899628c8b2e7c8d77",
+      "summaryZh": "吴恩达联合推出Agent Harness新课，63分钟教你搭建本地文件整理智能体，基于OpenWorker Harness SDK。",
+      "tags": [
+        "吴恩达",
+        "课程",
+        "智能体"
+      ],
+      "relatedLinks": [
+        {
+          "label": "免费LLM上手指南",
+          "url": "/guides/free-llm/"
+        }
+      ]
+    },
+    {
+      "newsId": "qbitai:bcb524b1dcbb",
+      "title": "Claude一口气连破8大世纪猜想，横扫数论界",
+      "account": "量子位",
+      "publishedAt": "2026-12-08T17:34:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247968315&idx=3&sn=c8a1081eb47773bc68d071ffdae5d3c8",
+      "summaryZh": "Claude连续破解8大数学猜想，包括数论难题，网友评价其成果足以获得多个菲尔兹奖。",
+      "tags": [
+        "Claude",
+        "数学",
+        "Anthropic"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:3864e8d1cb4f",
+      "title": "Anthropic 又宣布攻克 ABC 猜想，震动数论半壁江山",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-08T16:04:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624058&idx=1&sn=a90f5ca1cf0c409e7984edd52170946a",
+      "summaryZh": "Anthropic数学家借助Claude证明ABC猜想及其他数论难题，距黎曼猜想证明仅20天。",
+      "tags": [
+        "ABC猜想",
+        "Claude",
+        "数论"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "jiqizhixin:e179b593643c",
+      "title": "刚刚，具身Scaling Law被改写！500小时跑赢5000小时",
+      "account": "机器之心",
+      "publishedAt": "2026-12-08T08:32:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078949&idx=1&sn=a251fd046648e09c4eadaa1efa6713b6",
+      "summaryZh": "具身智能Scaling Law被改写，新方法仅用500小时训练即超越传统5000小时效果。",
+      "tags": [
+        "具身智能",
+        "Scaling Law",
+        "效率"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-11.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-11T03:14:03+08:00"
+}

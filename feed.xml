@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-10T00:00:00+08:00</updated>
+  <updated>2026-12-11T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月10日：GPT-6.3发布倒计时，Gemini 4破解数学猜想</title>
+    <link href="https://freellm.top/news/2026-12-11/"/>
+    <id>https://freellm.top/news/2026-12-11/</id>
+    <updated>2026-12-11T00:00:00+08:00</updated>
+    <summary>今日AI热点：GPT-6.3即将发布，Gemini 4成功证明南开博导数学猜想，Claude连破数论难题，吴恩达推出Agent Harness新课。</summary>
+  </entry>
   <entry>
     <title>2026-12-09：谷歌发布Nano Banana 3，AI生图进入专业修图</title>
     <link href="https://freellm.top/news/2026-12-10/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/huawei-modelarts-maas-free-service/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>华为云 ModelArts Studio（MaaS）提供动态“免费服务”预置模型，可直接通过 API 推理；免费模型、额度和失效时间会调整。</summary>
-  </entry>
-  <entry>
-    <title>天翼云星辰 TokenHub · 支持模型 50 万 Tokens / 14 天</title>
-    <link href="https://freellm.top/offers/ctyun-tokenhub-free-trial/"/>
-    <id>https://freellm.top/offers/ctyun-tokenhub-free-trial/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>平台升级后的官方规则：支持免费体验的模型赠送 500,000 Tokens 免费推理额度，自领取起 14 天有效。</summary>
   </entry>
 </feed>
