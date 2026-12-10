@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T07:35:37+00:00",
+  "checkedAt": "2026-12-10T11:13:03+00:00",
   "sourceCount": 7,
   "okCount": 7,
   "changedCount": 6,
@@ -13,8 +13,8 @@
       "httpStatus": 200,
       "finalUrl": "https://developers.openai.com/api/docs/changelog",
       "title": "Changelog | OpenAI API",
-      "bytes": 594792,
-      "sha256": "6d14613ecc1dd30e35518586a3bb60233b78e2ace74023388ab8aed7c21ccd25",
+      "bytes": 595365,
+      "sha256": "b71670a704a7703e0082270591e352a7ff51fa7174721d90b8527d3fc52562b4",
       "matchedKeywords": [
         "Agents API",
         "computer use",
@@ -24,7 +24,7 @@
         "deprecation"
       ],
       "changed": true,
-      "previousSha256": "a56d3079d14044dcf97e1acb816ac11ff2414dcfa6a78fd6e9bcfa41e8388a7f"
+      "previousSha256": "6d14613ecc1dd30e35518586a3bb60233b78e2ace74023388ab8aed7c21ccd25"
     },
     {
       "id": "openai-news",
@@ -35,8 +35,8 @@
       "httpStatus": 200,
       "finalUrl": "https://openai.com/news/",
       "title": "OpenAI News | OpenAI",
-      "bytes": 396087,
-      "sha256": "84fc1caae740c4ee4a84dd253dd7583fce75d66de345aa4e75a7aa76b92082e8",
+      "bytes": 398989,
+      "sha256": "28b963da011249058aedc547f0e720651a7a3953d262de22949a5af981eaa40e",
       "matchedKeywords": [
         "Product",
         "Research",
@@ -45,7 +45,7 @@
         "API"
       ],
       "changed": true,
-      "previousSha256": "3311b7a93181877bac2ca1981ed31470184da4d78539d377a6be358f745e6266"
+      "previousSha256": "84fc1caae740c4ee4a84dd253dd7583fce75d66de345aa4e75a7aa76b92082e8"
     },
     {
       "id": "anthropic-news",
@@ -56,8 +56,8 @@
       "httpStatus": 200,
       "finalUrl": "https://www.anthropic.com/news",
       "title": "Newsroom \\ Anthropic",
-      "bytes": 342869,
-      "sha256": "daa5ab81802a197fc5ed8548d75a1f3f1e00f525c5c505703c748fbec9876bb3",
+      "bytes": 342534,
+      "sha256": "82386cbfd0d950f872f7b97b983f3893e9928e1ffd214ddb28441b7acc513105",
       "matchedKeywords": [
         "Claude",
         "Agent",
@@ -66,7 +66,7 @@
         "model"
       ],
       "changed": true,
-      "previousSha256": "12fd522c20dac57728d47c7a10a647676e7c4870c7f4173dac66e1fa6d388982"
+      "previousSha256": "daa5ab81802a197fc5ed8548d75a1f3f1e00f525c5c505703c748fbec9876bb3"
     },
     {
       "id": "gemini-api-changelog",
@@ -77,8 +77,8 @@
       "httpStatus": 200,
       "finalUrl": "https://aistudio.google.com/docs/changelog",
       "title": "Release notes - Gemini API | Google AI Studio",
-      "bytes": 124394,
-      "sha256": "85b83f4607e7ef13a0fef97992467cf8f3adc8c5a0f568ec520d0fbe2ef79593",
+      "bytes": 124748,
+      "sha256": "09ee4d534ee2fe597d94e1d6fa60d7f4821f4c2d744cdf070aa90c1d44ec6668",
       "matchedKeywords": [
         "Computer Use",
         "Managed Agents",
@@ -88,7 +88,7 @@
         "Gemini"
       ],
       "changed": true,
-      "previousSha256": "0cfbbb8b3d8a4515cd7582d0a0fa9b2bdcbbb7fa868473c3523bcde7dfab26d8"
+      "previousSha256": "85b83f4607e7ef13a0fef97992467cf8f3adc8c5a0f568ec520d0fbe2ef79593"
     },
     {
       "id": "deepseek-api-changelog",
@@ -120,8 +120,8 @@
       "httpStatus": 200,
       "finalUrl": "https://help.aliyun.com/en/model-studio/newly-released-models",
       "title": "Model releases and updates_Alibaba Cloud Model Studio(Model Studio)-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
-      "bytes": 1460071,
-      "sha256": "f7e977fc86da24a544778dd78046db8696147732e22779c8f7f11bb8e1f5529e",
+      "bytes": 1464189,
+      "sha256": "2e83ebc8f0a1eaf5ee6a78b895ce11848ad2f3f97205059673da7033bd802f95",
       "matchedKeywords": [
         "Agent",
         "Visual understanding",
@@ -129,7 +129,7 @@
         "release"
       ],
       "changed": true,
-      "previousSha256": "13c04da2ec86e9f3c7b69d840a0dd6a4a639262819e1d75e2d05962312867a46"
+      "previousSha256": "f7e977fc86da24a544778dd78046db8696147732e22779c8f7f11bb8e1f5529e"
     },
     {
       "id": "alibaba-model-studio-release-notes",
@@ -141,7 +141,7 @@
       "finalUrl": "https://help.aliyun.com/en/model-studio/model-release-notes",
       "title": "Model Studio release notes and feature updates - Model Studio-Alibaba Cloud Model Studio(Model Studio)-阿里云帮助中心",
       "bytes": 180287,
-      "sha256": "00e3ca8f4de0957e132c941b6072e557d62450a0ff54e16721d4407dd5d217e9",
+      "sha256": "d867c700db2bb1085b13482552b7158b5c0568a264c429776efc3c4a3a798406",
       "matchedKeywords": [
         "Feature updates",
         "model",
@@ -149,7 +149,7 @@
         "Agent"
       ],
       "changed": true,
-      "previousSha256": "3491380253d745cf2119ccd750ca796efa2144d72a751f442e95485df0ef72f8"
+      "previousSha256": "00e3ca8f4de0957e132c941b6072e557d62450a0ff54e16721d4407dd5d217e9"
     }
   ]
 }
