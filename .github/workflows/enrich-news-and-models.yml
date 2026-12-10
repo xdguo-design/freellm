@@ -1,0 +1,27 @@
+name: Enrich Latest AI News & Releases
+
+on:
+  schedule:
+    - cron: '0 */12 * * *' # Every 12 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  enrich-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pull latest AI news and open-source releases
+        run: node scripts/fetch-latest-ai-news.mjs
+      - name: Commit updated feed if changed
+        run: |
+          git config user.name "freellm-bot"
+          git config user.email "bot@freellm.top"
+          git add data/news-feed.json
+          git diff --cached --quiet || git commit -m "chore(news): periodic AI news & release enrichment"
+          git push

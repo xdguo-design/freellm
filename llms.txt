@@ -1,86 +1,37 @@
-# Free AI Index
+# freellm.top — Bilingual Free AI API & LLM Developer Comparison Index
 
-> Free AI Index is an evidence-led directory of free, trial, downloadable and low-cost AI offers, with official sources, validity terms, setup commands and direct registration or download links.
+> Evidence-led, bilingual (EN / ZH-CN) directory comparing verified free LLM APIs, AI coding IDEs, rate limits, China mainland accessibility, and OpenAI-compatible setup snippets. Every Tier-1 record is programmatically verified with public timestamps.
 
-## Primary pages
+Last verified snapshot: 2026-12-09
 
-- [Free AI Index](https://freellm.top/) — the full catalog of free, trial, promotional and open-weight AI offers
-- [Free-LLM Guide](https://freellm.top/guides/free-llm/) — 免费 AI 与 LLM API 开放目录指南
-- [Online Toolkit](https://freellm.top/tools/) — 139 个精选在线工具：编码加密、格式化、文本处理、CSS 可视化、开发工具等，全部纯前端运行 / curated browser-only tools with search and category filtering
-- [Links & related resources](https://freellm.top/links/) — 本站引用信息（名称、URL、推荐锚文本）、友链申请要求与相关资源推荐 / citation details, link-exchange criteria and related resources
+## Core Comparison Hubs (Bilingual)
+- [Free LLM API Comparison Matrix (EN)](https://freellm.top/en/apis/) — Verified recurring free quotas, RPM/TPM rate limits, card/phone requirements, and curl/Python snippets
+- [免费 AI API 与大模型对比矩阵 (ZH)](https://freellm.top/apis/) — 中国大陆可用性标注、免信用卡筛选、OpenAI 兼容接口速查
+- [LLM Model Context & Quota Matrix (EN/ZH)](https://freellm.top/en/models/) — Side-by-side context window, max output, modality, and endpoint availability
+- [Free AI Coding IDEs Comparison](https://freellm.top/en/ides/) — Verified free plans for GitHub Copilot, Cursor, TRAE, Windsurf, and open-source CLI agents
+- [Verification Methodology & Live Freshness Log](https://freellm.top/en/methodology/) — How quotas, HTTP endpoints, and regional access are audited every week
 
-## Feeds
+## High-Intent Developer Guides
+- [Best Free OpenAI-Compatible APIs (2026 Verified)](https://freellm.top/en/guides/free-openai-compatible-apis/)
+- [Free LLM APIs Accessible from Mainland China Without Proxy](https://freellm.top/guides/china-free-ai-api/)
+- [Free AI Coding Tools & Claude Code Alternatives](https://freellm.top/en/guides/free-ai-coding-tools/)
+- [No-Credit-Card Free LLM API Tiers for Prototyping](https://freellm.top/en/guides/no-card-free-llm-apis/)
 
-- [Atom feed](https://freellm.top/feed.xml) — 最新收录的免费 AI 资源条目，供阅读器与聚合服务订阅 / newest catalog entries, for feed readers and aggregators
+## Verified Tier-1 Providers (Global & Cross-Region)
+- [OpenCode Zen — OpenCode Zen free models](https://freellm.top/en/offers/opencode-zen-free/): MiMo-V2.6-Flash Free and other selected Zen models · input, output and cache listed as Free (Verified 2026-10-10)
+- [GitHub Copilot — GitHub Copilot Free](https://freellm.top/en/offers/github-copilot-free/): 2,000 completions / month + limited chat and agent usage (Verified 2026-09-17)
+- [Cursor — Cursor Hobby](https://freellm.top/en/offers/cursor-hobby/): Free Hobby plan · limited Agent, Chat and Tab usage (Verified 2026-09-17)
+- [Amazon Q Developer — Amazon Q Developer Free](https://freellm.top/en/offers/amazon-q-free/): 50 agentic requests per month (Verified 2026-09-17)
+- [Google Antigravity — Google Antigravity Individual](https://freellm.top/en/offers/google-antigravity-free/): $0 individual plan · unlimited tab completions and command requests (Verified 2026-09-17)
 
-## Models
+## Verified Tier-1 Providers (Mainland China Direct Access)
+- [CodeBuddy — CodeBuddy Tencent Cloud CodeBuddy](https://freellm.top/offers/codebuddy/): 每月 500 积分 · 5,000 次代码补全 (核验日期 2026-09-17)
+- [TraeCode CN — TRAE TraeCode China AI IDE](https://freellm.top/offers/trae/): 免费版每月 500 积分，所有功能均可免费使用 (核验日期 2026-10-10)
+- [Baidu Comate — Baidu Comate AI coding assistant](https://freellm.top/offers/comate/): Auto-Free 兜底模式每小时 15 万 Token (核验日期 2026-09-17)
+- [Doubao Seed Code — Doubao 豆包 Seed Code Coding Plan](https://freellm.top/offers/doubao/): 首月 ¥9.9 · 续费 ¥40 / 月 (核验日期 2026-09-17)
+- [Alibaba Qwen3-4B / 通义千问 — Qwen3 4B Alibaba 通义千问 open weights](https://freellm.top/offers/qwen-download/): 开放权重可免费下载；本地推理需自行准备算力 (核验日期 2026-09-17)
+- [GLM-4.7-Flash — GLM 4.7 Flash Zhipu open weights](https://freellm.top/offers/glm-download/): 提供 Hugging Face 与 ModelScope 下载入口 (核验日期 2026-09-17)
 
-- [Model directory (all models)](https://freellm.top/models/all/) — 完整模型大列表，逐行标注中国大陆可用性（可用 / 不可用 / 待核验），附各提供商注册要求（手机号、实名、信用卡）/ continuous model catalog with per-row mainland-China availability labels and per-provider signup requirements
-- [Model center](https://freellm.top/models/center/) — 精选免费资源 + 完整模型目录与大陆可用性筛选 / featured offers plus the full model directory with the mainland-CN availability filter
-- [Providers](https://freellm.top/providers/) — 模型提供商目录 / model providers with counts and access guides
-- [国内免费 AI API](https://freellm.top/guides/china-free-ai-api/) — 面向中国大陆用户的免费 AI API 指南 / free AI APIs for users in China
-
-## Categories
-
-- [Free AI coding IDEs](https://freellm.top/category/free-ide/) — coding IDEs with recurring free quotas or provider-defined free modes
-- [Free AI quota](https://freellm.top/category/free-quota/) — APIs and services with recurring free usage quotas
-- [AI API services](https://freellm.top/category/api/) — free-tier and low-cost LLM and search APIs
-- [AI trials and promotions](https://freellm.top/category/promo/) — one-time trials and first-month promotions, renewal prices shown when known
-- [Student AI offers](https://freellm.top/category/student/) — offers requiring student verification
-- [Web and browser AI tools](https://freellm.top/category/web/) — search, scrape and browser-automation APIs with free tiers
-- [Open-weight AI models](https://freellm.top/category/open-weights/) — open-weight models with official model cards and copyable download commands
-
-## Offers: free coding IDEs and plans
-
-- [GitHub Copilot Free plan](https://freellm.top/offers/github-copilot-free/)
-- [Cursor Hobby free plan](https://freellm.top/offers/cursor-hobby/)
-- [TraeCode CN Personal plan](https://freellm.top/offers/trae/)
-- [CodeBuddy Personal trial](https://freellm.top/offers/codebuddy/)
-- [Qoder Experience plan](https://freellm.top/offers/qoder/)
-- [Baidu Comate Auto-Free mode](https://freellm.top/offers/comate/)
-- [Amazon Q Developer free tier](https://freellm.top/offers/amazon-q-free/)
-- [Google Antigravity Individual free plan](https://freellm.top/offers/google-antigravity-free/)
-- [OpenCode Zen free model pool](https://freellm.top/offers/opencode-zen-free/)
-- [GLM Coding Plan](https://freellm.top/offers/glm/)
-- [Doubao Seed Code Coding Plan Lite](https://freellm.top/offers/doubao/)
-
-## Offers: free API quotas and tiers
-
-- [Google AI Studio Gemini API free tier](https://freellm.top/offers/google-ai-studio-free/)
-- [Groq free plan rate limits](https://freellm.top/offers/groq-free/)
-- [Cerebras free inference credits](https://freellm.top/offers/cerebras-free/)
-- [OpenRouter free model variants](https://freellm.top/offers/openrouter-free/)
-- [Mistral La Plateforme free mode](https://freellm.top/offers/mistral-free-mode/)
-- [Cohere free trial API key](https://freellm.top/offers/cohere-trial-key/)
-- [Hugging Face Inference Providers free tier](https://freellm.top/offers/hf-inference-free/)
-- [SiliconFlow ¥0 listed models](https://freellm.top/offers/siliconflow-free-models/)
-- [ModelScope API-Inference free calls](https://freellm.top/offers/modelscope-api-inference-free/)
-- [阿里云百炼通义千问新人免费额度](https://freellm.top/offers/aliyun-qwen-free-quota/)
-- [LongCat API status check](https://freellm.top/offers/longcat-api/)
-- [SenseNova free status](https://freellm.top/offers/sensecore/)
-- [DeepSeek API](https://freellm.top/offers/deepseek/) — low cost, not free; kept as a price benchmark
-
-## Offers: web, search and browser APIs
-
-- [Tavily Web APIs free credits](https://freellm.top/offers/tavily-web-free-credits/)
-- [Exa Search and Agent free credits](https://freellm.top/offers/exa-web-free-credits/)
-- [Brave Search API free monthly credits](https://freellm.top/offers/brave-search-free-credits/)
-- [You.com Search and Contents free tier](https://freellm.top/offers/you-web-free-tier/)
-- [Firecrawl Search and scrape free plan](https://freellm.top/offers/firecrawl-web-free-credits/)
-- [Browserbase free browser and web APIs](https://freellm.top/offers/browserbase-free-tier/)
-- [Keenable Search API free quota](https://freellm.top/offers/keenable-search-free/)
-- [TinyFish Search + Fetch free tier](https://freellm.top/offers/tinyfish-search-fetch-free/)
-- [TinyFish Agent + Browser metered plan](https://freellm.top/offers/tinyfish-agent-browser-metered/)
-
-## Offers: open-weight model downloads
-
-- [Qwen3-4B open weights](https://freellm.top/offers/qwen-download/)
-- [GLM-4.7-Flash open weights](https://freellm.top/offers/glm-download/)
-- [LongCat-2.0 open weights](https://freellm.top/offers/longcat-download/)
-
-## Trust rules
-
-- "Free" is always qualified: free quota, trial, promotion, free IDE mode or open weights.
-- A free model download does not mean free GPU, storage, inference or network egress.
-- Offers can change by region, account type, provider policy and time window.
-- Official provider sources are linked from each offer; verify the current terms before subscribing.
+## Structured Feeds
+- [Sitemap Index](https://freellm.top/sitemap.xml)
+- [Atom Feed](https://freellm.top/feed.xml)
