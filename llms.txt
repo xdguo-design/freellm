@@ -1,6 +1,9 @@
 # Free AI Index
 
 > Free AI Index is an evidence-led directory of free, trial, downloadable and low-cost AI offers, with official sources, validity terms, setup commands and direct registration or download links.
+>
+> Last verified: 2026-12-10 (UTC) | Active verified offers: 71+ | Cataloged models: 404 (225 current across 19 live-probed providers) | Live endpoint latency checks: 17/20 endpoints measured
+> Full machine-readable catalog with live endpoints & latency: https://freellm.top/llms-full.txt
 
 ## Primary pages
 
