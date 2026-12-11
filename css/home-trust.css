@@ -402,3 +402,37 @@ html body[data-reference-style="v1"][data-fl-section="home"] table thead th {
   color: #4c4f57 !important;
   border-bottom-color: #e4dccd !important;
 }
+/* Final polish: eliminate remaining 13 solid blue buttons, play badge, and inactive rail icon tint */
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hot-card > a,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-resource-row > a,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-student-banner > a,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-benefits > article > a {
+   background: #141518 !important;
+color: #faf8f4 !important;
+border: 1px solid #141518 !important;
+box-shadow: 0 6px 16px rgba(20, 21, 24, 0.12) !important;
+transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hot-card > a:hover,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-resource-row > a:hover,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-student-banner > a:hover,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-benefits > article > a:hover {
+background: #8b6c3e !important;
+border-color: #8b6c3e !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-play {
+background: #8b6c3e !important;
+color: #faf8f4 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] #fl-shared-site-menu .fl-site-nav > a:not([aria-current="page"]) .fl-site-nav-icon {
+background-color: #b7a991 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-footer-tagline,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-table-action,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-section-head a {
+color: #755b36 !important;
+}
