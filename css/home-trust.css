@@ -149,3 +149,208 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ==========================================================================
+   Quiet Luxury Full Homepage Override (loads last to supersede prototype CSS)
+   ========================================================================== */
+html,
+html body[data-reference-style="v1"][data-fl-section="home"] {
+  background: #faf8f4 !important;
+  color: #141518 !important;
+  font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+
+/* Left Navigation Rail: Obsidian Charcoal + Champagne Gold */
+html body[data-reference-style="v1"][data-fl-section="home"] > .fl-site-rail {
+  background: linear-gradient(180deg, #141518 0%, #181a1f 62%, #1d1e24 100%) !important;
+  border-right: 1px solid rgba(180, 152, 102, 0.18) !important;
+  box-shadow: 8px 0 32px rgba(20, 21, 24, 0.10) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] > .fl-site-rail::after {
+  opacity: 0.12 !important;
+  filter: sepia(0.75) saturate(0.35) brightness(0.9) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-brand-mark::before {
+  color: #c9ad7e !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-brand-copy strong {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  color: #faf8f4 !important;
+  letter-spacing: 0.01em !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-brand-copy small {
+  color: #b7a991 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-nav > a {
+  color: #dfd8cc !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-nav > a:hover {
+  background: rgba(201, 173, 126, 0.10) !important;
+  color: #faf8f4 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-nav > a[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(154, 123, 79, 0.28), rgba(154, 123, 79, 0.10)) !important;
+  border: 1px solid rgba(201, 173, 126, 0.36) !important;
+  color: #faf8f4 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-nav-icon {
+  color: #c9ad7e !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-rail-footer,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-rail-footer span,
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-site-rail-note {
+  color: #b7a991 !important;
+}
+
+/* Topbar Controls */
+html body[data-reference-style="v1"][data-fl-section="home"] .ref-bell {
+  color: #3d4048 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .ref-bell svg {
+  stroke: #3d4048 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .ref-bell::after {
+  background: #9a7b4f !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .ref-locale,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-login {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #d4c8b4 !important;
+  color: #141518 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-register {
+  background: #141518 !important;
+  border: 1px solid #141518 !important;
+  color: #faf8f4 !important;
+}
+
+/* Hero Section: Warm Alabaster + Champagne Gold Glow + Editorial Serif */
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hero {
+  background:
+    radial-gradient(62% 115% at 88% 20%, rgba(154, 123, 79, 0.12) 0%, rgba(250, 248, 244, 0) 70%),
+    linear-gradient(90deg, #faf8f4 0%, #f7f3eb 55%, #faf8f4 100%) !important;
+  border-bottom: 1px solid #ebe3d5 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hero::after {
+  background: radial-gradient(circle at 70% 42%, rgba(201, 173, 126, 0.18), rgba(250, 248, 244, 0) 64%) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-kicker {
+  color: #8b6c3e !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hero h1 {
+  color: #141518 !important;
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hero h1 em {
+  color: #8b6c3e !important;
+  font-style: italic !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-hero p {
+  color: #4f525b !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-primary {
+  background: #141518 !important;
+  color: #faf8f4 !important;
+  border: 1px solid #141518 !important;
+  box-shadow: 0 10px 24px rgba(20, 21, 24, 0.14) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-secondary {
+  background: #ffffff !important;
+  color: #141518 !important;
+  border: 1px solid #d4c8b4 !important;
+}
+
+/* KPI Stats, Cards & Weekly / GEO Sections */
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat {
+  background: #ffffff !important;
+  border: 1px solid #e7dfd1 !important;
+  box-shadow: 0 8px 24px rgba(20, 18, 14, 0.04) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat.is-blue,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat.is-purple,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat.is-green,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat.is-orange,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat.is-red {
+  background: linear-gradient(155deg, #ffffff 0%, #faf6ee 100%) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat-icon {
+  background: #f5efe4 !important;
+  color: #8b6c3e !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat small {
+  color: #6c6f78 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat strong {
+  color: #141518 !important;
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat strong i {
+  color: #8b6c3e !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-stat p {
+  color: #7c7e86 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-tags .tb {
+  background: #f4ece0 !important;
+  color: #755b36 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .weekly-scan-summary,
+html body[data-reference-style="v1"][data-fl-section="home"] .expiry-board {
+  background: linear-gradient(145deg, #ffffff 0%, #faf6ee 100%) !important;
+  border: 1px solid #e4dccd !important;
+  box-shadow: 0 14px 36px rgba(20, 18, 14, 0.045) !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .weekly-scan-cards article,
+html body[data-reference-style="v1"][data-fl-section="home"] .expiry-card {
+  border-color: #ebe3d5 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .weekly-scan-header h2,
+html body[data-reference-style="v1"][data-fl-section="home"] .fl-geo-brief-head h2,
+html body[data-reference-style="v1"][data-fl-section="home"] .weekly-scan-cards strong {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  color: #141518 !important;
+}
+
+html body[data-reference-style="v1"][data-fl-section="home"] .weekly-scan-header a,
+html body[data-reference-style="v1"][data-fl-section="home"] .expiry-card a,
+html body[data-reference-style="v1"][data-fl-section="home"] .prototype-more,
+html body[data-reference-style="v1"][data-fl-section="home"] a.prototype-link {
+  color: #755b36 !important;
+}
