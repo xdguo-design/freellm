@@ -2964,3 +2964,64 @@ a.fl-eval-pill:hover{text-decoration:underline}
   .fl-eval-card-head{flex-direction:column}
   .fl-eval-score,.fl-eval-score-note{text-align:left;max-width:none}
 }
+/* ==========================================================================
+   Quiet Luxury Editorial Layer (2026-12-10)
+   Warm Alabaster, Obsidian Ink, Burnished Champagne Gold & Hairline Craft
+   ========================================================================== */
+:root {
+  --fl-canvas: #faf8f4;
+  --fl-canvas-2: #f3eee5;
+  --fl-surface: rgba(255, 255, 255, 0.94);
+  --fl-surface-solid: #ffffff;
+  --fl-surface-blue: #f6f2ea;
+  --fl-surface-pink: #fbf3f4;
+  --fl-surface-mint: #eff6f3;
+  --fl-ink: #141518;
+  --fl-ink-2: #4c4f57;
+  --fl-ink-3: #71747d;
+  --fl-blue: #9a7b4f;
+  --fl-blue-deep: #755b36;
+  --fl-blue-soft: #f4ece0;
+  --fl-pink: #9e4b5a;
+  --fl-pink-soft: #faeef0;
+  --fl-mint: #2c6e58;
+  --fl-mint-soft: #eaf4f0;
+  --fl-yellow: #a3742a;
+  --fl-yellow-soft: #faf2e2;
+  --fl-line: #e7e0d4;
+  --fl-line-strong: #d4c8b4;
+  --fl-shadow: 0 14px 36px rgba(20, 18, 14, 0.05);
+  --fl-shadow-hover: 0 22px 52px rgba(20, 18, 14, 0.09);
+  --fl-radius-xl: 24px;
+  --fl-radius-lg: 18px;
+  --fl-radius-md: 12px;
+  --fl-font: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --fl-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, 'Songti SC', serif;
+  --fl-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html.fl-pastel-ui {
+  background: var(--fl-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.fl-pastel-ui[data-theme="dark"] {
+  --fl-canvas: #0e1014;
+  --fl-canvas-2: #14171d;
+  --fl-surface: rgba(22, 25, 32, 0.94);
+  --fl-surface-solid: #161920;
+  --fl-surface-blue: #1d2028;
+  --fl-surface-pink: #291c20;
+  --fl-surface-mint: #162620;
+  --fl-ink: #f4f0e8;
+  --fl-ink-2: #b9b4aa;
+  --fl-ink-3: #837e75;
+  --fl-blue: #c8a870;
+  --fl-blue-deep: #dfc28e;
+  --fl-blue-soft: #28231a;
+  --fl-line: #282b33;
+  --fl-line-strong: #3a3e48;
+  --fl-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  --fl-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.56);
+}
