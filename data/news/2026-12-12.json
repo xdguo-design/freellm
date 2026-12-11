@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "titleZh": "2026年12月11日：OpenAI上海成立全资子公司",
+  "summaryZh": "今日AI热点：OpenAI上海成立全资子公司，Anthropic发布FDE实战手册，南洋理工开源零样本机器人模型，斯坦福CS336中文视频上线。",
+  "items": [
+    {
+      "newsId": "datawhale:c491c8e293d6",
+      "title": "OpenAI 来中国了，首家全资子公司落地上海",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-11T17:23:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731401&idx=1&sn=b72d2aef2f9a549461c0c844376e42bc",
+      "summaryZh": "OpenAI在上海外高桥自贸区成立全资子公司奥链（上海），注册资本50万元，经营范围包括供应链管理、技术开发等。此举或为布局中国市场做准备。",
+      "tags": [
+        "OpenAI",
+        "中国市场",
+        "子公司"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:348c71246676",
+      "title": "Anthropic的FDE实战手册",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-11T17:33:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624157&idx=1&sn=bd777c4b34fa8b8321dd57f4b45c8c08",
+      "summaryZh": "Anthropic发布FDE实战手册，详细介绍了AI前沿部署工程师的5个阶段13个步骤标准化流程，帮助企业将AI接入业务。2026年上半年FDE相关职位发布量同比飙升21倍。",
+      "tags": [
+        "Anthropic",
+        "FDE",
+        "AI部署"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:7f078422c196",
+      "title": "不采真机数据，VLM直接上真机，零样本成功率56%！南洋理工开源",
+      "account": "新智元",
+      "publishedAt": "2026-12-11T08:11:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748306&idx=3&sn=a8507be6a0466ea5e7d0ceb3a981a767",
+      "summaryZh": "南洋理工大学开源RoMA模型，在合成仿真中学习机器人操作后零样本迁移到真机，未使用任何真机数据。在Isaac Sim评测中零样本成功率达39.3%，MuJoCo仿真器达56%。",
+      "tags": [
+        "机器人",
+        "零样本",
+        "开源"
+      ],
+      "relatedLinks": [
+        {
+          "label": "免费模型目录",
+          "url": "/models/"
+        }
+      ]
+    },
+    {
+      "newsId": "datawhale:8410801063f8",
+      "title": "斯坦福CS336中文版，69集视频来了！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-10T16:13:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731359&idx=1&sn=3d763906a2fac3e9670d73f8b40d5815",
+      "summaryZh": "斯坦福CS336中文版69集视频教程上线，系统讲解大语言模型从原理到实践，包含Transformer架构、训练优化等，并补充国产模型案例。",
+      "tags": [
+        "斯坦福",
+        "大模型",
+        "教程"
+      ],
+      "relatedLinks": [
+        {
+          "label": "免费LLM上手指南",
+          "url": "/guides/free-llm/"
+        }
+      ]
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-12.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-12T04:27:49+08:00"
+}

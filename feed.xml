@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-11T00:00:00+08:00</updated>
+  <updated>2026-12-12T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月11日：OpenAI上海成立全资子公司</title>
+    <link href="https://freellm.top/news/2026-12-12/"/>
+    <id>https://freellm.top/news/2026-12-12/</id>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <summary>今日AI热点：OpenAI上海成立全资子公司，Anthropic发布FDE实战手册，南洋理工开源零样本机器人模型，斯坦福CS336中文视频上线。</summary>
+  </entry>
   <entry>
     <title>2026年12月10日：GPT-6.3发布倒计时，Gemini 4破解数学猜想</title>
     <link href="https://freellm.top/news/2026-12-11/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/iflytek-spark-lite-free/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>讯飞星火官方 HTTP 文档当前明确：Spark Lite 为轻量级大语言模型，支持免费使用。</summary>
-  </entry>
-  <entry>
-    <title>华为云 ModelArts Studio MaaS · 动态免费模型 API</title>
-    <link href="https://freellm.top/offers/huawei-modelarts-maas-free-service/"/>
-    <id>https://freellm.top/offers/huawei-modelarts-maas-free-service/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>华为云 ModelArts Studio（MaaS）提供动态“免费服务”预置模型，可直接通过 API 推理；免费模型、额度和失效时间会调整。</summary>
   </entry>
 </feed>
