@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0 元养龙虾：OpenClaw 免费 API 与本地 Ollama 完整喂料指南（2026 实测） - FreeLLM</title>
+  <meta name="description" content="2026 年零成本运行 OpenClaw（养龙虾）保姆级实操指南：拆解 OpenClaw 五大架构、本地 Ollama 32B 硬件门槛、海外免费/特价 VPS 部署与三层免费模型路由配置。" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="stylesheet" href="../agents.css?v=20261211" />
+  <style>
+    .article{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+    .article h1{font-family:'Instrument Serif','Noto Serif SC',Georgia,serif;font-size:clamp(28px,4vw,44px);line-height:1.18;margin:0 0 14px}
+    .article h2{font-family:'Instrument Serif','Noto Serif SC',Georgia,serif;font-size:26px;margin:34px 0 12px}
+    .article p{margin:0 0 16px;color:var(--ink-soft);font-size:15.5px}
+    .meta{color:var(--ink-muted);font-size:13px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    .callout{padding:18px 22px;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#faf6ee 100%);border:1px solid var(--border);margin:22px 0}
+    table{width:100%;border-collapse:collapse;margin:18px 0 26px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px}
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #f0e9dc}
+    th{background:var(--surface-warm);font-size:12.5px;color:var(--ink-soft)}
+    pre{background:#141518;color:#f4efe6;padding:18px 20px;border-radius:14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65}
+    .nav-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/agents/"><span class="brand-mark">◆</span><span>← 返回个人 Agent 实战中心</span></a>
+      <nav class="nav-links"><a href="/">首页</a><a href="/agents/" class="active">个人 Agent 实战</a><a href="/models/">免费模型</a></nav>
+    </div>
+  </header>
+  <article class="article">
+    <span class="eyebrow">PERSONAL AGENT SERIES 01 · 2026-12-11</span>
+    <h1>0 元养龙虾：OpenClaw 免费 API 与本地 Ollama 完整喂料指南</h1>
+    <div class="meta">更新日期：2026-12-11 · 适用框架：OpenClaw / Hermes Agent / 兼容 OpenAI 协议的本地智能体</div>
+    <div class="callout"><strong>核心结论：</strong> OpenClaw 软件本身 100% 开源免费，真正花钱的是背后的大模型 Token。只要把「24 小时心跳巡检」切到本地 Ollama 或免费 API，把「复杂代码与规划」留在闲时超低价模型，普通人完全可以把月成本从 <strong>¥199/月</strong> 的商业托管订阅压到 <strong>¥0–5/月</strong>。</div>
+    <h2>一、为什么“养龙虾”特别烧 Token？</h2>
+    <p>OpenClaw 由 Gateway（网关）、Agent（智能体）、Skills（工具箱）、Channels（飞书/钉钉/微信通道）和 Nodes（本地节点）五部分构成。它会在后台按心跳周期主动醒来、拉取网页、读取本地文件并多轮调用工具。如果所有任务都绑在昂贵的闭源主力模型上，多轮上下文拼接会迅速吃光额度。</p>
+    <h2>二、三层免费“喂料”架构（实测最稳组合）</h2>
+    <table>
+      <thead><tr><th>任务层级</th><th>典型场景</th><th>推荐喂料模型 / 通道</th><th>预计月成本</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tier 1 · 心跳与分类</strong></td><td>定时巡检、消息过滤、简单文件归档</td><td>本地 Ollama（Qwen 2.5 32B / 14B）或 LM Studio</td><td><strong>¥0（永久免费）</strong></td></tr>
+        <tr><td><strong>Tier 2 · 摘要与热榜</strong></td><td>每日公众号选题、网页总结、飞书简报</td><td>国内直连免费额度 API（OpenAI 兼容接口）</td><td><strong>¥0（每日免费池）</strong></td></tr>
+        <tr><td><strong>Tier 3 · 代码与复杂推理</strong></td><td>多文件代码修改、复杂排错、长文精修</td><td>闲时半价档（如 DeepSeek-V4.1-Flash 闲时缓存命中 0.02 元/M）</td><td><strong>¥0–5 / 月</strong></td></tr>
+      </tbody>
+    </table>
+    <h2>三、本地 Ollama 硬件门槛与 3 步启动命令</h2>
+    <p>16 GB 内存以上的 Apple Silicon Mac，或 24 GB 显存的 RTX 3090/4090，直接跑本地 32B 模型即可胜任日常心跳与脚本任务，且数据 100% 不出本机：</p>
+    <pre><code>ollama pull qwen2.5:32b
+export OLLAMA_API_KEY="ollama-local"
+export OPENAI_HOST="127.0.0.1:11434/v1"
+openclaw start --workspace ./my-agent-sandbox</code></pre>
+    <h2>四、海外免费 / 特价 VPS 24/7 托管建议</h2>
+    <p>需要 24 小时在线接收飞书或微信指令时，可将 OpenClaw Gateway 部署在 <strong>Oracle Cloud 永久免费 ARM 层级（最高 4 OCPU / 24 GB RAM）</strong>，或选择年付约 $9.89–$21.99 的海外促销 KVM VPS（如 RackNerd）及 Hetzner Docker 主机。1 GB 内存入门机务必加 2 GB Swap 防 OOM，且保持 Gateway 仅监听 <code>127.0.0.1</code>，通过 SSH 隧道或 Tailscale Serve 访问。</p>
+    <h2>五、安全防跑飞必做 3 件事</h2>
+    <p>第一，只把独立子目录挂载给 OpenClaw，隔离 <code>~/.ssh</code> 与工作隐私文件夹；第二，在外部 API 控制台设置 ¥10/月 硬性预算上限；第三，对删除文件、执行 Shell 脚本、对外发消息开启人工二次确认。</p>
+    <div class="nav-bottom"><a href="/agents/#calculator">→ 去测算你的每月省钱账单</a><a href="/agents/#vps">查看海外免费/特价 VPS 精选榜 →</a></div>
+  </article>
+</body>
+</html>
