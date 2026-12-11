@@ -436,3 +436,16 @@ html body[data-reference-style="v1"][data-fl-section="home"] .prototype-table-ac
 html body[data-reference-style="v1"][data-fl-section="home"] .prototype-section-head a {
 color: #755b36 !important;
 }
+html body[data-reference-style="v1"][data-fl-section="home"] .hero-search button {
+     background: #141518 !important;
+  color: #faf8f4 !important;
+   border: 1px solid #141518 !important;
+}
+html body[data-reference-style="v1"][data-fl-section="home"] .hero-search button:hover {
+  background: #8b6c3e !important;
+  border-color: #8b6c3e !important;
+}
+html body[data-reference-style="v1"][data-fl-section="home"] .catalog-hero .catalog-secondary-title span,
+html body[data-reference-style="v1"][data-fl-section="home"] .catalog-hero h1 em {
+  color: #8b6c3e !important;
+}
