@@ -1,0 +1,92 @@
+# FreeLLM — Full Verified Directory (llms-full.txt)
+
+> Updated: 2026-12-10 (UTC) | Canonical: https://freellm.top/ | Summary: https://freellm.top/llms.txt
+> Active verified offers: 74 (total catalog: 81) | Live-probed endpoints: 17/20
+
+## Live Endpoint Latency Snapshot (2026-12-10 UTC)
+
+| Provider | Verdict | Latency | Endpoint |
+| --- | --- | --- | --- |
+| Agnes AI | needs_key | 319ms | https://api.agnes-ai.cn/v1/models |
+| AMD Radeon Cloud | needs_key | 453ms | https://developer.amd.com.cn/radeon/api/v1/models |
+| Shanghai AI Laboratory | http_error | — | https://api.atria-asi.ai/v1/models |
+| Chutes | ok | 328ms | https://llm.chutes.ai/v1/models |
+| Dots API（国内） | ok | 306ms | https://note3-prev-api.askdiandian.com/v1/models |
+| Google Gemini | needs_key | 41ms | https://generativelanguage.googleapis.com/v1beta/models |
+| Groq | needs_key | 410ms | https://api.groq.com/openai/v1/models |
+| Shanghai AI Laboratory · Intern AI | http_error | — | https://chat.intern-ai.org.cn/api/v1/chat/completions/models |
+| Kilo Gateway | ok | 250ms | https://openrouter.ai/api/v1/models |
+| LLM7 | ok | 393ms | https://api.llm7.io/v1/models |
+| NVIDIA NIM | ok | 302ms | https://integrate.api.nvidia.com/v1/models |
+| Ollama | ok | 1235ms | https://ollama.com/api/tags |
+| OpenCode Zen | http_error | — | https://opencode.ai/zen/v1/chat/completions |
+| OpenRouter | ok | 235ms | https://openrouter.ai/api/v1/models |
+| Puter.js | alive | 219ms | https://api.puter.com/puterai/openai/v1/chat/completions/models |
+| Requesty | ok | 109ms | https://router.requesty.ai/v1/models |
+| SiliconFlow | needs_key | 287ms | https://api.siliconflow.cn/v1/models |
+| Unisound Token Hub | needs_key | 411ms | https://maas-api.unisound.com/v1/models |
+| Xiaomi MiMo | needs_key | 233ms | https://api.xiaomimimo.com/v1/models |
+| Zhipu BigModel | needs_key | 312ms | https://open.bigmodel.cn/api/paas/v4/chat/completions/models |
+
+## Verified Active Free AI Offers & APIs
+
+- **CodeBuddy Tencent Cloud CodeBuddy** (CodeBuddy) — 每月 500 积分 · 5,000 次代码补全 | Access: China account | Detail: https://freellm.top/offers/codebuddy/ | Official: https://www.codebuddy.cn/docs/ide/Account/pricing
+- **Qoder AI coding IDE** (Qoder) — 待核验：当前可查到的官方活动页标注免费活动于 2026-09-30 结束；在找到更新的官方延期公告前，不应将其视为当前免费额度。 | Access: International | Detail: https://freellm.top/offers/qoder/ | Official: https://docs.qoder.com/zh/events/flashoffer
+- **TRAE TraeCode China AI IDE** (TraeCode CN) — 免费版每月 500 积分，所有功能均可免费使用 | Access: China account | Detail: https://freellm.top/offers/trae/ | Official: https://www.trae.cn/pricing
+- **Baidu Comate AI coding assistant** (Baidu Comate) — Auto-Free 兜底模式每小时 15 万 Token | Access: China account | Detail: https://freellm.top/offers/comate/ | Official: https://comate.baidu.com/zh/pricing/payment?type=vip
+- **Doubao 豆包 Seed Code Coding Plan** (Doubao Seed Code) — 首月 ¥9.9 · 续费 ¥40 / 月 | Access: China account | Detail: https://freellm.top/offers/doubao/ | Official: https://developer.volcengine.com/articles/7575446945372897322
+- **LongCat-2.5 Preview / LongCat-2.0** (LongCat) — 官方 API 需余额或 Token 资源包，未确认长期免费额度；LongCat-2.0 权重可免费下载，自备算力 | Access: API Email / phone；权重 Global | Detail: https://freellm.top/offers/longcat-2-0/ | Official: https://longcat.chat/platform/docs/zh/
+- **Qwen3 4B Alibaba 通义千问 open weights** (Alibaba Qwen3-4B / 通义千问) — 开放权重可免费下载；本地推理需自行准备算力 | Access: Global | Detail: https://freellm.top/offers/qwen-download/ | Official: https://huggingface.co/Qwen/Qwen3-4B
+- **GLM 4.7 Flash Zhipu open weights** (GLM-4.7-Flash) — 提供 Hugging Face 与 ModelScope 下载入口 | Access: Global | Detail: https://freellm.top/offers/glm-download/ | Official: https://huggingface.co/zai-org/GLM-4.7-Flash
+- **SenseTime SenseNova Token Plan** (SenseNova) — 公测期完全免费：Free 档 ¥0/月，60,000 积分 / 5 小时（2026-09 官方口径，当前官方页已不再公布具体数字）；6 个免费模型，含 1M 上下文与生图；不绑卡，手机号注册即用。 | Access: SenseNova account + API Key · public-beta quota | Detail: https://freellm.top/offers/sensecore/ | Official: https://www.sensenova.cn/token-plan
+- **DeepSeek API official** (DeepSeek API) — 按量付费，不属于免费额度；V4.1 Flash 已替代旧 V4 Flash | Access: International API | Detail: https://freellm.top/offers/deepseek/ | Official: https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+- **OpenCode Zen free models** (OpenCode Zen) — MiMo-V2.6-Flash Free 等部分模型限时免费，输入、输出与缓存读取均标为免费 | Access: Global / OpenCode account | Detail: https://freellm.top/offers/opencode-zen-free/ | Official: https://opencode.ai/docs/en/zen/
+- **GitHub Copilot Free** (GitHub Copilot) — 每月 2,000 次代码补全 · 聊天和 Agent 用量受限 | Access: Global GitHub personal account | Detail: https://freellm.top/offers/github-copilot-free/ | Official: https://github.com/features/copilot/plans
+- **Cursor Hobby** (Cursor) — Hobby 免费计划 · Agent、Chat 与 Tab 用量有限 | Access: Global Cursor account | Detail: https://freellm.top/offers/cursor-hobby/ | Official: https://cursor.com/pricing
+- **Amazon Q Developer Free** (Amazon Q Developer) — 每月 50 次 Agentic 请求 | Access: Global where AWS Q is supported | Detail: https://freellm.top/offers/amazon-q-free/ | Official: https://aws.amazon.com/q/developer/pricing/
+- **Google Antigravity Individual** (Google Antigravity) — 个人计划 ¥0 · Tab 补全和命令请求不单独计次，但受每周速率限制 | Access: Personal Google account | Detail: https://freellm.top/offers/google-antigravity-free/ | Official: https://antigravity.google/pricing
+- **Alibaba Qwen / 通义千问 new-user quota** (Alibaba Cloud Model Studio CN / 阿里云百炼) — 中国站：仅华北2（北京）符合条件的模型享新人免费额度；通常每模型 1,000,000 Tokens、90 天有效，具体以模型价格页为准。 | Access: 中国站百炼 · 北京地域 · 通用 API Key | Detail: https://freellm.top/offers/aliyun-qwen-free-quota/ | Official: https://help.aliyun.com/zh/model-studio/new-free-quota/
+- **Keenable Search API** (Keenable) — 每月 100,000 次请求免费 · 无需绑卡 | Access: Global · cloud only | Detail: https://freellm.top/offers/keenable-search-free/ | Official: https://keenable.ai/pricing
+- **TinyFish Search + Fetch** (TinyFish) — Search 每分钟 30 次 · Fetch 每分钟 150 个 URL | Access: Global · no card | Detail: https://freellm.top/offers/tinyfish-search-fetch-free/ | Official: https://future.tinyfish.io/pricing
+- **TinyFish Agent + Browser** (TinyFish) — 未列出免费执行额度；Agent 按步骤、Browser 按分钟计费 | Access: Global · wallet funded | Detail: https://freellm.top/offers/tinyfish-agent-browser-metered/ | Official: https://future.tinyfish.io/pricing
+- **Tavily Web APIs** (Tavily) — 每月 1,000 API 积分 | Access: Global · API key | Detail: https://freellm.top/offers/tavily-web-free-credits/ | Official: https://docs.tavily.com/documentation/api-credits
+- **Exa Search + Agent APIs** (Exa) — 每月 $10 额度 · 注册赠送 $20 | Access: Global · no payment method | Detail: https://freellm.top/offers/exa-web-free-credits/ | Official: https://exa.ai/pricing
+- **You.com Web APIs** (You.com) — 每日 100 次 Search 查询 · 另有 $100 API 赠送额度 | Access: Global · API key or keyless tier | Detail: https://freellm.top/offers/you-web-free-tier/ | Official: https://about.you.com/pricing
+- **Firecrawl Web APIs** (Firecrawl) — 每月 1,000 积分 · 约 500 次搜索或 1,000 个页面 | Access: Global · no card | Detail: https://freellm.top/offers/firecrawl-web-free-credits/ | Official: https://www.firecrawl.dev/pricing
+- **Brave Search API** (Brave Search) — 每月 $5 免费额度 | Access: Global · API key | Detail: https://freellm.top/offers/brave-search-free-credits/ | Official: https://brave.com/search/api/
+- **Browserbase Web APIs** (Browserbase) — 1 小时浏览器时长 + 1,000 次 Search + 1,000 次 Fetch | Access: Global · 3 concurrent browsers | Detail: https://freellm.top/offers/browserbase-free-tier/ | Official: https://www.browserbase.com/pricing
+- **Google AI Studio / Gemini API free tier** (Google AI Studio) — Gemini API 免费层：输入、输出和上下文缓存标价免费 | Access: Google account; availability may vary by region | Detail: https://freellm.top/offers/google-ai-studio-free/ | Official: https://ai.google.dev/gemini-api/docs/pricing
+- **Groq free plan** (Groq) — 免费计划按模型限制 RPM / RPD / TPM | Access: Groq account; rate limits apply at organization level | Detail: https://freellm.top/offers/groq-free/ | Official: https://console.groq.com/docs/models
+- **Cerebras Inference free credits** (Cerebras) — 需绑卡：添加有效付款方式后发放一次性 $5 促销额度，激活后 30 天过期；用完或过期后 API 与 Playground 暂停（不会自动扣费） | Access: Cerebras 账号 + 有效付款方式（不会自动扣费） | Detail: https://freellm.top/offers/cerebras-free/ | Official: https://www.cerebras.ai/pricing
+- **OpenRouter free model variants** (OpenRouter) — :free 模型每分钟 20 次；每日 50 或 1,000 次，取决于累计购买额度 | Access: OpenRouter account; daily caps depend on lifetime credit purchases | Detail: https://freellm.top/offers/openrouter-free/ | Official: https://openrouter.ai/docs/api_reference/limits
+- **Mistral La Plateforme free mode** (Mistral AI) — 默认免费模式：限额较低，适合评估与原型开发 | Access: Mistral account | Detail: https://freellm.top/offers/mistral-free-mode/ | Official: https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them
+- **Cohere trial API key** (Cohere) — Trial API Key 免费但限流，不允许用于生产或商业用途 | Access: Cohere personal account | Detail: https://freellm.top/offers/cohere-trial-key/ | Official: https://cohere.com/pricing
+- **Hugging Face Inference Providers free tier** (Hugging Face) — 包含免费推理额度；PRO 和组织计划另有额外额度 | Access: Hugging Face account | Detail: https://freellm.top/offers/hf-inference-free/ | Official: https://huggingface.co/docs/inference-providers/index
+- **SiliconFlow free listed models** (SiliconFlow) — 部分官方模型价格为 ¥0，覆盖推理、OCR、Embedding、Reranker 与图像能力 | Access: SiliconFlow account; China registration | Detail: https://freellm.top/offers/siliconflow-free-models/ | Official: https://siliconflow.cn/pricing
+- **ModelScope API-Inference** (ModelScope) — API-Inference is free for registered users; dynamic rate limits and 魔粒 (MoLi) deduction apply | Access: ModelScope account + Aliyun binding + real-name verification | Detail: https://freellm.top/offers/modelscope-api-inference-free/ | Official: https://modelscope.cn/docs/model-service/API-Inference/intro
+- **Agnes AI Free/default API** (Agnes AI) — 部分 Agnes 模型提供免费 / 默认 API 访问，按接口与模型限流 | Access: Agnes AI 账号 + API Key；国内站与国际站任一注册即可，两站 Key 通用 | Detail: https://freellm.top/offers/agnes-ai-free/ | Official: https://agnes-ai.cn/zh-Hans/docs/overview
+- **StepFun limited-time free models** (StepFun) — StepFun 官方定价页当前将 stepaudio-3-realtime-preview、stepaudio-3-chat-preview、stepaudio-3-gen-preview、stepaudio-3-music-preview 标注为限免中 | Access: StepFun Open Platform account and API key | Detail: https://freellm.top/offers/stepfun-limited-time-free/ | Official: https://platform.stepfun.com/docs/zh/guides/pricing/details
+- **Dots API Dots3 Note Preview** (Dots API（国内）) — Dots3-Note Preview 当前免费试用，按官方限速使用 | Access: 小红书账号或手机号登录 Dots 国内平台 | Detail: https://freellm.top/offers/dots-api-free/ | Official: https://dots.ai/platform
+- **Manus AI free plan** (Manus AI) — 新用户注册赠送 1,000 credits；免费计划每天刷新 300 credits | Access: 浏览器访问；支持 Google、Microsoft、Apple 或邮箱登录 | Detail: https://freellm.top/offers/manus-free-agent/ | Official: https://manus.im/login?type=signUp
+- **Xiaomi MiMo Desktop invitation beta** (Xiaomi MiMo) — 获批申请者可在邀请制测试期间免费体验两款 Preview 模型 | Access: 申请并获批；国内与海外入口不同 | Detail: https://freellm.top/offers/xiaomi-mimo-desktop/ | Official: https://mimo.mi.com/docs/en-US/news/latest/mimo-desktop
+- **CNB Cloud Native Build AI** (CNB) — CNB 平台内置 CodeBuddy Web、CodeBuddy NPC、AI 问答及代码分析能力 | Access: CNB 账号；仓库、Issue、PR 和 Workspaces 权限可能影响功能 | Detail: https://freellm.top/offers/cnb-ai/ | Official: https://cnb.cool/
+- **iFlytek AStudio desktop AI workbench** (iFlytek AStudio) — 新用户登录客户端领 1,000 积分（3 个月有效）；体验版每日登录免费领 100 积分 | Access: Windows 10/11 64 位或 macOS M 系列芯片；需登录账号 | Detail: https://freellm.top/offers/astudio/ | Official: https://agent.xfyun.cn/studio-guide/intro
+- **Tencent WorkBuddy office AI agent** (WorkBuddy) — 个人免费版每月 500 积分，与 CodeBuddy 同账号积分共享，可直接用于 WorkBuddy 办公任务 | Access: 桌面端（Windows / macOS）为主，另有小程序、移动端与企业版；需登录腾讯账号 | Detail: https://freellm.top/offers/workbuddy/ | Official: https://www.codebuddy.ai/docs/workbuddy/
+- **Tencent WorkBuddy international edition** (WorkBuddy) — 国际版多个模型限时免费（Free now, 0.00x）：Hy4 preview 全天免费、Hy3 限免、DeepSeek-V4.1-Flash 免费；新用户赠试用积分（两周有效），免费用户每日积分重置 | Access: Windows / macOS / Linux 客户端；Google 或 GitHub 登录；当前开放中国香港、中国澳门、新加坡、马来西亚、泰国、菲律宾、印度尼西亚等地区 | Detail: https://freellm.top/offers/workbuddy-intl/ | Official: https://www.workbuddy.ai/
+- **Atria Dawn Preview 免费额度 API** (Shanghai AI Laboratory) — 注册即领 1 亿 Token 免费额度；控制台当前档位 Atria-Dawn-Preview 输入/输出单价为 $0 | Access: 国际控制台需 Google 账号；国内可走 discovery.intern-ai.org.cn Token Plan 入口 | Detail: https://freellm.top/offers/atria-dawn-preview/ | Official: https://api.atria-asi.ai/docs
+- **Huawei Cloud CodeArts Agent daily free tokens** (Huawei Cloud CodeArts) — 每日 1,000 万免费 Token；当日有效，0 点清零，不累计 | Access: 仅限华为云码道内使用；支持码道 IDE、VS Code 与 JetBrains 插件；不能作为外部 API 额度 | Detail: https://freellm.top/offers/huawei-codearts-daily-token/ | Official: https://activity.huaweicloud.com/codearts_agent.html
+- **AMD Radeon Cloud Token Factory** (AMD Radeon Cloud) — 6 个当前共享聊天模型 · 无需创建实例 · 不消耗 credits · 最高 1,048,576 tokens 上下文 | Access: Radeon Cloud account verification + rc- API key; shared rate limits apply | Detail: https://freellm.top/offers/amd-radeon-cloud-free/ | Official: https://developer.amd.com.cn/radeon/tokenfactory
+- **Puter.js MiMo-V2.6-Flash free allowance** (Puter.js) — Puter 账号自带免费 AI allowance；MiMo-V2.6-Flash 可在官方浏览器 Playground 免费试用 | Access: Global · Puter account · browser no Xiaomi key | Detail: https://freellm.top/offers/puter-mimo-v2-6-flash-free/ | Official: https://developer.puter.com/ai/xiaomi/mimo-v2.6-flash/
+- **Tencent Cloud TokenHub new-user free trial** (Tencent Cloud TokenHub) — 每个语言或多模态理解模型提供 100 万新用户 Token 试用包 | Access: Tencent Cloud account + identity verification | Detail: https://freellm.top/offers/tencent-tokenhub-free-trial/ | Official: https://cloud.tencent.com/document/product/1823/130053
+- **Baidu Qianfan new-user free model quota** (Baidu Qianfan) — 百度千帆当前产品页明确标注：新客开通可免费领取最高 1,000,000+ Tokens 调用量；具体模型与额度以控制台为准。 | Access: 百度智能云账号 + 千帆开通 + IAM API Key | Detail: https://freellm.top/offers/baidu-qianfan-new-user-free/ | Official: https://cloud.baidu.com/product/qianfan.html
+- **StreamLake Vanchin current free KAT models** (StreamLake Vanchin) — StreamLake 万擎官方价格表当前将 KAT-Coder-Air-V1 与 KAT-Coder-Exp-72B-1010 的输入、输出和缓存全部标为“免费”。 | Access: 账号 + 实名 + 万擎开通 + API Key / 推理点 | Detail: https://freellm.top/offers/streamlake-wanqing-free-models/ | Official: https://streamlake.com/document/WANQING/mdsorb4ejjptsmfyrn
+- **China Telecom Xingchen TokenHub free model trial** (China Telecom Xingchen TokenHub) — 平台升级后的官方规则：支持免费体验的模型赠送 500,000 Tokens 免费推理额度，自领取起 14 天有效。 | Access: 星辰 TokenHub + APP Key；建议开启免费额度耗尽自动关闭 | Detail: https://freellm.top/offers/ctyun-tokenhub-free-trial/ | Official: https://www.ctyun.cn/document/11061839/11097250
+- **Zhipu BigModel new-user 20M-token trial** (Zhipu BigModel) — 智谱 BigModel 官方注册页当前标注：新用户免费赠送专享 20,000,000 Tokens 体验包。 | Access: BigModel 注册 + API Key；资源包范围需登录确认 | Detail: https://freellm.top/offers/zhipu-bigmodel-new-user-20m/ | Official: https://open.bigmodel.cn/console
+- **Xiaomi MiMo V2.5 TTS limited-free API** (Xiaomi MiMo) — MiMo 官方定价与模型页当前将 V2.5-TTS、VoiceDesign、VoiceClone 三款 API 标为限时免费。 | Access: MiMo account + API Key · China / overseas pricing pages both mark TTS free | Detail: https://freellm.top/offers/xiaomi-mimo-v2-5-tts-free/ | Official: https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release
+- **NVIDIA NIM Free Endpoints** (NVIDIA NIM) — NVIDIA API Catalog 当前显示 38 个 Free Endpoint；免费 NVIDIA Developer Program 可访问托管 NIM API endpoints。 | Access: Free NVIDIA Developer Program + API Key · no card required | Detail: https://freellm.top/offers/nvidia-nim-free-endpoints/ | Official: https://build.nvidia.com/models
+- **Alibaba Cloud decision-model-preview limited-free API** (Alibaba Cloud Model Studio / 阿里云百炼) — 百炼官方模型页当前将 decision-model-preview 在北京和新加坡的调用价格都标为“限时免费”。 | Access: Model Studio API Key + Workspace ID · Beijing / Singapore | Detail: https://freellm.top/offers/aliyun-decision-model-preview-free/ | Official: https://help.aliyun.com/zh/model-studio/decision-model-preview
+- **Volcengine Ark new-user free inference quota** (Volcengine Ark) — 火山方舟官方安心体验模式：新用户可使用平台赠送的 500,000 Tokens 免费推理额度；额度接近/耗尽后服务自动暂停，避免继续产生模型推理费用。 | Access: Ark account + API Key · Beijing v3 OpenAI-compatible API | Detail: https://freellm.top/offers/volcengine-ark-new-user-500k/ | Official: https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh
+- **Alibaba Cloud Model Studio International new-user quota** (Alibaba Cloud Model Studio International) — 国际站：首次开通 Model Studio 新加坡地域后，平台自动发放各模型新人免费额度；仅新加坡地域享该免费额度，其他国际地域无此新人额度。 | Access: Alibaba Cloud International account + required account information + Singapore API Key | Detail: https://freellm.top/offers/alibaba-model-studio-intl-free-quota/ | Official: https://www.alibabacloud.com/help/zh/model-studio/new-free-quota
+- **iFlytek Spark Lite free API** (iFlytek Spark) — 讯飞星火官方 HTTP 文档当前明确：Spark Lite 为轻量级大语言模型，支持免费使用。 | Access: 讯飞开放平台 + Spark Lite 授权 + APIPassword | Detail: https://freellm.top/offers/iflytek-spark-lite-free/ | Official: https://www.xfyun.cn/doc/spark/HTTP调用文档.html
+- **Baidu AI Studio Xinghe LLM API free tokens** (Baidu AI Studio / 星河社区) — 百度 AI Studio 星河大模型 API 官方文档：每个开发者提供 1,000,000 免费 Tokens，共享用于不同模型调用。 | Access: AI Studio account + Access Token | Detail: https://freellm.top/offers/baidu-ai-studio-llm-free-1m/ | Official: https://ai.baidu.com/ai-doc/AISTUDIO/rm344erns
+- **Huawei ModelArts Studio MaaS free preset services** (Huawei Cloud ModelArts Studio (MaaS)) — 华为云 ModelArts Studio（MaaS）提供动态“免费服务”预置模型，可直接通过 API 推理；免费模型、额度和失效时间会调整。 | Access: Huawei Cloud + MaaS authorization + region API Key | Detail: https://freellm.top/offers/huawei-modelarts-maas-free-service/ | Official: https://support.huaweicloud.com/usermanual-maas-modelarts/MaaS用户指南-pdf.pdf

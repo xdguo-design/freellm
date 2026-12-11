@@ -104,4 +104,108 @@ body[data-visual-style="aurora"] :is(.about-stat-card,.stat,.fact,.weekly-scan-c
 body[data-visual-style="aurora"] :is(.about-stat-card,.stat,.fact) :is(small,span,p){
   color:var(--fl-theme-muted);
 }
+/* ==========================================================================
+   Quiet Luxury Shell Override (2026-12-10)
+   ========================================================================== */
+html.fl-pastel-ui body[data-visual-style="aurora"] {
+  --aurora-page: #faf8f4;
+  --aurora-surface: #ffffff;
+  --aurora-surface-soft: #f5f1ea;
+  --aurora-surface-mint: #eff6f3;
+  --aurora-surface-pink: #fbf2f3;
+  --aurora-ink: #141518;
+  --aurora-ink-2: #4c4f57;
+  --aurora-ink-3: #6c6f78;
+  --aurora-line: #e7e0d4;
+  --aurora-line-strong: #d4c8b4;
+  --aurora-blue: #9a7b4f;
+  --aurora-blue-deep: #755b36;
+  --aurora-mint: #2c6e58;
+  --aurora-violet: #6d5b7b;
+  --aurora-shadow: 0 14px 36px rgba(20, 18, 14, 0.05);
+  --aurora-shadow-hover: 0 22px 52px rgba(20, 18, 14, 0.09);
+  --fl-canvas: var(--aurora-page);
+  --fl-surface-solid: var(--aurora-surface);
+  --fl-surface-blue: var(--aurora-surface-soft);
+  --fl-ink: var(--aurora-ink);
+  --fl-ink-2: var(--aurora-ink-2);
+  --fl-ink-3: var(--aurora-ink-3);
+  --fl-line: var(--aurora-line);
+  --fl-line-strong: var(--aurora-line-strong);
+  --fl-blue: var(--aurora-blue);
+  --fl-blue-deep: var(--aurora-blue-deep);
+  --fl-mint: var(--aurora-mint);
+  --fl-shadow: var(--aurora-shadow);
+  color: var(--aurora-ink) !important;
+  font-family: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 78% -6%, rgba(182, 145, 88, 0.11), transparent 34rem),
+    radial-gradient(circle at 8% 36%, rgba(154, 123, 79, 0.06), transparent 28rem),
+    linear-gradient(180deg, #fbf9f5 0%, #f7f3eb 52%, #faf8f4 100%) !important;
+}
 
+html.fl-pastel-ui[data-theme="dark"] body[data-visual-style="aurora"] {
+  --aurora-page: #0e1014;
+  --aurora-surface: #161920;
+  --aurora-surface-soft: #1c1f27;
+  --aurora-ink: #f4f0e8;
+  --aurora-ink-2: #b9b4aa;
+  --aurora-ink-3: #837e75;
+  --aurora-line: #282b33;
+  --aurora-line-strong: #3a3e48;
+  --aurora-blue: #c8a870;
+  --aurora-blue-deep: #dfc28e;
+  background:
+    radial-gradient(circle at 78% -6%, rgba(200, 168, 112, 0.09), transparent 34rem),
+    linear-gradient(180deg, #0e1014 0%, #12151b 100%) !important;
+}
+
+html.fl-pastel-ui body[data-visual-style="aurora"] .fl-site-rail,
+html.fl-pastel-ui[data-theme="dark"] body[data-visual-style="aurora"] .fl-site-rail {
+  color: #e8e3d9 !important;
+  border: 1px solid #262930 !important;
+  background:
+    radial-gradient(circle at 30% 82%, rgba(182, 145, 88, 0.13), transparent 14rem),
+    linear-gradient(180deg, #111216 0%, #16181d 58%, #101216 100%) !important;
+  box-shadow: 18px 0 48px rgba(10, 10, 12, 0.18) !important;
+}
+
+body[data-visual-style="aurora"] .fl-site-brand-copy strong {
+  color: #fbf8f1 !important;
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+body[data-visual-style="aurora"] .fl-site-brand-copy small,
+body[data-visual-style="aurora"] .fl-site-rail-note { color: #9c978d !important; }
+body[data-visual-style="aurora"] .fl-site-brand-mark {
+  color: #e4cfa8 !important;
+  border-color: rgba(200, 168, 112, 0.38) !important;
+  background: linear-gradient(145deg, #24211b, #161512) !important;
+}
+body[data-visual-style="aurora"] .fl-site-nav a {
+  color: #b7b2a8 !important;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+body[data-visual-style="aurora"] .fl-site-nav a:hover {
+  color: #fff !important;
+  background: rgba(200, 168, 112, 0.14) !important;
+}
+body[data-visual-style="aurora"] .fl-site-nav a[aria-current="page"] {
+  color: #fbf7ef !important;
+  background: linear-gradient(90deg, rgba(182, 145, 88, 0.28), rgba(182, 145, 88, 0.08)) !important;
+  box-shadow: inset 0 0 0 1px rgba(212, 181, 130, 0.34), 0 10px 26px rgba(0, 0, 0, 0.16) !important;
+}
+body[data-visual-style="aurora"] .fl-site-ribbon {
+  border-color: rgba(212, 200, 180, 0.72) !important;
+  background: rgba(250, 248, 244, 0.88) !important;
+  backdrop-filter: blur(18px);
+}
+body[data-visual-style="aurora"] h1,
+body[data-visual-style="aurora"] h2 {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+body[data-visual-style="aurora"] :focus-visible {
+  outline: 2px solid rgba(154, 123, 79, 0.45);
+  outline-offset: 2px;
+}
