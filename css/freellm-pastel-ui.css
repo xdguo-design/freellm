@@ -3025,3 +3025,64 @@ html.fl-pastel-ui[data-theme="dark"] {
   --fl-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
   --fl-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.56);
 }
+
+/* FreeLLM Quiet Luxury Global Skin (Unifies ALL subpages + Taste refinement) */
+:root {
+  --fl-luxury-bg: #faf8f4;
+  --fl-luxury-surface: #ffffff;
+  --fl-luxury-warm: #f6f2ea;
+  --fl-luxury-ink: #141518;
+  --fl-luxury-soft: #4c4f57;
+  --fl-luxury-muted: #767982;
+  --fl-luxury-gold: #8b6c3e;
+  --fl-luxury-gold-light: #c9ad7e;
+  --fl-luxury-gold-bg: #f4ece0;
+  --fl-luxury-border: #e6dfd2;
+  --fl-luxury-border-strong: #d4c8b4;
+}
+
+html,
+body {
+  background-color: var(--fl-luxury-bg) !important;
+  color: var(--fl-luxury-ink) !important;
+  font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+
+main h1,
+main h2,
+.hero h1,
+.page-hero h1 {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  color: var(--fl-luxury-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+main h1 em,
+main h1 span,
+.accent-text,
+.lab-eyebrow {
+  color: var(--fl-luxury-gold) !important;
+}
+
+.primary-action,
+.btn-primary,
+.ref-top-actions .primary,
+.tool-category-tab.is-active,
+button.primary {
+  background: var(--fl-luxury-ink) !important;
+  border-color: var(--fl-luxury-ink) !important;
+  color: #faf8f4 !important;
+}
+
+.primary-action:hover,
+.btn-primary:hover,
+.ref-top-actions .primary:hover {
+  background: var(--fl-luxury-gold) !important;
+  border-color: var(--fl-luxury-gold) !important;
+}
+
+table thead th {
+  background: var(--fl-luxury-warm) !important;
+  color: var(--fl-luxury-soft) !important;
+  border-bottom-color: var(--fl-luxury-border) !important;
+}
