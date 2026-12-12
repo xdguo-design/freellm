@@ -3,29 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 AI 热点情报局｜Meta Muse 10 亿积分、大模型羊毛、IP 纯净度检测与 Gemini Pro 注册 - FreeLLM</title>
-  <meta name="description" content="FreeLLM 2026 年 12 月 AI 热点与硬核配套：Meta Muse 注册与 48 小时速领 10 亿积分、Gemini Pro/Plus 羊毛汇总、如何挑选纯净机房 IP 与 IP 纯净度在线检测自查台、Orca 16GB 离线智能体。" />
+  <title>2026 AI 热点情报局｜Meta Muse 10 亿积分、大模型羊毛、IP 纯净度检测、Gemini Pro 与 Orca - FreeLLM</title>
+  <meta name="description" content="FreeLLM 2026 年 12 月 AI 热点与硬核配套：Meta Muse 注册与 48 小时速领 10 亿积分、大模型羊毛总榜、如何挑选纯净机房 IP 与 30 秒 IP 纯净度自查台、Gemini Pro 注册避坑与 Orca 16GB 离线智能体。" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="stylesheet" href="/agents/agents.css?v=20261211" />
   <style>
-    .signal-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700}
-    .signal-go{background:#eaf4f0;color:#25644f;border:1px solid #c6e3d7}
-    .signal-watch{background:#f4ece0;color:#8b6c3e;border:1px solid #dfd0b8}
-    .hot-article{border:1px solid var(--border);border-radius:22px;padding:28px 30px;background:linear-gradient(155deg,#fff 0%,#faf6ee 100%);box-shadow:var(--shadow);margin-bottom:24px}
-    .hot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-    .hot-article h2{margin:0 0 10px;font-family:'Instrument Serif','Noto Serif SC',Georgia,serif;font-size:clamp(22px,2.8vw,30px);line-height:1.2}
-    .tldr-box{background:#fff;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0 18px;font-size:14px;color:var(--ink-soft)}
-    .step-list{margin:0 0 18px;padding-left:20px;color:var(--ink-soft);font-size:14.5px}
-    .step-list li{margin-bottom:8px}
-    .wool-table{width:100%;border-collapse:collapse;margin:14px 0 18px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:13.5px}
-    .wool-table th,.wool-table td{padding:11px 14px;text-align:left;border-bottom:1px solid #f0e9dc}
-    .wool-table th{background:var(--surface-warm);color:var(--ink-soft);font-size:12px}
-    .ip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
-    .ip-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
-    .ip-card strong{display:block;font-size:14.5px;margin-bottom:6px;color:var(--ink)}
-    .ip-card p{margin:0;font-size:13px;color:var(--ink-soft)}
-    .hot-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #ebe3d5;font-size:13px;color:var(--ink-muted)}
-    @media(max-width:900px){.ip-grid{grid-template-columns:1fr}}
+    .hot-section { padding: 34px 0; border-top: 1px solid var(--border); }
+    .hot-section:first-of-type { border-top: 0; padding-top: 8px; }
+    .hot-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    .hot-title { margin: 0 0 12px; font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.015em; }
+    .split-2-1 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 24px; align-items: start; }
+    .split-1-1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .editorial-card { border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; background: linear-gradient(155deg, #ffffff 0%, #faf6ee 100%); box-shadow: var(--shadow); }
+    .sidebar-panel { border: 1px solid var(--border-strong); border-radius: 18px; padding: 22px 24px; background: #141518; color: #f4efe6; }
+    .sidebar-panel h3 { margin: 0 0 12px; font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif; font-size: 20px; color: #faf8f4; }
+    .sidebar-panel ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: #dfd8cc; }
+    .sidebar-panel li { margin-bottom: 8px; }
+    .sidebar-cta { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(201, 173, 126, 0.24); font-size: 12.5px; color: #c9ad7e; }
+    .tldr-box { background: #ffffff; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0 18px; font-size: 14px; color: var(--ink-soft); }
+    .step-list { margin: 0 0 16px; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.72; }
+    .step-list li { margin-bottom: 10px; }
+    .wool-wrap { overflow-x: auto; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: transparent; margin-top: 14px; }
+    .wool-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .wool-table th, .wool-table td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .wool-table th { font-size: 12px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.03em; background: transparent; }
+    .wool-table tbody tr:hover { background: rgba(244, 236, 224, 0.45); }
+    .wool-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eaf4f0; color: #25644f; }
+    .ip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0; }
+    .ip-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .ip-card:hover { border-color: var(--gold-light); transform: translateY(-2px); }
+    .ip-card strong { display: block; font-size: 15px; margin-bottom: 6px; color: var(--ink); }
+    .ip-card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
+    .ip-check-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 14px; padding: 14px 18px; border-radius: 14px; background: var(--surface-warm); border: 1px solid var(--border); }
+    .ip-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ip-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: #ffffff; border: 1px solid var(--border-strong); color: var(--ink); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+    .ip-link:hover { border-color: var(--gold); color: var(--gold); }
+    .check-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .check-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: #ffffff; font-size: 12.5px; cursor: pointer; user-select: none; }
+    .check-pill input { accent-color: var(--gold); }
+    @media (max-width: 920px) {
+      .split-2-1, .split-1-1, .ip-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ip-card { transition: none; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -33,7 +54,12 @@
     <div class="topbar-inner">
       <a class="brand" href="/"><span class="brand-mark">◆</span><span>FreeLLM</span></a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="/">首页</a><a href="/hot/" class="active">热点情报局</a><a href="/agents/">个人 Agent</a><a href="/install/">软件安装库</a><a href="/models/">免费模型</a><a href="/offers/">最新福利</a>
+        <a href="/">首页</a>
+        <a href="/hot/" class="active">热点情报局</a>
+        <a href="/agents/">个人 Agent</a>
+        <a href="/install/">软件安装库</a>
+        <a href="/models/">免费模型</a>
+        <a href="/offers/">最新福利</a>
       </nav>
     </div>
   </header>
@@ -42,72 +68,165 @@
     <section class="hero">
       <span class="eyebrow">AI INTELLIGENCE &amp; PERIPHERALS · 2026-12-11 实测更新</span>
       <h1>不只追热点，更给你<em>能注册、能领积分、不被风控</em>的全套配套</h1>
-      <p class="hero-lead">看懂一个新 AI 只要 1 分钟，但真正卡住 90% 人的往往是<strong>怎么顺利注册、怎么快速拿满积分羊毛、怎么测 IP 纯净度避免秒封</strong>。这里把 2026 年 12 月最火的 Meta Muse、Gemini Pro、大模型羊毛与纯净 IP 自查配套一次配齐。</p>
+      <p class="hero-lead">
+        看懂一个新 AI 只要 1 分钟，真正卡住 90% 人的往往是<strong>怎么注册、怎么拿满积分羊毛、怎么测 IP 纯净度</strong>。这里把 2026 年 12 月最火的 Meta Muse、大模型羊毛、纯净机房 IP、Gemini Pro 与 Orca 一次配齐。
+      </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#muse">Meta Muse 10 亿积分攻略 ↓</a>
         <a class="btn btn-secondary" href="#wool">12 月大模型羊毛总榜</a>
-        <a class="btn btn-secondary" href="#ip-check">纯净 IP 挑选与检测台</a>
-        <a class="btn btn-secondary" href="#gemini">Gemini Pro 注册避坑</a>
+        <a class="btn btn-secondary" href="#ip-check">纯净 IP 检测台</a>
+        <a class="btn btn-secondary" href="#gemini-orca">Gemini Pro &amp; Orca</a>
       </div>
     </section>
 
-    <article class="hot-article" id="muse">
-      <div class="hot-top"><span class="signal-pill signal-go">● 头号爆款 · 2026-12-10 刚开放</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);">Meta Muse · Muse Secure VM · 48h 领 10 亿 Token</span></div>
-      <h2>Meta Muse 怎么注册？48 小时快速白领 10 亿积分 + 避坑实操</h2>
-      <div class="tldr-box"><strong>30 秒省流结论：</strong> Meta 个人 AI 代理「Muse」12 月 10 日刚在中国台湾区免 VPN 开放，每人送一台专属云端虚拟电脑（Muse Secure VM）。最核心的羊毛是<strong>新号注册后 48 小时内填邀请码，双方直接各拿 10 亿 Muse Tokens</strong>，错过 48 小时窗口无法补领。</div>
-      <ol class="step-list">
-        <li><strong>最快注册通道</strong>：移动端在 App Store / Google Play 搜 <code>Muse from Meta</code>（认准开发者 Meta Platforms, Inc.），桌面端直接访问 <code>muse.ai/join</code>；用老 Facebook / Instagram / Threads 账号一键授权通过率最高。</li>
-        <li><strong>48 小时速领 10 亿积分步骤</strong>：进 App 后立刻点 <strong>Settings → 兑换邀请码</strong>，输入有效邀请码即可瞬间到账 10 亿 Muse Tokens。单组邀请码有总使用次数上限，遇到失效换备用码即可；拿到自己的码后邀请朋友互填可继续滚积分。</li>
-        <li><strong>注册防风控 3 细节</strong>：保持节点与时区/语言一致；不要用刚注册 5 分钟的空白小号硬冲；先完成基础 Soul 个性设定再绑 <code>Settings → Connectors</code>（邮箱/日程）。</li>
-        <li><strong>本地党替代方案</strong>：如果担心云端隐私或想接飞书/微信，直接看 <a href="/agents/openclaw-free-api/">OpenClaw 0 元养龙虾指南</a>。</li>
-      </ol>
-      <div class="hot-foot"><span>公众号同步福利：回复【Muse】获取实时可用邀请码互助池与 Connectors 模板</span><a href="/agents/">去对比 Meta Muse vs OpenClaw →</a></div>
-    </article>
+    <section class="hot-section" id="muse">
+      <div class="split-2-1">
+        <article class="editorial-card">
+          <div class="hot-kicker">● 头号爆款 · 2026-12-10 刚开放</div>
+          <h2 class="hot-title">Meta Muse 怎么注册？48 小时速领 10 亿积分 + 避坑实操</h2>
+          <div class="tldr-box">
+            <strong>30 秒结论：</strong> Meta 个人 AI 代理「Muse」12 月 10 日刚在中国台湾区免 VPN 开放，每人送一台云端虚拟电脑（Muse Secure VM）。最核心羊毛是<strong>新号注册 48 小时内填邀请码，双方各拿 10 亿 Muse Tokens</strong>，过期不可补领。
+          </div>
+          <ol class="step-list">
+            <li><strong>最快注册通道</strong>：移动端在 App Store / Google Play 搜 <code>Muse from Meta</code>（认准开发者 Meta Platforms, Inc.），桌面端打开 <code>muse.ai/join</code>；用老 Facebook / Instagram / Threads 账号授权通过率最高。</li>
+            <li><strong>48 小时速领 10 亿积分</strong>：进 App 后立刻点 <strong>Settings → 兑换邀请码</strong>，输入有效邀请码即可瞬间到账 10 亿 Muse Tokens。单组码有总使用次数上限，遇到失效换备用码；拿到自己的码后邀请朋友互填可继续滚积分。</li>
+            <li><strong>防风控 3 细节</strong>：保持节点与系统时区/语言一致；别用刚注册 5 分钟的空白小号硬冲；先完成基础 Soul 设定再绑 <code>Settings → Connectors</code>（Gmail / 日程）。</li>
+            <li><strong>本地隐私替代</strong>：不想把邮箱权限交到云端，或想接微信/飞书，直接看 <a href="/agents/openclaw-free-api/">OpenClaw 0 元养龙虾指南 →</a></li>
+          </ol>
+        </article>
 
-    <article class="hot-article" id="wool">
-      <div class="hot-top"><span class="signal-pill signal-go">● 省钱必藏 · 2026-12 实测有效</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);">大模型羊毛总榜 · 零成本 / 超低价</span></div>
-      <h2>2026 年 12 月「好大模型羊毛」速查总榜（附真实门槛）</h2>
-      <table class="wool-table">
-        <thead><tr><th>项目 / 平台</th><th>核心羊毛额度</th><th>实测门槛与避坑点</th><th>直达攻略</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Meta Muse</strong></td><td>新号 48h 填码各领 <strong>10 亿 Token</strong></td><td>需有效地区/网络环境，老 Meta 账号更稳</td><td><a href="#muse">看上方步骤</a></td></tr>
-          <tr><td><strong>Google AI Plus（学生）</strong></td><td><strong>1 年免费</strong>（2 倍 Gemini 用量 + 400GB）</td><td>用个人主号申请，仅 SheerID 填学校邮箱，设到期取消提醒</td><td><a href="#gemini">看注册指南</a></td></tr>
-          <tr><td><strong>DeepSeek 闲时档</strong></td><td>缓存命中低至 <strong>0.02 元 / 百万 Token</strong></td><td>避开工作日 9–12 点与 14–18 点高峰，代码/Agent 极省</td><td><a href="/agents/#calculator">算省多少钱</a></td></tr>
-          <tr><td><strong>Oracle Cloud ARM</strong></td><td><strong>永久免费</strong> 4 OCPU + 24 GB RAM</td><td>注册风控最严，必须纯净 IP + 真实账单地址 + 外币实体卡</td><td><a href="/agents/#vps">看 VPS 榜</a></td></tr>
-          <tr><td><strong>本地 Ollama + 开源模型</strong></td><td><strong>¥0 无限次</strong>（Qwen 2.5 / DeepSeek / Orca）</td><td>16 GB 内存 Mac/笔记本即可跑 14B–32B 或 Orca 离线 Agent</td><td><a href="/install/">去软件安装库</a></td></tr>
-        </tbody>
-      </table>
-      <div class="hot-foot"><span>想查更多 API 实时延迟与每日免费额度？</span><a href="/models/">查看 400+ 免费模型完整目录 →</a></div>
-    </article>
-
-    <article class="hot-article" id="ip-check">
-      <div class="hot-top"><span class="signal-pill signal-watch">● 注册必看周边 · 防风控底座</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);">机房纯净 IP · 住宅 ISP · 欺诈分自查</span></div>
-      <h2>注册 Muse / Gemini / Oracle 老被拒？如何挑选纯净机房 IP 与自测 IP 纯净度</h2>
-      <div class="tldr-box"><strong>为什么总被风控？</strong> 大多数人注册失败不是账号问题，而是出口 IP 被标记为“高风险公共代理/万人骑机房段”。注册高风控 AI 服务前，花 1 分钟做完下面 3 步 IP 体检，通过率直接翻倍。</div>
-      <div class="ip-grid">
-        <div class="ip-card"><strong>1. 分清三类 IP 档次</strong><p><strong>普通共享机房 IP（Hosting）</strong>：最容易触发验证码和秒拒；<strong>冷门独享机房原生 IP</strong>：注册常规 API 与跑 OpenClaw 足够；<strong>双 ISP / 静态住宅 IP</strong>：注册 Google / Meta / Oracle 最高通过率。</p></div>
-        <div class="ip-card"><strong>2. 4 个必测纯净度维度</strong><p>① <strong>欺诈分（Fraud Score）</strong>：Scamalytics 建议 &lt; 20；② <strong>ASN 类型</strong>：ISP 优于 Hosting；③ <strong>黑名单记录</strong>：AbuseIPDB 举报率需为 0%；④ <strong>DNS 与 WebRTC</strong>：不能泄漏本地真实 IP。</p></div>
-        <div class="ip-card"><strong>3. 怎么低成本拿干净机房 IP</strong><p>优先挑<strong>独立 IPv4 的低价年付 KVM VPS</strong>（如 RackNerd 西海岸、Hetzner 或自建独享节点），只给自己用、不跑爬虫和群发，长期养号就是最稳的“准纯净 IP”。</p></div>
+        <aside class="sidebar-panel">
+          <h3>48 小时积分冲刺清单</h3>
+          <ul>
+            <li>核对应用开发者为 <strong>Meta Platforms, Inc.</strong>，避开山寨套壳。</li>
+            <li>先用老 Meta 账号登录，再切换纯净节点。</li>
+            <li>进入 <code>Settings</code> 第一时间填邀请码，锁定 <strong>1B Tokens</strong>。</li>
+            <li>绑定 <code>Connectors</code> 前先跑通一次云端 VM 文件整理任务。</li>
+          </ul>
+          <div class="sidebar-cta">
+            <strong>公众号同步互助：</strong> 关注公众号回复【Muse】获取实时可用邀请码池与 Soul/Connectors 配置模板；也可去 <a href="/agents/" style="color:#faf8f4;text-decoration:underline;">个人 Agent 对比台</a> 看 Muse vs OpenClaw 实测差异。
+          </div>
+        </aside>
       </div>
-      <ol class="step-list">
-        <li><strong>自查工具组合（按顺序测 30 秒搞定）</strong>：先看 <code>ping0.cc</code>（查风控值与是否原生/双 ISP）→ 再看 <code>scamalytics.com/ip</code>（查 Fraud Score 欺诈分）→ 最后用 <code>browserleaks.com/webrtc</code> 确认浏览器没有 WebRTC 泄漏，且系统时区与 IP 所在城市一致。</li>
-        <li><strong>一机一号一 IP 原则</strong>：不要在同一个高风控 IP 下短时间连续注册多个 Google / Meta / Oracle 账号；绑卡时账单国家尽量与出口节点匹配。</li>
-      </ol>
-      <div class="hot-foot"><span>需要一台 24/7 独享 IPv4 的海外低价机房？</span><a href="/agents/#vps">查看海外免费与特价 VPS 精选榜 →</a></div>
-    </article>
+    </section>
 
-    <article class="hot-article" id="gemini">
-      <div class="hot-top"><span class="signal-pill signal-go">● 高频刚需 · 2026-12 最新口径</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);">Gemini 3 Pro · Google AI Plus · SheerID</span></div>
-      <h2>Google Gemini Pro / AI Plus 注册与学生 1 年免费避坑指南</h2>
-      <ol class="step-list">
-        <li><strong>账号分离铁律</strong>：用个人主力 Google 账号登录申请页，<strong>仅在 SheerID 验证步骤</strong>填学校邮箱或上传在学证明，不要直接拿学校域账号当主号。</li>
-        <li><strong>核对 0 元结账与到期提醒</strong>：确认结账页显示 <code>Google AI Plus</code> 首年 0 元；开通当天在日历设「到期前 7 天取消自动续费提醒」，取消后仍可用完一整年。</li>
-        <li><strong>Orca / 本地隐私补充</strong>：如果只想在 16 GB 笔记本离线跑带记忆的智能体，不依赖云端订阅，可直接搭配 <strong>Orca 轻量本地智能体框架</strong> 与 <a href="/install/">Ollama 安装工作台</a>。</li>
-      </ol>
-      <div class="hot-foot"><span>想边看视频边装 AI 软件？</span><a href="/install/">前往热门软件 B 站视频安装库 →</a></div>
-    </article>
+    <section class="hot-section" id="wool">
+      <h2 class="hot-title">2026 年 12 月「好大模型羊毛」速查总榜</h2>
+      <p class="section-sub">剔除过期活动与套壳充值卡，只保留实测可用、门槛透明的零成本 / 超低价算力入口。</p>
+      <div class="wool-wrap">
+        <table class="wool-table">
+          <thead>
+            <tr>
+              <th>项目 / 平台</th>
+              <th>核心羊毛额度</th>
+              <th>实测门槛与避坑点</th>
+              <th>直达攻略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Meta Muse</strong></td>
+              <td><span class="wool-badge">10 亿 Token</span> 新号 48h 填码各领</td>
+              <td>需匹配地区与老 Meta 账号，48 小时后无法补领邀请奖励</td>
+              <td><a href="#muse">看注册步骤 ↑</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google AI Plus（学生）</strong></td>
+              <td><span class="wool-badge">1 年免费</span> 2 倍 Gemini 用量 + 400GB</td>
+              <td>用个人主号申请，仅 SheerID 填学校邮箱；开通即设到期取消提醒</td>
+              <td><a href="#gemini-orca">看避坑指南 ↓</a></td>
+            </tr>
+            <tr>
+              <td><strong>DeepSeek 闲时档</strong></td>
+              <td><span class="wool-badge">0.02 元/百万</span> 缓存命中超低价</td>
+              <td>避开工作日 9–12 点与 14–18 点高峰，OpenClaw/Claude Code 极省</td>
+              <td><a href="/agents/#calculator">算省多少钱 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Oracle Cloud ARM</strong></td>
+              <td><span class="wool-badge">永久免费</span> 4 OCPU + 24 GB RAM</td>
+              <td>注册风控最严，必须纯净 IP + 真实账单地址 + 外币实体卡</td>
+              <td><a href="/agents/#vps">看 VPS 榜 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>本地 Ollama + Orca</strong></td>
+              <td><span class="wool-badge">¥0 无限次</span> 16GB 离线跑 Agent</td>
+              <td>16 GB 内存笔记本即可跑 Qwen 2.5 14B 或 Orca 轻量离线智能体</td>
+              <td><a href="/install/">去安装工作台 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <footer><div>© 2026 FreeLLM · AI 算力情报局 × 零成本实战实验室 · 2026-12-11</div><div><a href="/agents/">个人 Agent 实战</a> · <a href="/install/">软件安装库</a> · <a href="/llms.txt">llms.txt</a></div></footer>
+    <section class="hot-section" id="ip-check">
+      <h2 class="hot-title">注册老被拒？如何挑选纯净机房 IP 与 30 秒自测纯净度</h2>
+      <div class="tldr-box">
+        <strong>为什么总被秒拒？</strong> 90% 的注册失败不是账号问题，而是出口 IP 被标记为“高风险公共代理/万人骑机房段”。注册 Google、Meta、Oracle 前花 30 秒做完下面体检，通过率直接翻倍。
+      </div>
+      <div class="ip-grid">
+        <div class="ip-card">
+          <strong>1. 分清三类 IP 档次</strong>
+          <p><strong>共享机场/热门机房段（Hosting）</strong>：最容易触发无尽验证码；<strong>冷门独享机房原生 IP</strong>：跑 OpenClaw、日常 API 够用；<strong>双 ISP / 静态住宅 IP</strong>：过 Meta Muse、Google、Oracle 最高通过率。</p>
+        </div>
+        <div class="ip-card">
+          <strong>2. 4 个必测纯净度指标</strong>
+          <p>① <strong>Scamalytics 欺诈分</strong>建议 &lt; 20；② <strong>ASN 类型</strong>选 ISP 优于 Hosting；③ <strong>AbuseIPDB</strong> 举报率需为 0%；④ <strong>WebRTC &amp; 时区</strong>不能泄漏真实本地 IP。</p>
+        </div>
+        <div class="ip-card">
+          <strong>3. 低成本拿干净机房 IP</strong>
+          <p>挑<strong>带独立 IPv4 的低价年付 KVM VPS</strong>（如 RackNerd 西海岸、Hetzner），只给自己用、不跑爬虫不群发，长期养号就是最稳的“准纯净独享 IP”。</p>
+        </div>
+      </div>
+
+      <div class="ip-check-bar">
+        <div>
+          <strong style="font-size:14px;">30 秒在线体检直达工具</strong>
+          <div style="font-size:12.5px;color:var(--ink-muted);">按顺序点开自查，全部通过再点注册</div>
+        </div>
+        <div class="ip-links">
+          <a class="ip-link" href="https://ping0.cc/" target="_blank" rel="noopener noreferrer">1. ping0.cc（查风控值/双ISP）↗</a>
+          <a class="ip-link" href="https://scamalytics.com/ip" target="_blank" rel="noopener noreferrer">2. Scamalytics（查欺诈分）↗</a>
+          <a class="ip-link" href="https://browserleaks.com/webrtc" target="_blank" rel="noopener noreferrer">3. WebRTC 防泄漏检测 ↗</a>
+        </div>
+      </div>
+
+      <div class="check-pills" id="ipChecklist">
+        <label class="check-pill"><input type="checkbox" /> 欺诈分 &lt; 20 且无红黑名单</label>
+        <label class="check-pill"><input type="checkbox" /> 浏览器无 WebRTC 真实 IP 泄漏</label>
+        <label class="check-pill"><input type="checkbox" /> 系统时区与出口城市一致</label>
+        <label class="check-pill"><input type="checkbox" /> 一机一号一 IP（未连续冲号）</label>
+      </div>
+    </section>
+
+    <section class="hot-section" id="gemini-orca">
+      <div class="split-1-1">
+        <article class="editorial-card">
+          <div class="hot-kicker">● 高频刚需 · 2026-12 最新口径</div>
+          <h2 class="hot-title" style="font-size:clamp(21px,2.4vw,26px);">Google Gemini Pro / AI Plus 学生 1 年免费避坑</h2>
+          <ol class="step-list">
+            <li><strong>账号分离铁律</strong>：用个人主力 Google 账号进申请页，<strong>仅在 SheerID 验证步骤</strong>填学校邮箱或上传在学证明，切勿把学校域账号当主力（毕业即删号）。</li>
+            <li><strong>核对 0 元结账与自动续费</strong>：确认结账页显示 <code>Google AI Plus</code> 首年 0 元；开通当天在日历设「到期前 7 天取消订阅」，取消后仍可用满一整年。</li>
+            <li><strong>家庭与工作区</strong>：非学生党可关注黑五/年度 5 折，或搭配 <a href="/models/">FreeLLM 免费模型目录</a> 平替轻量对话。</li>
+          </ol>
+        </article>
+
+        <article class="editorial-card">
+          <div class="hot-kicker">● 本地隐私新星 · 16GB 离线 Agent</div>
+          <h2 class="hot-title" style="font-size:clamp(21px,2.4vw,26px);">Orca 轻量本地智能体：不用云端 API 的桌面替代</h2>
+          <ol class="step-list">
+            <li><strong>核心架构</strong>：Orca 主打 <code>Planner + Executor + ToolKit + MemoryBank</code> 四模块设计，专门针对 <strong>16 GB 内存普通笔记本</strong> 优化，断网也能拆解任务并记住个人偏好。</li>
+            <li><strong>谁适合用 Orca</strong>：处理敏感财务/本地合同文档、担心云端上传风险的个人用户；可直接对接本地 Ollama 模型，真正做到 0 Token 账单。</li>
+            <li><strong>马上上手</strong>：去 <a href="/install/#orca">软件安装工作台</a> 复制 Ollama + Orca 启动命令，3 分钟跑通本地闭环。</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 FreeLLM · AI 热点情报局 × 零成本实战实验室 · 2026-12-11</div>
+      <div><a href="/agents/">个人 Agent 实战</a> · <a href="/install/">软件安装库</a> · <a href="/models/">免费模型目录</a> · <a href="/llms.txt">llms.txt</a></div>
+    </footer>
   </main>
 </body>
 </html>
