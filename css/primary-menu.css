@@ -849,3 +849,46 @@ html body[data-fl-section="home"] .home-latest-discovery a:focus-visible {
 #fl-shared-site-menu .fl-site-nav > a[aria-current="page"] .fl-site-nav-icon {
   background-color: #faf8f4 !important;
 }
+
+/* Sitewide Quiet Luxury Canvas & Accent Override (beats reference-ui.css) */
+html,
+body,
+body[data-reference-style="v1"],
+body.fl-ui-v2 {
+  background: #faf8f4 !important;
+  color: #141518 !important;
+  font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+body[data-reference-style="v1"] .ref-top-search {
+  border-color: #e6dfd2 !important;
+  background: #ffffff !important;
+}
+body[data-reference-style="v1"] .ref-top-actions .primary,
+body[data-reference-style="v1"] .primary-action,
+body[data-reference-style="v1"] .btn-primary,
+body[data-reference-style="v1"] button.primary {
+  background: #141518 !important;
+  border-color: #141518 !important;
+  color: #faf8f4 !important;
+  box-shadow: 0 8px 18px rgba(20, 21, 24, 0.14) !important;
+}
+body[data-reference-style="v1"] .ref-top-actions .primary:hover,
+body[data-reference-style="v1"] .primary-action:hover,
+body[data-reference-style="v1"] .btn-primary:hover {
+  background: #8b6c3e !important;
+  border-color: #8b6c3e !important;
+}
+body[data-reference-style="v1"] main h1,
+body[data-reference-style="v1"] main h2,
+body[data-reference-style="v1"] .page-hero h1 {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  color: #141518 !important;
+}
+body[data-reference-style="v1"] main h1 em,
+body[data-reference-style="v1"] .ref-eyebrow,
+body[data-reference-style="v1"] .lab-eyebrow {
+  color: #8b6c3e !important;
+}
+body[data-reference-style="v1"] a {
+  color: #8b6c3e;
+}
