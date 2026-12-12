@@ -807,3 +807,45 @@ html body[data-fl-section="home"] .home-latest-discovery a:focus-visible {
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* FreeLLM Quiet Luxury Rail Override */
+#fl-shared-site-menu {
+  background: linear-gradient(180deg, #141518 0%, #17191d 55%, #1d1e24 100%) !important;
+  border-right: 1px solid rgba(201, 173, 126, 0.22) !important;
+  box-shadow: 8px 0 32px rgba(20, 21, 24, 0.14) !important;
+  color: #dfd8cc !important;
+  font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}
+#fl-shared-site-menu::after {
+  opacity: 0.10 !important;
+  filter: sepia(0.85) saturate(0.30) brightness(0.85) !important;
+}
+#fl-shared-site-menu .fl-site-brand-copy strong {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif !important;
+  color: #faf8f4 !important;
+}
+#fl-shared-site-menu .fl-site-brand-copy small {
+  color: #b7a991 !important;
+}
+#fl-shared-site-menu .fl-site-nav > a {
+  color: #dfd8cc !important;
+}
+#fl-shared-site-menu .fl-site-nav > a:hover {
+  background: rgba(201, 173, 126, 0.10) !important;
+  color: #faf8f4 !important;
+}
+#fl-shared-site-menu .fl-site-nav > a .fl-site-nav-icon {
+  background-color: #c9ad7e !important;
+}
+#fl-shared-site-menu .fl-site-nav > a[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(154, 123, 79, 0.30) 0%, rgba(154, 123, 79, 0.10) 100%) !important;
+  border: 1px solid rgba(201, 173, 126, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(20, 21, 24, 0.22) !important;
+  color: #faf8f4 !important;
+}
+#fl-shared-site-menu .fl-site-nav > a[aria-current="page"]::before {
+  background: #c9ad7e !important;
+}
+#fl-shared-site-menu .fl-site-nav > a[aria-current="page"] .fl-site-nav-icon {
+  background-color: #faf8f4 !important;
+}
