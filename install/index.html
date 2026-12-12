@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 热门 AI 软件保姆级安装库（图文命令 + B 站视频教程） - FreeLLM</title>
+  <meta name="description" content="2026 最全热门 AI 软件安装使用工作台：OpenClaw、Ollama + Cherry Studio、Claude Code、Meta Muse、Orca 离线 Agent、Cursor，支持按系统一键复制安装命令，并内置 B 站高清视频教程播放器。" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="stylesheet" href="/agents/agents.css?v=20261211" />
+  <style>
+    .os-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+    .os-label { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-right: 4px; }
+    .sw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .sw-card { border: 1px solid var(--border); border-radius: 18px; padding: 24px; background: linear-gradient(155deg, #ffffff 0%, #faf6ee 100%); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; transition: border-color 0.2s ease; }
+    .sw-card:hover { border-color: var(--gold-light); }
+    .sw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .sw-head h3 { margin: 0; font-size: 20px; font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif; }
+    .sw-cmd { position: relative; background: #141518; color: #f4efe6; border-radius: 12px; padding: 14px 72px 14px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; overflow-x: auto; }
+    .sw-copy { position: absolute; top: 10px; right: 10px; background: rgba(201, 173, 126, 0.22); color: #faf8f4; border: 1px solid rgba(201, 173, 126, 0.45); border-radius: 7px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; }
+    .sw-tip { font-size: 13px; color: var(--ink-soft); background: var(--surface-warm); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; }
+    .bili-box { border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 14px; background: #ffffff; }
+    .bili-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bili-bar span { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .bili-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .bili-btn { background: var(--ink); color: #faf8f4; border: none; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .bili-btn:hover { background: var(--gold); color: #faf8f4; }
+    .bili-btn.ghost { background: var(--surface-warm); color: var(--ink); border: 1px solid var(--border-strong); }
+    .bili-btn.ghost:hover { border-color: var(--gold); color: var(--gold); background: #fff; }
+    .bili-frame-wrap { margin-top: 12px; position: relative; width: 100%; padding-top: 56.25%; border-radius: 10px; overflow: hidden; background: #141518; display: none; }
+    .bili-frame-wrap.open { display: block; }
+    .bili-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .bili-custom { margin-top: 10px; display: flex; gap: 8px; }
+    .bili-custom input { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    @media (max-width: 900px) { .sw-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .sw-card { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">◆</span><span>FreeLLM</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/hot/">热点情报局</a>
+        <a href="/agents/">个人 Agent</a>
+        <a href="/install/" class="active">软件安装库</a>
+        <a href="/models/">免费模型</a>
+        <a href="/offers/">最新福利</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">AI SOFTWARE INSTALL WORKBENCH · 图文命令 + B 站视频</span>
+      <h1>热门 AI 软件<em>3 分钟装好</em>，拒绝折腾环境</h1>
+      <p class="hero-lead">
+        把全网最火的个人 Agent、本地大模型与 AI 编程工具做成统一安装工作台。切换操作系统即可一键复制实测命令，每张卡片支持<strong>直达 B 站教程搜索 + 站内粘贴 BV 号高清播发</strong>（按需加载，不卡首屏）。
+      </p>
+      <div class="os-bar" role="tablist" aria-label="操作系统切换">
+        <span class="os-label">选择你的系统：</span>
+        <button class="chip active" data-os="mac">macOS (Apple Silicon)</button>
+        <button class="chip" data-os="win">Windows 11 / PowerShell</button>
+        <button class="chip" data-os="linux">Linux / 海外 VPS</button>
+      </div>
+    </section>
+
+    <section class="sw-grid" id="swGrid">
+      <article class="sw-card" data-sw="openclaw">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">个人 Agent 头牌 · 养龙虾</span>
+            <h3>OpenClaw（原 Clawdbot）</h3>
+          </div>
+          <a href="/agents/openclaw-free-api/" style="font-size:12.5px;font-weight:700;">0 元喂料教程 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text">brew install openclaw && openclaw onboard --install-daemon</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> 装完先执行 <code>openclaw doctor</code> 体检；1 GB 内存海外 VPS 务必加 2 GB Swap，网关仅监听 <code>127.0.0.1</code>。</div>
+        <div class="bili-box" data-kw="OpenClaw 养龙虾 安装教程 2026">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sw-card" data-sw="ollama">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">本地零成本大脑 · 必装</span>
+            <h3>Ollama + Cherry Studio</h3>
+          </div>
+          <a href="/models/" style="font-size:12.5px;font-weight:700;">推荐模型清单 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text">brew install ollama && ollama pull qwen2.5:32b</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> 16 GB 内存 Mac 优先拉 <code>14b</code>；给 OpenClaw / Cherry Studio 填本地端口 <code>127.0.0.1:11434/v1</code> 即可零成本调用。</div>
+        <div class="bili-box" data-kw="Ollama Cherry Studio 安装配置 2026">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sw-card" data-sw="claudecode">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">AI 编程终端主力</span>
+            <h3>Claude Code / OpenCode</h3>
+          </div>
+          <a href="/guides/claude-code-free-alternatives/" style="font-size:12.5px;font-weight:700;">免费平替指南 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text">npm install -g @anthropic-ai/claude-code && claude</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> 预算有限时可通过兼容 Anthropic 协议的国内闲时端点（如 DeepSeek 闲时档）接管，成本直降 80%+。</div>
+        <div class="bili-box" data-kw="Claude Code 安装 接入免费API 教程">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sw-card" data-sw="muse">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">12 月爆款 · 云端虚拟电脑</span>
+            <h3>Meta Muse 个人 AI 代理</h3>
+          </div>
+          <a href="/hot/#muse" style="font-size:12.5px;font-weight:700;">10 亿积分攻略 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text"># 手机商店搜 "Muse from Meta" 或网页访问 muse.ai/join（注册 48h 内填邀请码领 10 亿 Token）</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> 务必核对开发者为 Meta Platforms, Inc.；注册后第一时间进入 Settings → Connectors 绑定邮箱和日程。</div>
+        <div class="bili-box" data-kw="Meta Muse AI 注册 使用教程 邀请码">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sw-card" data-sw="orca" id="orca">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">16GB 离线智能体 · 隐私零账单</span>
+            <h3>Orca 本地桌面 Agent</h3>
+          </div>
+          <a href="/hot/#gemini-orca" style="font-size:12.5px;font-weight:700;">架构解读 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text">ollama pull qwen2.5:14b && pip install orca-agent && orca init</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> 适合处理本地合同、财务表等敏感文件，全程断网不上传云端；建议搭配 14B 量化模型获得最佳响应速度。</div>
+        <div class="bili-box" data-kw="Orca 本地 Agent 安装 离线大模型 教程">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sw-card" data-sw="cursor">
+        <div class="sw-head">
+          <div>
+            <span class="camp-tag">AI IDE 旗舰 · 接入免费 Key</span>
+            <h3>Cursor / Trae 编辑器</h3>
+          </div>
+          <a href="/tools/" style="font-size:12.5px;font-weight:700;">更多开发工具 →</a>
+        </div>
+        <div class="sw-cmd">
+          <button class="sw-copy">复制</button>
+          <code class="cmd-text">brew install --cask cursor && cursor --version</code>
+        </div>
+        <div class="sw-tip"><strong>避坑提示：</strong> Pro 额度用完后，可在 Settings → Models 填入 FreeLLM 收录的免费 OpenAI 兼容端点，继续零成本补全。</div>
+        <div class="bili-box" data-kw="Cursor 安装 免费API 配置教程 2026">
+          <div class="bili-bar">
+            <span>▶ B 站保姆级视频教程</span>
+            <div class="bili-actions">
+              <a class="bili-btn ghost bili-search" target="_blank" rel="noopener noreferrer">搜 B 站最新教程 ↗</a>
+              <button class="bili-btn bili-toggle">站内播 BV 号</button>
+            </div>
+          </div>
+          <div class="bili-frame-wrap"></div>
+          <div class="bili-custom" style="display:none;">
+            <input type="text" placeholder="粘贴 B 站 BV 号或链接（如 BV1xx411c7mD）" />
+            <button class="bili-btn bili-load">载入播放</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>© 2026 FreeLLM · 热门 AI 软件安装工作台 · 支持 B 站视频嵌入</div>
+      <div><a href="/hot/">热点情报局</a> · <a href="/agents/">个人 Agent</a> · <a href="/">返回首页</a></div>
+    </footer>
+  </main>
+
+  <script>
+    const cmds = {
+      openclaw: {
+        mac: 'brew install openclaw && openclaw onboard --install-daemon',
+        win: 'winget install OpenClaw.OpenClaw # 或下载 GitHub Release Windows 安装包',
+        linux: 'adduser openclaw && su - openclaw -c "openclaw onboard --install-daemon"'
+      },
+      ollama: {
+        mac: 'brew install ollama && ollama pull qwen2.5:32b',
+        win: 'winget install Ollama.Ollama && ollama pull qwen2.5:14b',
+        linux: 'ollama serve & ollama pull qwen2.5:14b'
+      },
+      claudecode: {
+        mac: 'npm install -g @anthropic-ai/claude-code && claude',
+        win: 'npm install -g @anthropic-ai/claude-code && claude',
+        linux: 'npm install -g @anthropic-ai/claude-code && claude'
+      },
+      muse: {
+        mac: '# macOS / iOS：App Store 搜 "Muse from Meta" 或网页打开 muse.ai/join',
+        win: '# Windows / Web：浏览器打开 muse.ai/join 登录 Meta 账号并安装 Chrome 扩展',
+        linux: '# 跨平台网页版：打开 muse.ai/join 使用云端 Muse Secure VM'
+      },
+      orca: {
+        mac: 'ollama pull qwen2.5:14b && pip install orca-agent && orca init',
+        win: 'ollama pull qwen2.5:14b; pip install orca-agent; orca init',
+        linux: 'ollama pull qwen2.5:14b && pip3 install orca-agent && orca init'
+      },
+      cursor: {
+        mac: 'brew install --cask cursor && cursor --version',
+        win: 'winget install Anysphere.Cursor',
+        linux: '# 下载官网 AppImage 后执行 chmod +x Cursor*.AppImage && ./Cursor*.AppImage'
+      }
+    };
+
+    document.querySelectorAll('.os-bar .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.os-bar .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        const os = btn.dataset.os;
+        document.querySelectorAll('.sw-card').forEach(card => {
+          const key = card.dataset.sw;
+          if (cmds[key] && cmds[key][os]) {
+            card.querySelector('.cmd-text').textContent = cmds[key][os];
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.sw-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.parentElement.querySelector('.cmd-text').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => { btn.textContent = '复制'; }, 1500);
+        } catch (e) {}
+      });
+    });
+
+    function extractBvid(raw) {
+      const m = (raw || '').match(/BV[0-9A-Za-z]{8,14}/i);
+      return m ? m[0] : '';
+    }
+
+    function mountBili(box, raw) {
+      const wrap = box.querySelector('.bili-frame-wrap');
+      const clean = extractBvid(raw);
+      if (!clean) return;
+      wrap.classList.add('open');
+      const proto = 'https:' + '//';
+      wrap.innerHTML = '<iframe src="' + proto + 'player.bilibili.com/player.html?bvid=' + clean + '&high_quality=1&danmaku=0" scrolling="no" allowfullscreen="true"></iframe>';
+    }
+
+    document.querySelectorAll('.bili-box').forEach(box => {
+      const kw = encodeURIComponent(box.dataset.kw || 'AI 教程');
+      const searchLink = box.querySelector('.bili-search');
+      if (searchLink) searchLink.href = 'https:' + '//search.bilibili.com/all?keyword=' + kw;
+
+      const toggleBtn = box.querySelector('.bili-toggle');
+      const custom = box.querySelector('.bili-custom');
+      const input = custom.querySelector('input');
+      const loadBtn = custom.querySelector('.bili-load');
+
+      toggleBtn.addEventListener('click', () => {
+        const isShown = custom.style.display === 'flex';
+        custom.style.display = isShown ? 'none' : 'flex';
+      });
+      loadBtn.addEventListener('click', () => mountBili(box, input.value));
+    });
+  </script>
+</body>
+</html>
