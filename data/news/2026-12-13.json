@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "titleZh": "2026年12月12日：GPT-6.3 Astra发布，性能与额度大幅提升",
+  "summaryZh": "OpenAI发布GPT-6.3 Astra，性能全面提升，额度翻3倍；多语言图表问答基准MInfoVisQA研究发布；Datawhale开源去AI味技能包。",
+  "items": [
+    {
+      "newsId": "datawhale:4ed3e2ad36d3",
+      "title": "全员重置，GPT-6.3 Astra正式发布！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-12T12:05:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731474&idx=1&sn=b14c52ce2e9a3d6f7dd6884199b83e21",
+      "summaryZh": "OpenAI发布GPT-6.3 Astra，支持原生音视频理解，新增持久模式，最长可连续运行24小时。编程、视觉设计与专业办公性能全面提升，API速度提升25%。ChatGPT Plus、Pro和Business用户额度翻3倍。",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "AI模型",
+        "API"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xixiaoyao:97a844bef690",
+      "title": "刚刚，GPT-6.3 Astra正式发布，重回巅峰",
+      "account": "夕小瑶科技说",
+      "publishedAt": "2026-12-12T08:55:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624208&idx=1&sn=c42798ad74882403b1239a2f072bd945",
+      "summaryZh": "GPT-6.3 Astra发布，覆盖Plus、Pro、Business、Edu和Enterprise全线用户。额度提升至6.2的3倍，API单价不变，速度提升25%。",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "AI模型"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:9843eced017b",
+      "title": "同一道图表题，换了24种语言，25个多模态模型还能答对吗？",
+      "account": "新智元",
+      "publishedAt": "2026-12-12T07:40:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748459&idx=3&sn=9fe3e6e0c6a761930d470f0af25f0127",
+      "summaryZh": "研究者发布多语言图表问答基准MInfoVisQA，测试25个多模态模型在24种语言下的表现。同一问题在不同语言图表上可能得到不同答案。",
+      "tags": [
+        "多模态",
+        "AI研究",
+        "多语言"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "xinzhiyuan:26570f3bc9a1",
+      "title": "OpenAI新王GPT-6.3 Astra震撼发布！大幅超越Fable 5.2 ，成本仅为1/10",
+      "account": "新智元",
+      "publishedAt": "2026-12-12T07:40:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748459&idx=1&sn=a96dbae5971be4fd0c74fc759aef4d06",
+      "summaryZh": "GPT-6.3 Astra性能超越Fable 5.2，成本仅为1/10。API价格保持不变，输入8美元/百万token，输出40美元/百万token。",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "AI模型",
+        "API"
+      ],
+      "relatedLinks": []
+    },
+    {
+      "newsId": "datawhale:e1d013c503b1",
+      "title": "我们开源了一个去AI味的Skill，一行命令装进Agent！",
+      "account": "Datawhale",
+      "publishedAt": "2026-12-11T23:53:00+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731429&idx=1&sn=2dfa835c40d6c505008f5d89e6401001",
+      "summaryZh": "Datawhale开源去AI味技能包chinese-pos-expression-audit，基于中文底层结构审查文章，支持主流Agent。",
+      "tags": [
+        "开源",
+        "AI工具",
+        "自然语言处理"
+      ],
+      "relatedLinks": []
+    }
+  ],
+  "digestRef": "data/news-digest/2026-12-13.json",
+  "windowDays": 3,
+  "generatedBy": "deepseek-ai/DeepSeek-V3",
+  "createdAt": "2026-12-13T03:17:21+08:00"
+}

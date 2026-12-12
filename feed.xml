@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-12T00:00:00+08:00</updated>
+  <updated>2026-12-13T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月12日：GPT-6.3 Astra发布，性能与额度大幅提升</title>
+    <link href="https://freellm.top/news/2026-12-13/"/>
+    <id>https://freellm.top/news/2026-12-13/</id>
+    <updated>2026-12-13T00:00:00+08:00</updated>
+    <summary>OpenAI发布GPT-6.3 Astra，性能全面提升，额度翻3倍；多语言图表问答基准MInfoVisQA研究发布；Datawhale开源去AI味技能包。</summary>
+  </entry>
   <entry>
     <title>2026年12月11日：OpenAI上海成立全资子公司</title>
     <link href="https://freellm.top/news/2026-12-12/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/infini-genstudio-embedding-rerank-free/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>无问芯穹官方 FAQ 当前明确：GenStudio 向量嵌入模型 API 与重排序模型 API 仍暂不收费；基础版 LLM API 已于 2026-03-30 停止免费。</summary>
-  </entry>
-  <entry>
-    <title>讯飞星火 Spark Lite · 当前免费 API</title>
-    <link href="https://freellm.top/offers/iflytek-spark-lite-free/"/>
-    <id>https://freellm.top/offers/iflytek-spark-lite-free/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>讯飞星火官方 HTTP 文档当前明确：Spark Lite 为轻量级大语言模型，支持免费使用。</summary>
   </entry>
 </feed>
