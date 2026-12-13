@@ -892,3 +892,30 @@ body[data-reference-style="v1"] .lab-eyebrow {
 body[data-reference-style="v1"] a {
   color: #8b6c3e;
 }
+
+/* Stage 4: Performance slimming for heavy pages (logs/skills/workflow) & subpage hero/card polish */
+body[data-fl-section="logs"] article,
+body[data-fl-section="skills"] .skill-card,
+body[data-fl-section="workflow"] .workflow-card,
+body[data-fl-section="logs"] table tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
+}
+body.fl-pastel-ui .hero,
+body[data-reference-style="v1"] .page-hero,
+body[data-reference-style="v1"] .catalog-hero {
+  background: linear-gradient(140deg, #ffffff 0%, #f6f2ea 100%) !important;
+  color: #141518 !important;
+  border: 1px solid #e6dfd2 !important;
+}
+body.fl-pastel-ui .hero p {
+  color: #4c4f57 !important;
+}
+body.fl-pastel-ui .hero .eyebrow {
+  color: #8b6c3e !important;
+}
+body.fl-pastel-ui .stat {
+  background: #ffffff !important;
+  border-color: #d4c8b4 !important;
+  color: #141518 !important;
+}
