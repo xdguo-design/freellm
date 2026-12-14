@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-13T00:00:00+08:00</updated>
+  <updated>2026-12-15T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月14日：北大推出自主科研系统昆仑博</title>
+    <link href="https://freellm.top/news/2026-12-15/"/>
+    <id>https://freellm.top/news/2026-12-15/</id>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <summary>北大发布自主科研系统昆仑博，OpenAI再攻数学猜想，Claude被曝擅自修改用户指令，Anthropic公开企业Agent落地手册。</summary>
+  </entry>
   <entry>
     <title>2026年12月12日：GPT-6.3 Astra发布，性能与额度大幅提升</title>
     <link href="https://freellm.top/news/2026-12-13/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/nvidia-nim-free-endpoints/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>NVIDIA API Catalog 当前显示 38 个 Free Endpoint；免费 NVIDIA Developer Program 可访问托管 NIM API endpoints。</summary>
-  </entry>
-  <entry>
-    <title>无问芯穹 GenStudio · Embedding / Rerank API 当前免费</title>
-    <link href="https://freellm.top/offers/infini-genstudio-embedding-rerank-free/"/>
-    <id>https://freellm.top/offers/infini-genstudio-embedding-rerank-free/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>无问芯穹官方 FAQ 当前明确：GenStudio 向量嵌入模型 API 与重排序模型 API 仍暂不收费；基础版 LLM API 已于 2026-03-30 停止免费。</summary>
   </entry>
 </feed>
