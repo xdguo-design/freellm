@@ -1,0 +1,116 @@
+[
+  {
+    "id": "mksglu-context-mode",
+    "date": "2026-12-14",
+    "name": "mksglu / context-mode",
+    "repo": "https://github.com/mksglu/context-mode",
+    "license": "ELv2",
+    "channel": "agents",
+    "install_cmd": "claude plugin marketplace add mksglu/context-mode && claude plugin install context-mode@context-mode",
+    "wechat_url": "",
+    "tags": ["99% 省上下文", "Pi / omp / OpenCode"],
+    "zh": {
+      "title": "Coding Agent 上下文直省 99% 的本地沙箱插件",
+      "summary": "通过本地沙箱 + SQLite FTS5 过滤工具原始输出，零遥测，兼容 Claude Code、Pi、omp、OpenCode、Gemini CLI 与 OpenClaw。"
+    },
+    "en": {
+      "title": "Cut Coding Agent Context by 99% via Local Sandbox",
+      "summary": "Keeps raw tool output out of context using a local sandbox + SQLite FTS5. Zero telemetry; works with Claude Code, Pi, omp, OpenCode, and OpenClaw."
+    }
+  },
+  {
+    "id": "cloudflare-security-audit-skill",
+    "date": "2026-12-14",
+    "name": "cloudflare / security-audit-skill",
+    "repo": "https://github.com/cloudflare/security-audit-skill",
+    "license": "MIT",
+    "channel": "skills",
+    "install_cmd": "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit",
+    "wechat_url": "",
+    "tags": ["Cloudflare 官方", "6 阶段安全审计"],
+    "zh": {
+      "title": "Cloudflare 官方 6 阶段对抗式安全审计 Skill",
+      "summary": "将漏洞挖掘与独立证伪拆给不同子智能体执行，输出经 JSON Schema 校验的机器可读安全报告，显著压低 AI 误报。"
+    },
+    "en": {
+      "title": "Cloudflare's 6-Phase Verified Security Audit Skill",
+      "summary": "Splits vulnerability hunting and disproving across isolated subagents to produce schema-validated, machine-readable audit reports."
+    }
+  },
+  {
+    "id": "koala73-worldmonitor",
+    "date": "2026-12-14",
+    "name": "koala73 / worldmonitor",
+    "repo": "https://github.com/koala73/worldmonitor",
+    "license": "AGPL-3.0",
+    "channel": "mcp",
+    "install_cmd": "MCP Endpoint: https://worldmonitor.app/mcp (Streamable HTTP)",
+    "wechat_url": "",
+    "tags": ["Streamable MCP", "全球态势孪生"],
+    "zh": {
+      "title": "全球实时态势数字孪生大屏 + Streamable HTTP MCP",
+      "summary": "聚合地缘、航运咽喉、能源与市场风险的开源态势系统，提供标准 MCP 端点，让 Agent 实时接入全球宏观动态。"
+    },
+    "en": {
+      "title": "Real-Time Global Intelligence Dashboard & MCP Server",
+      "summary": "Open-source situational awareness platform tracking geopolitics, shipping chokepoints, and markets via REST API and Streamable HTTP MCP."
+    }
+  },
+  {
+    "id": "keygraphhq-shannon",
+    "date": "2026-12-14",
+    "name": "KeygraphHQ / shannon",
+    "repo": "https://github.com/KeygraphHQ/shannon",
+    "license": "AGPL-3.0",
+    "channel": "agents",
+    "install_cmd": "npx @keygraph/shannon@latest setup",
+    "wechat_url": "",
+    "tags": ["AI 渗透测试", "Proof-of-Exploit"],
+    "zh": {
+      "title": "开源本地 AI Web/API 渗透测试 Agent",
+      "summary": "结合源码分析与真实漏洞利用验证，BYOK 自带密钥不经中转，支持 GitHub Actions / GitLab CI 持续扫描预发环境。"
+    },
+    "en": {
+      "title": "Open-Source Local AI Pentester with Proof-of-Exploit",
+      "summary": "Analyzes source code and executes real exploits against authorized staging targets; BYOK with GitHub Actions and GitLab CI support."
+    }
+  },
+  {
+    "id": "codebuff-freebuff",
+    "date": "2026-12-13",
+    "name": "CodebuffAI / freebuff",
+    "repo": "https://github.com/CodebuffAI/freebuff",
+    "license": "Apache-2.0",
+    "channel": "models",
+    "install_cmd": "npx freebuff",
+    "wechat_url": "",
+    "tags": ["$0 免费算力", "9 Subagents"],
+    "zh": {
+      "title": "免 API Key 的开源 CLI 编程 Agent",
+      "summary": "内置 9 个子智能体，通过标注广告补贴提供 DeepSeek V4.1 Flash（1M 上下文）免费额度，零月费直接开跑。"
+    },
+    "en": {
+      "title": "$0/mo Open-Source CLI Coding Agent",
+      "summary": "9 specialized subagents with ad-funded DeepSeek V4.1 Flash (1M context) access—no API key or subscription required."
+    }
+  },
+  {
+    "id": "obra-superpowers",
+    "date": "2026-12-13",
+    "name": "obra / superpowers",
+    "repo": "https://github.com/obra/superpowers",
+    "license": "MIT",
+    "channel": "agents",
+    "install_cmd": "git clone https://github.com/obra/superpowers",
+    "wechat_url": "",
+    "tags": ["Agent Harness", "工程工作流"],
+    "zh": {
+      "title": "给 Coding Agent 注入严格工程纪律的工作流层",
+      "summary": "专治 AI 乱改无关文件：强制按「规划 → 实现 → 测试 → 调试 → Code Review」推进大型仓库开发。"
+    },
+    "en": {
+      "title": "Structured Engineering Workflow Layer for Coding Agents",
+      "summary": "Stops agents from touching unrelated files by enforcing planning, implementation, testing, debugging, and code review."
+    }
+  }
+]
