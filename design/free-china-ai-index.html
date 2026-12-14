@@ -1,959 +1,605 @@
-<!doctype html>
-<html class="fl-pastel-ui" lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-<!-- Google tag (gtag.js): queue analytics immediately, load the network script after first paint. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JMK4R9519M');
-  (() => {
-    const src = 'https://www.googletagmanager.com/gtag/js?id=G-JMK4R9519M';
-    let loaded = false;
-    const load = () => {
-      if (loaded) return;
-      loaded = true;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = src;
-      document.head.appendChild(script);
-    };
-    const schedule = () => {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(load, { timeout: 2500 });
-      } else {
-        window.setTimeout(load, 1200);
-      }
-    };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
-    ['pointerdown', 'keydown', 'touchstart'].forEach(type => {
-      window.addEventListener(type, load, { once: true, passive: true });
-    });
-  })();
-</script>
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>免费 AI 模型与 LLM API 大全（每日核验）｜FreeLLM</title>
-  <meta name="description" content="FreeLLM 每日核验免费 AI 模型、LLM API、OpenAI 兼容接口、AI 编程工具与试用额度，标注免费方式、额度、地区限制、最近核验日期和官方入口，帮助开发者快速找到当前可用的免费 AI API。" />
-  <meta name="keywords" content="FreeLLM, 免费 AI, 免费大模型, Qwen, 通义千问, Doubao, 豆包, 免费 IDE, 学生优惠, 学生计划, 代码助手, AI API, 开源模型, 免费额度, free AI, coding IDE, open weights" />
-  <link rel="canonical" href="https://freellm.top/" />
-  <link rel="alternate" hreflang="zh-CN" href="https://freellm.top/">
-  <link rel="alternate" hreflang="en" href="https://freellm.top/en/">
-  <link rel="alternate" hreflang="x-default" href="https://freellm.top/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeLLM — AI 周边硬核实战库 | Models · Agents · Skills · MCP · VPS · Ontology</title>
+  <meta name="description" content="FreeLLM — AI 周边硬核实战库：追踪 OpenCode 匿名免费模型与华为积分 agent2api 代理、Agent 四大流派与 Gemini 4 首批 7 款工具、可在线预览效果的 Skills 二级展馆、Figma MCP、Agent VPS 与 OWL/RDF/数字孪生。" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="免费 AI 模型与 LLM API 大全（每日核验）｜FreeLLM" />
-  <meta property="og:description" content="FreeLLM 每日核验免费 AI 模型、LLM API、OpenAI 兼容接口、AI 编程工具与试用额度，标注免费方式、额度、地区限制、最近核验日期和官方入口，帮助开发者快速找到当前可用的免费 AI API。" />
-  <meta property="og:url" content="https://freellm.top/" />
-  <meta property="og:site_name" content="FreeLLM 免费 AI 资源索引" />
-  <meta property="og:image" content="https://freellm.top/freellm-06-faq.png" />
-  <meta property="og:image:alt" content="FreeLLM 免费 AI 资源索引首页" />
-  <meta property="og:locale" content="zh_CN" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="免费 AI 模型与 LLM API 大全（每日核验）｜FreeLLM" />
-  <meta name="twitter:description" content="FreeLLM 每日核验免费 AI 模型、LLM API、OpenAI 兼容接口、AI 编程工具与试用额度，标注免费方式、额度、地区限制、最近核验日期和官方入口，帮助开发者快速找到当前可用的免费 AI API。" />
-  <meta name="twitter:url" content="https://freellm.top/" />
-  <meta name="twitter:image" content="https://freellm.top/freellm-06-faq.png" />
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    // /_vercel/insights 只在 Vercel 线上（https）存在；离线预览与本地 http 下按协议跳过，避免控制台资源报错。
-    if (window.location.protocol === 'https:') {
-      var vercelInsights = document.createElement('script');
-      vercelInsights.defer = true;
-      vercelInsights.src = '/_vercel/insights/script.js';
-      document.head.appendChild(vercelInsights);
-    }
-  </script>
-  <script>
-    // Sync/favorites are not required for first paint; load them after the document is parsed.
-    if (window.location.protocol !== 'file:') {
-      window.addEventListener('DOMContentLoaded', () => {
-        const sync = document.createElement('script');
-        sync.src = '/js/freellm-sync.js?v=20261012-daily-discovery';
-        sync.async = true;
-        document.head.appendChild(sync);
-      }, { once: true });
-    }
-  </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231744e8' rx='20'/%3E%3Ctext x='50' y='65' font-family='Arial' font-weight='bold' font-size='40' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231744e8' rx='20'/%3E%3Ctext x='50' y='65' font-family='Arial' font-weight='bold' font-size='40' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://freellm.top/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://freellm.top/llms.txt" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/v3-tech.css?v=20261214" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2461062743308239" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      {"@type":"Organization","@id":"https://freellm.top/#org","name":"FreeLLM","url":"https://freellm.top/","logo":"https://freellm.top/freellm-06-faq.png","email":"xdguo0527@gmail.com"},
-      {"@type":"WebSite","@id":"https://freellm.top/#website","name":"FreeLLM 免费 AI 模型与 LLM API","description":"每日核验免费 AI 模型、LLM API、OpenAI 兼容接口与开发工具，并标注额度、地区限制、核验日期和官方入口。","url":"https://freellm.top/","inLanguage":"zh-CN","publisher":{"@id":"https://freellm.top/#org"}},
-      {"@type":"CollectionPage","@id":"https://freellm.top/#webpage","name":"免费 AI 模型与 LLM API 大全","description":"按免费方式、地区、状态和官方来源浏览免费 AI 模型、LLM API、IDE、开源权重与试用方案。","url":"https://freellm.top/","inLanguage":"zh-CN","dateModified":"2026-12-10","isPartOf":{"@id":"https://freellm.top/#website"},"publisher":{"@id":"https://freellm.top/#org"}},
-      {"@type":"Dataset","name":"FreeLLM 免费大模型与 LLM API 核验目录","description":"收录 71+ 个当前有效免费 AI 资源与 404 个模型目录条目，含官方来源、免费机制、地区可用性及 17 个公开端点的实时延迟探测数据。","url":"https://freellm.top/","license":"https://freellm.top/terms/","dateModified":"2026-12-10","creator":{"@id":"https://freellm.top/#org"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/markdown","contentUrl":"https://freellm.top/llms-full.txt"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://freellm.top/data/offers-ranked.json"}]}
+      {
+        "@type": "WebSite",
+        "name": "FreeLLM",
+        "url": "https://freellm.top/",
+        "inLanguage": ["zh-CN", "en"],
+        "description": "AI Peripherals & Engineering Lab: Free/Stealth LLM Models, Huawei Credits + agent2api, Categorized Agents (Multi-Agent, Model-Native, WorkBuddy FDE, Pi/Harness/Orca), Google AI Ultra 7 Pilot Tools, Interactive Skills Gallery, Figma MCP, Agent VPS, Ontology/OWL/RDF & Digital Twin."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何把华为云每日/周期积分接入 OpenCode 或 Claude Code？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "通过部署 agent2api 或 one-api / new-api 轻量代理网关，将厂商免费额度与华为积分接口统一转换为标准 OpenAI / Anthropic 兼容端点，再填入 OpenCode 或 Cherry Studio 即可零成本调用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Google AI Ultra 首批支持直连 Gemini 4 的 7 款第三方工具是哪些？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "首批 7 款授权工具为 Amp（Sourcegraph）、fx（Vercel Labs）、Hermes Agent（Nous Research）、omp（oh-my-pi）、OpenClaw、OpenCode 和 Pi，均支持浏览器 OAuth 登录并享独立月度额度。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "OWL、RDF 本体论和数字孪生在 AI Agent 中有什么用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RDF 三元组与 OWL 本体提供严格的领域语义约束与逻辑推理能力，结合 GraphRAG 可大幅压低大模型幻觉；数字孪生则将物理设备的实时 IoT 状态映射到虚拟模型，让 AI Agent 实现预测性维护与闭环控制。"
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
-  <!-- ItemList and FAQ are rewritten from data/offers.json at runtime; the content below is the build-time fallback. -->
-  <script type="application/ld+json" id="ld-dynamic">
-  {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ItemList",
-      "name": "Free and limited-time-free AI offers",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CodeBuddy · Personal trial",
-          "url": "https://freellm.top/offers/codebuddy/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Qoder · Experience plan",
-          "url": "https://freellm.top/offers/qoder/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "TraeCode CN · Personal plan",
-          "url": "https://freellm.top/offers/trae/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Baidu Comate · Auto-Free mode",
-          "url": "https://freellm.top/offers/comate/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Doubao Seed Code · Coding Plan Lite",
-          "url": "https://freellm.top/offers/doubao/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "GLM Coding Plan",
-          "url": "https://freellm.top/offers/glm/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "LongCat-2.5 Preview / 2.0 · API + open weights",
-          "url": "https://freellm.top/offers/longcat-2-0/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "Qwen3-4B · open weights",
-          "url": "https://freellm.top/offers/qwen-download/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "name": "GLM-4.7-Flash · open weights",
-          "url": "https://freellm.top/offers/glm-download/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "name": "SenseNova · Token Plan 公测免费",
-          "url": "https://freellm.top/offers/sensecore/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
-          "name": "DeepSeek V4.1 Flash API · low cost, not free",
-          "url": "https://freellm.top/offers/deepseek/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 12,
-          "name": "OpenCode Zen · free model pool",
-          "url": "https://freellm.top/offers/opencode-zen-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 13,
-          "name": "GitHub Copilot · Free plan",
-          "url": "https://freellm.top/offers/github-copilot-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 14,
-          "name": "Cursor · Hobby free plan",
-          "url": "https://freellm.top/offers/cursor-hobby/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 15,
-          "name": "Amazon Q Developer · Free tier",
-          "url": "https://freellm.top/offers/amazon-q-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 16,
-          "name": "Google Antigravity · Individual free plan",
-          "url": "https://freellm.top/offers/google-antigravity-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 17,
-          "name": "阿里云百炼中国站 · 北京地域新人免费额度",
-          "url": "https://freellm.top/offers/aliyun-qwen-free-quota/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 18,
-          "name": "Keenable · Search API free quota",
-          "url": "https://freellm.top/offers/keenable-search-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 19,
-          "name": "TinyFish · Search + Fetch free tier",
-          "url": "https://freellm.top/offers/tinyfish-search-fetch-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 20,
-          "name": "TinyFish · Agent + Browser metered",
-          "url": "https://freellm.top/offers/tinyfish-agent-browser-metered/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 21,
-          "name": "Tavily · Web APIs free credits",
-          "url": "https://freellm.top/offers/tavily-web-free-credits/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 22,
-          "name": "Exa · Search and Agent free credits",
-          "url": "https://freellm.top/offers/exa-web-free-credits/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 23,
-          "name": "You.com · Search and Contents free tier",
-          "url": "https://freellm.top/offers/you-web-free-tier/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 24,
-          "name": "Firecrawl · Search and scrape free plan",
-          "url": "https://freellm.top/offers/firecrawl-web-free-credits/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 25,
-          "name": "Brave Search API · free monthly credits",
-          "url": "https://freellm.top/offers/brave-search-free-credits/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 26,
-          "name": "Browserbase · free browser and web APIs",
-          "url": "https://freellm.top/offers/browserbase-free-tier/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 27,
-          "name": "Google AI Studio · Gemini API free tier",
-          "url": "https://freellm.top/offers/google-ai-studio-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 28,
-          "name": "Groq · free plan rate limits",
-          "url": "https://freellm.top/offers/groq-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 29,
-          "name": "Cerebras · free inference credits",
-          "url": "https://freellm.top/offers/cerebras-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 30,
-          "name": "OpenRouter · free model variants",
-          "url": "https://freellm.top/offers/openrouter-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 31,
-          "name": "Mistral · La Plateforme free mode",
-          "url": "https://freellm.top/offers/mistral-free-mode/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 32,
-          "name": "Cohere · free trial API key",
-          "url": "https://freellm.top/offers/cohere-trial-key/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 33,
-          "name": "Hugging Face · Inference Providers free tier",
-          "url": "https://freellm.top/offers/hf-inference-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 34,
-          "name": "SiliconFlow · ¥0 listed models",
-          "url": "https://freellm.top/offers/siliconflow-free-models/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 35,
-          "name": "ModelScope · API-Inference free calls",
-          "url": "https://freellm.top/offers/modelscope-api-inference-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 36,
-          "name": "Agnes AI · Free/default multimodal API",
-          "url": "https://freellm.top/offers/agnes-ai-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 37,
-          "name": "StepFun · Limited-time free API models",
-          "url": "https://freellm.top/offers/stepfun-limited-time-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 38,
-          "name": "小红书 Dots · Dots3-Note Preview API",
-          "url": "https://freellm.top/offers/dots-api-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 39,
-          "name": "Manus AI · 免费 Agent 计划",
-          "url": "https://freellm.top/offers/manus-free-agent/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 40,
-          "name": "Xiaomi MiMo Desktop · invitation-only beta",
-          "url": "https://freellm.top/offers/xiaomi-mimo-desktop/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 41,
-          "name": "CNB · Cloud Native Build AI",
-          "url": "https://freellm.top/offers/cnb-ai/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 42,
-          "name": "iFlytek AStudio · desktop AI workbench",
-          "url": "https://freellm.top/offers/astudio/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 43,
-          "name": "Tencent WorkBuddy · office AI agent",
-          "url": "https://freellm.top/offers/workbuddy/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 44,
-          "name": "Tencent WorkBuddy · international edition free models",
-          "url": "https://freellm.top/offers/workbuddy-intl/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 45,
-          "name": "上海人工智能实验室 · Atria Dawn Preview（注册 1 亿 Token）",
-          "url": "https://freellm.top/offers/atria-dawn-preview/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 46,
-          "name": "华为云码道 CodeArts · 每日 1000 万免费 Token",
-          "url": "https://freellm.top/offers/huawei-codearts-daily-token/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 47,
-          "name": "AMD Radeon Cloud · Token Factory 免费模型 API",
-          "url": "https://freellm.top/offers/amd-radeon-cloud-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 48,
-          "name": "StepFun · Step Plan 免费体验（已结束）",
-          "url": "https://freellm.top/offers/stepfun-step-plan-promo/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 49,
-          "name": "Puter.js · MiMo-V2.6-Flash 免费 Playground",
-          "url": "https://freellm.top/offers/puter-mimo-v2-6-flash-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 50,
-          "name": "Tencent Cloud TokenHub · 1M free Tokens per model",
-          "url": "https://freellm.top/offers/tencent-tokenhub-free-trial/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 51,
-          "name": "百度千帆 · 新客最高 100 万+ Tokens 免费调用",
-          "url": "https://freellm.top/offers/baidu-qianfan-new-user-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 52,
-          "name": "快手万擎 StreamLake · 当前 2 款 KAT API ¥0",
-          "url": "https://freellm.top/offers/streamlake-wanqing-free-models/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 53,
-          "name": "天翼云星辰 TokenHub · 支持模型 50 万 Tokens / 14 天",
-          "url": "https://freellm.top/offers/ctyun-tokenhub-free-trial/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 54,
-          "name": "智谱 BigModel · 新用户 2000 万 Tokens 体验包",
-          "url": "https://freellm.top/offers/zhipu-bigmodel-new-user-20m/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 55,
-          "name": "Xiaomi MiMo · V2.5 TTS 三款 API 当前限时免费",
-          "url": "https://freellm.top/offers/xiaomi-mimo-v2-5-tts-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 56,
-          "name": "NVIDIA NIM · 当前 38 个 Free Endpoint",
-          "url": "https://freellm.top/offers/nvidia-nim-free-endpoints/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 57,
-          "name": "阿里云百炼 decision-model-preview · 北京/新加坡限时免费",
-          "url": "https://freellm.top/offers/aliyun-decision-model-preview-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 58,
-          "name": "火山方舟 · 新用户 50 万 Tokens + 安心体验模式",
-          "url": "https://freellm.top/offers/volcengine-ark-new-user-500k/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 59,
-          "name": "Alibaba Cloud Model Studio 国际站 · 新加坡新人免费额度",
-          "url": "https://freellm.top/offers/alibaba-model-studio-intl-free-quota/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 60,
-          "name": "讯飞星火 Spark Lite · 当前免费 API",
-          "url": "https://freellm.top/offers/iflytek-spark-lite-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 61,
-          "name": "百度 AI Studio 星河 · 每位开发者 100 万免费 Tokens",
-          "url": "https://freellm.top/offers/baidu-ai-studio-llm-free-1m/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 62,
-          "name": "华为云 ModelArts Studio MaaS · 动态免费模型 API",
-          "url": "https://freellm.top/offers/huawei-modelarts-maas-free-service/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 63,
-          "name": "天翼AI TeleChat3-438B · 1 亿 Token 免费试用 / 3 个月",
-          "url": "https://freellm.top/offers/teleai-telechat3-438b-free-trial/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 64,
-          "name": "国家超算互联网 SCNet · 文档解析 API 当前免费",
-          "url": "https://freellm.top/offers/scnet-doc-parsing-api-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 65,
-          "name": "中国联通元景 MaaS · 试用账号 5 次/分钟免费体验",
-          "url": "https://freellm.top/offers/yuanjing-maas-trial-account/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 66,
-          "name": "百川 Baichuan-M3 Plus · 医疗机构定向永久免费 API",
-          "url": "https://freellm.top/offers/baichuan-m3-plus-medical-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 67,
-          "name": "PPIO 派欧云 · 受邀新用户 ¥5 免费 API 额度",
-          "url": "https://freellm.top/offers/ppio-invite-new-user-5cny/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 68,
-          "name": "无问芯穹 GenStudio · Embedding / Rerank API 当前免费",
-          "url": "https://freellm.top/offers/infini-genstudio-embedding-rerank-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 69,
-          "name": "蚂蚁百灵 Ling-3.1-flash · 限时免费 API",
-          "url": "https://freellm.top/offers/ant-ling-3-1-flash-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 70,
-          "name": "Laya 结构化判定模型 · 限时免费 API",
-          "url": "https://freellm.top/offers/vercel-laya-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 71,
-          "name": "云知声 U2 Flash · 国庆免费月 API",
-          "url": "https://freellm.top/offers/unisound-u2-flash-free-month/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 72,
-          "name": "书生·端砚 墨点计划 · 测试期每月免费 Token",
-          "url": "https://freellm.top/offers/intern-inkstone-token-plan-free/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 73,
-          "name": "阶跃星辰 Step 5 Preview · 一周限免（OpenCode Zen 等）",
-          "url": "https://freellm.top/offers/stepfun-step-5-preview-free-week/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 74,
-          "name": "书生-S2 / Intern-S2 · 官方免费 API",
-          "url": "https://freellm.top/offers/intern-s2-free-api/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 75,
-          "name": "AutoClaw + GLM-5.3-Flash · 2 亿 Token + 每日 Credits",
-          "url": "https://freellm.top/offers/autoclaw-glm-5-3-flash-oct-2026/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 76,
-          "name": "GLM-4.7-Flash · BigModel 官方免费 API",
-          "url": "https://freellm.top/offers/zhipu-glm-4-7-flash-free-api/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 77,
-          "name": "Xiaomi MiMo · 新用户 ¥10 API 体验金",
-          "url": "https://freellm.top/offers/xiaomi-mimo-new-user-10cny-credit/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 78,
-          "name": "VibeX · AI 应用生成 / 每日 Token 补贴（待核验）",
-          "url": "https://freellm.top/offers/vibex-runninghub-daily/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 79,
-          "name": "Claude 订阅附送 API 额度 · Max / Team 每月 $100–$500",
-          "url": "https://freellm.top/offers/claude-max-team-api-credits/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 80,
-          "name": "京东云 JoyCode · 限时免费 AI 编程工具",
-          "url": "https://freellm.top/offers/joycode/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 81,
-          "name": "Requesty · 13 个免费模型共用一把 API Key",
-          "url": "https://freellm.top/offers/requesty-free/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What does “free” mean here?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every entry is qualified as a recurring quota, one-time trial, first-month promotion, free IDE mode, downloadable weights or low-cost pay-as-you-go. We do not present an unconfirmed quota as free."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do free AI offers expire?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Trials and promotions can expire or renew at a paid price. Check the validity field and the linked official source before subscribing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I download the models?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Downloadable entries link to official model cards or repositories and include a starter command. Free weights do not mean free inference infrastructure."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why compare cheap plans with free offers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A low-cost plan can be more reliable than a fragile free quota. The directory keeps free, trial, promotion, open-weight and pay-as-you-go categories separate."
-          }
-        }
-      ]
-    }
-  ]
-}
-  </script>
-  <style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}button,input{font:inherit}</style>
-  <link rel="stylesheet" href="../css/homepage.68ec3cb553.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="../css/homepage.68ec3cb553.css"></noscript>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../css/homepage-editorial.1dee07d530.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../css/freellm-pastel-ui.css?v=20261013-overflow" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../css/aurora-home.css?v=20260929b" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../css/home-prototype-critical.css?v=20261011-approved-homepage">
-<link rel="preload" as="style" href="../css/home-prototype-exact.css?v=20261011-approved-homepage" fetchpriority="high" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../css/home-prototype-exact.css?v=20261011-approved-homepage"></noscript>
-<link rel="stylesheet" href="../css/reference-rail.css?v=20261001a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../css/reference-rail.css?v=20261001a"></noscript>
-<link rel="stylesheet" href="/css/primary-menu.css?v=20261013-overflow" data-fl-shared-navigation-styles="1">
-<noscript><link rel="stylesheet" href="../css/homepage-editorial.1dee07d530.css"><link rel="stylesheet" href="../css/freellm-pastel-ui.css?v=20261013-overflow"><link rel="stylesheet" href="../css/aurora-home.css?v=20260929b"></noscript>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2461062743308239" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/css/home-trust.css?v=20261011-approved-homepage"></head>
-<body id="top" class="fl-ui-v2" data-fl-section="home" data-visual-style="aurora" data-reference-style="v1" data-offers-url="../data/offers-ranked.json">
-<script defer src="/js/site-navigation.js?v=20261015-spa2"></script>
-<aside id="fl-shared-site-menu" class="fl-site-rail" aria-label="FreeLLM 主导航">
-  <a class="fl-site-brand" href="/">
-    <span class="fl-site-brand-mark" aria-hidden="true">AI</span>
-    <span class="fl-site-brand-copy"><strong>FreeLLM</strong><small>AI for Everyone</small></span>
-  </a>
-  <nav class="fl-site-nav">
-    <a href="/" data-site-nav="home" aria-current="page"><span class="fl-site-nav-icon" aria-hidden="true">⌂</span><span>首页</span></a>
-    <a href="/models/" data-site-nav="models"><span class="fl-site-nav-icon" aria-hidden="true">▣</span><span>模型</span></a>
-    <a href="/skills/" data-site-nav="skills"><span class="fl-site-nav-icon" aria-hidden="true">✦</span><span>技能</span></a>
-    <a href="/prompts/" data-site-nav="prompts" aria-label="Prompt 模板库 / Prompt library"><span class="fl-site-nav-icon" aria-hidden="true">✧</span><span>提示词</span></a>
-    <a href="/public-api/" data-site-nav="public-api" aria-label="公益 AI API 导航 / Public AI APIs"><span class="fl-site-nav-icon" aria-hidden="true">♡</span><span>公益站</span></a>
-    <a href="/tools/" data-site-nav="tools"><span class="fl-site-nav-icon" aria-hidden="true">⌘</span><span>工具</span></a>
-    <a href="/workflow/" data-site-nav="workflow"><span class="fl-site-nav-icon" aria-hidden="true">⌁</span><span>工作流</span></a>
-    <a href="/logs/" data-site-nav="logs"><span class="fl-site-nav-icon" aria-hidden="true">◷</span><span>每日发现</span></a>
-    <a href="/about/" data-site-nav="about"><span class="fl-site-nav-icon" aria-hidden="true">ⓘ</span><span>关于</span></a>
-  </nav>
-  <div class="fl-site-rail-note" aria-hidden="true"></div>
-  <div class="prototype-rail-footer"><strong>FreeLLM</strong><span>让优质的 AI 资源<br>触手可及。</span><small>© 2026 FreeLLM</small></div>
-</aside>
-<div class="fl-site-ribbon">
-  <span class="fl-site-ribbon-title">FREE AI INDEX / 免费 AI 资源导航</span>
-  <span class="fl-site-ribbon-actions"><a href="/favorites/">我的收藏</a><a href="/skills/">技能实测 ↗</a></span>
-</div>
-  <!--
-    Direction 3 prototype assumptions:
-    - English-first because the primary audience is outside China; Chinese appears in the source/status details.
-    - “Free” is always qualified: permanent, trial, promotion, open weights, or free web/IDE access.
-    - A VPN is never presented as a free method. The page shows the provider’s official access path and account region.
-    - Provider marks load the first official source domain favicon, with initials retained as a resilient fallback when an icon cannot be fetched.
-  -->
-  <div class="app catalog-app">
-    <main id="catalog-top">
-      <header class="catalog-header">
-        <a class="brand" href="/"><div class="brand-mark"><span>✦</span></div><div><div class="brand-name">FreeLLM</div><div class="brand-sub">免费 AI 资源导航</div></div></a>
-        
-        <div class="header-actions"><a class="header-submit" href="/submit/">提交资源</a><div class="local-clock" id="catalog-clock">Local time <span>Detecting timezone…</span></div><span class="profile-dot" aria-hidden="true">AI</span><span class="profile-chevron" aria-hidden="true">⌄</span></div>
-      </header>
-      <div class="catalog-content">
-        
-        <section class="prototype-home" aria-label="FreeLLM 首页原型">
-          <section class="prototype-hero">
-            <div class="prototype-hero-copy">
-              <span class="prototype-kicker">FreeLLM</span>
-              <h1>今天发现，<br>更好的 <em>AI 资源</em></h1>
-              <p>汇聚全球优质的 AI 模型、工具与应用<br>让每个人都能轻松使用先进的 AI。</p>
-              <div class="prototype-hero-actions">
-                <a class="prototype-primary" href="#prototype-fresh">开始探索 <span>→</span></a>
-                <a class="prototype-secondary" href="/about/"><span class="prototype-play">▶</span>了解 FreeLLM</a>
-                <a class="prototype-secondary" href="/agents/">个人 Agent 实战 →</a>
-                <a class="prototype-secondary" href="/hot/">2026 热点情报局 →</a>
-               <a class="prototype-secondary" href="/install/">软件安装库 →</a> 
-              </div>
-            </div>
-            <div class="prototype-hero-art" aria-hidden="true"></div>
-          </section>
-          <section class="prototype-stats" aria-label="今日概览">
-            <article class="prototype-stat is-blue"><span class="prototype-stat-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2.5l8.5 4.9v9.9L13 22.2l-8.5-4.9V7.4z" fill="#2f7ff0"/><path d="M13 2.5l8.5 4.9L13 12.3l-8.5-4.9z" fill="#7db4ff"/><path d="M13 12.3v9.9l8.5-4.9V7.4z" fill="#1b5fd0"/><path d="M13 12.3v9.9l-8.5-4.9V7.4z" fill="#3a86f5"/></svg></span><div><small>最近扫描新增</small><strong data-scan-stat="newCount">0</strong><p>记录日期：<span data-scan-date>2026-12-13</span></p></div></article>
-            <article class="prototype-stat is-purple"><span class="prototype-stat-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#8a5cf6"/><path d="M20 15.5l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#b79bff"/><path d="M6.5 2.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#c9b4ff"/></svg></span><div><small>新增模型</small><strong data-scan-stat="newModels">0</strong><p>最近一次扫描记录</p></div></article>
-            <article class="prototype-stat is-green"><span class="prototype-stat-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3.5" y="9" width="19" height="5" rx="1.4" fill="#18b183"/><rect x="5.2" y="14.6" width="15.6" height="8.6" rx="1.6" fill="#22c78e"/><rect x="11.2" y="9" width="3.6" height="14.2" fill="#eafff6" opacity=".9"/><path d="M13 8.6C10.8 8.6 8 7.6 8 5.6 8 4 9.3 3 10.8 3c1.6 0 2.6 1.6 3 3.4.4-1.8 1.4-3.4 3-3.4C18.3 3 19.6 4 19.6 5.6c0 2-3.4 3-6.6 3z" fill="#18b183"/></svg></span><div><small>当前有效资源</small><strong data-scan-stat="offers">71</strong><p>不含已结束活动</p></div></article>
-            <article class="prototype-stat is-orange"><span class="prototype-stat-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l8.5 3v6.4c0 5.6-3.6 9.6-8.5 12-4.9-2.4-8.5-6.4-8.5-12V5z" fill="#ff9f2e"/><path d="M13 2l8.5 3v6.4c0 5.6-3.6 9.6-8.5 12z" fill="#f2820d"/><path d="M8.6 12.6l3 3 5.8-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>模型目录</small><strong data-scan-stat="models">405</strong><p>目录当前收录</p></div></article>
-            <article class="prototype-stat is-red"><span class="prototype-stat-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13.5 1.5c.6 4-1.5 5.6-3.4 7.6-1.8 1.9-3.6 4-3.6 7.6C6.5 21.4 10 25 14 25s8-3.4 8-8.2c0-3-1.4-5-2.8-6.8-.5 1.4-1.2 2.3-2.4 3 .4-4.4-1-9.4-3.3-11.5z" fill="#f4442e"/><path d="M13.8 25c-2.6 0-4.6-2-4.6-4.8 0-2.4 1.4-3.7 2.8-5 .4 1.5 1.3 2.3 2.6 2.7-.3-2 .2-4.2 1.3-5.5 1.5 1.7 2.5 4.3 2.5 6.9 0 3.4-2 5.7-4.6 5.7z" fill="#ff7a45"/></svg></span><div><small>热门入口</small><strong class="prototype-top10">TOP 10</strong><p>大家都在用的 AI 工具</p></div></article>
-          </section>
-          <div id="home-latest-discovery" class="home-latest-discovery"><span class="home-latest-discovery-label">每日发现</span><strong class="home-latest-discovery-count">新增 0 项</strong><a href="/logs/#discovery-day-2026-12-13" title="查看 2026-12-13 的每日发现">查看今日发现 →</a></div>
-          <!--fl-geo-brief--><section class="fl-geo-brief" id="geo-executive-brief" aria-labelledby="fl-geo-brief-title">
-  <div class="fl-geo-brief-head">
-    <div>
-      <span class="fl-geo-brief-eyebrow">VERIFIED BRIEF · 2026-12-10 UTC</span>
-      <h2 id="fl-geo-brief-title">2026 免费大模型 API 核心速查</h2>
-    </div>
-    <span class="fl-geo-brief-meta">17/20 端点实测 · 225 模型今日同步</span>
-  </div>
-  <p class="fl-geo-summary">FreeLLM 每日自动核验官方价格页与公开接口延迟。截至 <strong>2026 年 12 月 10 日</strong>，目录共收录 <strong>71 个当前有效免费 AI 资源</strong>与 <strong>404 个模型条目</strong>（其中 19 家官方源 225 个模型已于今日完成同步）。以下为开发者最常调用的免卡 / 免费额度 OpenAI 兼容入口实测对比：</p>
-  <div class="fl-geo-table-wrap">
-    <table class="fl-geo-table">
-      <thead>
-        <tr>
-          <th>平台 / 入口</th>
-          <th>免费机制与核心额度</th>
-          <th>实测接口延迟</th>
-          <th>国内直连</th>
-          <th>官方详情</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>SiliconFlow 硅基流动</strong></td>
-          <td>多款开源对话/向量模型 <code>¥0</code> 长期免费</td>
-          <td><code>287 ms</code></td>
-          <td><span class="fl-geo-pill">国内可用</span></td>
-          <td><a href="/offers/siliconflow-free-models/">查看规则 →</a></td>
-        </tr>
-        <tr>
-          <td><strong>智谱 BigModel</strong></td>
-          <td><code>GLM-4.7-Flash</code> 免费 API + 新用户 20M Token</td>
-          <td><code>312 ms</code></td>
-          <td><span class="fl-geo-pill">国内可用</span></td>
-          <td><a href="/offers/zhipu-glm-4-7-flash-free-api/">查看规则 →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Xiaomi MiMo</strong></td>
-          <td>新用户赠送 <code>¥10</code> 额度 + 桌面 Agent 内测</td>
-          <td><code>233 ms</code></td>
-          <td><span class="fl-geo-pill">国内可用</span></td>
-          <td><a href="/offers/xiaomi-mimo-new-user-10cny-credit/">查看规则 →</a></td>
-        </tr>
-        <tr>
-          <td><strong>OpenRouter</strong></td>
-          <td>多款 <code>:free</code> 路由模型每日免费调用池</td>
-          <td><code>235 ms</code></td>
-          <td><span class="fl-geo-pill is-global">海外直连优</span></td>
-          <td><a href="/offers/openrouter-free/">查看规则 →</a></td>
-        </tr>
-        <tr>
-          <td><strong>NVIDIA NIM</strong></td>
-          <td>开发者免费测试额度，支持 40+ 开源旗舰模型</td>
-          <td><code>302 ms</code></td>
-          <td><span class="fl-geo-pill is-global">海外直连优</span></td>
-          <td><a href="/offers/nvidia-nim-free-endpoints/">查看规则 →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Groq</strong></td>
-          <td>免费 Tier 高速推理（部分模型实测 <code>483 tok/s</code>）</td>
-          <td><code>410 ms</code></td>
-          <td><span class="fl-geo-pill is-global">海外直连优</span></td>
-          <td><a href="/offers/groq-free/">查看规则 →</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="fl-geo-brief-foot">
-    <span>独立编辑核验 · 无付费排名 · 规则变动以官方页面为准</span>
-    <span><a href="/about/">查看核验方法</a> · <a href="/llms-full.txt">AI 完整索引 (llms-full.txt)</a></span>
-  </div>
-</section><!--/fl-geo-brief--><!--fl-evalboard--><style>.fl-evalboard{margin:24px 0;padding:20px 22px;border:1px solid #e3e9f4;border-radius:16px;background:#fff}.fl-evalboard-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.fl-evalboard-head h2,.fl-evalboard-head h3{font-size:20px;margin:0}.fl-evalboard-head p{margin:4px 0 0;color:#6a7896;font-size:13px}.fl-evalboard-head>a{color:#1744E8;font-weight:600;font-size:14px;white-space:nowrap}.fl-evalboard ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px}.fl-evalboard li a{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#f6f9fe;color:inherit;text-decoration:none}.fl-evalboard li a:hover{background:#edf3ff}.fl-evalboard-rank{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#1744E8;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}.fl-evalboard-name b{display:block;font-size:14px;word-break:break-all}.fl-evalboard-name small{color:#6a7896;font-size:12px}.fl-evalboard-score{grid-row:span 2;font-size:22px;font-weight:800;color:#1744E8}.fl-evalboard-score small{font-size:12px;margin-left:2px}.fl-evalboard-meta{grid-column:2;font-size:12px;color:#4a5878}.featured-model-speed.is-evaluated{background:#e7f6ee;color:#11713f}.featured-model-speed.is-evaluated a,.featured-model-speed.is-reference a{color:inherit;text-decoration:underline}.featured-model-speed.is-reference{background:#f1f4fb;color:#3a4a72}</style><section class="fl-evalboard" id="real-evaluation" aria-labelledby="fl-evalboard-title"><div class="fl-evalboard-head"><div><h2 id="fl-evalboard-title">免费模型实测榜</h2><p>2026-10-26 · 真实 API 调用 · 22 道题自动评分 · 共测 37 个模型</p></div><a href="/evaluations/">完整报告 →</a></div><ol><li><a href="/evaluations/#m-siliconflow-xingchenagi-xing4-0-29b"><span class="fl-evalboard-rank">1</span><span class="fl-evalboard-name"><b>Xing4.0-29B</b><small>硅基流动 SiliconFlow</small></span><span class="fl-evalboard-score">100<small>分</small></span><span class="fl-evalboard-meta">首字 956 ms · 43 tok/s</span></a></li><li><a href="/evaluations/#m-groq-openai-gpt-oss-120b"><span class="fl-evalboard-rank">2</span><span class="fl-evalboard-name"><b>gpt-oss-120b</b><small>Groq</small></span><span class="fl-evalboard-score">95<small>分</small></span><span class="fl-evalboard-meta">首字 231 ms · 483 tok/s</span></a></li><li><a href="/evaluations/#m-nvidia-z-ai-glm-5-3"><span class="fl-evalboard-rank">3</span><span class="fl-evalboard-name"><b>glm-5.3</b><small>NVIDIA NIM</small></span><span class="fl-evalboard-score">95<small>分</small></span><span class="fl-evalboard-meta">首字 16379 ms · 40 tok/s</span></a></li><li><a href="/evaluations/#m-openrouter-nvidia-nemotron-3-5-lightning-free"><span class="fl-evalboard-rank">4</span><span class="fl-evalboard-name"><b>nemotron-3.5-lightning:free</b><small>OpenRouter</small></span><span class="fl-evalboard-score">91<small>分</small></span><span class="fl-evalboard-meta">首字 247 ms · 87 tok/s</span></a></li><li><a href="/evaluations/#m-nvidia-minimaxai-minimax-m3-1-flash"><span class="fl-evalboard-rank">5</span><span class="fl-evalboard-name"><b>minimax-m3.1-flash</b><small>NVIDIA NIM</small></span><span class="fl-evalboard-score">86<small>分</small></span><span class="fl-evalboard-meta">首字 485 ms · 34 tok/s</span></a></li><li><a href="/evaluations/#m-nvidia-openai-gpt-oss-20b"><span class="fl-evalboard-rank">6</span><span class="fl-evalboard-name"><b>gpt-oss-20b</b><small>NVIDIA NIM</small></span><span class="fl-evalboard-score">86<small>分</small></span><span class="fl-evalboard-meta">首字 769 ms · 38 tok/s</span></a></li></ol></section><!--/fl-evalboard--><section class="prototype-hot" aria-labelledby="prototype-hot-title">
-  <div class="prototype-hot-head">
-    <div class="prototype-hot-title"><span class="prototype-fire">🔥</span><div><h2 id="prototype-hot-title">近期 AI 热点</h2><p>每日 AI 日报 · 最近一期 2026-12-13</p></div></div>
-    <div class="prototype-hot-metrics"><span>4 条日报摘要</span><span>微信公众号</span><span>每条带原文</span></div>
-  </div>
-  <div class="prototype-hot-grid"><!--fl-hotspot-live--><article class="prototype-hot-card is-featured"><div class="prototype-hot-cover cover-1"><span class="prototype-heat">12 月 12 日 · Datawhale</span><strong>Datawhale</strong></div><h3>全员重置，GPT-6.3 Astra正式发布！</h3><div class="prototype-meta"><span class="pm pm-1">D</span>公众号 · Datawhale · 2026-12-12</div><p>OpenAI发布GPT-6.3 Astra，支持原生音视频理解，新增持久模式，最长可连续运行24小时。编程、视觉设计与专业办公性能全面提升，API速度提升25%。ChatGPT Plus、Pro和Business用户额度翻3倍。</p><div class="prototype-tags"><span class="tp">GPT-6.3</span><span class="tb">OpenAI</span><span class="tgr">AI模型</span></div><a href="https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&amp;mid=2247731474&amp;idx=1&amp;sn=b14c52ce2e9a3d6f7dd6884199b83e21" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article><article class="prototype-hot-card"><div class="prototype-hot-cover cover-2"><span class="prototype-heat">12 月 12 日 · 夕小瑶科技说</span><strong>夕小瑶科技说</strong></div><h3>刚刚，GPT-6.3 Astra正式发布，重回巅峰</h3><div class="prototype-meta"><span class="pm pm-2">夕</span>公众号 · 夕小瑶科技说 · 2026-12-12</div><p>GPT-6.3 Astra发布，覆盖Plus、Pro、Business、Edu和Enterprise全线用户。额度提升至6.2的3倍，API单价不变，速度提升25%。</p><div class="prototype-tags"><span class="tp">GPT-6.3</span><span class="tb">OpenAI</span><span class="tgr">AI模型</span></div><a href="https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&amp;mid=2247624208&amp;idx=1&amp;sn=c42798ad74882403b1239a2f072bd945" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article><article class="prototype-hot-card"><div class="prototype-hot-cover cover-3"><span class="prototype-heat">12 月 12 日 · 新智元</span><strong>新智元</strong></div><h3>同一道图表题，换了24种语言，25个多模态模型还能答对吗？</h3><div class="prototype-meta"><span class="pm pm-2">新</span>公众号 · 新智元 · 2026-12-12</div><p>研究者发布多语言图表问答基准MInfoVisQA，测试25个多模态模型在24种语言下的表现。同一问题在不同语言图表上可能得到不同答案。</p><div class="prototype-tags"><span class="tp">多模态</span><span class="tb">AI研究</span><span class="tgr">多语言</span></div><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748459&amp;idx=3&amp;sn=9fe3e6e0c6a761930d470f0af25f0127" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article><article class="prototype-hot-card"><div class="prototype-hot-cover cover-4"><span class="prototype-heat">12 月 12 日 · 新智元</span><strong>新智元</strong></div><h3>OpenAI新王GPT-6.3 Astra震撼发布！大幅超越Fable 5.2 ，成本仅为1/10</h3><div class="prototype-meta"><span class="pm pm-1">新</span>公众号 · 新智元 · 2026-12-12</div><p>GPT-6.3 Astra性能超越Fable 5.2，成本仅为1/10。API价格保持不变，输入8美元/百万token，输出40美元/百万token。</p><div class="prototype-tags"><span class="tp">GPT-6.3</span><span class="tb">OpenAI</span><span class="tgr">AI模型</span></div><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748459&amp;idx=1&amp;sn=a96dbae5971be4fd0c74fc759aef4d06" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article><!--/fl-hotspot-live--></div><template data-hotspot-fallback>
-  <div class="prototype-hot-head">
-    <div class="prototype-hot-title"><span class="prototype-fire">🔥</span><div><h2 id="prototype-hot-title">近期 AI 热点</h2><p>公众号精选 · 4 篇，发布于 2026-10-11</p></div></div>
-    <div class="prototype-hot-metrics"><span>4 篇公众号精选</span><span>模型发布与产品</span><span>安全研究</span></div>
-  </div>
-  <div class="prototype-hot-grid">
-    <article class="prototype-hot-card is-featured"><div class="prototype-hot-cover cover-1"><span class="prototype-heat">10 月 11 日 · 编程工具</span><strong>Kilo Code<br>Auto Model</strong></div><h3>Kilo Code 免费 AI 编程：Auto Model 路由与 3 个新模型</h3><div class="prototype-meta"><span class="pm pm-1">K</span> FreeLLM 公众号 · 2026-10-11</div><p>介绍 Kilo Code 免费用法、Auto Model 路由，以及 3 个值得实际测试的新模型。</p><div class="prototype-tags"><span class="tp">Kilo Code</span><span class="tb">Auto Model</span><span class="tgr">免费编程</span></div><a href="https://mp.weixin.qq.com/s/O8U-o7VMSCOmlWWzCd_8VA" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article>
-    <article class="prototype-hot-card"><div class="prototype-hot-cover cover-2"><span class="prototype-heat">10 月 11 日 · Agent</span><strong>Gemini Agent</strong></div><h3>Google Gemini Agent：跨 Gmail、Drive、代码和数据</h3><div class="prototype-meta"><span class="pm pm-2">G</span> FreeLLM 公众号 · 2026-10-11</div><p>解读 Gemini Agent 跨 Workspace 执行、多代理协作、工具连接，以及权限和成本治理。</p><div class="prototype-tags"><span class="tp">Google</span><span class="tb">Gemini</span><span class="tgr">Agent</span></div><a href="https://mp.weixin.qq.com/s/0wpj7RwonsMLfYKYcogVLA" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article>
-    <article class="prototype-hot-card"><div class="prototype-hot-cover cover-3"><span class="prototype-heat">10 月 11 日 · 模型解读</span><strong>Mistral Large 4</strong></div><h3>Mistral Large 4：多模态、长上下文与开放权重前瞻</h3><div class="prototype-meta"><span class="pm pm-2">M</span> FreeLLM 公众号 · 2026-10-11</div><p>梳理预览 API、1T 级参数、多模态和开放权重计划，并标出官方规格口径差异。</p><div class="prototype-tags"><span class="tp">Mistral</span><span class="tb">开放权重</span><span class="tgr">多模态</span></div><a href="https://mp.weixin.qq.com/s/ulrLlqKxFyw6sXyAodUo7g" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article>
-    <article class="prototype-hot-card"><div class="prototype-hot-cover cover-4"><span class="prototype-heat">10 月 11 日 · API 更新</span><strong>GPT-6.1 Sol</strong></div><h3>GPT-6.1 Sol Ultrafast：速度、价格与 Decisions API</h3><div class="prototype-meta"><span class="pm pm-1">O</span> FreeLLM 公众号 · 2026-10-11</div><p>拆解 Ultrafast 的速度与成本权衡，以及 GPT-6 Luna 驱动的 Decisions API Beta。</p><div class="prototype-tags"><span class="tp">GPT-6.1</span><span class="tb">Ultrafast</span><span class="tgr">Decisions API</span></div><a href="https://mp.weixin.qq.com/s/N5xBX4TgvzlzBrkNTA7kRw" target="_blank" rel="noopener noreferrer">阅读原文 →</a></article>
-
-  </div>
-</template></section>
-          <section class="prototype-fresh" id="prototype-fresh" aria-labelledby="prototype-fresh-title">
-            <div class="prototype-fresh-heading"><h2 id="prototype-fresh-title">近期 Agent <span>官方入口与可用状态</span></h2><button type="button">综合排序⌄</button></div>
-            <nav class="prototype-tabs" aria-label="资源分类"><button class="active" type="button" data-filter="all" aria-pressed="true">全部</button><a href="/models/">AI 模型</a><button type="button" data-filter="web" aria-pressed="false">网页工具</button><button type="button" data-filter="agent" aria-pressed="false">AI Agent</button><a href="/tools/?category=image">图片工具</a><button type="button" data-filter="free_quota" aria-pressed="false">免费额度</button><button type="button" data-filter="download_lowcost" aria-pressed="false">开源 / 低成本</button><button type="button" data-filter="student" aria-pressed="false">学生优惠</button><a href="#categories">更多分类⌄</a></nav>
-            <div class="prototype-resource-grid">
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo muse" aria-hidden="true">M</span><div class="prototype-resource-title"><h3>Meta Muse</h3><small>替你规划并执行日常任务的个人 Agent</small></div><b class="prototype-resource-status china"><i>●</i>美国开放</b></div><p>可在授权后操作浏览器和已连接应用；目前按 Meta 公告在美国逐步上线。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>Personal Agent</span><span>任务执行</span></div><a href="https://muse.ai/" target="_blank" rel="noopener noreferrer">打开官网 ↗</a></div></article>
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo manus" aria-hidden="true">M</span><div class="prototype-resource-title"><h3>Manus</h3><small>通用任务 Agent</small></div><b class="prototype-resource-status free"><i>✓</i>免费额度</b></div><p>可拆解复杂任务并调用网页工具执行；免费计划和当前能力以官方规则为准。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>网页执行</span><span>自动化</span></div><a href="/offers/manus-free-agent/">查看详情 →</a></div></article>
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo kimi" aria-hidden="true">K</span><div class="prototype-resource-title"><h3>Kimi Work</h3><small>面向知识工作的桌面 Agent</small></div><b class="prototype-resource-status hot"><i>●</i>桌面 Agent</b></div><p>连接本地文件、浏览器和代码能力，面向长任务交付文档、表格与演示。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>Agent Swarm</span><span>Mac / Windows</span></div><a href="https://www.kimi.com/products/" target="_blank" rel="noopener noreferrer">查看官方产品 ↗</a></div></article>
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo workbuddy" aria-hidden="true">W</span><div class="prototype-resource-title"><h3>腾讯 WorkBuddy</h3><small>面向办公任务的桌面 Agent</small></div><b class="prototype-resource-status china"><i>●</i>国内可用</b></div><p>可规划并执行办公任务，支持文档、演示、数据分析和本地文件操作。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>办公 Agent</span><span>Windows / macOS</span></div><a href="/offers/workbuddy/">查看详情 →</a></div></article>
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo mimo" aria-hidden="true">Mi</span><div class="prototype-resource-title"><h3>Xiaomi MiMo Desktop</h3><small>邀请制桌面 Agent Beta</small></div><b class="prototype-resource-status hot"><i>●</i>邀请制 Beta</b></div><p>小米官方邀请测试中的桌面 Agent，测试期体验资格与能力以官方说明为准。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>桌面任务</span><span>限时体验</span></div><a href="/offers/xiaomi-mimo-desktop/">查看详情 →</a></div></article>
-              <article class="prototype-resource-card" data-category="agent"><div class="prototype-resource-head"><span class="prototype-resource-logo wps" aria-hidden="true">灵</span><div class="prototype-resource-title"><h3>WPS 灵犀</h3><small>文档与办公智能体</small></div><b class="prototype-resource-status china"><i>●</i>国内产品</b></div><p>面向办公场景的 AI 助手，提供文档理解、演示生成和数据分析能力。</p><div class="prototype-resource-row"><div class="prototype-resource-tags"><span>办公 Agent</span><span>文档 / PPT</span></div><a href="https://ai.wps.cn/introduction?position=wps-ai-landing-pdf-h5" target="_blank" rel="noopener noreferrer">打开官网 ↗</a></div></article>
-            </div>
-            <p class="prototype-resource-empty" hidden>当前精选区没有这一分类，查看下方资源目录。</p>
-            <aside class="prototype-student-banner">
-              <div class="prototype-student-art" aria-hidden="true"><svg viewBox="0 0 150 74"><defs><linearGradient id="stu-bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6fb"/><stop offset="1" stop-color="#e8f3fd"/></linearGradient></defs><path d="M0 74C20 40 55 18 96 22c22 2 40 14 54 32v20z" fill="url(#stu-bg)" opacity=".7"/><path d="M0 74c26-18 52-24 78-18 24 5 48 8 72 2v16z" fill="#ffffff" opacity=".55"/><g><path d="M56 74c2-16 10-26 24-28 12-2 22 4 26 14 3 8 3 14 2 14z" fill="#3f6fd8"/><path d="M62 74c2-12 8-20 17-22 9-2 16 3 19 10 2 5 2 12 2 12z" fill="#5f8ef0"/><path d="M66 74c1-4 3-8 6-10l8 10z" fill="#ffffff" opacity=".85"/><circle cx="80" cy="34" r="11" fill="#ffe2c2"/><path d="M68 32c-1-8 5-14 13-14 8 0 13 6 12 14-2-4-4-6-7-7-4 3-12 4-18 7z" fill="#2c3f6b"/><path d="M67 30c-4 2-7 6-6 10 2-2 4-3 6-3zM95 30c4 2 7 6 6 10-2-2-4-3-6-3z" fill="#2c3f6b"/><path d="M60 22l22-9 22 9-22 8z" fill="#1c2b4d"/><path d="M76 26v6c0 2 3 4 7 4s7-2 7-4v-6l-7 2.6z" fill="#1c2b4d"/><path d="M103 23v10" stroke="#f2b64b" stroke-width="1.6" fill="none"/><circle cx="103" cy="34.5" r="2" fill="#f2b64b"/><path d="M70 38c2 2 6 3 10 3" stroke="#e8b48c" stroke-width="1.2" fill="none" opacity=".7"/></g><circle cx="124" cy="18" r="2" fill="#fff" opacity=".9"/><circle cx="34" cy="30" r="1.6" fill="#fff" opacity=".8"/></svg></div>
-              <div class="prototype-student-copy"><strong>学生专属福利</strong><p>完成学生认证，解锁更多优质 AI 资源与专属权益</p></div>
-              <div class="prototype-student-links">
-                <span><i><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4.5" fill="#27ba79"/><path d="M9 5l5.5 2.6L9 10.2 3.5 7.6z" fill="#fff"/><path d="M6 9.4v2.4c0 1 1.4 1.9 3 1.9s3-.9 3-1.9V9.4l-3 1.4z" fill="#fff"/></svg></i>教育优惠</span>
-                <span><i><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4.5" fill="#3f8cff"/><path d="M9 3.6l4.8 2.8L9 9.2 4.2 6.4z" fill="#fff"/><path d="M4.6 7.6v4c0 1.2 2 2.2 4.4 2.2s4.4-1 4.4-2.2v-4L9 10.4z" fill="#fff" opacity=".92"/></svg></i>专属资源</span>
-                <span><i><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4.5" fill="#9a6bf5"/><circle cx="6.6" cy="7.4" r="1.9" fill="#fff"/><circle cx="11.4" cy="7.4" r="1.9" fill="#fff"/><path d="M3.4 13c0-1.9 1.5-3 3.2-3s3.2 1.1 3.2 3zM8.2 13c0-1.9 1.5-3 3.2-3s3.2 1.1 3.2 3z" fill="#fff"/></svg></i>学习社区</span>
-                <span><i><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4.5" fill="#ff9d2e"/><path d="M9 2.6c2.2 1.4 3.4 4 3.4 6.8 0 1.4-.3 2.7-.9 3.8H6.5c-.6-1.1-.9-2.4-.9-3.8 0-2.8 1.2-5.4 3.4-6.8z" fill="#fff"/><circle cx="9" cy="8" r="1.7" fill="#ff9d2e"/><path d="M7 14.6h4l-.6 1.6H7.6z" fill="#fff"/></svg></i>未来先行者</span>
-              </div>
-              <a class="featured-resource-link" data-filter="student" href="#catalog-offers">立即认证 →</a>
-              <em>更好的 AI，<br>从校园开始！</em>
-            </aside>
-          </section>
-          <section id="categories" class="prototype-categories" aria-labelledby="prototype-categories-title">
-            <div class="prototype-lower-heading"><div><h2 id="prototype-categories-title">热门分类</h2><p>探索你感兴趣的 AI 工具与资源</p></div><a href="#categories">查看全部分类 →</a></div>
-            <div class="prototype-category-grid">
-              <a href="/models/"><i>◇</i><span><strong>AI 模型</strong><small>免费模型与 API</small><em>大语言模型、图像模型、语音模型</em></span></a>
-              <a href="/tools/"><i>‹/›</i><span><strong>开发工具</strong><small>精选开发资源</small><em>IDE、编程助手、开发环境</em></span></a>
-              <a href="/tools/?category=image"><i>▧</i><span><strong>图片工具</strong><small>本地图片工具</small><em>裁剪、取色、格式转换与海报制作</em></span></a>
-              <a href="/tools/"><i>ϟ</i><span><strong>生产力</strong><small>效率与办公工具</small><em>写作、笔记、协同办公</em></span></a>
-              <a href="/tools/"><i>▥</i><span><strong>数据分析</strong><small>分析与可视化</small><em>数据处理、可视化、BI 工具</em></span></a>
-              <a href="/guides/free-llm/"><i>◆</i><span><strong>FreeLLM 指南</strong><small>免费 AI 资源指南</small><em>浏览免费模型、API 与开发工具</em></span></a>
-              <a href="/tools/"><i>♬</i><span><strong>语音视频</strong><small>语音与视频资源</small><em>语音合成、视频生成、语音识别</em></span></a>
-              <a href="/tools/"><i>◉</i><span><strong>设计创作</strong><small>设计与创意工具</small><em>UI 设计、平面设计、创意工具</em></span></a>
-            </div>
-          </section>
-          <section class="prototype-updates" aria-labelledby="prototype-updates-title">
-            <div class="prototype-lower-heading"><div><h2 id="prototype-updates-title">每日发现</h2><p>每天从官方来源找出新出现的免费 AI 资源，逐条核对来源</p></div><a href="/logs/#discovery-week">查看本周发现 →</a></div>
-            <div class="prototype-update-table-wrap"><table class="prototype-update-table"><thead><tr><th>资源名称</th><th>类型</th><th>更新时间</th><th>状态</th><th>提供方</th><th>操作</th></tr></thead><tbody><tr><td><b class="prototype-update-logo">L</b><strong>kling-v3-standard-image-to-video</strong></td><td>AI 模型</td><td>今天</td><td><i class="state-updated">已恢复</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">L</b><strong>minimax-h3-max-image-to-video</strong></td><td>AI 模型</td><td>今天</td><td><i class="state-updated">已恢复</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">L</b><strong>gpt-6.3-astra</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-new">新发现</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">K</b><strong>Google: Gemma 4 31B (free)</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-off">暂时下线</i></td><td>Kilo Gateway（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">K</b><strong>LiquidAI: LFM3-1.7B (free)</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-off">暂时下线</i></td><td>Kilo Gateway（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">L</b><strong>gemini-3.5-flash-lite</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-off">暂时下线</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">L</b><strong>gemini-3.8-flash-high</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-off">暂时下线</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr><tr><td><b class="prototype-update-logo">L</b><strong>kling-v3-standard-image-to-video</strong></td><td>AI 模型</td><td>昨天</td><td><i class="state-off">暂时下线</i></td><td>LLM7（第三方）</td><td><a href="/models/">浏览模型库 →</a></td></tr></tbody></table></div>
-          </section>
-          <section class="prototype-benefits" aria-label="FreeLLM 社区资源">
-            <article><i class="benefit-student">♟</i><h3>学生专属福利</h3><p>完成学生认证，解锁更多优质 AI 资源与专属权益</p><ul><li>专属免费额度</li><li>学生专属活动</li><li>教育优惠</li><li>优先体验新功能</li></ul><a class="featured-resource-link" data-filter="student" href="#catalog-offers">查看学生优惠 →</a></article>
-            <article><i class="benefit-developer">♙</i><h3>开发者资源</h3><p>开放 API 与开发者工具，助你快速构建应用</p><ul><li>免费 API 接口</li><li>开发文档与示例</li><li>社区技术支持</li><li>最新技术动态</li></ul><a href="/guides/free-openai-compatible-apis/">进入开发者专区 →</a></article>
-            <article><i class="benefit-community">♥</i><h3>社区共建</h3><p>与全球开发者一起建设更好的 AI 资源生态</p><ul><li>提交优质资源</li><li>参与内容审核</li><li>分享使用体验</li><li>共同完善资源目录</li></ul><a href="/submit/">加入我们 →</a></article>
-          </section>
-          <footer class="prototype-footer">
-            <div class="prototype-footer-main"><div class="prototype-footer-brand"><b><i>✦</i> FreeLLM</b><small>AI for Everyone</small><p>让优质的 AI 资源，<br>触手可及。</p></div><div><strong>产品</strong><a href="/models/">模型库</a><a href="/tools/">工具集</a><a href="/skills/">Skills</a><a href="/workflow/">工作流</a></div><div><strong>资源</strong><a href="/logs/">每日发现</a><a href="#categories">热门分类</a><a href="/models/">模型目录</a><a class="featured-resource-link" data-filter="student" href="#catalog-offers">学生优惠</a></div><div><strong>社区</strong><a href="/about/">关于我们</a><a href="/submit/">提交资源</a><a href="/links/">加入社区</a><a href="/about/">反馈建议</a></div><div class="prototype-footer-slogan">Better AI<br>A Brighter Tomorrow</div></div>
-            <div class="prototype-footer-bottom"><span>© 2026 FreeLLM. All rights reserved.</span><span>◉　♥　●</span><a href="#top">🌐 简体中文⌄</a></div>
-          </footer>
-        </section>
-        <section class="catalog-hero">
-          <div class="catalog-hero-copy"><div class="hero-badge"><span>✓</span> 官方来源 · 条件透明</div><h2 class="catalog-secondary-title">发现真正好<br>用的<span>免费 AI</span></h2><p class="hero-copy">模型、API、IDE 与限时试用，一站比较</p><label class="hero-search"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="搜索模型、平台或功能，例如 DeepSeek、Qwen3" aria-label="Search offers"><button type="button">搜索</button></label><div class="hot-searches"><span>热门搜索：</span><button type="button">Qwen3</button><button type="button">豆包</button><button type="button">免费 API</button><button type="button">AI IDE</button></div><nav class="hero-intent-links" aria-label="热门免费 AI 指南"><a href="/guides/free-openai-compatible-apis/">免费 LLM API</a><a href="/guides/china-free-ai-api/">国内免费 AI API</a><a href="/public-api/">公益 API 导航</a><a href="/guides/free-openai-api-alternatives/">OpenAI API 替代</a><a href="/guides/free-ai-coding-tools/">免费 AI 编程工具</a></nav></div>
-          <div class="hero-intel"><div class="hero-intel-head"><div class="hero-intel-title-row"><strong>今天的 AI 资源有什么变化？</strong><span class="intel-update-badge" id="daily-log-badge" data-new-count="0" data-change-count="2">今日有变化</span></div><span>▣ &nbsp;2026 年 12 月 13 日</span><a class="intel-log-link" href="/logs/">查看今日变化 →</a></div><p class="intel-story-copy">我们每天检查官方来源，记录新增、恢复、下线和异常。</p><div class="hero-intel-main"><div><b id="heroCount">71</b><strong>个当前有效资源</strong><p>不含已结束活动，与下方目录“全部”同一口径</p></div></div><div class="intel-pills"><div><span>∞</span><b>永久免费</b><small>长期可用</small></div><div><span>ϟ</span><b>限时试用</b><small>把握机会</small></div><div><span>◇</span><b>开源可下载</b><small>自由使用</small></div></div><div class="hero-intel-note">好的 AI<br>应该被更多人<br>轻松使用</div></div>
-        </section>
-
-        
-        
-        
-        <section id="legacy-categories" class="category-section" aria-labelledby="categories-title"><div class="section-heading"><div><div class="eyebrow">按用途分类</div><h2 id="categories-title">找到适合你的 AI 工具</h2></div><p>分类可以重叠；全站资源数统一按“当前有效资源”（不含已结束）计数。</p></div><div class="category-grid">
-          <button class="category-card category-card-active" data-filter="all" aria-pressed="true"><span class="category-icon">⊞</span><strong>全部</strong><b data-category-count="all">71</b></button>
-          <button class="category-card" data-filter="free_quota" aria-pressed="false"><span class="category-icon">⬡</span><strong>免费额度</strong><b data-category-count="free_quota">25</b></button><button class="category-card" data-filter="model" aria-pressed="false"><span class="category-icon">&#123;&#125;</span><strong>单独模型</strong><b data-category-count="model">43</b></button>
-          <button class="category-card" data-filter="ide" aria-pressed="false"><span class="category-icon">&lt;/&gt;</span><strong>AI IDE</strong><b data-category-count="ide">10</b></button>
-          <button class="category-card" data-filter="web" aria-pressed="false"><span class="category-icon">▧</span><strong>网页工具</strong><b data-category-count="web">12</b></button>
-          <button class="category-card" data-filter="credits" aria-pressed="false"><span class="category-icon">↗</span><strong>试用 / 积分</strong><b data-category-count="credits">31</b></button>
-          <button class="category-card" data-filter="download_lowcost" aria-pressed="false"><span class="category-icon">◎</span><strong>开源 / 低成本</strong><b data-category-count="download_lowcost">4</b></button>
-          <button class="category-card category-card-more" data-filter="student" aria-pressed="false"><span class="category-icon">•••</span><strong>学生优惠</strong><b data-category-count="student">2</b></button>
-        </div><nav class="category-seo-links" aria-label="独立分类页面"><a data-i18n="freeQuota" href="/category/free-quota/">免费额度</a><a data-i18n="ide" href="/category/free-ide/">免费 AI IDE</a><a data-i18n="apiServices" href="/category/api/">AI API 服务</a><a data-i18n="promo" href="/category/promo/">试用与优惠</a><a data-i18n="web" href="/category/web/">网页工具</a><a data-i18n="guideOpenAiAlternatives" href="/guides/free-openai-api-alternatives/">OpenAI API alternatives</a><a data-i18n="guideClaudeAlternatives" href="/guides/claude-code-free-alternatives/">Claude Code alternatives</a><a data-i18n="guideOpenAiCompatible" href="/guides/free-openai-compatible-apis/">免费 LLM API / OpenAI 兼容</a><a data-i18n="guideCodingTools" href="/guides/free-ai-coding-tools/">Free AI coding tools</a><a data-i18n="guideSearchApis" href="/guides/free-ai-search-apis/">Free AI search APIs</a><a data-i18n="guideOpenWeights" href="/guides/open-weight-models/">Open-weight models</a><a data-i18n="guideContextWindows" href="/guides/model-context-windows/">Model context windows</a><a data-i18n="guideChinaApi" href="/guides/china-free-ai-api/">Free AI APIs in China</a><a data-i18n="resourceDirectory" href="/models/">资源目录</a><a data-i18n="allModelsNav" href="/models/all/">全部模型</a><a data-i18n="providersDirectory" href="/providers/">按厂家浏览</a></nav></section>
-        
-        
-        
-<section class="catalog-filter-bar" aria-label="Catalog tools"><label><b>免费方式</b><select id="catalog-method-filter" aria-label="按免费方式筛选"><option value="all">全部</option><option value="permanent">永久免费</option><option value="monthly_quota">月度额度</option><option value="daily_quota">每日额度</option><option value="weekly_quota">每周额度</option><option value="trial">试用</option><option value="limited_time_free">限时免费</option><option value="first_month_promo">首月优惠</option><option value="open_weights">开源权重</option></select></label><label><b>能力</b><select id="catalog-capability-filter" aria-label="按能力筛选"><option value="all">全部</option><option value="model_api">模型 API</option><option value="free_ide">AI IDE</option><option value="coding_plan">编程方案</option><option value="search">搜索</option><option value="fetch">抓取</option><option value="agent">Agent</option><option value="browser">浏览器</option><option value="open_weights">开源权重</option><option value="desktop_app">桌面应用</option></select></label><label><b>更新时间</b><select id="catalog-freshness-filter" aria-label="按更新时间筛选"><option value="all">全部</option><option value="fresh">7 天内</option><option value="stale">超过 7 天</option></select></label><select class="sort" id="catalog-sort" aria-label="Sort offers"><option value="free">综合排序</option><option value="fresh">最近核验</option><option value="name">A–Z</option></select></section><section id="catalog-offers" class="offers-section"><div class="section-heading offers-heading"><div><div class="eyebrow">免费资源目录</div><h2>找到现在能打开的入口</h2><p>产品、免费方式、额度、有效期、地区和核验状态放在同一张卡片里。</p></div><p id="catalog-result-count" role="status" aria-live="polite" aria-atomic="true">71 个当前有效资源（存档共 81 条，7 条已结束、3 条待核验）</p></div><div class="filter-strip" role="tablist" aria-label="Offer filters"><button class="filter-chip active" data-filter="all" aria-pressed="true">全部 <em>71</em></button><button class="filter-chip filter-chip-featured" data-filter="featured" aria-pressed="false" title="接口实测速度达标且免费额度高">◆ 加精 <em>9</em></button><button class="filter-chip" data-filter="free_quota" aria-pressed="false">免费额度 <em>25</em></button><button class="filter-chip" data-filter="model" aria-pressed="false">单独模型 <em>43</em></button><button class="filter-chip" data-filter="credits" aria-pressed="false">积分 / 次数 <em>31</em></button><button class="filter-chip" data-filter="ide" aria-pressed="false">免费 IDE <em>10</em></button><button class="filter-chip" data-filter="promo" aria-pressed="false">限时优惠 <em>7</em></button><button class="filter-chip" data-filter="student" aria-pressed="false">学生优惠 <em>2</em></button><button class="filter-chip" data-filter="expired" aria-pressed="false">已结束 / 待核验 <em>10</em></button><button class="filter-chip" data-filter="web" aria-pressed="false">网页 / Web <em>12</em></button><button class="filter-chip" data-filter="download_lowcost" aria-pressed="false">下载 / 低成本 <em>4</em></button><button class="filter-chip filter-chip-region" data-region-chip="china" aria-pressed="false">国内 <em>—</em></button><button class="filter-chip filter-chip-region" data-region-chip="global" aria-pressed="false">国外 <em>—</em></button></div><p class="catalog-featured-note" id="catalog-featured-note" data-i18n="featuredNote" hidden></p><div class="table-wrap catalog-list-wrap"><div class="table-head"><div>产品</div><div>免费方式</div><div>额度 / 价格</div><div>有效期</div><div>地区</div><div>核验</div><div></div></div><div id="catalog-offer-rows" class="offer-grid" aria-live="off"><!-- STATIC-OFFERS:START --><article class="offer static-offer" data-detail="trae"><div class="offer-card-top"><div class="provider-name"><strong>TraeCode CN · Personal plan</strong><small>TraeCode CN</small></div><a class="row-arrow" href="/offers/trae/" aria-label="查看 TraeCode CN · Personal plan 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-featured" title="加精｜实测 205ms · 官方长期免费">◆ 加精</span><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 www.trae.cn｜国内 318ms · 海外 961ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">仅国内可用</span><span class="flag-chip flag-net-speed">国内 318ms · 海外 961ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 205ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>免费版每月 500 积分，所有功能均可免费使用</p></div><div class="offer-card-metric"><label>有效期</label><p>Ongoing / subject to limits</p></div><div class="offer-card-metric"><label>地区</label><p>China account</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-10-10</small><a class="offer-detail-link" href="/offers/trae/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="doubao"><div class="offer-card-top"><div class="provider-name"><strong>Doubao Seed Code · Coding Plan Lite</strong><small>Doubao Seed Code</small></div><a class="row-arrow" href="/offers/doubao/" aria-label="查看 Doubao Seed Code · Coding Plan Lite 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 www.volcengine.com｜国内 327ms · 海外 953ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 327ms · 海外 953ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 325ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>首月 ¥9.9 · 续费 ¥40 / 月</p></div><div class="offer-card-metric"><label>有效期</label><p>1 month / then renews</p></div><div class="offer-card-metric"><label>地区</label><p>China account</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/doubao/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="cursor-hobby"><div class="offer-card-top"><div class="provider-name"><strong>Cursor · Hobby free plan</strong><small>Cursor</small></div><a class="row-arrow" href="/offers/cursor-hobby/" aria-label="查看 Cursor · Hobby free plan 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 cursor.com｜国内 536ms · 海外 79ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 536ms · 海外 79ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 520ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>Hobby 免费计划 · Agent、Chat 与 Tab 用量有限</p></div><div class="offer-card-metric"><label>有效期</label><p>Recurring free plan / limited usage</p></div><div class="offer-card-metric"><label>地区</label><p>Global Cursor account</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/cursor-hobby/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="aliyun-qwen-free-quota"><div class="offer-card-top"><div class="provider-name"><strong>阿里云百炼中国站 · 北京地域新人免费额度</strong><small>Alibaba Cloud Model Studio CN / 阿里云百炼</small></div><a class="row-arrow" href="/offers/aliyun-qwen-free-quota/" aria-label="查看 阿里云百炼中国站 · 北京地域新人免费额度 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-featured" title="加精｜实测 116ms · 免费额度 1,000,000 tokens">◆ 加精</span><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 dashscope.aliyuncs.com｜国内 149ms · 海外 658ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 149ms · 海外 658ms</span><span class="flag-chip flag-endpoint">✓ 接口已验证 · 116ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>中国站：仅华北2（北京）符合条件的模型享新人免费额度；通常每模型 1,000,000 Tokens、90 天有效，具体以模型价格页为准。</p></div><div class="offer-card-metric"><label>有效期</label><p>CN / Beijing · 90 days</p></div><div class="offer-card-metric"><label>地区</label><p>中国站百炼 · 北京地域 · 通用 API Key</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-29</small><a class="offer-detail-link" href="/offers/aliyun-qwen-free-quota/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="xiaomi-mimo-desktop"><div class="offer-card-top"><div class="provider-name"><strong>Xiaomi MiMo Desktop · invitation-only beta</strong><small>Xiaomi MiMo</small></div><a class="row-arrow" href="/offers/xiaomi-mimo-desktop/" aria-label="查看 Xiaomi MiMo Desktop · invitation-only beta 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 mimo.xiaomimimo.com｜国内 142ms · 海外 744ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 142ms · 海外 744ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 151ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>获批申请者可在邀请制测试期间免费体验两款 Preview 模型</p></div><div class="offer-card-metric"><label>有效期</label><p>Invitation beta / limited time and quota</p></div><div class="offer-card-metric"><label>地区</label><p>申请并获批；国内与海外入口不同</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-19</small><a class="offer-detail-link" href="/offers/xiaomi-mimo-desktop/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="astudio"><div class="offer-card-top"><div class="provider-name"><strong>iFlytek AStudio · desktop AI workbench</strong><small>iFlytek AStudio</small></div><a class="row-arrow" href="/offers/astudio/" aria-label="查看 iFlytek AStudio · desktop AI workbench 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 agent.xfyun.cn｜国内 135ms · 海外 573ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 135ms · 海外 573ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 151ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>新用户登录客户端领 1,000 积分（3 个月有效）；体验版每日登录免费领 100 积分</p></div><div class="offer-card-metric"><label>有效期</label><p>积分规则与套餐以官方价格页为准；发布初期规则可能调整</p></div><div class="offer-card-metric"><label>地区</label><p>Windows 10/11 64 位或 macOS M 系列芯片；需登录账号</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-15</small><a class="offer-detail-link" href="/offers/astudio/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="workbuddy"><div class="offer-card-top"><div class="provider-name"><strong>Tencent WorkBuddy · office AI agent</strong><small>WorkBuddy</small></div><a class="row-arrow" href="/offers/workbuddy/" aria-label="查看 Tencent WorkBuddy · office AI agent 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-key">★ 重点</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 www.codebuddy.ai｜国内 430ms · 海外 728ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 430ms · 海外 728ms</span><span class="flag-chip flag-edition">国内版</span><a class="flag-chip flag-sibling" href="/offers/workbuddy-intl/">也有国际版 ↗</a><span class="flag-chip flag-endpoint">✓ 官网已验证 · 405ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>个人免费版每月 500 积分，与 CodeBuddy 同账号积分共享，可直接用于 WorkBuddy 办公任务</p></div><div class="offer-card-metric"><label>有效期</label><p>积分每月刷新；套餐与积分规则以官方价格页为准</p></div><div class="offer-card-metric"><label>地区</label><p>桌面端（Windows / macOS）为主，另有小程序、移动端与企业版；需登录腾讯账号</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-16</small><a class="offer-detail-link" href="/offers/workbuddy/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="codebuddy"><div class="offer-card-top"><div class="provider-name"><strong>CodeBuddy · Personal trial</strong><small>CodeBuddy</small></div><a class="row-arrow" href="/offers/codebuddy/" aria-label="查看 CodeBuddy · Personal trial 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 www.codebuddy.cn｜国内 309ms · 海外 413ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 309ms · 海外 413ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 240ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>每月 500 积分 · 5,000 次代码补全</p></div><div class="offer-card-metric"><label>有效期</label><p>Monthly / free plan</p></div><div class="offer-card-metric"><label>地区</label><p>China account</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/codebuddy/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="comate"><div class="offer-card-top"><div class="provider-name"><strong>Baidu Comate · Auto-Free mode</strong><small>Baidu Comate</small></div><a class="row-arrow" href="/offers/comate/" aria-label="查看 Baidu Comate · Auto-Free mode 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-featured" title="加精｜实测 191ms · 官方长期免费">◆ 加精</span><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 comate.baidu.com｜国内 146ms · 海外 1027ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 146ms · 海外 1027ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证 · 191ms</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>Auto-Free 兜底模式每小时 15 万 Token</p></div><div class="offer-card-metric"><label>有效期</label><p>Ongoing / limited mode</p></div><div class="offer-card-metric"><label>地区</label><p>China account</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/comate/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="qwen-download"><div class="offer-card-top"><div class="provider-name"><strong>Qwen3-4B · open weights</strong><small>Alibaba Qwen3-4B / 通义千问</small></div><a class="row-arrow" href="/offers/qwen-download/" aria-label="查看 Qwen3-4B · open weights 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 github.com｜国内 1516ms · 海外 39ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 1516ms · 海外 39ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>开放权重可免费下载；本地推理需自行准备算力</p></div><div class="offer-card-metric"><label>有效期</label><p>Model license / check card</p></div><div class="offer-card-metric"><label>地区</label><p>Global</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/qwen-download/">查看详情 ↗</a></div></article><article class="offer static-offer" data-detail="glm-download"><div class="offer-card-top"><div class="provider-name"><strong>GLM-4.7-Flash · open weights</strong><small>GLM-4.7-Flash</small></div><a class="row-arrow" href="/offers/glm-download/" aria-label="查看 GLM-4.7-Flash · open weights 详情">→</a></div><div class="offer-card-flags"><span class="flag-chip flag-net-ok" title="实测于 2026-09-19｜本机大陆网络直连 + check-host.net 海外节点（US×2 / DE / SG / JP / UK）｜国内经 github.com｜国内 1328ms · 海外 506ms｜仅实测网络可达性与往返延迟，不代表注册门槛或模型生成速度">✓ 实测通过</span><span class="flag-chip flag-net-region">国内外均可用</span><span class="flag-chip flag-net-speed">国内 1328ms · 海外 506ms</span><span class="flag-chip flag-endpoint">✓ 官网已验证</span></div><span class="offer-lifecycle offer-needs-review" style="display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 9px;font-weight:700">待复核</span><div class="offer-card-body"><div class="offer-card-metrics"><div class="offer-card-metric"><label>免费方式</label><p>提供 Hugging Face 与 ModelScope 下载入口</p></div><div class="offer-card-metric"><label>有效期</label><p>Model license / check card</p></div><div class="offer-card-metric"><label>地区</label><p>Global</p></div></div></div><div class="offer-card-footer"><small>核验于 2026-09-17</small><a class="offer-detail-link" href="/offers/glm-download/">查看详情 ↗</a></div></article><!-- STATIC-OFFERS:END --></div><div id="catalog-empty-state" class="empty-state" hidden><strong>没有匹配的入口。</strong><p>换个关键词，或清空搜索和筛选。</p><button type="button" id="catalog-reset-filters">清空搜索和筛选</button></div></div></section>
-        <section id="weekly-changes" class="weekly-scan-summary" aria-labelledby="weekly-changes-title">
-  <div class="weekly-scan-header"><h2 id="weekly-changes-title">最近发现 · 扫描快照</h2><span data-scan-date>2026-12-13</span><a href="/logs/">查看每日扫描记录 →</a></div>
-  <div class="weekly-scan-cards">
-    <article><small>最新发现</small><strong data-scan-stat="newCount">0</strong><span>包含人工核验新增与扫描发现</span></article>
-    <article><small>新增模型动态</small><strong data-scan-stat="newModels">0</strong><span>以每日发现记录为准</span></article>
-    <article><small>模型目录</small><strong data-scan-stat="models">405</strong><span>与全部模型页同一口径</span></article>
-    <article><small>当前有效资源</small><strong data-scan-stat="offers">71</strong><span>不含已结束，与目录一致</span></article>
-  </div><p class="weekly-scan-note">未建立可比较的同口径历史基线，不展示周环比或增长百分比。</p>
-  <p class="weekly-scan-note catalog-scope-note">FreeLLM 收录免费 AI 模型、API、开发工具、试用和开源权重，优先核对官方来源，并记录地区、额度与有效期等条件。服务规则可能变化，来源检查不等于实际调用测试或可用性保证。查看<a href="/guides/getting-started/">API 入门指南</a>、<a href="/about/">核验方法</a>、<a href="/community/">问题反馈</a>和<a href="/terms/">使用条款</a>。</p>
-</section>
-        <section id="expiring-soon" class="expiry-board" aria-labelledby="expiry-title">
-  <div class="weekly-scan-header"><h2 id="expiry-title">即将到期</h2><a href="/logs/">查看活动变更 →</a></div>
-  <div class="expiry-card-grid" id="expiring-cards" aria-live="polite">正在核验活动到期日…</div>
-</section>
-
-        <div class="utility-grid"><section id="student-offers" class="student-panel" aria-labelledby="student-title"><div class="student-panel-copy"><div class="eyebrow">04 / education access</div><h2 id="student-title">学生优惠单独看</h2><p>学生优惠不是永久免费额度：通常需要学校邮箱或教育身份验证，资格、地区和有效期以官方页面为准。</p><button class="student-button" data-filter="student">筛选学生优惠 →</button></div><div class="student-list" id="studentList"><div class="student-item"><strong>GitHub Copilot Student</strong><span>需要 GitHub Education 验证</span></div><div class="student-item"><strong>Cursor Student</strong><span>官方学生计划 · 资格以页面为准</span></div></div></section>
-        
-<section class="compare-panel" id="catalog-compare"><div class="section-heading"><div><div class="eyebrow">05 / cheapest first</div><h2>最便宜的入口先看</h2><p>先免费，再看首购价；地区、新用户、有效期和续费同时展示。</p></div><span class="badge free">LIVE RULE</span></div><div class="cheap-lane" aria-label="Cheapest verified routes"><article class="cheap-card is-best"><div class="cheap-card-label"><span>北京区 · 新用户</span><b>优先看</b></div><div class="cheap-card-price">¥0<small>免费额度</small></div><h3>阿里云百炼 · 部分模型</h3><p>仅中国（北京）部署范围可用；新用户有效期 90 天，额度用完后按官方价格计费。</p><a href="https://help.aliyun.com/en/model-studio/new-free-quota" target="_blank" rel="noreferrer">看免费额度规则 ↗</a></article><article class="cheap-card"><div class="cheap-card-label"><span>火山方舟 · 首购</span><b>¥9.90 起</b></div><div class="cheap-card-price">¥9.9<small>首月 / 月</small></div><h3>豆包 Coding Plan Lite</h3><p>首月优惠价；后续续费 ¥40 / 月，限量活动以官方页面当前状态为准。</p><a href="https://www.volcengine.com/L/L7N-ZPzoyHE/" target="_blank" rel="noreferrer">看官方方案 ↗</a></article><article class="cheap-card"><div class="cheap-card-label"><span>下载 · 自托管</span><b>权重免费</b></div><div class="cheap-card-price">¥0<small>模型权重</small></div><h3>LongCat-2.0</h3><p>下载权重不等于推理免费；存储、GPU、流量和部署时间另算。</p><a href="https://github.com/meituan-longcat/LongCat-2.0" target="_blank" rel="noreferrer">打开开源入口 ↗</a></article></div><p class="cheap-disclaimer"><strong>结论：</strong>如果你在北京且符合新用户条件，先用 ¥0 免费额度；不符合时，再看 ¥9.9 首月方案。¥0 和 ¥9.9 都不是无条件的长期月费。</p><div class="compare-table"><div class="compare-row head"><div>价格视角</div><div>中国区 / 北京</div><div>国际区</div><div>判断</div></div><div class="compare-row"><div>阿里云部分模型<br><small>新用户免费额度</small></div><div>¥0 · 90 天</div><div>通常无同等免费额度</div><div class="saving">先看</div></div><div class="compare-row"><div>豆包 Coding Plan Lite<br><small>首购 / 后续续费</small></div><div>¥9.9 / ¥40 月</div><div>不适用</div><div class="saving">低价</div></div></div><p class="compare-note">北京不代表所有产品都更便宜：这里展示的是已核验的“免费额度 / 首购优惠 / 开源权重”入口，不把不同模型的 token 单价混成一个总榜。订阅前请回到官方价格页。</p></section><section class="download-panel" id="catalog-downloads"><div class="section-heading"><div><div class="eyebrow">06 / local lane</div><h2>下载到本地</h2><p>权重免费，GPU 时间不一定免费。</p></div></div><div class="download-list" id="catalog-download-list"><div class="download-item"><div><strong>LongCat-2.0</strong><small>GitHub + Hugging Face</small></div><a href="https://github.com/meituan-longcat/LongCat-2.0" target="_blank" rel="noreferrer">打开 ↗</a></div></div></section></div>
-        <section class="seo-copy catalog-faq" id="catalog-faq" aria-labelledby="catalog-faq-title"><div class="section-heading"><div><div class="eyebrow">07 / how to read it</div><h2 id="catalog-faq-title">这不是“全都免费”榜单</h2><p>我们把免费、试用、优惠、学生资格和低价入口分开写。</p></div></div><div class="seo-grid"><div><h3>免费额度</h3><p>周期性额度仍可能有速率、地区或付款方式限制。</p></div><div><h3>学生优惠</h3><p>需要教育身份验证，优惠期限和适用地区以官方页面为准。</p></div><div><h3>开源权重</h3><p>可以下载模型，但存储、GPU、推理和流量可能收费。</p></div><div><h3>官方入口</h3><p>每条 offer 都保留来源、更新时间和可复制的使用路径。</p></div></div><div class="faq-list"><details><summary>什么才算免费？</summary><p>页面会区分持续额度、一次性积分、首月优惠、学生计划、免费 IDE、网页工具、开源权重和低成本 pay-as-you-go。</p></details><details><summary>学生优惠是永久免费吗？</summary><p>不是。学生优惠通常需要教育身份验证，可能有地区、学校、期限或续费条件。</p></details><details><summary>夜间优惠一定存在吗？</summary><p>只有官方来源明确说明时间窗口时才会展示，传闻不会被写成免费活动。</p></details></div></section>
-         <div class="footer" id="catalog-methodology"><span>Official sources only · Free status separated by mechanism</span><a href="/about/">核验方法与数据来源</a><a class="footer-contact" href="mailto:xdguo0527@gmail.com"><span data-footer-contact-label>Contact</span>: xdguo0527@gmail.com</a><span id="catalog-last-checked">核验时间加载中…</span></div>
-         <div class="footer footer-legal"><a href="/about/">关于 / About</a><a href="/links/">友链 / Links</a><a href="/terms/">条款 / Terms</a><a href="/privacy/">隐私 / Privacy</a></div>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-go="overview">
+        <span class="brand-mark">FL</span>
+        <span>FreeLLM</span>
       </div>
-    </main>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" data-view="overview" data-zh="总览" data-en="Overview">总览</button>
+        <button type="button" class="nav-btn" data-view="models" data-zh="模型与羊毛" data-en="Models &amp; Credits">模型与羊毛</button>
+        <button type="button" class="nav-btn" data-view="agents" data-zh="Agent 分类" data-en="Agents">Agent 分类</button>
+        <button type="button" class="nav-btn" data-view="skills" data-zh="Skills 展馆" data-en="Skills Showcase">Skills 展馆</button>
+        <button type="button" class="nav-btn" data-view="mcp" data-zh="MCP 实战" data-en="MCP">MCP 实战</button>
+        <button type="button" class="nav-btn" data-view="infra" data-zh="VPS 服务器" data-en="Agent VPS">VPS 服务器</button>
+        <button type="button" class="nav-btn" data-view="peripherals" data-zh="OWL/RDF/数字孪生" data-en="Ontology &amp; Twin">OWL/RDF/数字孪生</button>
+      </nav>
+      <div class="top-controls">
+        <button type="button" class="ctrl-pill" id="langToggle">EN / 中</button>
+        <button type="button" class="ctrl-pill" id="wechatBtn" style="border-color:rgba(52,211,153,0.45);color:#6ee7b7;" data-zh="公众号" data-en="WeChat">公众号</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div class="status-pill"><span class="pulse-dot"></span><span>FREELAB V3 · AI PERIPHERALS &amp; LIVE SHOWCASE · 2026.12</span></div>
+        <h1 data-zh="AI 周边硬核实战库：<span class='hl'>模型 · Agent · Skills · MCP · 本体与算力</span>" data-en="The AI Peripherals Lab: <span class='hl'>Models, Agents, Skills, MCP &amp; Infra</span>">
+          AI 周边硬核实战库：<span class="hl">模型 · Agent · Skills · MCP · 本体与算力</span>
+        </h1>
+        <p class="hero-lead" data-zh="聚焦真正能落地的 AI 工程周边：匿名免费模型与华为积分 agent2api 代理、四大流派 Agent 分类与 Gemini 4 首批 7 款工具、可在线预览效果的 Skills 二级展馆、Figma MCP 实战、Agent VPS 与 OWL/RDF/数字孪生。" data-en="Hands-on engineering hub for the AI ecosystem: stealth free models &amp; Huawei credits via agent2api, 4-category Agent taxonomy + 7 Gemini 4 pilot tools, interactive Skills L2 demos sorted by clicks, Figma MCP workflows, Agent VPS, and OWL/RDF/Digital Twin.">
+          聚焦真正能落地的 AI 工程周边：匿名免费模型与华为积分 <code>agent2api</code> 代理、四大流派 Agent 分类与 Gemini 4 首批 7 款工具、可在线预览效果的 Skills 二级展馆、Figma MCP 实战、Agent VPS 与 OWL/RDF/数字孪生。
+        </p>
+
+        <div class="cmd-search">
+          <span style="color:var(--cyan);font-family:var(--font-mono);font-size:13px;">⌘</span>
+          <input id="homeSearch" type="search" placeholder="快速定位：OpenCode 匿名模型 / 华为积分 agent2api / WorkBuddy / Pi / Harness / 3D Skill / Figma MCP / OWL..." />
+          <button type="button" class="ctrl-pill" id="clearHomeSearch" data-zh="清空" data-en="Clear">清空</button>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" data-go="skills" data-zh="进入 Skills 效果展馆（按点击排序）→" data-en="Explore Skills Live Demos (Click-Sorted) →">进入 Skills 效果展馆（按点击排序）→</button>
+          <button type="button" class="btn btn-ghost" data-go="agents" data-zh="Gemini 4 首批 7 款工具详解" data-en="7 Gemini 4 Pilot Tools">Gemini 4 首批 7 款工具详解</button>
+          <button type="button" class="btn btn-ghost" data-go="models" data-zh="免费/匿名模型与华为积分代理" data-en="Free Models &amp; agent2api">免费/匿名模型与华为积分代理</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div>
+            <h2 data-zh="六大核心板块矩阵" data-en="Six Core Domains">六大核心板块矩阵</h2>
+            <p data-zh="按真实 AI 工程师工作流重塑的信息架构，极轻、极快、全站中英双语。" data-en="Rebuilt around real AI engineering workflows—fast, clean, and bilingual.">按真实 AI 工程师工作流重塑的信息架构，极轻、极快、全站中英双语。</p>
+          </div>
+        </div>
+
+        <div class="grid" id="overviewGrid">
+          <article class="card clickable span-7" data-go="models" data-kw="模型 免费 试用 opencode 匿名 stealth 华为积分 agent2api muse gemini">
+            <div>
+              <span class="card-kicker">01 / MODELS &amp; FREE COMPUTE</span>
+              <h3 data-zh="新模型 · 匿名免费模型 · 华为积分 agent2api 代理" data-en="New Models · Stealth Free Tiers · Huawei Credits via agent2api">新模型 · 匿名免费模型 · 华为积分 agent2api 代理</h3>
+              <p data-zh="追踪 OpenCode / OpenRouter 等供应商新上线的匿名免费测试模型，拆解华为每日/周期积分额度与 agent2api 转换 OpenAI/Anthropic 接口实战。" data-en="Track anonymous stealth models on OpenCode &amp; providers, plus daily Huawei credit allowances proxied via agent2api into standard APIs.">追踪 OpenCode / OpenRouter 等供应商新上线的匿名免费测试模型，拆解华为每日/周期积分额度与 <code>agent2api</code> 转换 OpenAI/Anthropic 接口实战。</p>
+              <div class="tags">
+                <span class="tag emerald">OpenCode Stealth</span>
+                <span class="tag cyan">华为积分 + agent2api</span>
+                <span class="tag indigo">Meta Muse 1B Token</span>
+                <span class="tag">Gemini Pro 学生免费</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="进入模型与羊毛雷达 →" data-en="Open Models Radar →">进入模型与羊毛雷达 →</div>
+          </article>
+
+          <article class="card clickable span-5" data-go="agents" data-kw="agent t3 orca workbuddy gemini muse pi harness amp fx hermes omp openclaw opencode">
+            <div>
+              <span class="card-kicker">02 / AGENT TAXONOMY + 7 PILOT TOOLS</span>
+              <h3 data-zh="Agent 四大流派 + Gemini 4 首批 7 款工具实战" data-en="4 Agent Archetypes + 7 Gemini 4 Pilot Tools">Agent 四大流派 + Gemini 4 首批 7 款工具实战</h3>
+              <p data-zh="清晰区分多 Agent 协作、大厂自带模型、FDE 工作台（WorkBuddy）及 Pi/Harness/Orca，内置 Amp、fx、Hermes、omp、OpenClaw、OpenCode、Pi 完整用法。" data-en="Structured breakdown across Multi-Agent, Model-Native, WorkBuddy FDE, and Pi/Harness/Orca—plus full CLI guides for Amp, fx, Hermes, omp, OpenClaw, OpenCode, and Pi.">清晰区分多 Agent 协作、大厂自带模型、FDE 工作台（WorkBuddy）及 Pi/Harness/Orca，内置 Amp、fx、Hermes、omp、OpenClaw、OpenCode、Pi 完整用法。</p>
+              <div class="tags">
+                <span class="tag cyan">WorkBuddy FDE</span>
+                <span class="tag indigo">Pi &amp; omp &amp; fx</span>
+                <span class="tag emerald">Gemini 4 Pilot</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="查看 4 大分类与 7 款工具 →" data-en="View Agents &amp; 7 Tools →">查看 4 大分类与 7 款工具 →</div>
+          </article>
+
+          <article class="card clickable span-6" data-go="skills" data-kw="skill 页面美化 动态页面 3d 机械模型 展示 点击排序 二级页面">
+            <div>
+              <span class="card-kicker">03 / SKILLS LIVE SHOWCASE (L2 + CLICK-SORTED)</span>
+              <h3 data-zh="Skills 效果展馆：美化 · 动态交互 · 3D 机械模型" data-en="Skills Live Showcase: UI Polish · Motion · 3D Mechanical">Skills 效果展馆：美化 · 动态交互 · 3D 机械模型</h3>
+              <p data-zh="不止介绍文字！每个 Skill 配备独立二级页面直接渲染真实产出效果（Before/After 美化对比、实时动态仪表盘、3D 交互机械齿轮），支持按点击热度实时排序。" data-en="More than descriptions: every Skill opens an L2 showcase rendering live output (Before/After UI polish, motion telemetry, 3D mechanical CAD), sorted dynamically by clicks.">不止介绍文字！每个 Skill 配备独立二级页面直接渲染真实产出效果（Before/After 美化对比、实时动态仪表盘、3D 交互机械齿轮），支持按点击热度实时排序。</p>
+              <div class="tags">
+                <span class="tag emerald">按点击排序</span>
+                <span class="tag cyan">二级实时演示页</span>
+                <span class="tag amber">3D 机械模型</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="打开 Skills 展馆体验二级页 →" data-en="Open Skills Gallery →">打开 Skills 展馆体验二级页 →</div>
+          </article>
+
+          <article class="card clickable span-6" data-go="mcp" data-kw="mcp figma github playwright worldmonitor 协议 配置">
+            <div>
+              <span class="card-kicker">04 / MODEL CONTEXT PROTOCOL</span>
+              <h3 data-zh="MCP 实战指南：以 Figma MCP 设计稿直出代码为例" data-en="MCP Field Guide: Figma MCP Design-to-Code &amp; Core Servers">MCP 实战指南：以 Figma MCP 设计稿直出代码为例</h3>
+              <p data-zh="手把手演示如何配置 Figma MCP 拉取图层树与 Design Tokens，以及 GitHub、Playwright、WorldMonitor MCP 的最佳实践。" data-en="Step-by-step Figma MCP setup to extract node trees &amp; Design Tokens straight into code, alongside GitHub, Playwright, and WorldMonitor servers.">手把手演示如何配置 Figma MCP 拉取图层树与 Design Tokens，以及 GitHub、Playwright、WorldMonitor MCP 的最佳实践。</p>
+              <div class="tags">
+                <span class="tag indigo">Figma MCP</span>
+                <span class="tag">Playwright MCP</span>
+                <span class="tag">JSON 配置即抄</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="查看 MCP 配置与案例 →" data-en="Explore MCP Guides →">查看 MCP 配置与案例 →</div>
+          </article>
+
+          <article class="card clickable span-5" data-go="infra" data-kw="vps 服务器 agent服务器 oracle racknerd hetzner 纯净ip">
+            <div>
+              <span class="card-kicker">05 / VPS &amp; AGENT SERVERS</span>
+              <h3 data-zh="VPS · Agent 专用服务器 · 纯净 IP 体检" data-en="VPS · Agent Servers · Pure IP Diagnostics">VPS · Agent 专用服务器 · 纯净 IP 体检</h3>
+              <p data-zh="Oracle 永久免费 ARM、年付 $10 独立 IPv4、Hetzner 主力机横向对比，附 1GB 内存 Swap 与 127.0.0.1 安全隧道脚本及 30 秒 IP 体检。" data-en="Oracle Free ARM, $10/yr KVM, Hetzner comparison plus 1GB Swap, 127.0.0.1 SSH tunnel scripts, and 30s Pure IP check.">Oracle 永久免费 ARM、年付 $10 独立 IPv4、Hetzner 主力机横向对比，附 1GB 内存 Swap 与 <code>127.0.0.1</code> 安全隧道脚本及 30 秒 IP 体检。</p>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="进入服务器与 IP 实验室 →" data-en="Open Infra Lab →">进入服务器与 IP 实验室 →</div>
+          </article>
+
+          <article class="card clickable span-7" data-go="peripherals" data-kw="本体 ontology owl rdf sparql graphrag 数字孪生 digital twin">
+            <div>
+              <span class="card-kicker">06 / SEMANTIC AI &amp; PHYSICAL SIMULATION</span>
+              <h3 data-zh="AI 周边硬核底座：本体论 (OWL / RDF) 与数字孪生" data-en="AI Peripherals Deep Tech: Ontology (OWL / RDF) &amp; Digital Twin">AI 周边硬核底座：本体论 (OWL / RDF) 与数字孪生</h3>
+              <p data-zh="为什么大模型越强，本体论（Ontology）、OWL 语义约束、RDF 三元组与数字孪生（Digital Twin）反而越关键？用工程视角讲清如何用语义图谱给 Agent 装上防幻觉护栏。" data-en="Why Ontology, OWL reasoning, RDF triples, and Digital Twins matter even more in the LLM era: grounding Agents with deterministic domain semantics and live IoT state.">为什么大模型越强，本体论（Ontology）、OWL 语义约束、RDF 三元组与数字孪生（Digital Twin）反而越关键？用工程视角讲清如何用语义图谱给 Agent 装上防幻觉护栏。</p>
+              <div class="tags">
+                <span class="tag cyan">OWL 2 / Ontology</span>
+                <span class="tag indigo">RDF Turtle + SPARQL</span>
+                <span class="tag emerald">Digital Twin 闭环</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--cyan);" data-zh="阅读本体与数字孪生实战 →" data-en="Explore Ontology &amp; Digital Twin →">阅读本体与数字孪生实战 →</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- GitHub Daily AI Open-Source Radar (Dynamic JSON Feed) -->
+      <div class="sec">
+        <div class="sec-head">
+          <div>
+            <div class="status-pill" style="margin-bottom:8px;"><span class="pulse-dot"></span><span>GITHUB DAILY RADAR · LIVE JSON FEED (2026.12.14)</span></div>
+            <h2 data-zh="GitHub 每日新锐 AI 开源软件精选" data-en="GitHub Daily AI Open-Source Radar">GitHub 每日新锐 AI 开源软件精选</h2>
+            <p data-zh="每天自动追踪 GitHub 上真正能跑起来的 AI 开源工具；官网保留轻量索引与命令，深度教程同步沉淀至微信公众号。" data-en="Daily curated stream of runnable GitHub AI tools; lightweight index &amp; CLI commands here, full deep-dives on our WeChat Official Account.">每天自动追踪 GitHub 上真正能跑起来的 AI 开源工具；官网保留轻量索引与命令，深度教程同步沉淀至微信公众号。</p>
+          </div>
+        </div>
+        <div class="grid" id="githubRadarGrid"></div>
+      </div>
+
+      <!-- Real Google AdSense Slot -->
+      <aside class="ad-slot" aria-label="Google AdSense" style="text-align:center;">
+        <div class="ad-meta" style="margin-bottom:8px;">SPONSORED · GOOGLE ADSENSE</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2461062743308239"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </aside>
+    </section>
+
+    <!-- 2. MODELS & CREDITS -->
+    <section class="view" id="view-models">
+      <div class="hero" style="padding-bottom:20px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>MODELS &amp; FREE COMPUTE RADAR</span></div>
+        <h1 data-zh="新模型 · 匿名免费模型 · <span class='hl'>华为积分 agent2api 实战</span>" data-en="New Models · Stealth Free Tiers · <span class='hl'>Huawei Credits &amp; agent2api</span>">新模型 · 匿名免费模型 · <span class="hl">华为积分 agent2api 实战</span></h1>
+        <p class="hero-lead" data-zh="汇总最新免费/试用模型、OpenCode 等渠道的匿名测试模型，以及如何把大厂每日积分通过 agent2api 代理成通用 API 喂给本地工具。" data-en="Tracking freshly dropped free/trial models, anonymous stealth endpoints on OpenCode &amp; routers, and proxying cloud credits via agent2api.">汇总最新免费/试用模型、OpenCode 等渠道的匿名测试模型，以及如何把大厂每日积分通过 <code>agent2api</code> 代理成通用 API 喂给本地工具。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="modelFilter">
+          <button type="button" class="chip active" data-mcat="all" data-zh="全部渠道" data-en="All">全部渠道</button>
+          <button type="button" class="chip" data-mcat="stealth" data-zh="匿名免费模型 (Stealth)" data-en="Stealth / Anonymous">匿名免费模型 (Stealth)</button>
+          <button type="button" class="chip" data-mcat="credits" data-zh="华为积分 + agent2api" data-en="Huawei Credits + agent2api">华为积分 + agent2api</button>
+          <button type="button" class="chip" data-mcat="official" data-zh="官方免费 / 羊毛" data-en="Official Free">官方免费 / 羊毛</button>
+        </div>
+      </div>
+      <div class="grid" id="modelGrid">
+        <article class="card span-6" data-mcat="stealth">
+          <div>
+            <span class="card-kicker">STEALTH FREE MODELS · OPENCODE / ROUTERS</span>
+            <h3 data-zh="OpenCode 等供应商匿名免费模型追踪" data-en="Anonymous Stealth Models on OpenCode &amp; Providers">OpenCode 等供应商匿名免费模型追踪</h3>
+            <p data-zh="各大模型厂在正式发版前，常在 OpenCode、OpenRouter、Kilo 等终端代理中投放不署名（Stealth）的免费旗舰测试模型，通常支持 128K–1M 上下文且完全免费。" data-en="Frontier labs frequently drop unnamed stealth models on OpenCode, OpenRouter, and Kilo before launch—offering 128K–1M context at $0 cost.">各大模型厂在正式发版前，常在 OpenCode、OpenRouter、Kilo 等终端代理中投放不署名（Stealth）的免费旗舰测试模型，通常支持 128K–1M 上下文且完全免费。</p>
+            <div class="tags"><span class="tag emerald">限时 ¥0 旗舰</span><span class="tag cyan">OpenCode CLI</span></div>
+          </div>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy="opencode models --free">Copy</button>opencode models --free</div>
+        </article>
+        <article class="card span-6" data-mcat="credits">
+          <div>
+            <span class="card-kicker">HUAWEI CREDITS + AGENT2API PROXY</span>
+            <h3 data-zh="华为积分每日额度拆解 × agent2api 代理出标准 API" data-en="Huawei Daily Credits × agent2api OpenAI-Compatible Proxy">华为积分每日额度拆解 × agent2api 代理出标准 API</h3>
+            <p data-zh="领取华为开发者/云端每日免费积分后，在本地或 1GB VPS 上运行 <code>agent2api</code> 将专属会话封装成标准 <code>/v1/chat/completions</code> 接口，无缝接入 OpenCode、Claude Code 或 Cherry Studio。" data-en="Claim recurring Huawei developer/cloud daily credit quotas, then run agent2api locally or on a 1GB VPS to expose a standard /v1/chat/completions endpoint.">领取华为开发者/云端每日免费积分后，在本地或 1GB VPS 上运行 <code>agent2api</code> 将专属会话封装成标准 <code>/v1/chat/completions</code> 接口，无缝接入 OpenCode、Claude Code 或 Cherry Studio。</p>
+            <div class="tags"><span class="tag emerald">每日续杯积分</span><span class="tag indigo">agent2api 转发</span></div>
+          </div>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy="docker run -d -p 8080:8080 -e API_KEY=sk-local agent2api:latest">Copy</button>docker run -d -p 8080:8080 -e API_KEY=sk-local agent2api:latest</div>
+        </article>
+        <article class="card span-6" data-mcat="official">
+          <div>
+            <span class="card-kicker">OFFICIAL WOOL · META MUSE</span>
+            <h3 data-zh="Meta Muse 新号 48 小时 10 亿 Token 冲关" data-en="Meta Muse: 1B Free Muse Tokens in 48 Hours">Meta Muse 新号 48 小时 10 亿 Token 冲关</h3>
+            <p data-zh="内置 Muse Secure VM 与 1M 上下文 Muse Spark，新号注册后 48 小时内在 Settings 填邀请码双方各拿 1B Tokens。" data-en="Includes Muse Secure VM + 1M context Muse Spark. Enter an invite code in Settings within 48h for 1B free tokens each.">内置 Muse Secure VM 与 1M 上下文 Muse Spark，新号注册后 48 小时内在 Settings 填邀请码双方各拿 1B Tokens。</p>
+            <div class="tags"><span class="tag emerald">1B Tokens</span><span class="tag">需纯净 IP</span></div>
+          </div>
+        </article>
+        <article class="card span-6" data-mcat="official">
+          <div>
+            <span class="card-kicker">OFFICIAL WOOL · GEMINI &amp; DEEPSEEK</span>
+            <h3 data-zh="Gemini Pro 学生 1 年免费 + DeepSeek 闲时档" data-en="Gemini Pro 1-Year Student Free + DeepSeek Off-Peak">Gemini Pro 学生 1 年免费 + DeepSeek 闲时档</h3>
+            <p data-zh="个人主号 + SheerID 学校邮箱核验拿下 1 年 Gemini Pro 与 400GB 空间；日常批处理任务切 DeepSeek 夜间闲时档压低成本。" data-en="Personal Gmail + SheerID school email for 1-year Gemini Pro + 400GB storage; route batch jobs to DeepSeek off-peak pricing.">个人主号 + SheerID 学校邮箱核验拿下 1 年 Gemini Pro 与 400GB 空间；日常批处理任务切 DeepSeek 夜间闲时档压低成本。</p>
+            <div class="tags"><span class="tag cyan">1 年免费</span><span class="tag">防自动续费提醒</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. AGENT TAXONOMY + 7 PILOT TOOLS -->
+    <section class="view" id="view-agents">
+      <div class="hero" style="padding-bottom:20px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>AGENT ECOSYSTEM TAXONOMY</span></div>
+        <h1 data-zh="Agent 四大流派：<span class='hl'>不再把不同物种混为一谈</span>" data-en="4 Agent Archetypes: <span class='hl'>Clear Architecture Classification</span>">Agent 四大流派：<span class="hl">不再把不同物种混为一谈</span></h1>
+        <p class="hero-lead" data-zh="按架构基因分为：多 Agent 协作编排、自带模型大厂生态（Muse / Gemini / T3）、FDE 前线工程工作台（WorkBuddy）、轻量内核与 Harness 运行时（Pi / Harness / Orca）。" data-en="Classified by architecture: Multi-Agent Orchestration, Model-Native Ecosystems (Muse/Gemini/T3), FDE Workbenches (WorkBuddy), and Lightweight Cores &amp; Harnesses (Pi/Harness/Orca).">按架构基因分为：多 Agent 协作编排、自带模型大厂生态（Muse / Gemini / T3）、FDE 前线工程工作台（WorkBuddy）、轻量内核与 Harness 运行时（Pi / Harness / Orca）。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="agentFilter">
+          <button type="button" class="chip active" data-acat="all" data-zh="全部分类 (4 大类)" data-en="All 4 Categories">全部分类 (4 大类)</button>
+          <button type="button" class="chip" data-acat="multi" data-zh="① 多 Agent 协作" data-en="1. Multi-Agent">① 多 Agent 协作</button>
+          <button type="button" class="chip" data-acat="native" data-zh="② 厂商自带模型" data-en="2. Model-Native">② 厂商自带模型</button>
+          <button type="button" class="chip" data-acat="fde" data-zh="③ FDE 工程工作台" data-en="3. FDE Workbench">③ FDE 工程工作台</button>
+          <button type="button" class="chip" data-acat="harness" data-zh="④ 轻量内核 / Pi / Harness / Orca" data-en="4. Pi / Harness / Orca">④ 轻量内核 / Pi / Harness / Orca</button>
+        </div>
+      </div>
+      <div class="grid" id="agentGrid">
+        <article class="card span-6" data-acat="multi">
+          <div>
+            <span class="card-kicker">CATEGORY 01 · MULTI-AGENT ORCHESTRATION</span>
+            <h3 data-zh="多 Agent 协作与角色编排（OpenClaw 集群 / LangGraph / CrewAI）" data-en="Multi-Agent Orchestration (OpenClaw / LangGraph / CrewAI)">多 Agent 协作与角色编排（OpenClaw 集群 / LangGraph / CrewAI）</h3>
+            <p data-zh="把复杂任务拆给 Planner、Researcher、Coder、Reviewer 多个子智能体并行执行与互相质检，适合长链路自动化与 7×24 值守。" data-en="Decomposes complex goals across Planner, Researcher, Coder, and Reviewer subagents for parallel execution and 24/7 automation.">把复杂任务拆给 Planner、Researcher、Coder、Reviewer 多个子智能体并行执行与互相质检，适合长链路自动化与 7×24 值守。</p>
+            <div class="tags"><span class="tag cyan">OpenClaw</span><span class="tag">LangGraph</span><span class="tag">CrewAI</span></div>
+          </div>
+        </article>
+        <article class="card span-6" data-acat="native">
+          <div>
+            <span class="card-kicker">CATEGORY 02 · MODEL-NATIVE ECOSYSTEMS</span>
+            <h3 data-zh="自带模型的大厂 / 垂直闭环（Meta Muse · Gemini · T3 · Claude Code）" data-en="Model-Native Agents (Meta Muse · Gemini · T3 · Claude Code)">自带模型的大厂 / 垂直闭环（Meta Muse · Gemini · T3 · Claude Code）</h3>
+            <p data-zh="模型与执行沙箱深度绑定：Meta Muse 自带 Muse Spark + Secure VM；Gemini 深度联动 Workspace 与 Jules；T3 主打极速多模型切换；Claude Code 专精深度代码推理。" data-en="Tightly coupled model + runtime: Meta Muse (Muse Spark + Secure VM), Gemini (Workspace &amp; Jules), T3 (multi-model coding UX), and Claude Code.">模型与执行沙箱深度绑定：Meta Muse 自带 Muse Spark + Secure VM；Gemini 深度联动 Workspace 与 Jules；T3 主打极速多模型切换；Claude Code 专精深度代码推理。</p>
+            <div class="tags"><span class="tag indigo">Meta Muse</span><span class="tag cyan">Gemini</span><span class="tag amber">T3</span></div>
+          </div>
+        </article>
+        <article class="card span-6" data-acat="fde">
+          <div>
+            <span class="card-kicker">CATEGORY 03 · FDE WORKBENCH</span>
+            <h3 data-zh="FDE 前线交付工作台（WorkBuddy · Devin · Cursor）" data-en="FDE Engineering Workbenches (WorkBuddy · Devin · Cursor)">FDE 前线交付工作台（WorkBuddy · Devin · Cursor）</h3>
+            <p data-zh="以 WorkBuddy 为代表的 FDE（前线部署工程师）工作台模式：直接接入客户业务文档、工单、数据库与部署流水线，像驻场工程师一样端到端交付业务需求。" data-en="WorkBuddy-style Forward Deployed Engineer workbenches connect directly to client docs, tickets, DBs, and deployment pipelines for end-to-end project delivery.">以 WorkBuddy 为代表的 FDE（前线部署工程师）工作台模式：直接接入客户业务文档、工单、数据库与部署流水线，像驻场工程师一样端到端交付业务需求。</p>
+            <div class="tags"><span class="tag emerald">WorkBuddy FDE</span><span class="tag">端到端交付</span></div>
+          </div>
+        </article>
+        <article class="card span-6" data-acat="harness">
+          <div>
+            <span class="card-kicker">CATEGORY 04 · LIGHTWEIGHT CORE &amp; AGENT HARNESS</span>
+            <h3 data-zh="轻量内核与 Harness 运行时（Pi · Harness · Orca）" data-en="Lightweight Cores &amp; Agent Harnesses (Pi · Harness · Orca)">轻量内核与 Harness 运行时（Pi · Harness · Orca）</h3>
+            <p data-zh="Pi 主打极简可扩展最小编程 Agent 内核；Harness 负责上下文裁剪、权限隔离与评测；Orca 是 16GB 笔记本断网可跑的本地离线执行引擎。" data-en="Pi (minimal extensible coding agent core), Harness (context governance, sandboxing, evals &amp; guardrails), and Orca (16GB offline local agent runtime).">Pi 主打极简可扩展最小编程 Agent 内核；Harness 负责上下文裁剪、权限隔离与评测；Orca 是 16GB 笔记本断网可跑的本地离线执行引擎。</p>
+            <div class="tags"><span class="tag cyan">Pi 内核</span><span class="tag indigo">Agent Harness</span><span class="tag emerald">Orca 离线</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec" style="margin-top:24px;">
+        <div class="sec-head">
+          <div>
+            <div class="status-pill" style="margin-bottom:10px;"><span class="pulse-dot"></span><span>GOOGLE AI ULTRA · GEMINI 4 PILOT (2026.12.09 – 2027.01.09)</span></div>
+            <h2 data-zh="首批 7 款官方授权工具详解与保姆级用法" data-en="First-Wave 7 Eligible Coding Agents: Deep Guide &amp; CLI Usage">首批 7 款官方授权工具详解与保姆级用法</h2>
+            <p data-zh="Google AI Ultra 个人订阅现已免 API Key 直连以下 7 款工具（独立月度额度）。点击任意工具切换安装命令与实战配置：" data-en="Google AI Ultra subscribers can connect Gemini 4 (Neon / Carbon / Hydrogen) directly inside these 7 tools via OAuth with a separate monthly allowance:">Google AI Ultra 个人订阅现已免 API Key 直连以下 7 款工具（独立月度额度）。点击任意工具切换安装命令与实战配置：</p>
+          </div>
+        </div>
+        <div class="chips" id="sevenToolTabs" style="margin-bottom:18px;">
+          <button type="button" class="chip active" data-tool="amp">1. Amp (Sourcegraph)</button>
+          <button type="button" class="chip" data-tool="fx">2. fx (Vercel)</button>
+          <button type="button" class="chip" data-tool="hermes">3. Hermes Agent</button>
+          <button type="button" class="chip" data-tool="omp">4. omp (oh-my-pi)</button>
+          <button type="button" class="chip" data-tool="openclaw">5. OpenClaw</button>
+          <button type="button" class="chip" data-tool="opencode">6. OpenCode</button>
+          <button type="button" class="chip" data-tool="pi">7. Pi (Minimal Harness)</button>
+        </div>
+        <div class="grid">
+          <article class="card span-7">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="card-kicker" id="stKicker">TOOL 01</span>
+                <span class="tag emerald" id="stArch">Agent</span>
+              </div>
+              <h3 id="stName" style="font-size:22px;margin-top:8px;">Amp</h3>
+              <p id="stSummary" style="margin-bottom:14px;"></p>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:6px;" data-zh="快速安装命令" data-en="Quick Install">快速安装命令</div>
+              <div class="code-box" style="margin-bottom:14px;"><button type="button" class="copy-btn" id="stCopyInstall">Copy</button><span id="stInstall"></span></div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:6px;" data-zh="高频实战与进阶命令" data-en="Daily Usage &amp; Pro Commands">高频实战与进阶命令</div>
+              <div class="code-box"><button type="button" class="copy-btn" id="stCopyUsage">Copy</button><span id="stUsage"></span></div>
+            </div>
+          </article>
+          <article class="card span-5">
+            <div>
+              <span class="card-kicker" data-zh="详细上手步骤 &amp; 接入 GEMINI 4" data-en="STEP-BY-STEP &amp; GEMINI 4 SETUP">详细上手步骤 &amp; 接入 GEMINI 4</span>
+              <h3 data-zh="核心用法与避坑要点" data-en="Key Workflow &amp; Tips">核心用法与避坑要点</h3>
+              <ol id="stSteps" style="margin:10px 0 14px;padding-left:18px;color:var(--ink-soft);font-size:13.5px;line-height:1.8;"></ol>
+              <div style="padding:12px 14px;border-radius:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12.5px;color:#dbeafe;">
+                <strong style="color:var(--cyan);" data-zh="Gemini 4 试点接入提示：" data-en="Gemini 4 Pilot Tip: ">Gemini 4 试点接入提示：</strong>
+                <span id="stPilotTip"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS GALLERY -->
+    <section class="view" id="view-skills">
+      <div class="hero" style="padding-bottom:18px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>INTERACTIVE SKILLS SHOWCASE · L2 DEMOS</span></div>
+        <h1 data-zh="Skills 效果展馆：<span class='hl'>点进二级页看真实产出，按点击实时排行</span>" data-en="Skills Showcase: <span class='hl'>Live L2 Output Demos, Sorted by Clicks</span>">Skills 效果展馆：<span class="hl">点进二级页看真实产出，按点击实时排行</span></h1>
+        <p class="hero-lead" data-zh="点击任意 Skill 卡片，点击量实时 +1 并进入二级详情页，直接体验该 Skill 生成的页面美化、动态仪表盘或 3D 机械模型效果。" data-en="Click any Skill card to increment its live click counter and open its L2 Showcase page with real interactive output.">点击任意 Skill 卡片，点击量实时 +1 并进入二级详情页，直接体验该 Skill 生成的页面美化、动态仪表盘或 3D 机械模型效果。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="skillCatFilter">
+          <button type="button" class="chip active" data-scat="all" data-zh="全部 Skills" data-en="All Skills">全部 Skills</button>
+          <button type="button" class="chip" data-scat="ui" data-zh="页面美化" data-en="UI Polish">页面美化</button>
+          <button type="button" class="chip" data-scat="motion" data-zh="动态交互页" data-en="Dynamic Pages">动态交互页</button>
+          <button type="button" class="chip" data-scat="3d" data-zh="3D 与机械模型" data-en="3D &amp; Mechanical">3D 与机械模型</button>
+        </div>
+        <div class="chips" id="skillSort">
+          <button type="button" class="chip active" data-sort="clicks" data-zh="🔥 按点击量排序" data-en="🔥 Sort by Clicks">🔥 按点击量排序</button>
+          <button type="button" class="chip" data-sort="newest" data-zh="🆕 最新发布" data-en="🆕 Latest">🆕 最新发布</button>
+        </div>
+      </div>
+      <div class="grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- 4B. SKILL L2 DETAIL -->
+    <section class="view" id="view-skill-detail">
+      <div style="padding-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <button type="button" class="btn btn-ghost" data-go="skills" data-zh="← 返回 Skills 展馆（查看最新点击排行）" data-en="← Back to Skills Gallery (Live Click Ranking)">← 返回 Skills 展馆（查看最新点击排行）</button>
+        <span class="click-badge" id="l2Clicks">👁 0 clicks</span>
+      </div>
+      <div style="margin-top:18px;">
+        <span class="card-kicker" id="l2Category">SKILL SHOWCASE L2</span>
+        <h1 style="margin:6px 0 10px;font-family:var(--font-display);font-size:clamp(26px,3.2vw,38px);" id="l2Title">Skill Title</h1>
+        <p style="margin:0;color:var(--ink-soft);max-width:760px;" id="l2Desc"></p>
+      </div>
+      <div class="l2-stage">
+        <div class="l2-stage-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>LIVE SKILL OUTPUT RENDERER</span>
+          <span style="color:var(--emerald);">● RUNNING</span>
+        </div>
+        <div class="l2-canvas-wrap" id="l2DemoStage"></div>
+      </div>
+      <div class="grid">
+        <article class="card span-7">
+          <div>
+            <span class="card-kicker">INSTALL &amp; USAGE</span>
+            <h3 data-zh="一键安装与触发指令" data-en="Install Command &amp; Prompt Recipe">一键安装与触发指令</h3>
+            <div class="code-box" style="margin-top:10px;"><button type="button" class="copy-btn" id="l2CopyCmd">Copy</button><span id="l2Cmd"></span></div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--cyan);margin-bottom:6px;" data-zh="推荐提示词模板" data-en="Recommended Prompt">推荐提示词模板</div>
+            <p id="l2Prompt" style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid var(--border);"></p>
+          </div>
+        </article>
+        <article class="card span-5">
+          <div>
+            <span class="card-kicker">WHY THIS SKILL WORKS</span>
+            <h3 data-zh="核心效果亮点" data-en="Key Output Highlights">核心效果亮点</h3>
+            <ul id="l2Highlights" style="margin:10px 0 0;padding-left:18px;color:var(--ink-soft);font-size:13.5px;line-height:1.8;"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MCP -->
+    <section class="view" id="view-mcp">
+      <div class="hero" style="padding-bottom:20px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>MODEL CONTEXT PROTOCOL · FIELD GUIDE</span></div>
+        <h1 data-zh="MCP 实战：<span class='hl'>以 Figma MCP 设计稿直出代码为例</span>" data-en="MCP Field Guide: <span class='hl'>Figma Design-to-Code &amp; Core Servers</span>">MCP 实战：<span class="hl">以 Figma MCP 设计稿直出代码为例</span></h1>
+        <p class="hero-lead" data-zh="MCP 是 AI 世界的 USB-C 标准接口。这里直接给出 Figma MCP、Playwright MCP、GitHub MCP 与 WorldMonitor MCP 的真实工作流与可复制配置。" data-en="MCP is the USB-C standard for AI tools. Ready-to-copy configs and workflows for Figma, Playwright, GitHub, and WorldMonitor MCP servers.">MCP 是 AI 世界的 USB-C 标准接口。这里直接给出 Figma MCP、Playwright MCP、GitHub MCP 与 WorldMonitor MCP 的真实工作流与可复制配置。</p>
+      </div>
+      <div class="grid">
+        <article class="card span-7">
+          <div>
+            <span class="card-kicker">FEATURED WORKFLOW · FIGMA MCP</span>
+            <h3 data-zh="Figma MCP 使用方式：3 步把设计稿变成高还原前端组件" data-en="How to Use Figma MCP: 3 Steps from Frame to Production Code">Figma MCP 使用方式：3 步把设计稿变成高还原前端组件</h3>
+            <p data-zh="1. 在 Figma Settings 生成只读 Personal Access Token；2. 把下方 <code>mcpServers</code> 写入 Claude Code / Cursor / OpenCode 配置；3. 在对话里直接粘贴任意 Figma Frame 链接，Agent 通过 MCP 读取精确的 Auto Layout、间距、字体与 Design Tokens。" data-en="1. Generate a read-only Figma Personal Access Token. 2. Add the mcpServers config to Claude Code / Cursor / OpenCode. 3. Paste any Figma Frame URL so the Agent reads exact Auto Layout, spacing, and Design Tokens.">1. 在 Figma Settings 生成只读 Personal Access Token；2. 把下方 <code>mcpServers</code> 写入 Claude Code / Cursor / OpenCode 配置；3. 在对话里直接粘贴任意 Figma Frame 链接，Agent 通过 MCP 读取精确的 Auto Layout、间距、字体与 Design Tokens。</p>
+            <div class="tags"><span class="tag indigo">Design Tokens 精确读取</span><span class="tag cyan">告别截图盲猜</span></div>
+          </div>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy='{"mcpServers":{"figma":{"command":"npx","args":["-y","figma-developer-mcp","--figma-api-key=YOUR_TOKEN","--stdio"]}}}'>Copy</button>{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR_TOKEN", "--stdio"]
+    }
+  }
+}</div>
+        </article>
+        <article class="card span-5">
+          <div>
+            <span class="card-kicker">ESSENTIAL MCP STACK</span>
+            <h3 data-zh="高频必装 MCP 速查" data-en="Essential MCP Servers">高频必装 MCP 速查</h3>
+            <div style="display:grid;gap:12px;margin-top:12px;">
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><strong style="color:var(--ink);">Playwright MCP</strong><p style="margin-top:4px;" data-zh="让 Agent 真机打开浏览器截图、点按钮、做前端 E2E 回归验收。" data-en="Gives Agents real browser automation, screenshots, and E2E testing.">让 Agent 真机打开浏览器截图、点按钮、做前端 E2E 回归验收。</p></div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><strong style="color:var(--ink);">GitHub / GitLab MCP</strong><p style="margin-top:4px;" data-zh="直接读取 Issue、提 PR、自动做 Diff Review，打通研发闭环。" data-en="Read Issues, open PRs, and run automated Diff Reviews.">直接读取 Issue、提 PR、自动做 Diff Review，打通研发闭环。</p></div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);"><strong style="color:var(--ink);">WorldMonitor MCP</strong><p style="margin-top:4px;" data-zh="Streamable HTTP 端点 https://worldmonitor.app/mcp，实时接入全球态势与市场风险。" data-en="Streamable HTTP MCP endpoint for live global geopolitics, shipping, and market risk.">Streamable HTTP 端点 <code>https://worldmonitor.app/mcp</code>，实时接入全球态势与市场风险。</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. VPS & AGENT SERVERS -->
+    <section class="view" id="view-infra">
+      <div class="hero" style="padding-bottom:20px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>VPS · AGENT SERVERS · PURE IP LAB</span></div>
+        <h1 data-zh="VPS · Agent 专用服务器 · <span class='hl'>纯净 IP 30 秒体检</span>" data-en="VPS · Agent Servers · <span class='hl'>30s Pure IP Check</span>">VPS · Agent 专用服务器 · <span class="hl">纯净 IP 30 秒体检</span></h1>
+        <p class="hero-lead" data-zh="7×24 运行 OpenClaw、agent2api 网关与 MCP Server 的低成本海外服务器横评，配齐 1GB 安全初始化脚本与纯净 IP 体检清单。" data-en="Comparing low-cost overseas servers for 24/7 OpenClaw, agent2api, and MCP Servers, with 1GB security scripts and a 30s Pure IP checklist.">7×24 运行 OpenClaw、<code>agent2api</code> 网关与 MCP Server 的低成本海外服务器横评，配齐 1GB 安全初始化脚本与纯净 IP 体检清单。</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr><th data-zh="服务商" data-en="Provider">服务商</th><th data-zh="参考价格" data-en="Price">参考价格</th><th data-zh="规格" data-en="Specs">规格</th><th data-zh="最适合用途" data-en="Best For">最适合用途</th><th data-zh="风控与避坑" data-en="Notes">风控与避坑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Oracle Cloud Always Free</strong></td><td><span class="tag emerald">永久 ¥0</span></td><td>4 OCPU · 24GB RAM (ARM)</td><td data-zh="多开 Agent、Docker、本地 RAG" data-en="Multi-Agent, Docker, Self-hosted RAG">多开 Agent、Docker、本地 RAG</td><td data-zh="注册最严，需纯净 IP + 外币实体卡" data-en="Strict KYC; needs clean IP + card">注册最严，需纯净 IP + 外币实体卡</td></tr>
+            <tr><td><strong>RackNerd Promo KVM</strong></td><td><strong>$9.89–$21.99 / yr</strong></td><td>1–2C · 1–2.5GB · 独立 IPv4</td><td data-zh="挂 OpenClaw + agent2api 代理" data-en="OpenClaw + agent2api proxy">挂 OpenClaw + agent2api 代理</td><td data-zh="1GB 机型务必加 2GB Swap" data-en="Add 2GB Swap on 1GB plans">1GB 机型务必加 2GB Swap</td></tr>
+            <tr><td><strong>Hetzner Cloud</strong></td><td><strong>€4.5 / mo</strong></td><td>2 vCPU · 4GB RAM</td><td data-zh="主力生产级 MCP &amp; 团队 Agent" data-en="Production MCP &amp; Team Agents">主力生产级 MCP &amp; 团队 Agent</td><td data-zh="新号需实名核验，禁用公共代理" data-en="ID check on new accounts">新号需实名核验，禁用公共代理</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div>
+            <span class="card-kicker">30-SEC PURE IP CHECKLIST</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:6px 0;" data-zh="高风控注册前 4 项 IP 自检" data-en="4-Step IP Readiness Check">高风控注册前 4 项 IP 自检</h3>
+              <span class="tag amber" id="ipStatus">0 / 4</span>
+            </div>
+            <div class="check-grid" id="ipChecks">
+              <label class="check-item"><input type="checkbox" /> <span>① Ping0 确认非共享 Hosting 代理段</span></label>
+              <label class="check-item"><input type="checkbox" /> <span>② Scamalytics 欺诈分 &lt; 20</span></label>
+              <label class="check-item"><input type="checkbox" /> <span>③ BrowserLeaks 无 WebRTC 泄漏</span></label>
+              <label class="check-item"><input type="checkbox" /> <span>④ 浏览器时区与出口城市对齐</span></label>
+            </div>
+          </div>
+        </article>
+        <article class="card span-6">
+          <div>
+            <span class="card-kicker">AGENT VPS HARDENING</span>
+            <h3 data-zh="1GB 小鸡 2GB Swap + 127.0.0.1 SSH 隧道" data-en="2GB Swap + 127.0.0.1 SSH Tunnel Hardening">1GB 小鸡 2GB Swap + 127.0.0.1 SSH 隧道</h3>
+            <div class="code-box" style="margin-top:10px;"><button type="button" class="copy-btn" data-copy="sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile">Copy</button>sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile</div>
+            <div class="code-box" style="margin-top:10px;"><button type="button" class="copy-btn" data-copy="ssh -N -L 18789:127.0.0.1:18789 user@your-vps-ip">Copy</button>ssh -N -L 18789:127.0.0.1:18789 user@your-vps-ip</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. ONTOLOGY / OWL / RDF / DIGITAL TWIN -->
+    <section class="view" id="view-peripherals">
+      <div class="hero" style="padding-bottom:20px;">
+        <div class="status-pill"><span class="pulse-dot"></span><span>SEMANTIC WEB · ONTOLOGY · DIGITAL TWIN</span></div>
+        <h1 data-zh="AI 周边硬核底座：<span class='hl'>本体论 · OWL · RDF 与数字孪生</span>" data-en="AI Peripherals Deep Tech: <span class='hl'>Ontology · OWL · RDF &amp; Digital Twin</span>">AI 周边硬核底座：<span class="hl">本体论 · OWL · RDF 与数字孪生</span></h1>
+        <p class="hero-lead" data-zh="大模型擅长概率推理，但工业、医疗与金融需要确定性逻辑。用 OWL/RDF 语义本体做防幻觉护栏，用数字孪生把 AI Agent 连接到真实物理世界。" data-en="LLMs excel at probabilistic reasoning, while industry demands deterministic logic. Combine OWL/RDF ontologies to eliminate hallucinations with Digital Twins connecting Agents to physical reality.">大模型擅长概率推理，但工业、医疗与金融需要确定性逻辑。用 OWL/RDF 语义本体做防幻觉护栏，用数字孪生把 AI Agent 连接到真实物理世界。</p>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div>
+            <span class="card-kicker">ONTOLOGY · OWL 2 · SEMANTIC GUARDRAILS</span>
+            <h3 data-zh="本体论 (Ontology) &amp; OWL：给大模型装上确定性逻辑" data-en="Ontology &amp; OWL 2: Deterministic Guardrails for LLMs">本体论 (Ontology) &amp; OWL：给大模型装上确定性逻辑</h3>
+            <p data-zh="Ontology 定义领域内的类、属性与逻辑公理；OWL 允许推理机自动校验约束（例如未通过安全自检的设备绝不能被 Agent 下发启动指令），彻底弥补纯向量 RAG 缺乏逻辑推理的短板。" data-en="An Ontology formally defines domain Classes, Properties, and Axioms. OWL enables deterministic reasoners to enforce strict rules—fixing the logical blind spots of vector-only RAG.">Ontology 定义领域内的类、属性与逻辑公理；OWL 允许推理机自动校验约束（例如未通过安全自检的设备绝不能被 Agent 下发启动指令），彻底弥补纯向量 RAG 缺乏逻辑推理的短板。</p>
+            <div class="tags"><span class="tag cyan">OWL 2 DL</span><span class="tag indigo">零幻觉校验</span></div>
+          </div>
+        </article>
+        <article class="card span-6">
+          <div>
+            <span class="card-kicker">RDF TRIPLES · SPARQL · GRAPHRAG</span>
+            <h3 data-zh="RDF 三元组 + SPARQL：GraphRAG 的标准化数据底座" data-en="RDF Triples + SPARQL: Standardized Backbone for GraphRAG">RDF 三元组 + SPARQL：GraphRAG 的标准化数据底座</h3>
+            <p data-zh="RDF 把世界拆成 <code>(主语, 谓语, 宾语)</code> 三元组。存成 RDF/Turtle 后，Agent 可通过 MCP 生成精确的 SPARQL 查询实现多跳因果推理。" data-en="RDF models knowledge as (Subject, Predicate, Object) triples. Stored in Turtle/Triplestores, Agents query multi-hop relationships deterministically via SPARQL over MCP.">RDF 把世界拆成 <code>(主语, 谓语, 宾语)</code> 三元组。存成 RDF/Turtle 后，Agent 可通过 MCP 生成精确的 SPARQL 查询实现多跳因果推理。</p>
+          </div>
+          <div class="code-box"><button type="button" class="copy-btn" data-copy="@prefix ai: <http://freellm.top/onto#> .
+ai:Turbine_07 a ai:IndustrialAsset ;
+  ai:temperatureC 94.2 ;
+  ai:status ai:OverheatWarning ;
+  ai:handledBy ai:MaintenanceAgent .">Copy</button>@prefix ai: &lt;http://freellm.top/onto#&gt; .
+ai:Turbine_07 a ai:IndustrialAsset ;
+  ai:temperatureC 94.2 ;
+  ai:status ai:OverheatWarning ;
+  ai:handledBy ai:MaintenanceAgent .</div>
+        </article>
+        <article class="card span-12">
+          <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;" class="twin-layout">
+            <div>
+              <span class="card-kicker">DIGITAL TWIN × AI AGENT CLOSED LOOP</span>
+              <h3 data-zh="数字孪生 (Digital Twin)：物理世界 → 语义本体 → AI Agent 闭环" data-en="Digital Twin: Physical Telemetry → Ontology → AI Agent Loop">数字孪生 (Digital Twin)：物理世界 → 语义本体 → AI Agent 闭环</h3>
+              <p data-zh="现代数字孪生是 IoT 实时遥测流 + OWL/DTDL 实体本体 + 物理仿真引擎 + AI Agent 自主决策的四层闭环：传感器告警后先在虚拟空间仿真验证，再经由 MCP 安全下发控制指令。" data-en="Modern Digital Twins combine live IoT telemetry, OWL/DTDL semantic models, physics simulation, and AI Agent closed-loop control.">现代数字孪生是 IoT 实时遥测流 + OWL/DTDL 实体本体 + 物理仿真引擎 + AI Agent 自主决策的四层闭环：传感器告警后先在虚拟空间仿真验证，再经由 MCP 安全下发控制指令。</p>
+              <div class="tags"><span class="tag emerald">MQTT / IoT 遥测</span><span class="tag cyan">DTDL / OWL 建模</span><span class="tag indigo">预测性维护 Agent</span></div>
+            </div>
+            <div style="background:#05070c;border:1px solid var(--border-strong);border-radius:12px;padding:14px;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:8px;">LIVE DIGITAL TWIN TELEMETRY SIMULATOR</div>
+              <canvas id="twinMiniCanvas" width="460" height="160" style="width:100%;height:150px;display:block;"></canvas>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 FreeLLM (freellm.top) · AI Peripherals &amp; Compute Lab · ZH / EN Bilingual</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a data-go="overview">Overview</a>
+        <a data-go="models">Models</a>
+        <a data-go="agents">Agents</a>
+        <a data-go="skills">Skills</a>
+        <a data-go="mcp">MCP</a>
+        <a data-go="infra">VPS</a>
+        <a data-go="peripherals">Ontology/Twin</a>
+        <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- WeChat Official Account Growth Modal -->
+  <div class="modal-bg" id="wechatModal">
+    <div class="modal" style="max-width:520px;text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span class="card-kicker" style="color:var(--emerald);">WECHAT OFFICIAL ACCOUNT · 深度长文库</span>
+        <button type="button" class="ctrl-pill" id="closeWechat">Close</button>
+      </div>
+      <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:22px;" data-zh="关注公众号，阅读完整保姆级实操长文" data-en="Follow on WeChat for Full Step-by-Step Guides">关注公众号，阅读完整保姆级实操长文</h3>
+      <p style="font-size:13px;color:var(--ink-soft);margin:0 0 18px;" data-zh="官网保持极简轻量（仅存索引、命令与在线演示）；所有 3000 字以上完整截图教程、每日 GitHub 开源深评与避坑实录均沉淀在我们的微信公众号。" data-en="freellm.top stays ultra-fast with commands &amp; live demos; all extended tutorials and daily GitHub deep dives live on our WeChat Official Account.">官网保持极简轻量（仅存索引、命令与在线演示）；所有 3000 字以上完整截图教程、每日 GitHub 开源深评与避坑实录均沉淀在我们的微信公众号。</p>
+      <div style="width:172px;height:172px;margin:0 auto 14px;border-radius:14px;border:1px dashed rgba(52,211,153,0.5);background:rgba(52,211,153,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;color:#6ee7b7;">
+        <span style="font-size:26px;">▣</span>
+        <span>[ 公众号二维码占位 ]</span>
+        <span style="font-size:10px;color:var(--ink-muted);">发给我后即刻替换上线</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--ink-soft);">每篇已发文章的卡片直接跳对应 <code>mp.weixin.qq.com</code> 链接，未发文条目自动弹出此名片引流。</div>
+    </div>
   </div>
 
-
-  <div class="drawer-backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="Offer details" aria-hidden="true">
-    <div class="drawer-top"><div><div class="crumb" id="drawerKicker">Offer details</div><h3 id="drawerTitle">Select an offer</h3></div><button class="close" id="closeDrawer" aria-label="Close details">×</button></div>
-    <div class="drawer-meta" id="drawerBadges"></div>
-    <div class="detail-block"><div class="detail-label">Why is this free / cheap?</div><div class="detail-value" id="drawerWhy">Select an offer to inspect the mechanism, expiry and access path.</div></div>
-    <div class="detail-grid detail-block"><div class="detail-box"><strong>Free mechanism</strong><span id="drawerMechanism">—</span></div><div class="detail-box"><strong>Validity</strong><span id="drawerValidity">—</span></div><div class="detail-box"><strong>Access</strong><span id="drawerAccess">—</span></div><div class="detail-box" id="drawerContextWindow" hidden><strong>Context window</strong><span id="drawerContextValue">—</span></div><div class="detail-box"><strong>Last checked</strong><span id="drawerLastChecked">—</span></div></div>
-    <div class="detail-block"><div class="detail-label">How to use</div><div class="detail-value" id="drawerUsageGuide">Select an offer to see the setup path.</div></div>
-    <div class="detail-grid detail-block"><div class="detail-box"><strong>Prerequisites</strong><span id="drawerPrerequisites">—</span></div><div class="detail-box"><strong>Steps</strong><span id="drawerSteps">—</span></div><div class="detail-box"><strong>Endpoint</strong><span id="drawerEndpoint">—</span></div><div class="detail-box"><strong>Capabilities</strong><span id="drawerCapabilities">—</span></div></div>
-    <div class="detail-block" id="drawerAccessPathsBlock" hidden><div class="detail-label">Access paths</div><div class="detail-value" id="drawerAccessPaths"></div></div>
-    <div class="detail-block" id="timeWindowBlock" hidden><div class="detail-label">Provider clock → your clock</div><div class="detail-value" id="timeWindowCopy"></div></div>
-    <div class="detail-block"><div class="detail-label">Setup command</div><div class="codebox"><button class="copy" id="copyCommand">Copy</button><code id="drawerCommand"># Select a downloadable model</code></div></div>
-    <div class="detail-block"><div class="detail-label">First request / install example</div><div class="codebox"><button class="copy" id="copyExample">Copy</button><code id="drawerExample"># Select an offer</code></div></div>
-    <div class="detail-block"><div class="detail-label">Quota protection</div><div class="detail-value" id="drawerQuotaGuard">—</div></div>
-    <div class="detail-block"><div class="detail-label">Common issues</div><div class="detail-value" id="drawerCommonIssues">—</div></div>
-    <div class="detail-block"><div class="detail-label">Official action</div><a class="primary-source" id="drawerRegister" href="/models/" target="_blank" rel="noreferrer noopener">Register / open official page ↗</a></div>
-    <div class="detail-block"><div class="detail-label">Official links</div><div class="source-links" id="drawerLinks"></div></div>
-    <div class="detail-block"><div class="detail-label">External platform signals</div><div class="signal-list" id="drawerSignals"><div class="signal-empty">No public rating found. External platform data will appear here with its original source and capture time.</div></div></div>
-    <div class="detail-block"><div class="detail-label">Important</div><div class="detail-value">A free web or IDE plan is not the same as a free API. Open weights are free to download, but storage, GPU memory, inference time and network egress may cost money.</div></div>
-  </aside>
-<script>
-    (() => {
-      const nav = document.querySelector('.prototype-tabs');
-      const grid = document.querySelector('.prototype-resource-grid');
-      const empty = document.querySelector('.prototype-resource-empty');
-      if (!nav || !grid || !empty) return;
-      const cards = [...grid.querySelectorAll('.prototype-resource-card')];
-      nav.addEventListener('click', event => {
-        const button = event.target.closest('button[data-filter]');
-        if (!button) return;
-        const filter = button.dataset.filter;
-        const matches = cards.filter(card => filter === 'all' || card.dataset.category.split(/\s+/).includes(filter));
-        cards.forEach(card => { card.hidden = !matches.includes(card); });
-        nav.querySelectorAll('button[data-filter]').forEach(tab => {
-          const on = tab.dataset.filter === filter;
-          tab.setAttribute('aria-pressed', String(on));
-          tab.classList.toggle('active', on);
-        });
-        empty.hidden = matches.length > 0;
-      }, { capture: true });
-    })();
-  </script>
-  <script defer fetchpriority="low" src="../js/homepage.06b9b175a2.js"></script>
-  <script defer fetchpriority="low" src="../js/homepage-i18n.9aacee97e4.js"></script>
-  
-<script id="offer-models-toggle-script">
-  (() => {
-    const grid = document.getElementById('catalog-offer-rows');
-    if (!grid) return;
-    grid.addEventListener('click', event => {
-      const button = event.target.closest('.offer-models-toggle');
-      if (!button) return;
-      const card = button.closest('.offer');
-      if (!card) return;
-      const expanded = card.classList.toggle('model-expanded');
-      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    });
-  })();
-</script>
-<script defer src="../js/reference-shell.js?v=20260929b"></script>
-<script defer src="/js/scan-trust.js?v=20261012-daily-discovery"></script><script defer src="/js/offer-expiry-board.js?v=20261008p1"></script></body>
+  <script defer src="/js/v3-app.js?v=20261214"></script>
+</body>
 </html>
