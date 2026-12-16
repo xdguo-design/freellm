@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPS 与 AI 网络基建评测 — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Editorial Navigation Shell (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AI Nexus</span>
+          </a>
+          <nav aria-label="主导航" class="hidden lg:flex items-center gap-6">
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">首页精选</a>
+            <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">模型与免费</a>
+            <a href="../agent-hub-desktop/AgentHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agent 中心</a>
+            <a href="#top" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">VPS 网络</a>
+            <a href="../skills-mcp-git-desktop/SkillsMcpGitDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Skill · MCP · Git</a>
+            <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">AI 知识库</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center gap-2 w-72 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="vps-search-input" type="search" aria-label="搜索 VPS 线路、软路由或网关方案" placeholder="搜 CN2 GIA、9929、RK3588..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">订阅周报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Telemetry Ticker -->
+    <div aria-label="全球 AI 网关延迟遥测" class="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-2">
+      <div class="animate-ticker flex items-center gap-8 px-4 font-mono text-mono-sm tabular-nums">
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>Tokyo CN2 GIA · 38ms · 丢包 0.1%</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-primary">Los Angeles AS9929 · 142ms · $39/年</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0">Singapore BGP · 52ms · 1Gbps 端口</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-secondary">RK3588 边缘推理软路由 · 满载 11W</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>Tokyo CN2 GIA · 38ms · 丢包 0.1%</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Interactive Dark-Tech Global Route & Latency Topology Hero -->
+      <section aria-label="全球 AI 网关路由与延迟拓扑" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Animated Network Routing Canvas (7 cols) -->
+        <article class="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[440px]">
+          <canvas id="vps-route-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-auto"></canvas>
+          <div class="relative z-10 p-6 flex flex-col justify-between gap-5 flex-1 pointer-events-none">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">实时路由遥测</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">ICMP + TCP 握手实测</span>
+              </div>
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <button type="button" data-route="tokyo" class="route-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md">东京 CN2</button>
+                <button type="button" data-route="sg" class="route-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md">新加坡</button>
+                <button type="button" data-route="lax" class="route-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md">美西 9929</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 my-auto max-w-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">VPS × EDGE ROUTER × AI GATEWAY</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+                VPS 与 AI 网络设备：低延迟网关、线路实测与优惠
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                专为挂载多模型聚合网关、MCP 远端工具链与 WireGuard 组网筛选的高性价比节点与边缘硬件。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dark-outline-variant pointer-events-auto">
+              <span id="route-telemetry-bar" class="font-mono text-mono-sm text-dark-secondary tabular-nums">当前选中：Tokyo CN2 GIA · 晚高峰 RTT 38ms · 丢包 0.1%</span>
+              <button type="button" id="copy-gateway-cmd" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制一键网关脚本</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Quick Deploy & Latency Probe Panel (5 cols) -->
+        <aside aria-label="AI 网关一键部署脚本" class="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">自部署 AI 网关速查</h2>
+            <span class="font-mono text-mono-sm text-light-secondary">Docker · WireGuard</span>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">1. 东京 CN2 GIA (华东/华南首选)</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">38ms</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">2. 新加坡 BGP (东南亚/多模型中转)</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums">52ms</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">3. 美西 AS9929 (直连北美 API 零中转)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">142ms</span>
+            </div>
+          </div>
+
+          <pre class="p-3.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed"># 一键启动多模型聚合网关 + Tailscale 子网路由
+docker compose up -d vps-ai-gateway
+tailscale up --advertise-routes=10.10.0.0/24</pre>
+
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">支持 OpenAI / Claude / Gemini 统一接口</span>
+            <button type="button" data-brief-id="gateway-guide" class="font-label text-label-md text-light-primary hover:underline">查看组网要点</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 1: VPS & Edge Hardware Cards -->
+      <section aria-label="精选 VPS 节点与边缘网络设备" class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">高性价比 VPS 与边缘网络硬件评测</h2>
+          <span class="font-label text-label-md text-light-primary">含晚高峰丢包率与功耗实测</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="vps-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUemh0BWgtreqQXJ_IF-dhOb_31QpD0mMI0-NwkDp8KvyadomroCbSsEwOxlU3oTHT3uILTTxOiny0T_cgSm42Ly_ch86CBEucVoMCNK70TT3D3svQmweyph-eCN5lygnbKYkA_xuv4uDtBTtLk957QlAqBrvXCBxAhdzyEXSeM-RAZyBMV-3VIbKziCVMD0rFyKTqvzHAlU6bHCyZTuk1t4oIH9sN-4RDzfVbKkeaEXCMVA2YWpkx3oPm" alt="东京 CN2 GIA 轻量节点" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="1317aa0b952796d7===../../images/cover_vps_network.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">亚太优化</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">38ms · 2C4G</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">东京 CN2 GIA 轻量 AI 节点</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                三网直连 CN2 GIA，晚高峰丢包 0.1%，4GB 内存可常驻 API 聚合网关与 SQLite-vec。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">$29.9 / 年</span>
+              <button type="button" data-brief-id="vps-tokyo" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+            </footer>
+          </article>
+
+          <article class="vps-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy5Ivehmy-7zVcVGKjsmPRpXF0UF5XhHxZpWV9eDf6z3JBXQqS4zXpf8aUQ5b2fdckcFKap2VexBYPlP851SlG6DTbz7gSkb63fSlBXg0uTr0qTUs_sZcvaPndlopEh0bwQcpIBrDyJ2W2-P6mXuNl16ylXEKoZj8oz3PleMZCl1PzPN5wLH-ciOpM4JV5SBCyb2-ctdFk6NiagUhNdkFatUGSX1AVrJCuYp8NZljzicYO9iL4-MI6oA" alt="RK3588 与 N100 边缘推理软路由" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="d7ab5b3935d9c7c7===../../images/cover_agent_hub.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">边缘硬件</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10Gbps · 11W</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">RK3588 / N100 边缘推理软路由</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                家用/工作室 7×24 小时本地向量库 + Tailscale 组网神器，静音无风扇满载仅 11W。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">¥380 整机</span>
+              <button type="button" data-brief-id="vps-arm64" class="font-label text-label-md text-light-primary hover:underline">展开硬件摘要</button>
+            </footer>
+          </article>
+
+          <article class="vps-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqlgjT6JqFceTBPvlEmU91B5V9he3RoEJCY_Fdkn85zw_TnMB1xtOd2bO2AGSiB9jynniOdcefhMaBa0ROHqXXSjaPt8SEd2DKgbCHQIkw79hMnS0My0WbgqfpCTywJdOFTs0jgoe6DUsu1rJGA7mSXUob4fhath7TFl_WZDFtTpeNlPun6qB-rvwP_qdg6zl4U9mbUj9xkcTHTGJw29x8QN2sfICkwz2cc_DoSS6z7yXuzUcMsT3s" alt="美西 AS9929 大带宽 GPU/MCP 中转节点" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="4d2c9251d0c555d8===../../images/cover_mcp_git.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">限时 7 折</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">142ms · 4C8G</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">美西 AS9929 大内存计算节点</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                直连 OpenAI / Anthropic / Google 官方端点零中转，8GB 内存适合部署 OpenHands 沙箱。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">$39.0 / 年</span>
+              <button type="button" data-brief-id="vps-lax" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: VPS Benchmark Matrix Table -->
+      <section aria-label="VPS 线路与配置参数对比表" class="flex flex-col gap-4">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">实测 VPS 线路与硬件参数对比表</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">均支持 Docker 与 WireGuard</span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">节点 / 设备</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">线路 / 芯片</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">规格与带宽</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">晚高峰延迟</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant text-right">参考价格</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="vps-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4 font-title text-title-sm text-light-on-surface">东京轻量节点 A</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">三网 CN2 GIA</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant">2 vCPU · 4GB · 500Mbps</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">38ms (0.1% 丢包)</td>
+                <td class="py-3.5 px-4 text-right font-mono text-mono-sm text-light-primary tabular-nums">$29.9 / 年</td>
+              </tr>
+              <tr class="vps-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4 font-title text-title-sm text-light-on-surface">新加坡 BGP 节点</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary">直连 BGP 优化</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant">2 vCPU · 4GB · 1Gbps</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary tabular-nums">52ms (0.3% 丢包)</td>
+                <td class="py-3.5 px-4 text-right font-mono text-mono-sm text-light-primary tabular-nums">$34.0 / 年</td>
+              </tr>
+              <tr class="vps-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4 font-title text-title-sm text-light-on-surface">美西大内存节点</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant">联通 AS9929</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant">4 vCPU · 8GB · 1Gbps</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">142ms (0.2% 丢包)</td>
+                <td class="py-3.5 px-4 text-right font-mono text-mono-sm text-light-primary tabular-nums">$39.0 / 年</td>
+              </tr>
+              <tr class="vps-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4 font-title text-title-sm text-light-on-surface">ARM64 边缘软路由</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">RK3588 / 6TOPS NPU</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant">8 核 · 8GB · 双 2.5G 网口</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">&lt; 1ms (局域网)</td>
+                <td class="py-3.5 px-4 text-right font-mono text-mono-sm text-light-primary tabular-nums">¥380 整机</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer (Exact Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">聚焦前沿模型、Agent 工具链、VPS 网络基建与语义本体知识。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="hover:text-light-primary">免费模型 API</a>
+          <a href="../agent-hub-desktop/AgentHubDesktop.html" class="hover:text-light-primary">Agent 下载</a>
+          <a href="#top" class="text-light-primary">VPS 测速</a>
+          <a href="../skills-mcp-git-desktop/SkillsMcpGitDesktop.html" class="hover:text-light-primary">MCP 评测</a>
+          <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="hover:text-light-primary">RDF / OWL 指南</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Key Points Summary Drawer -->
+  <div id="brief-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="drawer-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">网络基建</span>
+          </div>
+          <button type="button" id="close-brief-drawer" aria-label="关闭摘要抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span id="drawer-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.12.15</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+          <p id="drawer-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <span class="font-label text-label-md text-light-primary">编辑提炼要点</span>
+          <ol id="drawer-points" class="flex flex-col gap-2.5"></ol>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end">
+        <button type="button" id="drawer-done-btn" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">完成阅读</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('vps-route-canvas');
+      var activeRoute = 'tokyo';
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var w = 0, h = 0, t = 0;
+        var origin = { x: 0.60, y: 0.60, label: 'Local IDE' };
+        var targets = {
+          tokyo: { x: 0.80, y: 0.34, label: 'Tokyo CN2 (38ms)' },
+          sg: { x: 0.78, y: 0.74, label: 'Singapore (52ms)' },
+          lax: { x: 0.88, y: 0.52, label: 'US-West 9929' }
+        };
+        function resize() {
+          var r = canvas.parentElement.getBoundingClientRect();
+          w = r.width || 700; h = r.height || 440;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw() {
+          t += 0.03;
+          ctx.clearRect(0, 0, w, h);
+          var grad = ctx.createRadialGradient(w * 0.75, h * 0.5, 10, w * 0.75, h * 0.5, 240);
+          grad.addColorStop(0, 'rgba(29, 78, 216, 0.32)');
+          grad.addColorStop(0.55, 'rgba(0, 106, 99, 0.16)');
+          grad.addColorStop(1, 'rgba(11, 15, 16, 0)');
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+          var ox = origin.x * w, oy = origin.y * h;
+          Object.keys(targets).forEach(function (k) {
+            var tg = targets[k];
+            var tx = tg.x * w, ty = tg.y * h;
+            var isSel = k === activeRoute;
+            ctx.strokeStyle = isSel ? 'rgba(128, 213, 203, 0.85)' : 'rgba(183, 196, 255, 0.22)';
+            ctx.lineWidth = isSel ? 2.2 : 1;
+            ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(tx, ty); ctx.stroke();
+
+            if (isSel) {
+              var prog = (t * 0.45) % 1;
+              ctx.fillStyle = '#80D5CB';
+              ctx.beginPath(); ctx.arc(ox + (tx - ox) * prog, oy + (ty - oy) * prog, 3.5, 0, Math.PI * 2); ctx.fill();
+            }
+
+            ctx.fillStyle = isSel ? '#80D5CB' : '#B7C4FF';
+            ctx.beginPath(); ctx.arc(tx, ty, isSel ? 8 : 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(224,227,229,0.9)';
+            ctx.font = '500 11px "Source Code Pro", monospace';
+            ctx.fillText(tg.label, tx - 45, ty - 12);
+          });
+
+          ctx.fillStyle = '#B7C4FF';
+          ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(224,227,229,0.9)';
+          ctx.font = '500 11px "Source Code Pro", monospace';
+          ctx.fillText(origin.label, ox - 24, oy + 20);
+
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+        }
+        resize(); draw(); window.addEventListener('resize', resize);
+      }
+
+      var ROUTE_TEXT = {
+        tokyo: '当前选中：Tokyo CN2 GIA · 晚高峰 RTT 38ms · 丢包 0.1%',
+        sg: '当前选中：Singapore BGP · 晚高峰 RTT 52ms · 丢包 0.3%',
+        lax: '当前选中：US-West AS9929 · 晚高峰 RTT 142ms · 直连北美 API'
+      };
+
+      document.querySelectorAll('.route-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRoute = btn.getAttribute('data-route');
+          document.querySelectorAll('.route-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'route-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md'
+              : 'route-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md';
+          });
+          document.getElementById('route-telemetry-bar').textContent = ROUTE_TEXT[activeRoute] || '';
+        });
+      });
+
+      var copyGw = document.getElementById('copy-gateway-cmd');
+      if (copyGw) {
+        copyGw.addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText('docker compose up -d vps-ai-gateway').catch(function () {});
+          var span = copyGw.querySelector('span:last-child');
+          if (span) { span.textContent = '已复制脚本'; setTimeout(function () { span.textContent = '复制一键网关脚本'; }, 1500); }
+        });
+      }
+
+      var BRIEFS = {
+        'gateway-guide': {
+          code: '01', cat: '组网方案', meta: 'Docker · WireGuard',
+          title: '如何用 $29.9/年 VPS 搭建私人多模型聚合网关',
+          summary: '将云端免费 API 密钥统一托管在私有网关容器中，本地 IDE 仅通过加密隧道调用。',
+          points: ['支持统一 OpenAI 兼容格式，自动在 DeepSeek / Qwen / Gemini 免费节点间故障切换。', '配合 WireGuard 或 Tailscale，无需将网关端口暴露到公网。', '开启本地请求日志与 Token 配额统计，避免超出免费速率限制。']
+        },
+        'vps-tokyo': {
+          code: '02', cat: '亚太节点', meta: '38ms · $29.9/年',
+          title: '东京 CN2 GIA 2C4G 轻量节点晚高峰实测报告',
+          summary: '华东/华南三网平均延迟 38ms，适合作为个人知识库与 MCP 远端中继节点。',
+          points: ['晚高峰 20:00–23:00 连续 ICMP 压测丢包率低于 0.1%。', '4GB 内存足够同时运行轻量化网关、向量检索与 2 个常驻 MCP Server。', '支持按年续费同价，无首年翻倍陷阱。']
+        },
+        'vps-arm64': {
+          code: '03', cat: '边缘硬件', meta: 'RK3588 vs N100 · 11W',
+          title: '边缘推理软路由选型：RK3588 与 N100 实测对比',
+          summary: '低功耗常驻家庭/办公室局域网，兼顾软路由转发与本地知识库检索。',
+          points: ['RK3588 满载功耗仅 11W，无风扇完全静音，适合放在桌面或弱电箱。', 'N100 对 x86_64 Docker 镜像兼容性最好，开箱即用几乎零折腾。', '双 2.5G 网口可跑满千兆宽带并同时承载 Tailscale 子网路由。']
+        },
+        'vps-lax': {
+          code: '04', cat: '北美计算节点', meta: '142ms · $39/年',
+          title: '美西 AS9929 4C8G 节点：OpenHands 远端沙箱实战',
+          summary: '8GB 大内存直接跑完整 Docker 沙箱，直连北美模型 API 零中转延迟。',
+          points: ['联通/电信去程回程均走 9929 精品网，SSH 交互跟手不卡顿。', '8GB 内存可流畅编译大型 TypeScript / Rust 项目并运行无头浏览器。', '适合作为夜间定时异步编程 Agent 的执行宿主机。']
+        }
+      };
+
+      var drawer = document.getElementById('brief-drawer');
+      function openDrawer(id) {
+        var item = BRIEFS[id];
+        if (!item || !drawer) return;
+        document.getElementById('drawer-code').textContent = item.code;
+        document.getElementById('drawer-cat').textContent = item.cat;
+        document.getElementById('drawer-meta').textContent = item.meta;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-points').innerHTML = item.points.map(function (pt, idx) {
+          return '<li class="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"><span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0' + (idx + 1) + '.</span><span class="font-body text-body-sm text-light-on-surface">' + pt + '</span></li>';
+        }).join('');
+        drawer.removeAttribute('hidden'); drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', ''); drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-brief-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-brief-id')); });
+      });
+      document.getElementById('close-brief-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    })();
+  </script>
+
+
+</body></html>

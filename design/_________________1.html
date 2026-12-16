@@ -1,0 +1,1009 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 知识库：语义本体与动态图谱 — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Editorial Navigation Shell (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AI Nexus</span>
+          </a>
+          <nav aria-label="主导航" class="hidden lg:flex items-center gap-6">
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">首页精选</a>
+            <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">模型与免费</a>
+            <a href="../agent-hub-desktop/AgentHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agent 中心</a>
+            <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">VPS 网络</a>
+            <a href="../skills-mcp-git-desktop/SkillsMcpGitDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Skill · MCP · Git</a>
+            <a href="#top" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">AI 知识库</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center gap-2 w-72 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="onto-search-input" type="search" aria-label="搜索 RDF、RDFS、OWL 或动态本体工具" placeholder="搜 RDF、OWL 2、SHACL、SPARQL..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">订阅周报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Telemetry Ticker -->
+    <div aria-label="实时本体与语义网动态" class="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-2">
+      <div class="animate-ticker flex items-center gap-8 px-4 font-mono text-mono-sm tabular-nums">
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>W3C RDF 1.2 Star · 边属性原生支持</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-primary">OWL 2 RL 推理机 · 10万三元组 &lt; 18ms</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0">SHACL 形状校验 · 拦截 94% Agent 写入幻觉</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-secondary">owl-llm-aligner v1.8 · 动态本体热更新</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>W3C RDF 1.2 Star · 边属性原生支持</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-primary">OWL 2 RL 推理机 · 10万三元组 &lt; 18ms</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Interactive Dark-Tech Ontology Knowledge Graph & Time-Slice Simulator (Hero) -->
+      <section aria-label="动态本体交互图谱实验室" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Interactive Graph Canvas (7 cols) -->
+        <article class="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[480px]">
+          <canvas id="onto-graph-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-auto"></canvas>
+          <div class="relative z-10 p-6 flex flex-col justify-between gap-4 flex-1 pointer-events-none">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <!-- COMPONENT: badge-status -->
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">动态本体图谱</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">RDF · RDFS · OWL 2</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+                <button type="button" data-graph-mode="rdf" class="graph-mode-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change">RDF 三元组</button>
+                <button type="button" data-graph-mode="rdfs" class="graph-mode-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change">RDFS 继承</button>
+                <button type="button" data-graph-mode="owl" class="graph-mode-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change">OWL 推理</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 my-auto max-w-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">AI KNOWLEDGE HUB · 当前专题：语义本体 × 动态图谱</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+                AI 知识库：从静态 RDF/OWL 到动态本体演化
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                切换上方语义层级或拖动下方时间切片，实时观察 Agent 记忆图谱如何通过公理推理自动补全隐含关系。
+              </p>
+            </div>
+
+            <!-- Interactive Time-Slice Evolution Bar -->
+            <div class="flex flex-col gap-3 pt-4 border-t border-dark-outline-variant pointer-events-auto">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">时空演化切片：</span>
+                  <span id="timeslice-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">t0 · 初始基础本体 (6 节点)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-slice="0" class="slice-btn px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm">t0</button>
+                  <button type="button" data-slice="1" class="slice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">t1 增量对齐</button>
+                  <button type="button" data-slice="2" class="slice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">t2 OWL 推理</button>
+                </div>
+              </div>
+              <div class="px-3 py-2 rounded bg-dark-surface-container/90 border border-dark-outline-variant flex items-center justify-between gap-3">
+                <code id="graph-triple-preview" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary truncate">:AgentMemory rdf:type owl:Class ; rdfs:subClassOf :DynamicGraph .</code>
+                <span id="graph-triple-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant shrink-0 tabular-nums">8 条三元组</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Live Reasoning & Triple Simulator (5 cols) -->
+        <aside aria-label="实时公理推理模拟器" class="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary" role="status" aria-label="推理机就绪"></span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">实时推理与校验模拟器</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">OWL 2 RL</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">选择要激活的本体公理规则：</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-axiom="transitive" class="axiom-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change">owl:TransitiveProperty</button>
+              <button type="button" data-axiom="inverse" class="axiom-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm transition-colors duration-state-change">owl:inverseOf</button>
+              <button type="button" data-axiom="shacl" class="axiom-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm transition-colors duration-state-change">sh:NodeShape</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">输入事实三元组 (Explicit Triples)</span>
+            <pre id="sim-input" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface overflow-x-auto">:AgentA :delegatesTo :AgentB .
+:AgentB :delegatesTo :AgentC .
+:delegatesTo a owl:TransitiveProperty .</pre>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">推理机自动补全 / 校验结果</span>
+              <span id="sim-latency" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">耗时 1.4ms</span>
+            </div>
+            <pre id="sim-output" class="p-3 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto">[Inferred] :AgentA :delegatesTo :AgentC .
+[Status]   1 条隐含传递关系已物化</pre>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">点击上方公理即时切换推理结果</span>
+            <button type="button" id="copy-sim-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">复制规则</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- W3C Semantic Stack Interactive Explorer -->
+      <section aria-label="W3C 语义网技术栈分层解析" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">语义网技术栈精讲：RDF → RDFS → OWL → 动态本体</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">点击标签切换层级规范与代码示例</span>
+        </div>
+
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-5">
+          <div role="tablist" aria-label="语义技术栈层级" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button role="tab" aria-selected="true" data-stack="rdf" tabindex="0" class="stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RDF 1.2 数据模型</span>
+            </button>
+            <button role="tab" aria-selected="false" data-stack="rdfs" tabindex="-1" class="stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">RDFS 词汇继承</span>
+            </button>
+            <button role="tab" aria-selected="false" data-stack="owl" tabindex="-1" class="stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">OWL 2 逻辑公理</span>
+            </button>
+            <button role="tab" aria-selected="false" data-stack="dynamic" tabindex="-1" class="stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">update</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">动态本体与时间切片</span>
+            </button>
+            <button role="tab" aria-selected="false" data-stack="shacl" tabindex="-1" class="stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">SHACL 护栏校验</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm items-start">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <span id="stack-badge" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">W3C 事实层</span>
+                <span id="stack-standard" class="font-mono text-mono-sm text-light-on-surface-variant">Turtle / JSON-LD</span>
+              </div>
+              <h3 id="stack-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">RDF (Resource Description Framework)</h3>
+              <p id="stack-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                用全球唯一的 URI 标识实体，通过 (主语 Subject, 谓语 Predicate, 宾语 Object) 三元组构成有向标记图。RDF 1.2（RDF-star）更允许直接为“边”附加置信度与来源时间戳，非常适合表达 AI 抽取的事实证据。
+              </p>
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-primary">AI 工程价值</span>
+                  <p id="stack-value" class="font-body text-body-sm text-light-on-surface-variant mt-1">消除跨文档实体歧义，保留可追溯的证据来源（Provenance）。</p>
+                </div>
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-secondary">适用边界</span>
+                  <p id="stack-limit" class="font-body text-body-sm text-light-on-surface-variant mt-1">仅负责记录事实图谱，本身不包含类继承或互斥约束推理。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span id="stack-code-label" class="font-mono text-mono-sm text-light-on-surface-variant">示例：RDF 1.2 嵌入式三元组 (Turtle)</span>
+                <button type="button" id="copy-stack-code" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                  <span>复制示例</span>
+                </button>
+              </div>
+              <pre id="stack-code" class="p-4 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">@prefix ex: &lt;https://ainexus.dev/onto#&gt; .
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
+
+&lt;&lt; ex:DeepSeekV3 ex:supports ex:ToolCall &gt;&gt;
+  prov:wasDerivedFrom ex:Benchmark_2026_12 ;
+  ex:confidence &#34;0.98&#34;^^xsd:decimal .</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deep-Dive Editorial Guides with Cover Images & Summary Drawer Triggers -->
+      <section aria-label="本体深度专题导读" class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">核心理论与工程落地长文</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">点击要点摘要快速浏览提炼结论</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmEao7vxTRgObK8TCZprrsPwVNzcyuyp-77yT24OEhBf4vCzbPw1sjDs3HKUXEvV4Xhyonpu9h7WkJ9kABpi8QkQhlay1RIle6vPW8y90Nt0zFJKdEYNzt7EkzbkVIPgGHcKDWCltDPCS-Ptcv9X0hxba6PJGeA4GWfzvkApkH1reAtmuxa6qrSJNu4d2DnlEftnQBaGuiWVIVF_r9HfEqEy9dOHe2mdqrsWGnRuBShHm-BebPy-QMThqO4R8" alt="RDF 与 OWL 2 DL 公理体系结构图" class="w-full h-40 object-cover rounded border border-light-outline-variant" data-stitch-original-src="c223faa45debb161===../../images/cover_ontology_rdf.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">公理体系</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10 分钟</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">重识本体：为什么企业级 AI 离不开显式语义层</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                对比概率向量检索与形式化本体在业务动词约束、因果审计与权限边界上的本质差异。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">RDF · OWL 2</span>
+              <button type="button" data-brief-id="guide-enterprise" class="font-label text-label-md text-light-primary hover:underline">展开要点摘要</button>
+            </footer>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMsi1lBLb19Zzi8xQ8il83En21W45SxuvXWC7ygvnX02rWsdkNCEIETJivHPbKl9X0UyZn9Aw8HE_QZ9n6B8eL092IIG_HbaHdKoaSJGvNlGsWG0274NmuTO1IE6tg4rg1m0JfcFdZlqgLhkOGpie4hHA52-7UIDo2TuMyXBrdhB0MJ13KdMM0yU1K6P2xmy5XxLr5qWzS6SVIwGNWk5Em2WzH6WRKbl12LgjeJzhyyueF2PeWHd4qgRUxOzVMPzQa" alt="动态本体时空版本演化示意图" class="w-full h-40 object-cover rounded border border-light-outline-variant" data-stitch-original-src="21b6f60bc06c357a===../../images/hero_editorial_ontology.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">动态本体</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 分钟</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">动态本体与时空版本控制：应对业务概念漂移</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                结合 LLM 增量实体抽取与 SHACL 形状校验，在不中断线上 Agent 服务的前提下完成本体热更新。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">SHACL · TimeSlice</span>
+              <button type="button" data-brief-id="guide-dynamic" class="font-label text-label-md text-light-primary hover:underline">展开要点摘要</button>
+            </footer>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqlgjT6JqFceTBPvlEmU91B5V9he3RoEJCY_Fdkn85zw_TnMB1xtOd2bO2AGSiB9jynniOdcefhMaBa0ROHqXXSjaPt8SEd2DKgbCHQIkw79hMnS0My0WbgqfpCTywJdOFTs0jgoe6DUsu1rJGA7mSXUob4fhath7TFl_WZDFtTpeNlPun6qB-rvwP_qdg6zl4U9mbUj9xkcTHTGJw29x8QN2sfICkwz2cc_DoSS6z7yXuzUcMsT3s" alt="神经符号融合与 GraphRAG 混合检索架构" class="w-full h-40 object-cover rounded border border-light-outline-variant" data-stitch-original-src="4d2c9251d0c555d8===../../images/cover_mcp_git.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">神经符号</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9 分钟</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">GraphRAG × 本体约束：多跳检索精度提升实践</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                当向量检索在否定逻辑与跨文档关系上频频失手，轻量级 Schema 抽取如何将维护成本降至 1/5。
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">GraphRAG · SPARQL</span>
+              <button type="button" data-brief-id="guide-graphrag" class="font-label text-label-md text-light-primary hover:underline">展开要点摘要</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Open-Source Ontology & GraphRAG Toolchain Matrix -->
+      <section aria-label="开源本体工具链与推理引擎对比" class="flex flex-col gap-4">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">开源本体引擎与 AI 工具链速查表</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">支持本地部署与 MCP 挂载</span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">工具 / 引擎</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">核心标准</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">AI / Agent 集成亮点</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">开源协议</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant text-right">安装命令</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="onto-tool-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">Apache Jena Fuseki</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">企业级 SPARQL 图数据库</div>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary">RDF · RDFS · SPARQL 1.1</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">内置推理引擎与 HTTP 端点，可直接作为 MCP 只读数据源</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">Apache-2.0</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button type="button" data-copy-cmd="docker run -p 3030:3030 stain/jena-fuseki" class="copy-cmd-btn inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-mono text-mono-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span>docker run</span>
+                  </button>
+                </td>
+              </tr>
+              <tr class="onto-tool-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">pySHACL + RDFLib</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Python 轻量本体校验库</div>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary">RDF · SHACL</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">在 Agent 写入知识库前执行闭世界 Schema 校验，拦截错误三元组</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">BSD-3 / Apache</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button type="button" data-copy-cmd="pip install rdflib pyshacl" class="copy-cmd-btn inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-mono text-mono-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span>pip install</span>
+                  </button>
+                </td>
+              </tr>
+              <tr class="onto-tool-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">owlready2</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Python 面向对象 OWL 引擎</div>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary">OWL 2 · HermiT</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">将 OWL 类直接映射为 Python 对象，支持动态创建新类与实时推理</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">LGPL-3.0</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button type="button" data-copy-cmd="pip install owlready2" class="copy-cmd-btn inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-mono text-mono-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span>pip install</span>
+                  </button>
+                </td>
+              </tr>
+              <tr class="onto-tool-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">owl-llm-aligner</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">动态本体增量对齐工具</div>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary">Dynamic OWL · MCP</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">利用大模型自动提议新概念并生成等价类对齐补丁，支持时间切片回滚</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">MIT</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button type="button" data-copy-cmd="npx -y @ainexus/owl-llm-aligner --watch" class="copy-cmd-btn inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-mono text-mono-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span>npx run</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer (Exact Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">聚焦前沿模型、Agent 工具链、VPS 网络基建与语义本体知识。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="hover:text-light-primary">免费模型 API</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#agents" class="hover:text-light-primary">Agent 下载</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#vps" class="hover:text-light-primary">VPS 测速</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#skills-mcp" class="hover:text-light-primary">MCP 评测</a>
+          <a href="#top" class="text-light-primary">RDF / OWL 指南</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Key Points Summary Drawer -->
+  <div id="brief-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="drawer-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">本体专题</span>
+          </div>
+          <button type="button" id="close-brief-drawer" aria-label="关闭摘要抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span id="drawer-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.12.15</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+          <p id="drawer-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <span class="font-label text-label-md text-light-primary">编辑提炼要点</span>
+          <ol id="drawer-points" class="flex flex-col gap-2.5"></ol>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-3">
+        <button type="button" id="drawer-done-btn" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">完成阅读</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Interactive Ontology Knowledge Graph Canvas
+      var canvas = document.getElementById('onto-graph-canvas');
+      var previewEl = document.getElementById('graph-triple-preview');
+      var countEl = document.getElementById('graph-triple-count');
+      var sliceLabelEl = document.getElementById('timeslice-label');
+      var graphMode = 'rdf';
+      var timeSlice = 0;
+
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var w = 0, h = 0;
+
+        var nodes = [
+          { id: 'Agent', x: 0.72, y: 0.34, r: 9, color: '#B7C4FF', slice: 0, triple: ':Agent a owl:Class ; :uses :MCPTool .' },
+          { id: 'Memory', x: 0.56, y: 0.52, r: 8, color: '#80D5CB', slice: 0, triple: ':AgentMemory rdfs:subClassOf :DynamicGraph .' },
+          { id: 'MCPTool', x: 0.86, y: 0.50, r: 8, color: '#B7C4FF', slice: 0, triple: ':MCPTool :exposes :SPARQL_Endpoint .' },
+          { id: 'RDFTriple', x: 0.64, y: 0.74, r: 7, color: '#80D5CB', slice: 0, triple: ':RDFTriple :hasPredicate rdf:type .' },
+          { id: 'OWLClass', x: 0.83, y: 0.72, r: 7, color: '#B7C4FF', slice: 0, triple: ':OWLClass owl:disjointWith :Literal .' },
+          { id: 'SHACL', x: 0.45, y: 0.30, r: 7, color: '#80D5CB', slice: 0, triple: ':SHACLShape sh:targetClass :AgentMemory .' },
+          { id: 'TimeSlice_t1', x: 0.48, y: 0.70, r: 8, color: '#FFB59C', slice: 1, triple: ':TimeSlice_t1 :alignsConcept :ToolSchema_v2 .' },
+          { id: 'InferredPath', x: 0.75, y: 0.16, r: 8, color: '#80D5CB', slice: 2, triple: '[OWL Inferred] :Agent :hasTrustedAccess :RDFTriple .' }
+        ];
+
+        var edges = [
+          { a: 0, b: 1, slice: 0, mode: 'all' },
+          { a: 0, b: 2, slice: 0, mode: 'all' },
+          { a: 1, b: 3, slice: 0, mode: 'all' },
+          { a: 2, b: 4, slice: 0, mode: 'rdfs' },
+          { a: 1, b: 5, slice: 0, mode: 'all' },
+          { a: 3, b: 4, slice: 0, mode: 'owl' },
+          { a: 1, b: 6, slice: 1, mode: 'all' },
+          { a: 6, b: 3, slice: 1, mode: 'all' },
+          { a: 0, b: 7, slice: 2, mode: 'all' },
+          { a: 7, b: 2, slice: 2, mode: 'all' },
+          { a: 7, b: 5, slice: 2, mode: 'owl' }
+        ];
+
+        function resizeCanvas() {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          w = rect.width || 700;
+          h = rect.height || 480;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        var t = 0;
+        function renderGraph() {
+          t += 0.025;
+          ctx.clearRect(0, 0, w, h);
+
+          var grad = ctx.createRadialGradient(w * 0.70, h * 0.48, 12, w * 0.70, h * 0.48, 260);
+          grad.addColorStop(0, 'rgba(29, 78, 216, 0.30)');
+          grad.addColorStop(0.55, 'rgba(0, 106, 99, 0.16)');
+          grad.addColorStop(1, 'rgba(11, 15, 16, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Grid lines
+          ctx.strokeStyle = 'rgba(183, 196, 255, 0.05)';
+          ctx.lineWidth = 1;
+          for (var gx = 0; gx < w; gx += 44) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+          }
+          for (var gy = 0; gy < h; gy += 44) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+          }
+
+          var pos = nodes.map(function (n, idx) {
+            return {
+              x: n.x * w + Math.sin(t + idx) * 5,
+              y: n.y * h + Math.cos(t * 0.8 + idx) * 5,
+              n: n
+            };
+          });
+
+          // Draw edges
+          edges.forEach(function (e) {
+            if (e.slice > timeSlice) return;
+            var pa = pos[e.a], pb = pos[e.b];
+            var isInferred = e.slice === 2 || (graphMode === 'owl' && e.mode === 'owl');
+            ctx.save();
+            ctx.strokeStyle = isInferred ? 'rgba(128, 213, 203, 0.75)' : 'rgba(183, 196, 255, 0.35)';
+            ctx.lineWidth = isInferred ? 2 : 1.3;
+            if (isInferred) ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(pb.x, pb.y);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Draw nodes
+          pos.forEach(function (p) {
+            if (p.n.slice > timeSlice) return;
+            ctx.fillStyle = p.n.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.n.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(224, 227, 229, 0.9)';
+            ctx.font = '500 11px "Source Code Pro", monospace';
+            ctx.fillText(':' + p.n.id, p.x + p.n.r + 6, p.y + 4);
+          });
+
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            requestAnimationFrame(renderGraph);
+          }
+        }
+
+        resizeCanvas();
+        renderGraph();
+        window.addEventListener('resize', resizeCanvas);
+
+        canvas.addEventListener('click', function (e) {
+          var rect = canvas.getBoundingClientRect();
+          var mx = e.clientX - rect.left;
+          var my = e.clientY - rect.top;
+          nodes.forEach(function (n) {
+            if (n.slice > timeSlice) return;
+            var nx = n.x * w, ny = n.y * h;
+            if (Math.hypot(mx - nx, my - ny) < 28 && previewEl) {
+              previewEl.textContent = n.triple;
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.graph-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          graphMode = btn.getAttribute('data-graph-mode');
+          document.querySelectorAll('.graph-mode-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'graph-mode-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'graph-mode-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change';
+          });
+          if (previewEl) {
+            if (graphMode === 'rdf') previewEl.textContent = ':AgentMemory rdf:type owl:Class ; rdfs:subClassOf :DynamicGraph .';
+            if (graphMode === 'rdfs') previewEl.textContent = ':MCPTool rdfs:subClassOf :ExecutableCapability ; rdfs:domain :Agent .';
+            if (graphMode === 'owl') previewEl.textContent = ':DynamicGraph owl:equivalentClass [ owl:onProperty :validAt ; owl:someValuesFrom xsd:dateTime ] .';
+          }
+        });
+      });
+
+      document.querySelectorAll('.slice-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          timeSlice = parseInt(btn.getAttribute('data-slice'), 10) || 0;
+          document.querySelectorAll('.slice-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'slice-btn px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm'
+              : 'slice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm';
+          });
+          if (sliceLabelEl && countEl && previewEl) {
+            if (timeSlice === 0) {
+              sliceLabelEl.textContent = 't0 · 初始基础本体 (6 节点)';
+              countEl.textContent = '8 条三元组';
+              previewEl.textContent = ':AgentMemory rdf:type owl:Class ; rdfs:subClassOf :DynamicGraph .';
+            } else if (timeSlice === 1) {
+              sliceLabelEl.textContent = 't1 · 增量概念对齐 (7 节点)';
+              countEl.textContent = '14 条三元组';
+              previewEl.textContent = ':TimeSlice_t1 :alignsConcept :ToolSchema_v2 ; :validFrom "2026-12-15" .';
+            } else {
+              sliceLabelEl.textContent = 't2 · OWL 推理物化 (8 节点)';
+              countEl.textContent = '21 条三元组';
+              previewEl.textContent = '[OWL Inferred] :Agent :hasTrustedAccess :RDFTriple .';
+            }
+          }
+        });
+      });
+
+      // 2. Live Reasoning & Validation Simulator
+      var AXIOMS = {
+        transitive: {
+          input: ':AgentA :delegatesTo :AgentB .\n:AgentB :delegatesTo :AgentC .\n:delegatesTo a owl:TransitiveProperty .',
+          output: '[Inferred] :AgentA :delegatesTo :AgentC .\n[Status]   1 条隐含传递关系已物化',
+          latency: '耗时 1.4ms'
+        },
+        inverse: {
+          input: ':DeepSeekV3 :poweredBy :OpenRouterNode .\n:poweredBy owl:inverseOf :hostsModel .',
+          output: '[Inferred] :OpenRouterNode :hostsModel :DeepSeekV3 .\n[Status]   反向属性自动补全完成',
+          latency: '耗时 0.9ms'
+        },
+        shacl: {
+          input: ':AgentWrite_09 :targetQuota "-500"^^xsd:integer .\n# 触发 SHACL 最小非负整数校验',
+          output: '[Violation] sh:minInclusive 0 校验失败！\n[Action]    已拦截幻觉写入，保护业务账本',
+          latency: '耗时 1.8ms'
+        }
+      };
+
+      var simIn = document.getElementById('sim-input');
+      var simOut = document.getElementById('sim-output');
+      var simLat = document.getElementById('sim-latency');
+      document.querySelectorAll('.axiom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-axiom');
+          var data = AXIOMS[key];
+          if (!data) return;
+          document.querySelectorAll('.axiom-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'axiom-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change'
+              : 'axiom-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm transition-colors duration-state-change';
+          });
+          simIn.textContent = data.input;
+          simOut.textContent = data.output;
+          simLat.textContent = data.latency;
+        });
+      });
+
+      var copySimBtn = document.getElementById('copy-sim-btn');
+      if (copySimBtn && simIn) {
+        copySimBtn.addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(simIn.textContent).catch(function () {});
+          var lbl = copySimBtn.querySelector('span[data-design-text-token]');
+          if (lbl) {
+            lbl.textContent = '已复制';
+            setTimeout(function () { lbl.textContent = '复制规则'; }, 1500);
+          }
+        });
+      }
+
+      // 3. W3C Stack Explorer Tabs
+      var STACK_DATA = {
+        rdf: {
+          badge: 'W3C 事实层',
+          standard: 'Turtle / JSON-LD',
+          title: 'RDF (Resource Description Framework)',
+          desc: '用全球唯一的 URI 标识实体，通过 (主语 Subject, 谓语 Predicate, 宾语 Object) 三元组构成有向标记图。RDF 1.2（RDF-star）更允许直接为“边”附加置信度与来源时间戳，非常适合表达 AI 抽取的事实证据。',
+          value: '消除跨文档实体歧义，保留可追溯的证据来源（Provenance）。',
+          limit: '仅负责记录事实图谱，本身不包含类继承或互斥约束推理。',
+          codeLabel: '示例：RDF 1.2 嵌入式三元组 (Turtle)',
+          code: '@prefix ex: <https://ainexus.dev/onto#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<< ex:DeepSeekV3 ex:supports ex:ToolCall >>\n  prov:wasDerivedFrom ex:Benchmark_2026_12 ;\n  ex:confidence "0.98"^^xsd:decimal .'
+        },
+        rdfs: {
+          badge: '轻量词汇表',
+          standard: 'RDFS Schema',
+          title: 'RDFS (RDF Schema) 类层级与域值域约束',
+          desc: '在 RDF 之上引入 Class、subClassOf、subPropertyOf、domain 与 range。只需声明轻量继承树，推理机即可在检索时自动将子类实体归并到父类查询结果中。',
+          value: '以极低计算开销实现语义泛化，提升 GraphRAG 多跳召回率。',
+          limit: '无法表达基数限制（如“最多 1 个主节点”）或互斥类声明。',
+          codeLabel: '示例：RDFS 类继承与属性域声明',
+          code: ':CodingAgent rdfs:subClassOf :AutonomousAgent .\n:executesSkill rdfs:domain :AutonomousAgent ;\n               rdfs:range :MCPCapability .'
+        },
+        owl: {
+          badge: '逻辑公理层',
+          standard: 'OWL 2 DL / RL',
+          title: 'OWL 2 (Web Ontology Language) 形式化公理',
+          desc: '基于描述逻辑（Description Logics），支持等价类（equivalentClass）、传递属性、反向属性与基数约束，让 Agent 能够发现“未明说但逻辑必然成立”的隐含知识。',
+          value: '为企业级智能体提供可审计、可证明的确定性推理底座。',
+          limit: '遵循开世界假设（OWA），数据缺失不会自动判错，需配合 SHACL。',
+          codeLabel: '示例：OWL 2 等价类与传递属性公理',
+          code: ':TrustedMCP a owl:Class ;\n  owl:equivalentClass [ owl:intersectionOf ( :MCPServer :AuditedRepo ) ] .\n:dependsOn a owl:TransitiveProperty .'
+        },
+        dynamic: {
+          badge: '前沿演化架构',
+          standard: 'Temporal Ontology',
+          title: '动态本体 (Dynamic Ontology) 与时空切片',
+          desc: '针对业务概念随时间演化与大模型持续抽取的新实体，采用“核心静态词典 + 动态版本切片”模式，通过有效时间区间（validFrom/validTo）与增量对齐补丁实现零停机热更新。',
+          value: '解决长程 Agent 记忆中的概念漂移与历史状态回溯难题。',
+          limit: '需要建立候选概念人工/自动抽检闭环，防止噪声污染主干本体。',
+          codeLabel: '示例：带时空键的动态本体切片',
+          code: ':AgentMemory rdfs:subClassOf :DynamicGraph ;\n  owl:hasKey ( :sessionId :validAt ) .\n:Memory_v4 :validAt "2026-12-15T18:00:00Z"^^xsd:dateTime .'
+        },
+        shacl: {
+          badge: '护栏校验层',
+          standard: 'W3C SHACL',
+          title: 'SHACL (Shapes Constraint Language) 闭世界护栏',
+          desc: '弥补 OWL 开世界假设的不足，专门用于校验大模型或外部工具写入 RDF 图谱的数据是否符合必填字段、数据类型与正则格式，把幻觉挡在知识库门外。',
+          value: '在 Agent 写入业务数据库前进行确定性拦截，保障生产可靠性。',
+          limit: '侧重结构与数值合规校验，不承担复杂逻辑关系推导。',
+          codeLabel: '示例：SHACL 形状校验规则',
+          code: ':ModelEntryShape a sh:NodeShape ;\n  sh:targetClass :FreeModel ;\n  sh:property [\n    sh:path :contextWindow ;\n    sh:minInclusive 4096 ;\n    sh:datatype xsd:integer\n  ] .'
+        }
+      };
+
+      document.querySelectorAll('.stack-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-stack');
+          var d = STACK_DATA[key];
+          if (!d) return;
+          document.querySelectorAll('.stack-tab').forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.className = active
+              ? 'stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary whitespace-nowrap transition-colors duration-state-change'
+              : 'stack-tab inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change';
+          });
+          document.getElementById('stack-badge').textContent = d.badge;
+          document.getElementById('stack-standard').textContent = d.standard;
+          document.getElementById('stack-title').textContent = d.title;
+          document.getElementById('stack-desc').textContent = d.desc;
+          document.getElementById('stack-value').textContent = d.value;
+          document.getElementById('stack-limit').textContent = d.limit;
+          document.getElementById('stack-code-label').textContent = d.codeLabel;
+          document.getElementById('stack-code').textContent = d.code;
+        });
+      });
+
+      var copyStackBtn = document.getElementById('copy-stack-code');
+      if (copyStackBtn) {
+        copyStackBtn.addEventListener('click', function () {
+          var codeText = document.getElementById('stack-code').textContent;
+          if (navigator.clipboard && codeText) navigator.clipboard.writeText(codeText).catch(function () {});
+          var span = copyStackBtn.querySelector('span:last-child');
+          if (span) {
+            span.textContent = '已复制';
+            setTimeout(function () { span.textContent = '复制示例'; }, 1500);
+          }
+        });
+      }
+
+      // 4. Copy Command Buttons in Table
+      document.querySelectorAll('.copy-cmd-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-cmd');
+          if (navigator.clipboard && cmd) navigator.clipboard.writeText(cmd).catch(function () {});
+          var span = btn.querySelector('span:last-child');
+          if (span) {
+            var prev = span.textContent;
+            span.textContent = '已复制';
+            setTimeout(function () { span.textContent = prev; }, 1500);
+          }
+        });
+      });
+
+      // 5. Search filter on Toolchain Table
+      var searchInput = document.getElementById('onto-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('.onto-tool-row').forEach(function (row) {
+            var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+            if (match) row.removeAttribute('hidden');
+            else row.setAttribute('hidden', '');
+          });
+        });
+      }
+
+      // 6. Slide-Over Summary Drawer
+      var BRIEFS = {
+        'guide-enterprise': {
+          code: '01',
+          cat: '公理体系',
+          meta: '2026.12.13 · 约 10 分钟阅读',
+          title: '重识本体：为什么企业级 AI 离不开显式语义层',
+          summary: '大语言模型擅长在概率空间中联想，而企业本体回答的是实体边界、允许触发的动作与因果约束。',
+          points: [
+            '传统数仓只回答“字段在哪里”，企业本体定义“对象是什么、彼此关系为何、允许触发哪些动作”。',
+            '当 Agent 拥有写入业务系统的权限时，形式化本体成为约束幻觉与审计决策的核心底座。',
+            '推荐采用轻量渐进建模路径：从核心业务动词与状态机切入，避免陷入沉重的静态词典泥潭。'
+          ]
+        },
+        'guide-dynamic': {
+          code: '02',
+          cat: '动态本体',
+          meta: '2026.12.14 · 约 12 分钟阅读',
+          title: '动态本体与时空版本控制：应对业务概念漂移',
+          summary: '结合 LLM 增量实体抽取与 SHACL 形状校验，在不中断线上 Agent 服务的前提下完成本体热更新。',
+          points: [
+            '区分静态核心词典与动态业务扩展层，避免每次需求变更都重构整套 OWL 公理。',
+            '利用 owl:hasKey 与 validAt 时间戳属性记录概念演化轨迹，支持历史状态回溯查询。',
+            '在医疗与研发知识库场景中，混合检索（向量 + 本体子图）召回准确率提升显著。'
+          ]
+        },
+        'guide-graphrag': {
+          code: '03',
+          cat: '神经符号',
+          meta: '2026.12.15 · 约 9 分钟阅读',
+          title: 'GraphRAG × 本体约束：多跳检索精度提升实践',
+          summary: '当向量检索在否定逻辑与跨文档关系上频频失手，轻量级 Schema 抽取如何将维护成本降至 1/5。',
+          points: [
+            '拆解纯向量检索在否定逻辑、时间演化与实体消歧三类问题上的典型失效案例。',
+            '展示如何用极简 RDFS/SHACL 约束驱动图谱构建，将维护成本控制在传统知识工程的五分之一。',
+            '对比混合检索（BM25 + 向量 + 本体子图）在法律与技术文档基准上的多跳召回提升。'
+          ]
+        }
+      };
+
+      var drawer = document.getElementById('brief-drawer');
+      function openDrawer(id) {
+        var item = BRIEFS[id];
+        if (!item || !drawer) return;
+        document.getElementById('drawer-code').textContent = item.code;
+        document.getElementById('drawer-cat').textContent = item.cat;
+        document.getElementById('drawer-meta').textContent = item.meta;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-points').innerHTML = item.points.map(function (pt, idx) {
+          return '<li class="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"><span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0' + (idx + 1) + '.</span><span class="font-body text-body-sm text-light-on-surface">' + pt + '</span></li>';
+        }).join('');
+        drawer.removeAttribute('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', '');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-brief-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-brief-id')); });
+      });
+      document.getElementById('close-brief-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    })();
+  </script>
+
+
+</body></html>

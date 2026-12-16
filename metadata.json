@@ -1,0 +1,6 @@
+{
+  "name": "AI Nexus",
+  "description": "前沿模型、Agent、MCP、VPS 网络与语义本体知识门户",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

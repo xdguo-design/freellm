@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill · MCP · Git 评测与实操 — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Editorial Navigation Shell (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AI Nexus</span>
+          </a>
+          <nav aria-label="主导航" class="hidden lg:flex items-center gap-6">
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">首页精选</a>
+            <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">模型与免费</a>
+            <a href="../agent-hub-desktop/AgentHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agent 中心</a>
+            <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">VPS 网络</a>
+            <a href="#top" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">Skill · MCP · Git</a>
+            <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">AI 知识库</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center gap-2 w-72 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="mcp-search-input" type="search" aria-label="搜索 MCP Server、Agent Skill 或 GitHub 仓库" placeholder="搜 MCP、Skill、SPARQL、Git..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">订阅周报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Telemetry Ticker -->
+    <div aria-label="Skill、MCP 与 GitHub 热门动态" class="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-2">
+      <div class="animate-ticker flex items-center gap-8 px-4 font-mono text-mono-sm tabular-nums">
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>mcp-git-graph-analyzer · ★ 4.8k · 9.4/10</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-primary">awesome-mcp-skills · +1.4k Stars 本周</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0">skill-rdf-sparql-builder · 降低 68% 查询幻觉</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-secondary">Streamable HTTP MCP 规范 · 支持远端认证</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>mcp-git-graph-analyzer · ★ 4.8k · 9.4/10</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Interactive Dark-Tech MCP Protocol & Config Generator Hero -->
+      <section aria-label="MCP 协议握手与配置生成器" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Animated Protocol Bus Canvas (7 cols) -->
+        <article class="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[440px]">
+          <canvas id="mcp-bus-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-auto"></canvas>
+          <div class="relative z-10 p-6 flex flex-col justify-between gap-5 flex-1 pointer-events-none">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">MCP 协议总线</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Stdio / Streamable HTTP</span>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">JSON-RPC 2.0</span>
+            </div>
+
+            <div class="flex flex-col gap-3 my-auto max-w-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">SKILL × MCP × GITHUB REVIEWS</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+                Skill · MCP · GitHub 热门评测与一键接入指南
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                精选社区高星 MCP Server、可版本化管理声明式 Skill 目录与实用开源项目，附真实沙箱安全评分与配置片段。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dark-outline-variant pointer-events-auto">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">支持 Claude Desktop / Cursor / Windsurf / Cline</span>
+              <a href="#directory" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:opacity-90">
+                <span>浏览评测榜单</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Quick MCP Config Snippet (5 cols) -->
+        <aside aria-label="MCP 客户端快速配置" class="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">客户端通用配置模板</h2>
+            <span class="font-mono text-mono-sm text-light-secondary">JSON</span>
+          </div>
+
+          <pre id="mcp-json-config" class="p-4 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">{
+  &#34;mcpServers&#34;: {
+    &#34;git-graph&#34;: {
+      &#34;command&#34;: &#34;npx&#34;,
+      &#34;args&#34;: [&#34;-y&#34;, &#34;@ainexus/mcp-git-graph-analyzer&#34;, &#34;--repo&#34;, &#34;.&#34;]
+    },
+    &#34;rdf-sparql&#34;: {
+      &#34;command&#34;: &#34;uvx&#34;,
+      &#34;args&#34;: [&#34;mcp-sparql-validator&#34;, &#34;--readonly&#34;]
+    }
+  }
+}</pre>
+
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">最小权限只读模式 · 零 Python 环境依赖</span>
+            <button type="button" id="copy-mcp-json" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+              <span>复制配置</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Filterable Skill / MCP / Git Directory -->
+      <section id="directory" aria-label="Skill、MCP 与 GitHub 评测目录" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">高星开源项目与实测评分</h2>
+          <div role="tablist" aria-label="类型筛选" class="flex items-center gap-2 overflow-x-auto">
+            <button role="tab" aria-selected="true" data-mcat="all" class="mcat-tab px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">全部 (4)</button>
+            <button role="tab" aria-selected="false" data-mcat="mcp" class="mcat-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap">MCP Server</button>
+            <button role="tab" aria-selected="false" data-mcat="skill" class="mcat-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Agent Skill</button>
+            <button role="tab" aria-selected="false" data-mcat="git" class="mcat-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap">GitHub 精选</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article data-mcat="mcp" class="mcp-item h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqlgjT6JqFceTBPvlEmU91B5V9he3RoEJCY_Fdkn85zw_TnMB1xtOd2bO2AGSiB9jynniOdcefhMaBa0ROHqXXSjaPt8SEd2DKgbCHQIkw79hMnS0My0WbgqfpCTywJdOFTs0jgoe6DUsu1rJGA7mSXUob4fhath7TFl_WZDFtTpeNlPun6qB-rvwP_qdg6zl4U9mbUj9xkcTHTGJw29x8QN2sfICkwz2cc_DoSS6z7yXuzUcMsT3s" alt="mcp-git-graph-analyzer 封面" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="4d2c9251d0c555d8===../../images/cover_mcp_git.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">MCP Server</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">★ 4.8k · 评测 9.4/10</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">mcp-git-graph-analyzer</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                自动解析 Git 提交历史与跨文件符号依赖图谱，重构前直接输出高风险影响面清单。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npx -y @ainexus/mcp-git-graph-analyzer --repo .
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="mcp-git" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+              <button type="button" data-copy-cmd="npx -y @ainexus/mcp-git-graph-analyzer --repo ." class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-mcat="skill" class="mcp-item h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmEao7vxTRgObK8TCZprrsPwVNzcyuyp-77yT24OEhBf4vCzbPw1sjDs3HKUXEvV4Xhyonpu9h7WkJ9kABpi8QkQhlay1RIle6vPW8y90Nt0zFJKdEYNzt7EkzbkVIPgGHcKDWCltDPCS-Ptcv9X0hxba6PJGeA4GWfzvkApkH1reAtmuxa6qrSJNu4d2DnlEftnQBaGuiWVIVF_r9HfEqEy9dOHe2mdqrsWGnRuBShHm-BebPy-QMThqO4R8" alt="skill-rdf-sparql-builder 封面" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="c223faa45debb161===../../images/cover_ontology_rdf.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Agent Skill</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">★ 2.1k · 评测 9.1/10</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">skill-rdf-sparql-builder</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                为编码助手注入标准 SPARQL 1.1 查询校验与 Turtle 语法检查，实测将本体查询幻觉率降低 68%。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                git clone https://github.com/ainexus-lab/skill-rdf-sparql
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="skill-rdf" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+              <button type="button" data-copy-cmd="git clone https://github.com/ainexus-lab/skill-rdf-sparql" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-mcat="git" class="mcp-item h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy5Ivehmy-7zVcVGKjsmPRpXF0UF5XhHxZpWV9eDf6z3JBXQqS4zXpf8aUQ5b2fdckcFKap2VexBYPlP851SlG6DTbz7gSkb63fSlBXg0uTr0qTUs_sZcvaPndlopEh0bwQcpIBrDyJ2W2-P6mXuNl16ylXEKoZj8oz3PleMZCl1PzPN5wLH-ciOpM4JV5SBCyb2-ctdFk6NiagUhNdkFatUGSX1AVrJCuYp8NZljzicYO9iL4-MI6oA" alt="awesome-mcp-skills 开源合集封面" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="d7ab5b3935d9c7c7===../../images/cover_agent_hub.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">GitHub 精选</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">+1.4k Stars · 9.6/10</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">awesome-mcp-skills</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance">
+                精选 180+ 可直接加载的声明式 SKILL.md 与跨 IDE 工作流模板，覆盖代码审查、测试与文档。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npx @ainexus/skill-sync pull awesome-mcp-skills
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="awesome-skills" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+              <button type="button" data-copy-cmd="npx @ainexus/skill-sync pull awesome-mcp-skills" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-mcat="mcp" class="mcp-item h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMsi1lBLb19Zzi8xQ8il83En21W45SxuvXWC7ygvnX02rWsdkNCEIETJivHPbKl9X0UyZn9Aw8HE_QZ9n6B8eL092IIG_HbaHdKoaSJGvNlGsWG0274NmuTO1IE6tg4rg1m0JfcFdZlqgLhkOGpie4hHA52-7UIDo2TuMyXBrdhB0MJ13KdMM0yU1K6P2xmy5XxLr5qWzS6SVIwGNWk5Em2WzH6WRKbl12LgjeJzhyyueF2PeWHd4qgRUxOzVMPzQa" alt="mcp-headless-browser 无头浏览器服务封面" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="21b6f60bc06c357a===../../images/hero_editorial_ontology.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">MCP Server</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">★ 3.5k · 评测 9.2/10</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">mcp-headless-dom-snapshot</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                基于无障碍树快照替代纯视觉截图循环，将浏览器自动化 Token 消耗降低 72%。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npx -y @ainexus/mcp-headless-dom-snapshot
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="mcp-browser" class="font-label text-label-md text-light-primary hover:underline">展开评测摘要</button>
+              <button type="button" data-copy-cmd="npx -y @ainexus/mcp-headless-dom-snapshot" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制命令</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer (Exact Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">聚焦前沿模型、Agent 工具链、VPS 网络基建与语义本体知识。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="hover:text-light-primary">免费模型 API</a>
+          <a href="../agent-hub-desktop/AgentHubDesktop.html" class="hover:text-light-primary">Agent 下载</a>
+          <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="hover:text-light-primary">VPS 测速</a>
+          <a href="#top" class="text-light-primary">MCP 评测</a>
+          <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="hover:text-light-primary">RDF / OWL 指南</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Key Points Summary Drawer -->
+  <div id="brief-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="drawer-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">MCP 评测</span>
+          </div>
+          <button type="button" id="close-brief-drawer" aria-label="关闭摘要抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span id="drawer-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9.4/10</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+          <p id="drawer-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <span class="font-label text-label-md text-light-primary">编辑提炼要点</span>
+          <ol id="drawer-points" class="flex flex-col gap-2.5"></ol>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end">
+        <button type="button" id="drawer-done-btn" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">完成阅读</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('mcp-bus-canvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var w = 0, h = 0, t = 0;
+        function resize() {
+          var r = canvas.parentElement.getBoundingClientRect();
+          w = r.width || 700; h = r.height || 440;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw() {
+          t += 0.025;
+          ctx.clearRect(0, 0, w, h);
+          var grad = ctx.createRadialGradient(w * 0.74, h * 0.48, 10, w * 0.74, h * 0.48, 220);
+          grad.addColorStop(0, 'rgba(29, 78, 216, 0.30)');
+          grad.addColorStop(0.55, 'rgba(0, 106, 99, 0.16)');
+          grad.addColorStop(1, 'rgba(11, 15, 16, 0)');
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+          var cx = w * 0.75, cy = h * 0.5;
+          var spokes = [
+            { x: cx - 120, y: cy - 80, lbl: 'Git Graph' },
+            { x: cx + 110, y: cy - 70, lbl: 'SPARQL' },
+            { x: cx - 100, y: cy + 85, lbl: 'Browser' },
+            { x: cx + 100, y: cy + 80, lbl: 'SKILL.md' }
+          ];
+          spokes.forEach(function (s, idx) {
+            ctx.strokeStyle = 'rgba(183, 196, 255, 0.35)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(s.x, s.y); ctx.stroke();
+            var p = (t * 0.4 + idx * 0.25) % 1;
+            ctx.fillStyle = '#80D5CB';
+            ctx.beginPath(); ctx.arc(cx + (s.x - cx) * p, cy + (s.y - cy) * p, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#B7C4FF';
+            ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(224,227,229,0.9)';
+            ctx.font = '500 11px "Source Code Pro", monospace';
+            ctx.fillText(s.lbl, s.x - 24, s.y - 12);
+          });
+          ctx.fillStyle = '#006A63';
+          ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#80D5CB'; ctx.lineWidth = 2; ctx.stroke();
+
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+        }
+        resize(); draw(); window.addEventListener('resize', resize);
+      }
+
+      document.querySelectorAll('.mcat-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-mcat');
+          document.querySelectorAll('.mcat-tab').forEach(function (t) {
+            var active = t === tab;
+            t.className = active
+              ? 'mcat-tab px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap'
+              : 'mcat-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap';
+          });
+          document.querySelectorAll('.mcp-item').forEach(function (item) {
+            if (cat === 'all' || item.getAttribute('data-mcat') === cat) item.removeAttribute('hidden');
+            else item.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      var searchIn = document.getElementById('mcp-search-input');
+      if (searchIn) {
+        searchIn.addEventListener('input', function () {
+          var q = searchIn.value.trim().toLowerCase();
+          document.querySelectorAll('.mcp-item').forEach(function (item) {
+            if (!q || item.textContent.toLowerCase().indexOf(q) !== -1) item.removeAttribute('hidden');
+            else item.setAttribute('hidden', '');
+          });
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-cmd');
+          if (navigator.clipboard && cmd) navigator.clipboard.writeText(cmd).catch(function () {});
+          var span = btn.querySelector('span:last-child');
+          if (span) { var prev = span.textContent; span.textContent = '已复制'; setTimeout(function () { span.textContent = prev; }, 1500); }
+        });
+      });
+
+      var copyJsonBtn = document.getElementById('copy-mcp-json');
+      if (copyJsonBtn) {
+        copyJsonBtn.addEventListener('click', function () {
+          var txt = document.getElementById('mcp-json-config').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+          var span = copyJsonBtn.querySelector('span:last-child');
+          if (span) { span.textContent = '已复制配置'; setTimeout(function () { span.textContent = '复制配置'; }, 1500); }
+        });
+      }
+
+      var BRIEFS = {
+        'mcp-git': {
+          code: '01', cat: 'MCP Server', meta: '★ 4.8k · 评测 9.4/10',
+          title: 'mcp-git-graph-analyzer：跨文件依赖图谱与影响面分析',
+          summary: '直接在 Claude Desktop / Cursor 中输出影响面报告，避免 AI 盲目重构。',
+          points: ['单命令零配置启动，无需额外搭建 Python 环境。', '采用最小权限只读 Stdio 传输，杜绝未授权写操作。', '实测在中大型仓库中可将无关上下文噪音减少 54%。']
+        },
+        'skill-rdf': {
+          code: '02', cat: 'Agent Skill', meta: '★ 2.1k · 评测 9.1/10',
+          title: 'skill-rdf-sparql-builder：消除本体查询幻觉',
+          summary: '为编码助手注入标准 SPARQL 1.1 查询校验与 Turtle 语法检查能力。',
+          points: ['内置 W3C 命名空间校验，避免 AI 捏造不存在的属性 URI。', '支持多跳子图模式拆解，实测幻觉率下降 68%。', '兼容 Claude Code、Cursor 与本地 CLI Agent。']
+        },
+        'awesome-skills': {
+          code: '03', cat: 'GitHub 精选', meta: '+1.4k Stars · 9.6/10',
+          title: 'awesome-mcp-skills：可版本化管理的工程技能包合集',
+          summary: '把团队代码审查、设计规范与发布检查单沉淀为 SKILL.md 目录，随仓库演进。',
+          points: ['包含 180+ 经过真实项目验证的声明式 Skill 模板。', '支持按需加载参考文档的分层模式，避免上下文窗口膨胀。', '实测可显著降低团队 PR 返工率与代码风格偏差。']
+        },
+        'mcp-browser': {
+          code: '04', cat: 'MCP Server', meta: '★ 3.5k · 评测 9.2/10',
+          title: 'mcp-headless-dom-snapshot：低开销无头浏览器代理',
+          summary: '基于结构化无障碍树快照定位页面元素，大幅节省多模态 Token 成本。',
+          points: ['对比纯截图循环，Token 消耗降低 72%，操作延迟缩短一半。', '内置弹窗检测与确定性子任务封装，防止死循环。', '支持导出可复用的 Playwright 验证脚本。']
+        }
+      };
+
+      var drawer = document.getElementById('brief-drawer');
+      function openDrawer(id) {
+        var item = BRIEFS[id];
+        if (!item || !drawer) return;
+        document.getElementById('drawer-code').textContent = item.code;
+        document.getElementById('drawer-cat').textContent = item.cat;
+        document.getElementById('drawer-meta').textContent = item.meta;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-points').innerHTML = item.points.map(function (pt, idx) {
+          return '<li class="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"><span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0' + (idx + 1) + '.</span><span class="font-body text-body-sm text-light-on-surface">' + pt + '</span></li>';
+        }).join('');
+        drawer.removeAttribute('hidden'); drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', ''); drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-brief-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-brief-id')); });
+      });
+      document.getElementById('close-brief-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    })();
+  </script>
+
+
+</body></html>

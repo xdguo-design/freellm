@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "WeChatLinkEntry": {
+      "title": "WeChatLinkEntry",
+      "description": "A published or draft link entry pointing to WeChat Official Account articles, images, videos, or external AI resources.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Display title of the article, media asset, or resource."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Concise Chinese summary shown on cards and in the reader drawer."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https?://.+",
+          "description": "Target URL (typically mp.weixin.qq.com article/video/image link or official tool link)."
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional cover image URL (mmbiz.qpic.cn or https image URL)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["article", "image", "video", "tool"],
+          "description": "Asset type stored in the WeChat Official Account pool or linked externally."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["home", "models", "agents", "vps", "skills", "ontology"],
+          "description": "Primary portal navigation channel."
+        },
+        "subMenu": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Secondary submenu category identifier."
+        },
+        "sourceAccount": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "WeChat Official Account name or publisher source."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short topic tags."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "description": "Publication visibility state."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether this item is highlighted at the top of its section."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified admin who created this link record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "url",
+        "coverImage",
+        "mediaType",
+        "channel",
+        "subMenu",
+        "sourceAccount",
+        "tags",
+        "status",
+        "featured",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Trusted administrator lookup document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "SubscriberPreference": {
+      "title": "SubscriberPreference",
+      "description": "Private newsletter subscription record isolated per signed-in user UID.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "topics": {
+          "type": "array",
+          "description": "Up to 6 subscribed channel names."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "email", "topics", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/links/{linkId}": {
+      "schema": { "$ref": "#/entities/WeChatLinkEntry" },
+      "description": "Daily curated WeChat Official Account articles, images, videos, and external AI links."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Server/Console-managed admin UID registry for RBAC checks."
+    },
+    "/subscribers/{userId}": {
+      "schema": { "$ref": "#/entities/SubscriberPreference" },
+      "description": "User-private newsletter subscription preferences isolated by UID."
+    }
+  }
+}

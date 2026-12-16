@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 知识库：语义本体与动态图谱 (移动端) — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 28s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Mobile Top Header (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <a href="../ai-nexus-home-mobile/AINexusHomeMobile.html" class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">订阅</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+        <input id="mobile-onto-search" type="search" aria-label="搜索 RDF、RDFS、OWL 或本体工具" placeholder="搜 RDF、OWL 2、SHACL、SPARQL..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+      </form>
+    </header>
+
+    <!-- Mobile Live Telemetry Ticker -->
+    <div aria-label="实时本体与语义网动态" class="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-1.5">
+      <div class="animate-ticker flex items-center gap-6 px-3 font-mono text-mono-sm tabular-nums">
+        <span class="inline-flex items-center gap-1.5 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-dark-secondary"></span>W3C RDF 1.2 Star</span>
+        <span class="text-dark-primary shrink-0">OWL 2 RL · 18ms</span>
+        <span class="text-dark-secondary shrink-0">SHACL 校验拦截</span>
+        <span class="shrink-0">动态本体热更新</span>
+        <span class="inline-flex items-center gap-1.5 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-dark-secondary"></span>W3C RDF 1.2 Star</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 px-4 py-5 flex flex-col gap-6">
+      <!-- Mobile Dark-Tech Dynamic Ontology Canvas Hero -->
+      <article class="relative rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-md overflow-hidden flex flex-col min-h-[300px]">
+        <canvas id="mobile-onto-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="relative z-10 p-4 flex flex-col justify-between gap-4 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">动态本体图谱</span>
+            </span>
+            <span id="mobile-slice-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">t0 · 6 节点</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance">
+              AI 知识库：RDF / RDFS / OWL 与动态本体
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              切换时间切片观察 Agent 记忆图谱演化与公理补全。
+            </p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-mslice="0" class="mslice-btn px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm">t0</button>
+              <button type="button" data-mslice="1" class="mslice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">t1 对齐</button>
+              <button type="button" data-mslice="2" class="mslice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">t2 推理</button>
+            </div>
+          </div>
+
+          <div class="px-2.5 py-1.5 rounded bg-dark-surface-container/90 border border-dark-outline-variant flex items-center gap-2 overflow-hidden">
+            <code id="mobile-triple-preview" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary truncate">:AgentMemory rdfs:subClassOf :DynamicGraph .</code>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mobile W3C Stack Explorer -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">W3C 语义技术栈精讲</h2>
+        <div role="tablist" aria-label="语义技术栈层级" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button role="tab" aria-selected="true" data-mstack="rdf" class="mstack-tab px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary whitespace-nowrap font-label text-label-md">RDF 1.2</button>
+          <button role="tab" aria-selected="false" data-mstack="rdfs" class="mstack-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant whitespace-nowrap font-label text-label-md">RDFS</button>
+          <button role="tab" aria-selected="false" data-mstack="owl" class="mstack-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant whitespace-nowrap font-label text-label-md">OWL 2</button>
+          <button role="tab" aria-selected="false" data-mstack="dynamic" class="mstack-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant whitespace-nowrap font-label text-label-md">动态本体</button>
+          <button role="tab" aria-selected="false" data-mstack="shacl" class="mstack-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant whitespace-nowrap font-label text-label-md">SHACL</button>
+        </div>
+        <article class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span id="mstack-badge" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">W3C 事实层</span>
+            <span id="mstack-std" class="font-mono text-mono-sm text-light-on-surface-variant">Turtle / JSON-LD</span>
+          </div>
+          <h3 id="mstack-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">RDF (Resource Description Framework)</h3>
+          <p id="mstack-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            通过 (主语, 谓语, 宾语) 三元组构成有向图。RDF 1.2 允许直接为边附加置信度与来源时间戳。
+          </p>
+          <pre id="mstack-code" class="p-3 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto">&lt;&lt; ex:DeepSeekV3 ex:supports ex:ToolCall &gt;&gt;
+  ex:confidence &#34;0.98&#34;^^xsd:decimal .</pre>
+        </article>
+      </section>
+
+      <!-- Mobile Live Axiom Simulator -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">实时推理模拟器</h2>
+          <span id="msim-lat" class="font-mono text-mono-sm text-light-secondary tabular-nums">1.4ms</span>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-maxiom="transitive" class="maxiom-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">Transitive</button>
+            <button type="button" data-maxiom="inverse" class="maxiom-btn px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm">inverseOf</button>
+            <button type="button" data-maxiom="shacl" class="maxiom-btn px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm">SHACL 校验</button>
+          </div>
+          <pre id="msim-out" class="p-3 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto">[Inferred] :AgentA :delegatesTo :AgentC .
+[Status]   1 条隐含传递关系已物化</pre>
+        </div>
+      </section>
+
+      <!-- Mobile Deep-Dive Guides -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">本体深度导读</h2>
+        <article class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmEao7vxTRgObK8TCZprrsPwVNzcyuyp-77yT24OEhBf4vCzbPw1sjDs3HKUXEvV4Xhyonpu9h7WkJ9kABpi8QkQhlay1RIle6vPW8y90Nt0zFJKdEYNzt7EkzbkVIPgGHcKDWCltDPCS-Ptcv9X0hxba6PJGeA4GWfzvkApkH1reAtmuxa6qrSJNu4d2DnlEftnQBaGuiWVIVF_r9HfEqEy9dOHe2mdqrsWGnRuBShHm-BebPy-QMThqO4R8" alt="RDF 与 OWL 2 DL 公理体系结构图" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="c223faa45debb161===../../images/cover_ontology_rdf.jpg">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">公理体系</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">10 分钟</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">重识本体：为什么企业级 AI 离不开显式语义层</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            对比概率向量检索与形式化本体在业务动词约束与因果审计上的本质差异。
+          </p>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">RDF · OWL 2</span>
+            <button type="button" data-brief-id="guide-enterprise" class="font-label text-label-md text-light-primary">展开要点摘要</button>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMsi1lBLb19Zzi8xQ8il83En21W45SxuvXWC7ygvnX02rWsdkNCEIETJivHPbKl9X0UyZn9Aw8HE_QZ9n6B8eL092IIG_HbaHdKoaSJGvNlGsWG0274NmuTO1IE6tg4rg1m0JfcFdZlqgLhkOGpie4hHA52-7UIDo2TuMyXBrdhB0MJ13KdMM0yU1K6P2xmy5XxLr5qWzS6SVIwGNWk5Em2WzH6WRKbl12LgjeJzhyyueF2PeWHd4qgRUxOzVMPzQa" alt="动态本体时空版本演化示意图" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="21b6f60bc06c357a===../../images/hero_editorial_ontology.jpg">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">动态本体</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">12 分钟</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">动态本体与时空版本控制实战</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            结合 LLM 实体抽取与 SHACL 校验，在不中断线上 Agent 服务下完成热更新。
+          </p>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">SHACL · TimeSlice</span>
+            <button type="button" data-brief-id="guide-dynamic" class="font-label text-label-md text-light-primary">展开要点摘要</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Mobile Open-Source Ontology Tools -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">开源本体工具链</h2>
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="onto-mtool p-3.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-title text-title-sm text-light-on-surface">Apache Jena Fuseki</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">RDF · SPARQL 1.1 图数据库</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-secondary">Apache-2.0</span>
+          </div>
+          <div class="onto-mtool p-3.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-title text-title-sm text-light-on-surface">pySHACL + RDFLib</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Agent 写入闭世界校验</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-secondary">pip</span>
+          </div>
+          <div class="onto-mtool p-3.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-title text-title-sm text-light-on-surface">owl-llm-aligner</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">动态本体增量对齐工具</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-secondary">MIT</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (Exact Parity, Ontology Active) -->
+    <nav aria-label="底部导航" class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-5 gap-1">
+      <a href="../ai-nexus-home-mobile/AINexusHomeMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">首页</span>
+      </a>
+      <a href="../free-models-comparison-mobile/FreeModelsComparisonMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">neurology</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">模型</span>
+      </a>
+      <a href="../ai-nexus-home-mobile/AINexusHomeMobile.html#agents" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Agent</span>
+      </a>
+      <a href="../ai-nexus-home-mobile/AINexusHomeMobile.html#skills-mcp" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">extension</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">MCP</span>
+      </a>
+      <a href="#top" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">本体</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Slide-Over Key Points Summary Drawer -->
+  <div id="brief-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]">
+    <div class="w-full max-w-md h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-5 flex flex-col justify-between gap-5">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="drawer-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">本体专题</span>
+          </div>
+          <button type="button" id="close-brief-drawer" aria-label="关闭摘要抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span id="drawer-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.12.15</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+          <p id="drawer-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <span class="font-label text-label-md text-light-primary">编辑提炼要点</span>
+          <ol id="drawer-points" class="flex flex-col gap-2.5"></ol>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end">
+        <button type="button" id="drawer-done-btn" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">完成阅读</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('mobile-onto-canvas');
+      var mSlice = 0;
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var rect = canvas.parentElement.getBoundingClientRect();
+        var w = rect.width || 358, h = rect.height || 300;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var nodes = [
+          { x: 0.78, y: 0.28, r: 6, color: '#B7C4FF', slice: 0 },
+          { x: 0.60, y: 0.48, r: 6, color: '#80D5CB', slice: 0 },
+          { x: 0.88, y: 0.52, r: 6, color: '#B7C4FF', slice: 0 },
+          { x: 0.68, y: 0.72, r: 5, color: '#80D5CB', slice: 0 },
+          { x: 0.45, y: 0.68, r: 6, color: '#FFB59C', slice: 1 },
+          { x: 0.74, y: 0.14, r: 6, color: '#80D5CB', slice: 2 }
+        ];
+        var edges = [
+          { a: 0, b: 1, slice: 0 },
+          { a: 0, b: 2, slice: 0 },
+          { a: 1, b: 3, slice: 0 },
+          { a: 1, b: 4, slice: 1 },
+          { a: 0, b: 5, slice: 2 },
+          { a: 5, b: 2, slice: 2 }
+        ];
+        var t = 0;
+        function drawM() {
+          t += 0.03;
+          ctx.clearRect(0, 0, w, h);
+          var grad = ctx.createRadialGradient(w * 0.72, h * 0.46, 8, w * 0.72, h * 0.46, 150);
+          grad.addColorStop(0, 'rgba(29, 78, 216, 0.34)');
+          grad.addColorStop(0.55, 'rgba(0, 106, 99, 0.16)');
+          grad.addColorStop(1, 'rgba(11, 15, 16, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          var pos = nodes.map(function (n, idx) {
+            return { x: n.x * w + Math.sin(t + idx) * 4, y: n.y * h + Math.cos(t + idx) * 4, n: n };
+          });
+          edges.forEach(function (e) {
+            if (e.slice > mSlice) return;
+            ctx.strokeStyle = e.slice === 2 ? 'rgba(128, 213, 203, 0.8)' : 'rgba(183, 196, 255, 0.35)';
+            ctx.lineWidth = e.slice === 2 ? 1.8 : 1.2;
+            ctx.beginPath(); ctx.moveTo(pos[e.a].x, pos[e.a].y); ctx.lineTo(pos[e.b].x, pos[e.b].y); ctx.stroke();
+          });
+          pos.forEach(function (p) {
+            if (p.n.slice > mSlice) return;
+            ctx.fillStyle = p.n.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.n.r, 0, Math.PI * 2); ctx.fill();
+          });
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(drawM);
+        }
+        drawM();
+      }
+
+      document.querySelectorAll('.mslice-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mSlice = parseInt(btn.getAttribute('data-mslice'), 10) || 0;
+          document.querySelectorAll('.mslice-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'mslice-btn px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm'
+              : 'mslice-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm';
+          });
+          var lbl = document.getElementById('mobile-slice-label');
+          var prev = document.getElementById('mobile-triple-preview');
+          if (mSlice === 0) {
+            lbl.textContent = 't0 · 4 节点';
+            prev.textContent = ':AgentMemory rdfs:subClassOf :DynamicGraph .';
+          } else if (mSlice === 1) {
+            lbl.textContent = 't1 · 5 节点';
+            prev.textContent = ':TimeSlice_t1 :alignsConcept :ToolSchema_v2 .';
+          } else {
+            lbl.textContent = 't2 · 6 节点';
+            prev.textContent = '[OWL Inferred] :Agent :hasTrustedAccess :RDFTriple .';
+          }
+        });
+      });
+
+      var MSTACK = {
+        rdf: { badge: 'W3C 事实层', std: 'Turtle / JSON-LD', title: 'RDF (Resource Description Framework)', desc: '通过 (主语, 谓语, 宾语) 三元组构成有向图。RDF 1.2 允许直接为边附加置信度与来源时间戳。', code: '<< ex:DeepSeekV3 ex:supports ex:ToolCall >>\n  ex:confidence "0.98"^^xsd:decimal .' },
+        rdfs: { badge: '轻量词汇表', std: 'RDFS Schema', title: 'RDFS 类层级与域值域约束', desc: '引入 Class、subClassOf、domain 与 range，推理机可自动将子类实体归并到父类查询。', code: ':CodingAgent rdfs:subClassOf :AutonomousAgent .\n:executesSkill rdfs:range :MCPCapability .' },
+        owl: { badge: '逻辑公理层', std: 'OWL 2 DL / RL', title: 'OWL 2 形式化逻辑公理', desc: '支持等价类、传递属性与基数约束，让 Agent 发现“未明说但逻辑必然成立”的知识。', code: ':dependsOn a owl:TransitiveProperty .' },
+        dynamic: { badge: '前沿演化架构', std: 'Temporal Ontology', title: '动态本体与时空版本切片', desc: '采用“静态核心词典 + 动态版本切片”模式，通过有效时间区间实现零停机热更新。', code: ':AgentMemory owl:hasKey ( :sessionId :validAt ) .' },
+        shacl: { badge: '护栏校验层', std: 'W3C SHACL', title: 'SHACL 闭世界护栏校验', desc: '专门校验大模型写入 RDF 图谱的数据格式与数值边界，把幻觉挡在知识库门外。', code: ':ModelShape sh:minInclusive 4096 .' }
+      };
+
+      document.querySelectorAll('.mstack-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var d = MSTACK[tab.getAttribute('data-mstack')];
+          if (!d) return;
+          document.querySelectorAll('.mstack-tab').forEach(function (t) {
+            var active = t === tab;
+            t.className = active
+              ? 'mstack-tab px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary whitespace-nowrap font-label text-label-md'
+              : 'mstack-tab px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant whitespace-nowrap font-label text-label-md';
+          });
+          document.getElementById('mstack-badge').textContent = d.badge;
+          document.getElementById('mstack-std').textContent = d.std;
+          document.getElementById('mstack-title').textContent = d.title;
+          document.getElementById('mstack-desc').textContent = d.desc;
+          document.getElementById('mstack-code').textContent = d.code;
+        });
+      });
+
+      var MAXIOM = {
+        transitive: { out: '[Inferred] :AgentA :delegatesTo :AgentC .\n[Status]   1 条隐含传递关系已物化', lat: '1.4ms' },
+        inverse: { out: '[Inferred] :OpenRouterNode :hostsModel :DeepSeekV3 .\n[Status]   反向属性自动补全完成', lat: '0.9ms' },
+        shacl: { out: '[Violation] sh:minInclusive 0 校验失败！\n[Action]    已拦截幻觉写入', lat: '1.8ms' }
+      };
+
+      document.querySelectorAll('.maxiom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = MAXIOM[btn.getAttribute('data-maxiom')];
+          if (!d) return;
+          document.querySelectorAll('.maxiom-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'maxiom-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm'
+              : 'maxiom-btn px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm';
+          });
+          document.getElementById('msim-out').textContent = d.out;
+          document.getElementById('msim-lat').textContent = d.lat;
+        });
+      });
+
+      var BRIEFS = {
+        'guide-enterprise': {
+          code: '01', cat: '公理体系', meta: '2026.12.13 · 10 分钟阅读',
+          title: '重识本体：为什么企业级 AI 离不开显式语义层',
+          summary: '大语言模型擅长在概率空间中联想，而企业本体回答的是实体边界、允许触发的动作与因果约束。',
+          points: [
+            '传统数仓只回答“字段在哪里”，企业本体定义“对象是什么、允许触发哪些动作”。',
+            '当 Agent 拥有写入权限时，形式化本体成为约束幻觉与审计决策的核心底座。',
+            '推荐从核心业务动词与状态机切入，避免陷入沉重的静态词典泥潭。'
+          ]
+        },
+        'guide-dynamic': {
+          code: '02', cat: '动态本体', meta: '2026.12.14 · 12 分钟阅读',
+          title: '动态本体与时空版本控制实战',
+          summary: '结合 LLM 增量实体抽取与 SHACL 形状校验，在不中断线上 Agent 服务的前提下完成本体热更新。',
+          points: [
+            '区分静态核心词典与动态业务扩展层，避免每次需求变更都重构整套 OWL 公理。',
+            '利用 owl:hasKey 与 validAt 时间戳属性记录概念演化轨迹。',
+            '混合检索（向量 + 本体子图）召回准确率提升显著。'
+          ]
+        }
+      };
+
+      var drawer = document.getElementById('brief-drawer');
+      function openDrawer(id) {
+        var item = BRIEFS[id];
+        if (!item || !drawer) return;
+        document.getElementById('drawer-code').textContent = item.code;
+        document.getElementById('drawer-cat').textContent = item.cat;
+        document.getElementById('drawer-meta').textContent = item.meta;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-points').innerHTML = item.points.map(function (pt, idx) {
+          return '<li class="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"><span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0' + (idx + 1) + '.</span><span class="font-body text-body-sm text-light-on-surface">' + pt + '</span></li>';
+        }).join('');
+        drawer.removeAttribute('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', '');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-brief-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-brief-id')); });
+      });
+      document.getElementById('close-brief-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+
+      var mSearch = document.getElementById('mobile-onto-search');
+      if (mSearch) {
+        mSearch.addEventListener('input', function () {
+          var q = mSearch.value.trim().toLowerCase();
+          document.querySelectorAll('.onto-mtool').forEach(function (row) {
+            if (!q || row.textContent.toLowerCase().indexOf(q) !== -1) row.removeAttribute('hidden');
+            else row.setAttribute('hidden', '');
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

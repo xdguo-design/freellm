@@ -1,0 +1,161 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Safety Net: Default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'cindywang8812@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints (Injected verbatim from firebase-blueprint.json) ---
+    function isValidTags(tags) {
+      return tags is list &&
+        tags.size() <= 8 &&
+        (tags.size() == 0 || (tags[0] is string && tags[0].size() <= 32));
+    }
+
+    function isValidLinkEntry(data) {
+      return data.keys().hasAll([
+          'title', 'summary', 'url', 'coverImage', 'mediaType',
+          'channel', 'subMenu', 'sourceAccount', 'tags', 'status',
+          'featured', 'authorId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'summary', 'url', 'coverImage', 'mediaType',
+          'channel', 'subMenu', 'sourceAccount', 'tags', 'status',
+          'featured', 'authorId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.summary is string && data.summary.size() <= 600 &&
+        data.url is string && data.url.size() >= 8 && data.url.size() <= 1000 &&
+        data.url.matches('^https?://.+') &&
+        data.coverImage is string && data.coverImage.size() <= 1000 &&
+        (data.coverImage == '' || data.coverImage.matches('^https?://.+')) &&
+        data.mediaType is string && data.mediaType in ['article', 'image', 'video', 'tool'] &&
+        data.channel is string && data.channel in ['home', 'models', 'agents', 'vps', 'skills', 'ontology'] &&
+        data.subMenu is string && data.subMenu.size() >= 1 && data.subMenu.size() <= 60 &&
+        data.subMenu.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.sourceAccount is string && data.sourceAccount.size() <= 80 &&
+        isValidTags(data.tags) &&
+        data.status is string && data.status in ['published', 'draft'] &&
+        data.featured is bool &&
+        data.authorId is string && isValidId(data.authorId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTopics(topics) {
+      return topics is list &&
+        topics.size() <= 6 &&
+        (topics.size() == 0 || (topics[0] is string && topics[0].size() <= 32));
+    }
+
+    function isValidSubscriber(data) {
+      return data.keys().hasAll(['userId', 'email', 'topics', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'email', 'topics', 'createdAt', 'updatedAt']) &&
+        data.userId is string && isValidId(data.userId) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        isValidTopics(data.topics) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /links/{linkId} ---
+    match /links/{linkId} {
+      // Published links are public; draft links are visible only to verified admins
+      allow get: if isValidId(linkId) && (
+        (resource != null && existing().status == 'published') || isAdmin()
+      );
+      allow list: if existing().status == 'published' || isAdmin();
+
+      // Admin-only publishing with strict blueprint, identity integrity, and server timestamps
+      allow create: if isSignedIn() &&
+        isValidId(linkId) &&
+        isValidLinkEntry(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      // Action-based update with immutable authorId & createdAt
+      allow update: if isSignedIn() &&
+        isValidId(linkId) &&
+        isValidLinkEntry(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'url', 'coverImage', 'mediaType',
+          'channel', 'subMenu', 'sourceAccount', 'tags', 'status',
+          'featured', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(linkId) && isAdmin();
+    }
+
+    // --- Collection: /admins/{adminId} ---
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // --- Collection: /subscribers/{userId} (PII isolated per owner) ---
+    match /subscribers/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidSubscriber(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isOwner(userId);
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidSubscriber(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'topics', 'updatedAt']) &&
+        (isOwner(userId) || isAdmin());
+
+      allow delete: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+  }
+}

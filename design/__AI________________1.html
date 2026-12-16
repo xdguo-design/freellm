@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免费 AI 模型对比与资源下载 — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Editorial Navigation Shell (Exact Parity with Home) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AI Nexus</span>
+          </a>
+          <nav aria-label="主导航" class="hidden lg:flex items-center gap-6">
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">首页精选</a>
+            <a href="#comparison" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">模型与免费</a>
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#agents" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agent 中心</a>
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#vps" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">VPS 网络</a>
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#skills-mcp" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Skill · MCP · Git</a>
+            <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">AI 知识库</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center gap-2 w-72 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="model-search-input" type="search" aria-label="筛选模型名称或下载资源" placeholder="筛选 DeepSeek、Qwen、GGUF..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">订阅周报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Page Header & Quick Summary Banner -->
+      <section class="rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md">2026-12-15 实时校准</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">API QUOTAS · GGUF WEIGHTS · DATASETS</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+            免费 AI 模型对比与开源资源下载中心
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+            横向对比主流免费 API 节点的首字延迟、上下文窗口与 Tool Call 能力，并提供量化权重、Ollama 一键拉取命令及 RDF/OWL 评测数据集下载。
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-4 shrink-0">
+          <div class="p-3.5 rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">免费 API 节点</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums">14 个</span>
+          </div>
+          <div class="p-3.5 rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">开源镜像包</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-primary tabular-nums">32 套</span>
+          </div>
+          <div class="p-3.5 rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">平均首字延迟</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">310ms</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <section id="comparison" aria-label="模型分类筛选" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div role="tablist" aria-label="模型类型筛选" class="flex items-center gap-2 overflow-x-auto">
+            <button role="tab" aria-selected="true" data-cat="all" tabindex="0" class="model-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">全部模型 (5)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="api" tabindex="-1" class="model-tab px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">免费 API 节点</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="open" tabindex="-1" class="model-tab px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">开源可下载权重</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="coding" tabindex="-1" class="model-tab px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">代码与 Agent 专精</span>
+            </button>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">所有接口均兼容 OpenAI SDK 格式</span>
+        </div>
+
+        <!-- Comparison Data Table -->
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">模型与协议</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">上下文</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">免费额度</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">首字延迟</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Agent / MCP</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr data-cats="api open coding" class="model-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">DeepSeek-V3.2-Chat</span>
+                      <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">MIT</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">OpenRouter / 硅基流动免费通道</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">128K</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">¥0 / 1M tokens</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">380ms</td>
+                <td class="py-4 px-4 font-label text-label-md text-light-primary">原生 Tool Call</td>
+                <td class="py-4 px-4 text-right">
+                  <button type="button" data-copy-cmd="https://api.ainexus.dev/v1/deepseek-v3.2" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">复制端点</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-cats="api coding" class="model-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Qwen3-Coder-Plus</span>
+                      <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Apache 2.0</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">阿里云百炼 / OpenRouter 限时免费</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">256K</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">200万 / 日</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">410ms</td>
+                <td class="py-4 px-4 font-label text-label-md text-light-primary">MCP + 仓库级补全</td>
+                <td class="py-4 px-4 text-right">
+                  <button type="button" data-copy-cmd="https://api.ainexus.dev/v1/qwen3-coder" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">复制端点</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-cats="api" class="model-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Gemini 2.5 Flash</span>
+                      <span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">API 免费层</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Google AI Studio 原生多模态</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">1M</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">15 RPM</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">290ms</td>
+                <td class="py-4 px-4 font-label text-label-md text-light-primary">多模态 Tool Call</td>
+                <td class="py-4 px-4 text-right">
+                  <button type="button" data-copy-cmd="https://generativelanguage.googleapis.com/v1beta" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">复制端点</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-cats="api open" class="model-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Llama-4-Scout-17B</span>
+                      <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Llama 4</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Groq / Cloudflare Workers AI</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">512K</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">14.4K / 日</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">165ms</td>
+                <td class="py-4 px-4 font-label text-label-md text-light-primary">极速路由 / 摘要</td>
+                <td class="py-4 px-4 text-right">
+                  <button type="button" data-copy-cmd="https://api.groq.com/openai/v1" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">复制端点</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-cats="api open coding" class="model-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">GLM-4.5-Flash</span>
+                      <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">永久免费</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">智谱开放平台标准免费节点</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">128K</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-secondary tabular-nums">不限量并发 5</td>
+                <td class="py-4 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">340ms</td>
+                <td class="py-4 px-4 font-label text-label-md text-light-primary">中文本体抽取</td>
+                <td class="py-4 px-4 text-right">
+                  <button type="button" data-copy-cmd="https://open.bigmodel.cn/api/paas/v4/" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">复制端点</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Resource Download & Local Deployment Hub -->
+      <section aria-label="开源资源与数据集下载" class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">本地权重、Agent 配置与本体数据集下载</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">高速镜像直连 · 含校验码</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <!-- Download Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">GGUF 量化权重</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9.8 GB</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Qwen3-Coder-14B-Q4_K_M</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                16GB 显存或 Apple M 系列笔记本即可流畅运行，适合本地代码补全与 MCP 调用。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-x-auto">
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">ollama run qwen3-coder:14b-q4_K_M</code>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SHA256: 8f3a...91c2</span>
+              <button type="button" data-copy-cmd="ollama run qwen3-coder:14b-q4_K_M" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">复制拉取命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Download Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">Agent 套件</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">42 MB</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Nexus Agent 启动包</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                预配置 12 个免费模型路由规则与 8 个常用 MCP Server（Git、Shell、RDF 推理）。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-x-auto">
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">npx create-ainexus-agent@latest</code>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">YAML + Docker</span>
+              <button type="button" data-copy-cmd="npx create-ainexus-agent@latest" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">复制创建命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Download Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">本体数据集</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">128 MB</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">动态本体 RDF / OWL 基准集</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                包含 12 万条带时间切片的 Turtle 三元组与 SHACL 校验规则，用于测试 Agent 推理。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-x-auto">
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">dynamic-ontology-bench-v2.tar.gz</code>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">.ttl · .owl · .shacl</span>
+              <button type="button" data-copy-cmd="curl -LO https://cdn.ainexus.dev/datasets/dynamic-ontology-bench-v2.tar.gz" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">复制下载脚本</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer (Exact Parity with Home) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">聚焦前沿模型、Agent 工具链、VPS 网络基建与语义本体知识。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="#comparison" class="hover:text-light-primary">免费模型 API</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#agents" class="hover:text-light-primary">Agent 下载</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#vps" class="hover:text-light-primary">VPS 测速</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#skills-mcp" class="hover:text-light-primary">MCP 评测</a>
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html#ontology" class="hover:text-light-primary">RDF / OWL 指南</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.model-tab');
+      var rows = document.querySelectorAll('.model-row');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-cat');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            if (active) {
+              t.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+              t.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              t.classList.remove('bg-light-primary', 'text-light-on-primary');
+              t.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+            }
+          });
+          rows.forEach(function (row) {
+            var cats = row.getAttribute('data-cats') || '';
+            if (cat === 'all' || cats.indexOf(cat) !== -1) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-cmd');
+          if (navigator.clipboard && cmd) {
+            navigator.clipboard.writeText(cmd).catch(function () {});
+          }
+          var label = btn.querySelector('span[data-design-text-token]');
+          if (label) {
+            var prev = label.textContent;
+            label.textContent = '已复制';
+            setTimeout(function () {
+              label.textContent = prev;
+            }, 1500);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

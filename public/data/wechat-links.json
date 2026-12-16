@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "description": "FreeLLM 静态微信公众号链接池（支持文章、图片、视频链接；可直接通过 Git 提交更新，也支持在页面中实时写入云端数据库后导出覆盖此文件）",
+  "repository": "https://github.com/xdguo-design/freellm",
+  "items": []
+}

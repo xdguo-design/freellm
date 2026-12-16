@@ -1,0 +1,875 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 中心与沙箱下载 — AI Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="91daf274ff371771===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Editorial Navigation Shell (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AI Nexus</span>
+          </a>
+          <nav aria-label="主导航" class="hidden lg:flex items-center gap-6">
+            <a href="../ai-nexus-home-desktop/AINexusHomeDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">首页精选</a>
+            <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">模型与免费</a>
+            <a href="#top" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">Agent 中心</a>
+            <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">VPS 网络</a>
+            <a href="../skills-mcp-git-desktop/SkillsMcpGitDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Skill · MCP · Git</a>
+            <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">AI 知识库</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center gap-2 w-72 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="agent-search-input" type="search" aria-label="搜索 Agent 框架、沙箱包或优惠方案" placeholder="搜 OpenHands、Dify、Cline..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">订阅周报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Telemetry Ticker -->
+    <div aria-label="Agent 生态实时动态" class="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-2">
+      <div class="animate-ticker flex items-center gap-8 px-4 font-mono text-mono-sm tabular-nums">
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>OpenHands v2.4.1 · 支持多仓库沙箱回滚</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-primary">Agent 算力包年付 6 折 · $7.9/月起</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0">Dify v1.2 · 原生 MCP 工具市场上线</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0 text-dark-secondary">Cline + DeepSeek-V3.2 · 零成本编码闭环</span>
+        <span class="text-dark-outline-variant">|</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-dark-secondary"></span>OpenHands v2.4.1 · 支持多仓库沙箱回滚</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Interactive Dark-Tech Agent Workflow & Sandbox Builder Hero -->
+      <section aria-label="Agent 创建与工作流编排实验室" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Animated DAG Canvas (7 cols) -->
+        <article class="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[460px]">
+          <canvas id="agent-dag-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-auto"></canvas>
+          <div class="relative z-10 p-6 flex flex-col justify-between gap-5 flex-1 pointer-events-none">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Agent 编排引擎</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">有向状态图 · 沙箱隔离</span>
+              </div>
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <button type="button" data-tpl="review" class="tpl-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change">代码审查</button>
+                <button type="button" data-tpl="intel" class="tpl-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change">情报抓取</button>
+                <button type="button" data-tpl="refactor" class="tpl-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change">多库重构</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 my-auto max-w-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">CREATE · DOWNLOAD · SANDBOX · DEALS</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+                Agent 中心：一键创建、本地沙箱下载与算力优惠
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                切换右上角工作流模板，实时预览多 Agent 节点协作拓扑与可导出的标准 YAML 清单。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dark-outline-variant pointer-events-auto">
+              <code id="agent-cmd-bar" class="font-mono text-mono-sm text-dark-primary truncate">$ npx @ainexus/agent-cli init --template pr-review</code>
+              <button type="button" id="copy-hero-agent" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制创建命令</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Interactive Manifest & YAML Preview (5 cols) -->
+        <aside aria-label="Agent 模板配置预览" class="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">工作流清单预览 (YAML)</h2>
+            <span id="tpl-badge" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">代码审查模板</span>
+          </div>
+
+          <pre id="agent-yaml-preview" class="p-4 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">name: pr-security-reviewer
+model: deepseek-v3.2 (free-tier)
+sandbox: docker-rootless
+steps:
+  - fetch_git_diff
+  - mcp_dependency_graph
+  - shacl_policy_check
+  - human_approval_gate</pre>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant">预估单次开销</span>
+              <div id="tpl-cost" class="font-mono text-mono-md text-light-secondary tabular-nums mt-1">¥0.00 (免费节点)</div>
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant">安全护栏</span>
+              <div id="tpl-guard" class="font-mono text-mono-md text-light-primary mt-1">只读沙箱 + 人工断点</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">支持导入 OpenHands / Dify</span>
+            <button type="button" id="copy-yaml-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+              <span>导出 YAML 配置</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 1: Agent Packages & Local Sandbox Downloads -->
+      <section aria-label="热门 Agent 框架下载与新特性" class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">开源 Agent 下载与最新特性</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">均支持本地模型与免费 API 接入</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="agent-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy5Ivehmy-7zVcVGKjsmPRpXF0UF5XhHxZpWV9eDf6z3JBXQqS4zXpf8aUQ5b2fdckcFKap2VexBYPlP851SlG6DTbz7gSkb63fSlBXg0uTr0qTUs_sZcvaPndlopEh0bwQcpIBrDyJ2W2-P6mXuNl16ylXEKoZj8oz3PleMZCl1PzPN5wLH-ciOpM4JV5SBCyb2-ctdFk6NiagUhNdkFatUGSX1AVrJCuYp8NZljzicYO9iL4-MI6oA" alt="OpenHands 本地沙箱编排" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="d7ab5b3935d9c7c7===../../images/cover_agent_hub.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">开源下载</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v2.4.1</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">OpenHands 本地 Agent 沙箱</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                新增浏览器回放、多仓库协同向导与 Git 检查点秒级回滚，支持 Docker 一键拉起。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                docker pull ghcr.io/all-hands-ai/openhands
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="openhands" class="font-label text-label-md text-light-primary hover:underline">要点摘要</button>
+              <button type="button" data-copy-cmd="docker pull ghcr.io/all-hands-ai/openhands:2.4.1" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span>复制拉取命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="agent-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMsi1lBLb19Zzi8xQ8il83En21W45SxuvXWC7ygvnX02rWsdkNCEIETJivHPbKl9X0UyZn9Aw8HE_QZ9n6B8eL092IIG_HbaHdKoaSJGvNlGsWG0274NmuTO1IE6tg4rg1m0JfcFdZlqgLhkOGpie4hHA52-7UIDo2TuMyXBrdhB0MJ13KdMM0yU1K6P2xmy5XxLr5qWzS6SVIwGNWk5Em2WzH6WRKbl12LgjeJzhyyueF2PeWHd4qgRUxOzVMPzQa" alt="Dify 可视化编排与 MCP 市场" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="21b6f60bc06c357a===../../images/hero_editorial_ontology.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">可视化编排</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v1.2.0</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Dify 工作流引擎 + MCP 插件</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                拖拽式创建知识库与多分支 Agent，新增原生 MCP Server 市场与免费模型路由插件。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                git clone https://github.com/langgenius/dify
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="dify" class="font-label text-label-md text-light-primary hover:underline">要点摘要</button>
+              <button type="button" data-copy-cmd="git clone https://github.com/langgenius/dify" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制克隆命令</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="agent-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqlgjT6JqFceTBPvlEmU91B5V9he3RoEJCY_Fdkn85zw_TnMB1xtOd2bO2AGSiB9jynniOdcefhMaBa0ROHqXXSjaPt8SEd2DKgbCHQIkw79hMnS0My0WbgqfpCTywJdOFTs0jgoe6DUsu1rJGA7mSXUob4fhath7TFl_WZDFtTpeNlPun6qB-rvwP_qdg6zl4U9mbUj9xkcTHTGJw29x8QN2sfICkwz2cc_DoSS6z7yXuzUcMsT3s" alt="Cline IDE 终端编码代理" class="w-full h-36 object-cover rounded border border-light-outline-variant" data-stitch-original-src="4d2c9251d0c555d8===../../images/cover_mcp_git.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">IDE 插件</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v3.8</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Cline / Roo Code 编码代理</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                支持自定义 OpenAI 兼容免费端点、分步审批终端命令以及自动修复类型与单测错误。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                code --install-extension saoudrizwan.claude-dev
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="cline" class="font-label text-label-md text-light-primary hover:underline">要点摘要</button>
+              <button type="button" data-copy-cmd="code --install-extension saoudrizwan.claude-dev" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span>复制安装命令</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 1.5: Mainstream CLI & Coding Agents (Codex, Claude, Gemini, Pi, Orca) -->
+      <section aria-label="Codex、Claude、Gemini、Pi 与 Orca 实战与优化" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-2">
+          <div class="flex items-baseline gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">主流 CLI Agent：介绍、使用与优化</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">Codex · Claude · Gemini · Pi · Orca</span>
+          </div>
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Agent 类型筛选">
+            <button type="button" data-cli-filter="all" class="cli-filter-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">全部 (5)</button>
+            <button type="button" data-cli-filter="cli" class="cli-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">官方终端 CLI</button>
+            <button type="button" data-cli-filter="lean" class="cli-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">极简与编排</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- Codex CLI -->
+          <article data-cli-cat="cli" class="cli-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">官方终端 CLI</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">Apache-2.0</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Codex CLI (OpenAI)</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                轻量级开源终端编码代理，内置沙箱隔离执行、多模态截图输入与审批分级机制，适合快速改码与脚本调试。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npm i -g @openai/codex &amp;&amp; codex
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">核心优化建议</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">配置项目根目录 <code class="font-mono text-mono-sm">AGENTS.md</code> 约束测试命令，搭配 <code class="font-mono text-mono-sm">--approval-mode auto-edit</code> 减少确认中断。</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="codex" class="font-label text-label-md text-light-primary hover:underline">使用与优化详情</button>
+              <button type="button" data-copy-cmd="npm i -g @openai/codex" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制安装</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Claude Code -->
+          <article data-cli-cat="cli" class="cli-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">官方终端 CLI</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">Subagents · MCP</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Claude Code</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                深度理解大型代码库的智能终端代理，原生支持子代理并发委派、Hook 拦截器与 MCP 工具链扩展。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npm i -g @anthropic-ai/claude-code
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">核心优化建议</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">善用 <code class="font-mono text-mono-sm">/compact</code> 压缩长对话并写入 <code class="font-mono text-mono-sm">CLAUDE.md</code>，将检索任务交给只读子代理大幅省 Token。</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="claude" class="font-label text-label-md text-light-primary hover:underline">使用与优化详情</button>
+              <button type="button" data-copy-cmd="npm i -g @anthropic-ai/claude-code" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制安装</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Gemini CLI -->
+          <article data-cli-cat="cli" class="cli-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">免费额度高</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">1M Context</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Gemini CLI</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Google 开源终端代理，个人账号登录即享高额免费调用，支持百万级上下文吞吐与内置网页搜索校验。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npx https://github.com/google-gemini/gemini-cli
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">核心优化建议</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">通过 <code class="font-mono text-mono-sm">GEMINI.md</code> 固定输出规范，利用 <code class="font-mono text-mono-sm">@目录</code> 一次性喂入全库做架构级审计。</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="gemini" class="font-label text-label-md text-light-primary hover:underline">使用与优化详情</button>
+              <button type="button" data-copy-cmd="npx https://github.com/google-gemini/gemini-cli" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制启动</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Pi Agent -->
+          <article data-cli-cat="lean" class="cli-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">极简高扩展</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">零冗余提示词</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Pi (pi-coding-agent)</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                极简主义终端编码代理，仅保留读写编辑与 Bash 四项核心原语，支持动态加载自定义扩展与多模型热切换。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npm i -g @mariozechner/pi-coding-agent
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">核心优化建议</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">系统提示词不足千字，搭配本地 Ollama / 免费 API 时首字延迟最低，适合高频迭代与单文件精修。</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="pi" class="font-label text-label-md text-light-primary hover:underline">使用与优化详情</button>
+              <button type="button" data-copy-cmd="npm i -g @mariozechner/pi-coding-agent" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制安装</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Orca Agent -->
+          <article data-cli-cat="lean" class="cli-card h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">多代理编排</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">DAG · 异构路由</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Orca 调度与编排框架</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                面向长程复杂任务的轻量级多 Agent 调度器，支持把规划、编码、测试拆给不同价位模型并自动重试恢复。
+              </p>
+              <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
+                npx @ainexus/orca-cli run --graph workflow.yaml
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-primary">核心优化建议</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">采用「强模型规划 + 免费小模型并发执行」混合路由策略，复杂任务成本可直降 75% 以上。</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <button type="button" data-brief-id="orca" class="font-label text-label-md text-light-primary hover:underline">使用与优化详情</button>
+              <button type="button" data-copy-cmd="npx @ainexus/orca-cli run --graph workflow.yaml" class="copy-btn inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+                <span>复制命令</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Agent Deals & Cloud Sandbox Pricing Comparison -->
+      <section aria-label="Agent 云端沙箱与算力优惠对比" class="flex flex-col gap-4">
+        <div class="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Agent 平台最新优惠与算力价格对比</h2>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums">2026 年 12 月实测优惠</span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">平台 / 方案</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">核心功能亮点</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">免费额度 / 开源许可</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">当前优惠价格</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="agent-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">AI Nexus 托管沙箱 Pro</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">云端异步编码与定时任务</div>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">12 套 YAML 模板 + 50GB 向量缓存</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">每月 50 次免费运行</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary tabular-nums">$7.9/月 (年付 6 折)</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">省 $48/年</span>
+                </td>
+              </tr>
+              <tr class="agent-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">E2B Code Interpreter</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">毫秒级隔离微虚拟机</div>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">150ms 冷启动、Python/Node 原生执行</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">$100 开发者免费赠金</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">按秒计费 · $0.000014/s</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">高性价比</span>
+                </td>
+              </tr>
+              <tr class="agent-row hover:bg-light-surface-container-low/60">
+                <td class="py-3.5 px-4">
+                  <div class="font-title text-title-sm text-light-on-surface">自部署 OpenHands + VPS</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">数据完全私有 · 零抽成</div>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">挂载免费模型 API + 本地 Docker</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">MIT 永久开源</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-primary tabular-nums">$29.9/年 (VPS 成本)</td>
+                <td class="py-3.5 px-4 text-right">
+                  <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="font-label text-label-md text-light-primary hover:underline">看 VPS 方案 →</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer (Exact Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Nexus</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">聚焦前沿模型、Agent 工具链、VPS 网络基建与语义本体知识。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="../free-models-comparison-desktop/FreeModelsComparisonDesktop.html" class="hover:text-light-primary">免费模型 API</a>
+          <a href="#top" class="text-light-primary">Agent 下载</a>
+          <a href="../vps-network-desktop/VpsNetworkDesktop.html" class="hover:text-light-primary">VPS 测速</a>
+          <a href="../skills-mcp-git-desktop/SkillsMcpGitDesktop.html" class="hover:text-light-primary">MCP 评测</a>
+          <a href="../ontology-knowledge-hub-desktop/OntologyKnowledgeHubDesktop.html" class="hover:text-light-primary">RDF / OWL 指南</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Key Points Summary Drawer -->
+  <div id="brief-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="drawer-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Agent 评测</span>
+          </div>
+          <button type="button" id="close-brief-drawer" aria-label="关闭摘要抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <span id="drawer-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v2.4.1</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+          <p id="drawer-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <span class="font-label text-label-md text-light-primary">编辑提炼要点</span>
+          <ol id="drawer-points" class="flex flex-col gap-2.5"></ol>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end">
+        <button type="button" id="drawer-done-btn" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">完成阅读</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('agent-dag-canvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = window.devicePixelRatio || 1;
+        var w = 0, h = 0, t = 0;
+        var dagNodes = [
+          { x: 0.56, y: 0.28, label: 'Planner' },
+          { x: 0.78, y: 0.24, label: 'MCP Tool' },
+          { x: 0.70, y: 0.52, label: 'Sandbox' },
+          { x: 0.88, y: 0.54, label: 'SHACL' },
+          { x: 0.68, y: 0.76, label: 'PR Output' }
+        ];
+        var dagEdges = [[0,1],[0,2],[1,2],[2,3],[2,4],[3,4]];
+        function resize() {
+          var r = canvas.parentElement.getBoundingClientRect();
+          w = r.width || 700; h = r.height || 460;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw() {
+          t += 0.03;
+          ctx.clearRect(0, 0, w, h);
+          var grad = ctx.createRadialGradient(w * 0.72, h * 0.48, 10, w * 0.72, h * 0.48, 240);
+          grad.addColorStop(0, 'rgba(29, 78, 216, 0.30)');
+          grad.addColorStop(0.55, 'rgba(0, 106, 99, 0.16)');
+          grad.addColorStop(1, 'rgba(11, 15, 16, 0)');
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+          dagEdges.forEach(function (e, idx) {
+            var a = dagNodes[e[0]], b = dagNodes[e[1]];
+            var ax = a.x * w, ay = a.y * h, bx = b.x * w, by = b.y * h;
+            ctx.strokeStyle = 'rgba(183, 196, 255, 0.32)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+            var prog = (t * 0.35 + idx * 0.22) % 1;
+            var px = ax + (bx - ax) * prog, py = ay + (by - ay) * prog;
+            ctx.fillStyle = '#80D5CB';
+            ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+          });
+          dagNodes.forEach(function (n) {
+            var nx = n.x * w, ny = n.y * h;
+            ctx.fillStyle = '#1D4ED8';
+            ctx.beginPath(); ctx.arc(nx, ny, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#80D5CB'; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.fillStyle = 'rgba(224,227,229,0.9)';
+            ctx.font = '500 11px "Source Code Pro", monospace';
+            ctx.fillText(n.label, nx + 12, ny + 4);
+          });
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+        }
+        resize(); draw(); window.addEventListener('resize', resize);
+      }
+
+      var TPLS = {
+        review: {
+          badge: '代码审查模板',
+          cmd: '$ npx @ainexus/agent-cli init --template pr-review',
+          cost: '¥0.00 (免费节点)',
+          guard: '只读沙箱 + 人工断点',
+          yaml: 'name: pr-security-reviewer\nmodel: deepseek-v3.2 (free-tier)\nsandbox: docker-rootless\nsteps:\n  - fetch_git_diff\n  - mcp_dependency_graph\n  - shacl_policy_check\n  - human_approval_gate'
+        },
+        intel: {
+          badge: '定时情报模板',
+          cmd: '$ npx @ainexus/agent-cli init --template tech-digest',
+          cost: '¥0.00 (Gemini 免费层)',
+          guard: '域名白名单 + 摘要去重',
+          yaml: 'name: daily-ai-intel-bot\nmodel: gemini-2.5-flash (free-tier)\nschedule: "0 8 * * *"\nsteps:\n  - fetch_arxiv_and_github\n  - ontology_entity_extract\n  - push_markdown_digest'
+        },
+        refactor: {
+          badge: '多库重构模板',
+          cmd: '$ npx @ainexus/agent-cli init --template multi-repo',
+          cost: '¥0.00 (Qwen3-Coder 免费)',
+          guard: 'Git 检查点秒级回滚',
+          yaml: 'name: cross-repo-refactor\nmodel: qwen3-coder-plus\nsandbox: openhands-v2.4\nsteps:\n  - build_ast_symbol_map\n  - apply_patch_with_tests\n  - auto_rollback_on_fail'
+        }
+      };
+
+      document.querySelectorAll('.tpl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = TPLS[btn.getAttribute('data-tpl')];
+          if (!d) return;
+          document.querySelectorAll('.tpl-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'tpl-btn px-2.5 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'tpl-btn px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change';
+          });
+          document.getElementById('tpl-badge').textContent = d.badge;
+          document.getElementById('agent-cmd-bar').textContent = d.cmd;
+          document.getElementById('tpl-cost').textContent = d.cost;
+          document.getElementById('tpl-guard').textContent = d.guard;
+          document.getElementById('agent-yaml-preview').textContent = d.yaml;
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-cmd');
+          if (navigator.clipboard && cmd) navigator.clipboard.writeText(cmd).catch(function () {});
+          var span = btn.querySelector('span:last-child');
+          if (span) {
+            var prev = span.textContent;
+            span.textContent = '已复制';
+            setTimeout(function () { span.textContent = prev; }, 1500);
+          }
+        });
+      });
+
+      var copyHeroBtn = document.getElementById('copy-hero-agent');
+      if (copyHeroBtn) {
+        copyHeroBtn.addEventListener('click', function () {
+          var txt = document.getElementById('agent-cmd-bar').textContent.replace(/^\$\s*/, '');
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+          var span = copyHeroBtn.querySelector('span:last-child');
+          if (span) { span.textContent = '已复制'; setTimeout(function () { span.textContent = '复制创建命令'; }, 1500); }
+        });
+      }
+
+      var copyYamlBtn = document.getElementById('copy-yaml-btn');
+      if (copyYamlBtn) {
+        copyYamlBtn.addEventListener('click', function () {
+          var yaml = document.getElementById('agent-yaml-preview').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(yaml).catch(function () {});
+          var span = copyYamlBtn.querySelector('span:last-child');
+          if (span) { span.textContent = '已复制 YAML'; setTimeout(function () { span.textContent = '导出 YAML 配置'; }, 1500); }
+        });
+      }
+
+      var BRIEFS = {
+        openhands: {
+          code: '01', cat: 'Agent 沙箱', meta: 'v2.4.1 · MIT 开源',
+          title: 'OpenHands 本地 Agent 沙箱包实测与多仓库编排指南',
+          summary: '集成浏览器回放、终端执行与多仓库协同向导，支持挂载免费本地量化模型。',
+          points: ['引入有向状态图检查点回滚机制，长程重构失败可秒级恢复。', '内置无头浏览器与文件系统沙箱，杜绝宿主机误删风险。', '可无缝对接 Ollama / vLLM / OpenRouter 免费节点。']
+        },
+        dify: {
+          code: '02', cat: '可视化编排', meta: 'v1.2.0 · Apache-2.0',
+          title: 'Dify 工作流引擎 + MCP 插件市场上线评测',
+          summary: '通过可视化连线快速构建知识库问答与多步 Agent，零代码接入 MCP 工具链。',
+          points: ['原生支持导入外部 MCP Server，扩展能力无需手写胶水代码。', '内置条件分支、迭代节点与模型故障自动切换策略。', '支持一键发布为 API 端点或嵌入现有 Web 应用。']
+        },
+        cline: {
+          code: '03', cat: 'IDE 编码代理', meta: 'v3.8 · VS Code / Cursor',
+          title: 'Cline / Roo Code 配合免费模型的零成本编码工作流',
+          summary: '在编辑器内直接读取仓库上下文、修改多文件并自动运行单测验证。',
+          points: ['支持将规划（Plan）与执行（Act）拆分为不同模型，大幅节省额度。', '每条终端命令与文件写入均支持人工确认或白名单自动放行。', '原生兼容 MCP 协议，可直接查询本地数据库与 Git 历史。']
+        },
+        codex: {
+          code: '04', cat: '官方终端 CLI', meta: 'Apache-2.0 · OpenAI Codex CLI',
+          title: 'Codex CLI：介绍、使用与实战优化指南',
+          summary: 'OpenAI 开源终端编码代理，默认在 macOS Seatbelt / Linux Docker 沙箱中执行命令，兼顾安全与极速响应。',
+          points: ['使用方式：全局安装 npm i -g @openai/codex 后，在项目目录直接运行 codex 即可交互式改码或传入自然语言指令。', '权限优化：提供 suggest（仅建议）、auto-edit（自动改文件）与 full-auto 三档模式，日常重构推荐 auto-edit。', '成本与规范：在仓库根目录维护 AGENTS.md 写明构建与单测命令，可显著减少无效探索回合，并支持配置兼容端点。']
+        },
+        claude: {
+          code: '05', cat: '官方终端 CLI', meta: 'Subagents · Claude Code',
+          title: 'Claude Code：大型仓库上下文与子代理优化',
+          summary: 'Anthropic 官方终端智能体，擅长跨多模块架构重构、自动化排错与 Hook 工作流闭环。',
+          points: ['使用方式：运行 npm i -g @anthropic-ai/claude-code 并登录，支持在终端直接 @文件名 或粘贴报错堆栈排查。', '上下文优化：长会话中及时执行 /compact 提炼阶段摘要，避免历史对话挤占缓存命中率与推理精度。', '高级进阶：在 CLAUDE.md 分层沉淀项目约定，配合只读子代理并发检索代码库，并挂载 MCP 连接数据库或 Git。']
+        },
+        gemini: {
+          code: '06', cat: '官方终端 CLI', meta: '1M Context · 免费每日额度',
+          title: 'Gemini CLI：百万上下文与零成本日常开发',
+          summary: 'Google 开源终端代理，个人账号即可领取高额免费调用，适合全库审计、文档生成与联网查证。',
+          points: ['使用方式：无需预先全局安装，直接 npx https://github.com/google-gemini/gemini-cli 登录 Google 账号即可开用。', '全库吞吐优化：利用 1M 超长上下文与 @目录 语法一次性分析整个模块依赖，比切片 RAG 更不易漏掉边界条件。', '规则与联网：在根目录放置 GEMINI.md 约束代码风格与禁止修改的目录，遇到新库 API 可直接触发内置搜索核验。']
+        },
+        pi: {
+          code: '07', cat: '极简高扩展', meta: 'pi-coding-agent · 极低开销',
+          title: 'Pi Agent：极简原语与本地模型低延迟调优',
+          summary: '去除臃肿提示词与复杂框架束缚，仅保留 read / write / edit / bash 四项核心工具的高响应编码代理。',
+          points: ['使用方式：执行 npm i -g @mariozechner/pi-coding-agent，支持通过环境变量或配置文件秒切任意兼容模型。', '延迟优化：内置系统提示词极短，配合本地 Ollama / vLLM 或免费 API 时首字响应极快，几乎不浪费上下文窗口。', '扩展机制：可通过 TypeScript 轻量扩展自定义工具与会话钩子，非常适合单文件精修与高频终端脚本编写。']
+        },
+        orca: {
+          code: '08', cat: '多代理编排', meta: 'DAG 调度 · 异构模型路由',
+          title: 'Orca：多 Agent 协同调度与算力成本优化',
+          summary: '面向长程任务的轻量级编排与调度框架，把复杂需求拆解为有向无环图节点并按难度路由不同模型。',
+          points: ['使用方式：使用 workflow.yaml 定义规划、编码、测试节点及重试策略，通过 orca-cli 一键拉起并监控状态。', '成本优化：顶层规划节点绑定强推理模型，子任务代码生成与单测修复路由至免费或轻量模型，综合成本直降 75%。', '容错恢复：每个节点执行结果自动落盘为检查点，单步失败或限流时支持断点续跑，无需从头消耗额度。']
+        }
+      };
+
+      document.querySelectorAll('.cli-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-cli-filter');
+          document.querySelectorAll('.cli-filter-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'cli-filter-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'cli-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md';
+          });
+          document.querySelectorAll('.cli-card').forEach(function (card) {
+            var cat = card.getAttribute('data-cli-cat');
+            card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+          });
+        });
+      });
+
+      var drawer = document.getElementById('brief-drawer');
+      function openDrawer(id) {
+        var item = BRIEFS[id];
+        if (!item || !drawer) return;
+        document.getElementById('drawer-code').textContent = item.code;
+        document.getElementById('drawer-cat').textContent = item.cat;
+        document.getElementById('drawer-meta').textContent = item.meta;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-points').innerHTML = item.points.map(function (pt, idx) {
+          return '<li class="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"><span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0' + (idx + 1) + '.</span><span class="font-body text-body-sm text-light-on-surface">' + pt + '</span></li>';
+        }).join('');
+        drawer.removeAttribute('hidden'); drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', ''); drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-brief-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-brief-id')); });
+      });
+      document.getElementById('close-brief-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    })();
+  </script>
+
+
+</body></html>
