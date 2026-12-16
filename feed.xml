@@ -5,8 +5,15 @@
   <link href="https://freellm.top/feed.xml" rel="self"/>
   <link href="https://freellm.top/"/>
   <id>https://freellm.top/</id>
-  <updated>2026-12-15T00:00:00+08:00</updated>
+  <updated>2026-12-16T00:00:00+08:00</updated>
   <author><name>FreeLLM</name><uri>https://freellm.top/</uri></author>
+  <entry>
+    <title>2026年12月16日：OpenAI发布Skydive电脑操控助手</title>
+    <link href="https://freellm.top/news/2026-12-16/"/>
+    <id>https://freellm.top/news/2026-12-16/</id>
+    <updated>2026-12-16T00:00:00+08:00</updated>
+    <summary>今日重点：OpenAI推出Skydive电脑操控助手，速度提升26倍；DeepSeek更新V4.1-Flash模型；255名密码学家联名反对Claude禁令。</summary>
+  </entry>
   <entry>
     <title>2026年12月14日：北大推出自主科研系统昆仑博</title>
     <link href="https://freellm.top/news/2026-12-15/"/>
@@ -349,12 +356,5 @@
     <id>https://freellm.top/offers/ppio-invite-new-user-5cny/</id>
     <updated>2026-09-30T00:00:00+08:00</updated>
     <summary>PPIO 官方注册/登录页当前显示：受邀新用户注册可获 ¥5 免费额度，页面估算约可调用 500 万 DeepSeek-V3 Tokens。</summary>
-  </entry>
-  <entry>
-    <title>NVIDIA NIM · 当前 38 个 Free Endpoint</title>
-    <link href="https://freellm.top/offers/nvidia-nim-free-endpoints/"/>
-    <id>https://freellm.top/offers/nvidia-nim-free-endpoints/</id>
-    <updated>2026-09-30T00:00:00+08:00</updated>
-    <summary>NVIDIA API Catalog 当前显示 38 个 Free Endpoint；免费 NVIDIA Developer Program 可访问托管 NIM API endpoints。</summary>
   </entry>
 </feed>
