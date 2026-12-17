@@ -13,6 +13,43 @@ import type { WeChatLinkEntry } from '../lib/firebase';
 
 type KnowledgeColumnId = 'inter-ontology' | 'rag-graphrag' | 'agent-memory' | 'wechat-prompts';
 
+const KEPU_ARTICLES: Array<{
+  tag: string;
+  title: string;
+  desc: string;
+  meta: string;
+  href: string;
+}> = [
+  {
+    tag: '科普篇 01 · 静态设计态',
+    title: '静态 RDF 临床字典：给医院立一本机器能读的规矩书',
+    desc: '传统 HIS 表格为什么让 AI"盲人摸象"？用 RDF 三元组（主语—关系—宾语）把罗氏芬、二甲双胍、奥美拉唑的临床常识织成机器可读的规则图谱。',
+    meta: '可交互三元组拆解 + 临床规则图谱',
+    href: 'semantic-engine-01-static-rdf.html',
+  },
+  {
+    tag: '科普篇 02 · 词法与语义对齐',
+    title: '同义词匹配与语义消歧："护胃药"和"罗氏芬"怎么不猜错？',
+    desc: '"挂两克罗氏芬""停昨晚那片护胃药"这些病房黑话如何被三层机制接住：同义词词典 → Semantic RAG 对象锁定 → "不懂就问"安全反问。',
+    meta: '四句口语医嘱三层流转演示',
+    href: 'semantic-engine-02-semantic-disambiguation.html',
+  },
+  {
+    tag: '科普篇 03 · 运行态本体',
+    title: '运行态本体与统一语义层：死字典怎么连上实时病历和检验单？',
+    desc: '半小时前刚出炉的 eGFR = 26 如何在开药前瞬间逆转决策？多源实时数据聚合成"唯一真相源"，高危禁忌在写入 HIS 前被硬拦截。',
+    meta: '三场景推演 + eGFR 参考区间图',
+    href: 'semantic-engine-03-runtime-ontology.html',
+  },
+  {
+    tag: '科普篇 04 · 执行闭环',
+    title: 'Agent 安全操作闭环：大模型当"大脑"，确定性程序当"双手"',
+    desc: '为什么不能让大模型直接改医院数据库？"大脑规划 + 双手执行 + 每步校验"的三层协同，把幻觉拦截在医嘱生效之前。',
+    meta: '单步闭环推演 + 三方案对比',
+    href: 'semantic-engine-04-agent-safety-loop.html',
+  },
+];
+
 const KNOWLEDGE_COLUMNS: Array<{
   id: KnowledgeColumnId;
   num: string;
@@ -176,7 +213,7 @@ export function OntologyView({
   useEffect(() => {
     if (activeSubMenu === 'dynamic-graph') setActiveColumn('inter-ontology');
     else if (activeSubMenu === 'rag-graphrag') setActiveColumn('rag-graphrag');
-    else if (activeSubMenu === 'semantic-stack') setActiveColumn('agent-memory');
+    else if (activeSubMenu === 'semantic-stack' || activeSubMenu === 'kepu-series') setActiveColumn('agent-memory');
     else if (activeSubMenu === 'wechat-archive' || activeSubMenu === 'prompt-library') {
       setActiveColumn('wechat-prompts');
     }
@@ -656,6 +693,7 @@ export function OntologyView({
 
       {/* COLUMN 3: Agent Memory & W3C Semantic Stack + Open-Source Toolchain */}
       {activeColumn === 'agent-memory' && (
+        <>
         <section id="section-semantic-stack" aria-label="Agent 长期记忆与 W3C 语义技术栈" className="flex flex-col gap-6 scroll-mt-24">
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
@@ -761,6 +799,41 @@ export function OntologyView({
             </table>
           </div>
         </section>
+
+        <section id="section-kepu-series" aria-label="住院医嘱语义工程互动科普系列" className="flex flex-col gap-5 scroll-mt-24">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
+            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+              住院医嘱语义工程 · 互动图解科普系列
+            </h2>
+            <span className="font-mono text-label-sm text-light-secondary">
+              静态 RDF → 运行态本体 → Agent 闭环
+            </span>
+          </div>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            以"3 床张大爷的一次住院医嘱"为主线的 4 篇可交互科普长图页（场景切换 + SVG 流转动画，新窗口打开），把一本静态临床字典如何长成生产级 Agent 安全闭环一次讲透。
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {KEPU_ARTICLES.map((a) => (
+              <a
+                key={a.href}
+                href={`/kepu/${a.href}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col gap-2"
+              >
+                <span className="font-mono text-label-sm text-light-primary">{a.tag}</span>
+                <span className="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">
+                  {a.title}
+                </span>
+                <span className="font-body text-body-sm text-light-on-surface-variant">{a.desc}</span>
+                <span className="font-label text-label-sm text-light-secondary mt-auto pt-1">
+                  {a.meta} · 新窗口打开 ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+        </>
       )}
 
       {/* COLUMN 4: Own WeChat Archive & Battle-Tested Chinese Prompt Library */}

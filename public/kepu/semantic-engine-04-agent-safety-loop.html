@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- FreeLLM 科普系列 · source: 一次住院医嘱的完整语义工程 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>为什么不能让大模型直接改医院数据库？——一次住院医嘱的完整语义工程</title>  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans SC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans SC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans SC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic and focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Derived tints for subtle bands and interactive highlights */
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--background));
+      --error-border: color-mix(in srgb, var(--error) 36%, var(--background));
+      --ok-wash: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+      --ok-border: color-mix(in srgb, var(--tertiary) 36%, var(--background));
+      --warning-wash: color-mix(in srgb, var(--data-3) 10%, var(--background));
+      --warning-border: color-mix(in srgb, var(--data-3) 40%, var(--background));
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Hero */
+    .hero {
+      position: static !important;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.3;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-wash);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-wash);
+      color: var(--error);
+    }
+    .chip[data-status="neutral"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Key figure cards row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .status-card-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .status-card-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.375rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-card-caption {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section structure */
+    .story-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--card-border);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Two-column asymmetric layout for Section 1 */
+    .split-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .trap-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .trap-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .trap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .trap-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .trap-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Chart panel */
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .panel-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      line-height: 1.5;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 270px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      font-size: 1.0625rem;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Section 2: Three-role cards + Interactive Closed-loop Simulator */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .role-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .role-card[data-role="hands"] { border-left-color: var(--data-4); }
+    .role-card[data-role="valve"] { border-left-color: var(--tertiary); }
+
+    .role-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .role-step {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .role-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .role-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Interactive Flowchart & Simulator Workbench */
+    .workbench {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .workbench-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-toggle-alert[aria-pressed="true"] {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive SVG Flowchart */
+    .flowchart-container {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+
+    .flowchart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 280px;
+    }
+
+    .flow-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .flow-node:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+    .flow-node-rect {
+      transition: fill var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+
+    .flow-path {
+      transition: stroke var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Live Step Inspector below flowchart */
+    .inspector-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-left-color var(--dur-short) var(--ease-out);
+    }
+    .inspector-card[data-state="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-wash);
+    }
+    .inspector-card[data-state="ok"] {
+      border-left-color: var(--tertiary);
+      background: var(--ok-wash);
+    }
+
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inspector-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inspector-cell {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .inspector-cell-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .inspector-cell-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .step-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .step-pill[aria-current="step"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-pill[data-kind="alert"][aria-current="step"] {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .step-pill[data-kind="ok"][aria-current="step"] {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Section 3: Comparison Table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: var(--space-md);
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .compare-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .compare-table thead th.col-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody tr.is-hidden {
+      display: none;
+    }
+
+    .compare-table td.dim-col {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      width: 18%;
+    }
+
+    .compare-table td.col-highlight {
+      background: color-mix(in srgb, var(--primary-container) 28%, var(--background));
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 4: Enterprise Moat Pillars */
+    .moat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .moat-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .moat-card[data-status="ok"] { border-left-color: var(--tertiary); }
+
+    .moat-num {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .moat-card[data-status="ok"] .moat-num { color: var(--tertiary); }
+
+    .moat-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .moat-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Litmus test interactive check */
+    .litmus-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .litmus-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .litmus-feedback {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+    .litmus-feedback[data-status="alert"] {
+      background: var(--error-wash);
+      border-left-color: var(--error);
+    }
+    .litmus-feedback[data-status="ok"] {
+      background: var(--ok-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .page-footer p { margin: 0; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-feature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .section-band,
+      .workbench,
+      .panel-card {
+        padding: var(--space-md);
+      }
+      .workbench-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow-row">
+          <span class="chip" data-status="info">一次住院医嘱的完整语义工程 · 第 4 节</span>
+          <span class="chip" data-status="neutral">科普图解 · 医疗 Agent 实战</span>
+        </div>
+        <h1 class="title">为什么不能让大模型直接改医院数据库？</h1>
+        <p class="lede">
+          把大模型当成“能自动开药的医生助手”时，最危险的做法就是把数据库写入权限直接交给它。看懂“大模型大脑规划 + 确定性双手执行 + 每步校验反馈”，就能看懂企业级 AI 落地的真正护城河。
+        </p>
+
+        <div class="kpi-grid">
+          <article class="status-card" data-status="alert">
+            <p class="status-card-label">直连写库的致命伤</p>
+            <p class="status-card-value">概率续写 ≠ 事实校验</p>
+            <p class="status-card-caption">大模型擅长“把话说像”，遇到知识过时或语义歧义时仍会自信输出，医疗容错趋近于零。</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <p class="status-card-label">可靠架构核心原则</p>
+            <p class="status-card-value">确定性约束不确定性</p>
+            <p class="status-card-caption">大模型只做“大脑”拆解步骤；点击、录入和规则核对全部交给 RPA 与规则引擎。</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <p class="status-card-label">企业级落地护城河</p>
+            <p class="status-card-value">语义层 + 校验闭环</p>
+            <p class="status-card-caption">先用统一语义层对齐业务真相，再把每次合规流程沉淀为越用越准的标准模板。</p>
+          </article>
+        </div>
+      </header>
+
+      <!-- SECTION 1: WHY NOT DIRECT DB ACCESS -->
+      <section class="story-section reveal" aria-labelledby="sec1-heading">
+        <div>
+          <p class="section-kicker">01 · 风险本质拆解</p>
+          <h2 id="sec1-heading" class="section-heading">病房里不允许“大概率正确”：大模型直连数据库的三重陷阱</h2>
+          <p class="section-intro">
+            很多人以为 AI 进医院，就是“给大模型接上医院数据库，医生说一句，模型就生成一条 SQL 改数据”。在演示 Demo 里看似顺畅，一进真实病房却隐患重重。
+          </p>
+        </div>
+
+        <div class="split-feature">
+          <div class="trap-list">
+            <article class="trap-item">
+              <div class="trap-header">
+                <h3 class="trap-title">陷阱一：语气越肯定，幻觉越危险</h3>
+                <span class="chip" data-status="alert">底层机制限制</span>
+              </div>
+              <p class="trap-desc">
+                大模型的工作原理是根据前文预测“下一个最可能出现的词”。当遇上未见过的病例细节、过时的系统版本（例如沿用半年前的旧审批规则）或含糊医嘱时，它不会停下说“我拿不准”，而是会用格式规范、斩钉截铁的语气“续写像话的内容”。个人查资料还能自己核实，但在住院医嘱里，写错一条就会直接危及患者。
+              </p>
+            </article>
+
+            <article class="trap-item">
+              <div class="trap-header">
+                <h3 class="trap-title">陷阱二：看不懂业务“黑话”，只能瞎猜表结构</h3>
+                <span class="chip" data-status="alert">口径歧义风险</span>
+              </div>
+              <p class="trap-desc">
+                在企业里，销售、财务、运营对“客户”的定义都能差出几百个；医院里的“患者状态、住院医嘱、药品禁忌、检验项目”同样分散在多张表里。如果只靠大模型去猜数据库字段（即所谓 Schema RAG），它根本分不清“最近一次肌酐异常”该去哪个视图取数，就像盲人摸象，极易张冠李戴。
+              </p>
+            </article>
+
+            <article class="trap-item">
+              <div class="trap-header">
+                <h3 class="trap-title">陷阱三：把“未校验的答案”直接写进生产系统</h3>
+                <span class="chip" data-status="alert">缺少安全阀门</span>
+              </div>
+              <p class="trap-desc">
+                单纯把大模型输出对接到业务接口，本质上是“一个不确定环节接另一个不确定环节”。幻觉从来不只是“模型不够聪明”的问题，而是“系统里压根没有校验环节”的问题——没有在生效前替业务把关的那道门。
+              </p>
+            </article>
+          </div>
+
+          <aside class="panel-card" aria-labelledby="chart1-title">
+            <h3 id="chart1-title" class="panel-title">不同场景下，为什么医嘱对 AI 容错率趋近于零？</h3>
+            <p class="panel-subtitle">
+              横轴为业务允许的“未经校验直出风险比例”。绿色带代表“人工或事后复核可接受区”；医疗与核心业务写入必须贴近 0% 零容忍线。
+            </p>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 460 285" width="100%" height="100%" role="img" aria-label="不同场景 AI 未校验输出容忍度对比图">
+                <!-- Target / Reference-range band (Vitals Treatment 5) -->
+                <rect x="135" y="28" width="38" height="196" fill="var(--tertiary)" fill-opacity="0.14" rx="4" />
+                <text x="154" y="20" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">高合规零容忍参考带</text>
+
+                <!-- Horizontal gridlines -->
+                <line x1="135" y1="68" x2="440" y2="68" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="135" y1="126" x2="440" y2="126" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="135" y1="184" x2="440" y2="184" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="135" y1="224" x2="440" y2="224" stroke="var(--outline)" stroke-width="1" />
+
+                <!-- Dashed threshold line -->
+                <line x1="173" y1="28" x2="173" y2="224" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                <!-- Row 1: Creative / Brainstorming -->
+                <text x="125" y="64" text-anchor="end" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">文案创作 / 头脑风暴</text>
+                <text x="125" y="80" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">需模型自由发挥</text>
+                <rect x="135" y="54" width="245" height="24" rx="4" fill="var(--data-context)" />
+                <text x="388" y="70" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)">人工筛选即可</text>
+
+                <!-- Row 2: General Q&A -->
+                <text x="125" y="122" text-anchor="end" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">个人查资料 / 辅助摘要</text>
+                <text x="125" y="138" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">用户可自行复核</text>
+                <rect x="135" y="112" width="128" height="24" rx="4" fill="var(--data-1)" />
+                <text x="271" y="128" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--primary)">允许试错参考</text>
+
+                <!-- Row 3: Medical / Financial Core Write -->
+                <text x="125" y="180" text-anchor="end" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">住院医嘱 / 财务核对</text>
+                <text x="125" y="196" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--error)">直接影响生命与资金</text>
+                <rect x="135" y="170" width="10" height="24" rx="3" fill="var(--error)" />
+                <circle cx="145" cy="182" r="5" fill="var(--error)" />
+                <text x="158" y="186" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--error)">必须前置校验、趋近 0% 误写</text>
+
+                <!-- X Axis labels -->
+                <text x="135" y="244" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0% 容错</text>
+                <text x="285" y="244" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">中等人工复核</text>
+                <text x="420" y="244" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">自由发散</text>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--tertiary);"></span>零容忍安全参考带</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--error);"></span>高危业务必须加装校验阀</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-context);"></span>非关键创作场景</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">核心结论：不要指望大模型自己“变得永不犯错”</p>
+          <p>
+            让大模型做任务规划，同时把真实写入和合规校验交给确定性程序，解决的不是“模型会不会想错”，而是<strong>“错误在生效之前能不能被拦住、被纠正”</strong>。
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE CLOSED LOOP & INTERACTIVE DIAGRAM -->
+      <section class="story-section section-band reveal" aria-labelledby="sec2-heading">
+        <div>
+          <p class="section-kicker">02 · 闭环机制全解</p>
+          <h2 id="sec2-heading" class="section-heading">如何安全完成一次住院医嘱？“大脑 + 双手 + 安全阀”的三层协同</h2>
+          <p class="section-intro">
+            真正可靠的做法，是把擅长处理语言模糊性的大模型，与规则死板、步骤精准的确定性执行引擎组合成一个闭环系统——并用运行态本体（统一语义层）作为整条链路共享的“唯一真相源”。
+          </p>
+        </div>
+
+        <!-- 3 Role Cards -->
+        <div class="roles-grid">
+          <article class="role-card" data-role="brain">
+            <div class="role-badge-row">
+              <span class="role-step">环节 01 · 规划中枢</span>
+              <span class="chip" data-status="info">大脑 · 大模型</span>
+            </div>
+            <h3 class="role-title">听懂医生口语，拆解操作步骤</h3>
+            <p class="role-text">
+              结合“运行态本体”实时给出的患者约束提示词（比如刚出的检验单、过敏史），把“给 3 床张大爷开术后补液和止痛”拆解成有序动作序列。<strong>只出方案，绝不直接改库。</strong>
+            </p>
+          </article>
+
+          <article class="role-card" data-role="hands">
+            <div class="role-badge-row">
+              <span class="role-step">环节 02 · 精准执行</span>
+              <span class="chip" data-status="neutral">双手 · RPA / 标准接口</span>
+            </div>
+            <h3 class="role-title">严格照指令干活，不临场发挥</h3>
+            <p class="role-text">
+              确定性执行引擎（如 RPA 模拟人工操作或标准业务接口）接手后，在 HIS 系统的明确表单字段里执行点击、录入、搬运。这一步<strong>不靠模型理解，只靠流程的确定性</strong>。
+            </p>
+          </article>
+
+          <article class="role-card" data-role="valve">
+            <div class="role-badge-row">
+              <span class="role-step">环节 03 · 校验反馈</span>
+              <span class="chip" data-status="ok">安全阀 · 规则引擎</span>
+            </div>
+            <h3 class="role-title">每步先过安检门，不过就打回</h3>
+            <p class="role-text">
+              每一步录入都要过规则校验（配伍禁忌、剂量红线、皮试前置、实时肌酐指标、用户权限）。通过则落库并沉淀模板；<strong>不通过立刻拦截并把报错反馈给“大脑”重规划</strong>。
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Flowchart + Case Walkthrough -->
+        <div class="workbench" id="closed-loop-workbench">
+          <div class="workbench-toolbar">
+            <div class="control-group">
+              <span class="control-label">选择演练病例场景（点击切换，观察闭环如何运转）：</span>
+              <div class="btn-row" role="group" aria-label="选择医嘱演练场景">
+                <button type="button" class="btn btn-toggle" id="btn-scenario-safe" aria-pressed="false" onclick="selectScenario('safe')">
+                  场景 A：常规术后补液（顺畅通过）
+                </button>
+                <button type="button" class="btn btn-toggle btn-toggle-alert" id="btn-scenario-conflict" aria-pressed="true" onclick="selectScenario('conflict')">
+                  场景 B：含禁忌冲突医嘱（拦截并自动修正）
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">单步推进演示：</span>
+              <div class="btn-row">
+                <button type="button" class="btn" id="btn-prev-step" onclick="prevStep()">上一步</button>
+                <button type="button" class="btn btn-primary" id="btn-next-step" onclick="nextStep()">下一步</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Flowchart -->
+          <div class="flowchart-container">
+            <svg class="flowchart-svg" viewBox="0 0 880 420" role="img" aria-label="住院医嘱 Agent 执行与校验闭环流程图">
+              <defs>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                </marker>
+                <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                </marker>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Top Semantic Layer Foundation Band -->
+              <g class="flow-node" id="node-semantic" tabindex="0" role="button" aria-label="步骤1：运行态统一语义层" onclick="jumpToStep(0)" onkeydown="handleNodeKey(event, 0)">
+                <rect class="flow-node-rect" id="rect-semantic" x="200" y="18" width="480" height="76" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+                <rect x="200" y="18" width="6" height="76" rx="3" fill="var(--primary)" />
+                <text x="222" y="42" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">底座：静态 RDF/OWL 临床字典 ＋ 运行态统一语义层</text>
+                <text x="222" y="63" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--on-surface)">整合 EHR 病历 · 实时检验单 · 临床公理 → 生成当前患者“唯一真相源”</text>
+                <text x="222" y="82" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">通过 SPARQL / MQL 实时算出约束（如：术后禁食中、今早肌酐偏高）</text>
+              </g>
+
+              <!-- Vertical feed arrow from Semantic Layer to Brain -->
+              <path class="flow-path" id="path-sem-brain" d="M 330 94 L 330 144" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+              <!-- Vertical feed arrow from Semantic Layer to Validator -->
+              <path class="flow-path" id="path-sem-valve" d="M 655 94 L 655 144" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-teal)" />
+
+              <!-- Node 0: Doctor Voice/Text Order -->
+              <g class="flow-node" id="node-doctor" tabindex="0" role="button" aria-label="医生下达自然语言医嘱" onclick="jumpToStep(0)" onkeydown="handleNodeKey(event, 0)">
+                <rect class="flow-node-rect" id="rect-doctor" x="20" y="150" width="160" height="96" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="36" y="176" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">起点 · 医生输入</text>
+                <text x="36" y="199" font-family="var(--font-headline)" font-size="15" font-weight="800" fill="var(--on-surface)">口语化住院医嘱</text>
+                <text x="36" y="220" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">“给 3 床张大爷开</text>
+                <text x="36" y="235" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">术后用药……”</text>
+              </g>
+
+              <!-- Arrow: Doctor -> Brain -->
+              <path class="flow-path" id="path-doc-brain" d="M 180 198 L 222 198" fill="none" stroke="var(--outline)" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+
+              <!-- Node 1: LLM Brain -->
+              <g class="flow-node" id="node-brain" tabindex="0" role="button" aria-label="步骤2：大模型大脑规划" onclick="jumpToStep(1)" onkeydown="handleNodeKey(event, 1)">
+                <rect class="flow-node-rect" id="rect-brain" x="230" y="150" width="180" height="96" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+                <rect x="230" y="150" width="5" height="96" rx="2.5" fill="var(--primary)" />
+                <text x="247" y="176" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--primary)">大脑 · 任务规划</text>
+                <text x="247" y="199" font-family="var(--font-headline)" font-size="15" font-weight="800" fill="var(--on-surface)">大模型（LLM）</text>
+                <text x="247" y="220" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">理解语义＋拆解步骤</text>
+                <text x="247" y="235" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">生成结构化操作计划</text>
+              </g>
+
+              <!-- Arrow: Brain -> Hands -->
+              <path class="flow-path" id="path-brain-hands" d="M 410 198 L 444 198" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+
+              <!-- Node 2: Deterministic Hands -->
+              <g class="flow-node" id="node-hands" tabindex="0" role="button" aria-label="步骤3：确定性双手预录入" onclick="jumpToStep(2)" onkeydown="handleNodeKey(event, 2)">
+                <rect class="flow-node-rect" id="rect-hands" x="452" y="150" width="170" height="96" rx="12" fill="var(--background)" stroke="var(--data-4)" stroke-width="2" />
+                <rect x="452" y="150" width="5" height="96" rx="2.5" fill="var(--data-4)" />
+                <text x="468" y="176" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--data-4)">双手 · 精准执行</text>
+                <text x="468" y="199" font-family="var(--font-headline)" font-size="15" font-weight="800" fill="var(--on-surface)">RPA / 标准接口</text>
+                <text x="468" y="220" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">严格按步骤在 HIS</text>
+                <text x="468" y="235" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">点击、预填入单据</text>
+              </g>
+
+              <!-- Arrow: Hands -> Valve -->
+              <path class="flow-path" id="path-hands-valve" d="M 622 198 L 656 198" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+
+              <!-- Node 3: Verification Gate -->
+              <g class="flow-node" id="node-valve" tabindex="0" role="button" aria-label="步骤4：规则引擎安全校验阀" onclick="jumpToStep(3)" onkeydown="handleNodeKey(event, 3)">
+                <rect class="flow-node-rect" id="rect-valve" x="664" y="150" width="196" height="96" rx="12" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                <rect x="664" y="150" width="5" height="96" rx="2.5" fill="var(--tertiary)" />
+                <text x="680" y="176" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--secondary)">安全阀 · 每步校验</text>
+                <text x="680" y="199" font-family="var(--font-headline)" font-size="15" font-weight="800" fill="var(--on-surface)">规则引擎校验关</text>
+                <text x="680" y="220" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">核对禁忌 · 检验指标</text>
+                <text x="680" y="235" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">前置皮试 · 剂量与权限</text>
+              </g>
+
+              <!-- Branch A: Pass -> Commit & Template -->
+              <path class="flow-path" id="path-valve-commit" d="M 762 246 L 762 304" fill="none" stroke="var(--tertiary)" stroke-width="2.4" marker-end="url(#arrow-green)" />
+              <rect x="770" y="264" width="76" height="22" rx="11" fill="var(--ok-wash)" />
+              <text x="808" y="279" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">校验通过</text>
+
+              <g class="flow-node" id="node-commit" tabindex="0" role="button" aria-label="步骤5：安全落库并沉淀标准模板" onclick="jumpToStep(4)" onkeydown="handleNodeKey(event, 4)">
+                <rect class="flow-node-rect" id="rect-commit" x="592" y="312" width="268" height="86" rx="12" fill="var(--ok-wash)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="610" y="338" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--secondary)">终点 · 落库与资产沉淀</text>
+                <text x="610" y="361" font-family="var(--font-headline)" font-size="15" font-weight="800" fill="var(--on-surface)">安全写入 HIS ＋ 沉淀模板</text>
+                <text x="610" y="382" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">生成可审计血缘日志，封装为可复用流程</text>
+              </g>
+
+              <!-- Branch B: Fail -> Intercept & Feedback Loop to Brain -->
+              <path class="flow-path" id="path-valve-feedback" d="M 684 246 L 684 282 Q 684 294 672 294 L 332 294 Q 320 294 320 282 L 320 254" fill="none" stroke="var(--error)" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrow-red)" />
+              <rect x="358" y="312" width="206" height="86" rx="12" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="374" y="337" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--error)">拦截与反馈闭环（防幻觉核心）</text>
+              <text x="374" y="359" font-family="var(--font-headline)" font-size="13.5" font-weight="800" fill="var(--on-surface)">写入前截断！报错打回大脑</text>
+              <text x="374" y="379" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">大模型依报错重规划或触发人工安全确认</text>
+            </svg>
+          </div>
+
+          <!-- Step Navigation Pills -->
+          <div class="step-dots" id="step-pills" role="group" aria-label="流程步骤选择"></div>
+
+          <!-- Live Step Inspector -->
+          <div class="inspector-card" id="inspector-card" data-state="info" aria-live="polite">
+            <div class="inspector-top">
+              <h3 class="inspector-step-title" id="inspector-title">步骤加载中…</h3>
+              <span class="chip" id="inspector-badge" data-status="info">运行状态</span>
+            </div>
+            <div class="inspector-grid">
+              <div class="inspector-cell">
+                <p class="inspector-cell-label" id="cell-1-label">输入与语义上下文</p>
+                <p class="inspector-cell-body" id="cell-1-body"></p>
+              </div>
+              <div class="inspector-cell">
+                <p class="inspector-cell-label" id="cell-2-label">本步动作与机制</p>
+                <p class="inspector-cell-body" id="cell-2-body"></p>
+              </div>
+              <div class="inspector-cell">
+                <p class="inspector-cell-label" id="cell-3-label">安全阀判定结果</p>
+                <p class="inspector-cell-body" id="cell-3-body"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: COMPARISON TABLE -->
+      <section class="story-section reveal" aria-labelledby="sec3-heading">
+        <div>
+          <p class="section-kicker">03 · 路线横向对比</p>
+          <h2 id="sec3-heading" class="section-heading">三种方案对比：为什么“裸连大模型”过不了企业生产关？</h2>
+          <p class="section-intro">
+            把“纯大模型直连数据库”“传统死板规则系统”和“语义层 + 大脑 + 确定性双手校验闭环”放在一张表里对比，差异一目了然。
+          </p>
+        </div>
+
+        <div class="table-controls">
+          <div class="btn-row" role="group" aria-label="筛选对比表格维度">
+            <button type="button" class="btn btn-toggle" id="filter-all" aria-pressed="true" onclick="filterTable('all')">全部维度 (7项)</button>
+            <button type="button" class="btn btn-toggle" id="filter-safety" aria-pressed="false" onclick="filterTable('safety')">聚焦：安全与防幻觉</button>
+            <button type="button" class="btn btn-toggle" id="filter-eng" aria-pressed="false" onclick="filterTable('eng')">聚焦：语义与工程演进</button>
+          </div>
+          <span class="chip" data-status="neutral" id="table-count-chip">当前显示全部 7 项对比</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">对比维度</th>
+                <th scope="col">方案一：大模型直连数据库<br>（仅靠提示词 / Schema RAG）</th>
+                <th scope="col">方案二：传统硬编码系统<br>（固定表单 / 老式 RPA）</th>
+                <th scope="col" class="col-highlight">方案三：语义层 + 大脑 + 确定性双手闭环</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody">
+              <tr data-cat="eng">
+                <td class="dim-col">听懂自然语言</td>
+                <td>强，但容易误解科室简称、模糊时间或隐含前置条件。</td>
+                <td>极弱，必须人工点选固定菜单和严格表单，学习成本高。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="ok">兼得灵活与准确</span></span>
+                    <span>大模型负责语义理解，统一语义层帮模型锁定唯一业务对象。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="eng">
+                <td class="dim-col">业务口径一致性</td>
+                <td>差，不同表字段名类似就容易混用，出现“数据打架”。</td>
+                <td>高，但改一个指标或加一个科室规则要排期重写 SQL。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="ok">唯一真相源</span></span>
+                    <span>静态 RDF/OWL 字典一次定义、多处复用，从源头掐断口径冲突。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="safety">
+                <td class="dim-col">实时患者上下文</td>
+                <td>难对齐，靠临时拼接表结构，易漏掉刚出炉的检验或影像异常。</td>
+                <td>静态预设，跨系统（EHR + 检验 + 影像）联动开发极其笨重。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="info">运行态动态推理</span></span>
+                    <span>SPARQL / MQL 实时汇总患者当前状态，算出此刻可用与禁用清单。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="safety">
+                <td class="dim-col">幻觉与误操作拦截</td>
+                <td><span class="chip" data-status="alert">无拦截机制</span> 语气笃定地把错误医嘱或过时规则直接写入数据库。</td>
+                <td>不产生幻觉，但面对例外情况直接报错卡死，无法变通。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="ok">生效前强校验</span></span>
+                    <span>规则引擎逐项安检，触犯禁忌即刻阻断并打回大脑重新规划。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="safety">
+                <td class="dim-col">权限与合规审计</td>
+                <td>难以精细控制，存在越权查表或误删改数据的高合规风险。</td>
+                <td>权限清晰，但缺乏自然语言操作背后的全链路语义意图追踪。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="ok">全链路白盒可溯</span></span>
+                    <span>行级、列级权限嵌入语义层，每次查询与写入均有血缘与审计日志。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="eng">
+                <td class="dim-col">流程复用与进化</td>
+                <td>每次从零重新生成，相同任务也可能出现“这次对、下次错”。</td>
+                <td>流程固定，不会自主优化，新场景必须程序员从头写脚本。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="ok">模板沉淀越用越稳</span></span>
+                    <span>跑通的高频合规流程可封装为标准模板存入知识库，准确率持续攀升。</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-cat="safety">
+                <td class="dim-col">最佳适用边界</td>
+                <td>只适合对错不敏感的创作、头脑风暴或个人草稿辅助。</td>
+                <td>适合规则百年不变、高度封闭且无需灵活交互的流水线作业。</td>
+                <td class="col-highlight">
+                  <div class="cell-stack">
+                    <span><span class="chip" data-status="info">高价值严肃业务</span></span>
+                    <span>住院医嘱、财务核对、信贷审批、合规报表等有明确对错标准的场景。</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ENTERPRISE MOAT -->
+      <section class="story-section section-band reveal" aria-labelledby="sec4-heading">
+        <div>
+          <p class="section-kicker">04 · 从病房走向千行百业</p>
+          <h2 id="sec4-heading" class="section-heading">真正的企业级 AI 护城河：不是模型参数有多大，而是语义工程有多深</h2>
+          <p class="section-intro">
+            住院医嘱只是一个缩影。无论在医疗、金融还是供应链，90% 的企业 AI 项目之所以倒在“Demo 很惊艳、上线没人用”，原因高度一致：试图用概率性的大模型，直接裸奔挑战确定性的严肃业务。跨越这道鸿沟，靠的是三层语义工程护城河。
+          </p>
+        </div>
+
+        <div class="moat-grid">
+          <article class="moat-card">
+            <span class="moat-num">01</span>
+            <h3 class="moat-title">先治数据、再立语义中台</h3>
+            <p class="moat-body">
+              “先让烂数据进来、以后再洗”是走不通的。企业必须由业务部门拍板统一口径，建立在物理数仓之上的“语义中台（Semantic Fabric）”——让大模型不再面对冷冰冰的几百张表，而是直接面向清晰的业务概念、计算依赖和权威定义。
+            </p>
+          </article>
+
+          <article class="moat-card" data-status="ok">
+            <span class="moat-num">02</span>
+            <h3 class="moat-title">用确定性闭环锁死幻觉出口</h3>
+            <p class="moat-body">
+              大模型的价值在于理解复杂意图与拆解规划，而不是亲自按“确认提交”按钮。将规划权留给大模型，把执行和校验权交给确定性的 RPA、规则引擎与标准 API，才能实现“生成—校验—修正”的可靠闭环。
+            </p>
+          </article>
+
+          <article class="moat-card" data-status="ok">
+            <span class="moat-num">03</span>
+            <h3 class="moat-title">把合规流程变成越用越熟的资产</h3>
+            <p class="moat-body">
+              当权限控制（行/列级过滤）、血缘追溯嵌入语义层基因，每一次跑通的闭环操作都可以沉淀成企业知识库里的可复用模板。模型换代只是“换个更聪明的引擎”，而企业积累下来的语义字典、校验规则与模板资产，才是别人抄不走的护城河。
+            </p>
+          </article>
+        </div>
+
+        <!-- Litmus test interactive box -->
+        <div class="litmus-box">
+          <div>
+            <p class="section-kicker" style="margin-bottom: var(--space-xs);">选型试金石 · 一句话检验企业 AI 产品是否靠谱</p>
+            <h3 class="panel-title">别看厂商宣传里说没说“零幻觉”，只问下面这个问题就够了：</h3>
+            <p class="panel-subtitle" style="margin-bottom: 0;">
+              “模型给出的每一步结果，有没有独立环节在它真正生效前替你把关？”点击下方两种架构回答，看看真实结果会怎样：
+            </p>
+          </div>
+          <div class="litmus-options" role="group" aria-label="试金石架构自检选择">
+            <button type="button" class="btn btn-toggle" id="litmus-no" aria-pressed="false" onclick="selectLitmus('no')">
+              “我们用了最新大模型，提示词写得很严密，不需要外挂校验”
+            </button>
+            <button type="button" class="btn btn-toggle" id="litmus-yes" aria-pressed="true" onclick="selectLitmus('yes')">
+              “每步必经语义约束与规则引擎校验，通不过自动拦截并打回重规划”
+            </button>
+          </div>
+          <div class="litmus-feedback" id="litmus-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        <p>
+          <strong>内容说明与参考脉络：</strong>本文基于企业级 AI Agent 安全闭环实践（大模型规划 + RPA/规则引擎执行校验）、W3C RDF/OWL 语义本体与运行态统一语义层（Semantic Fabric / MQL）架构、以及医院信息系统（HIS/EHR）数据治理方法论整理编写，面向大众科普，不作为具体临床诊疗依据。
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      safe: {
+        label: `场景 A：常规术后补液（顺畅通过）`,
+        steps: [
+          {
+            nodeId: `semantic`,
+            state: `info`,
+            badge: `语义层锁定真相`,
+            title: `第 1 步：运行态语义层读取患者实时档案`,
+            c1Label: `医生指令与语义检索`,
+            c1Body: `医生输入：“给 3 床张大爷开常规术后补液和基础止痛”。语义层同步拉取 EHR 手术记录与最新化验单。`,
+            c2Label: `运行态本体推理动作`,
+            c2Body: `静态临床字典 + SPARQL/MQL 实时计算确认：张大爷当前生命体征平稳、肝肾功能正常、无补液过敏史。`,
+            c3Label: `输出的强约束上下文`,
+            c3Body: `生成结构化安全边界：“允许常规静脉补液与标准镇痛方案；患者目前禁食，限制口服给药。”`
+          },
+          {
+            nodeId: `brain`,
+            state: `info`,
+            badge: `大脑拆解任务`,
+            title: `第 2 步：大模型“大脑”将口语拆解为标准步骤`,
+            c1Label: `大模型收到的约束`,
+            c1Body: `并非直接面对数据库表名，而是收到语义层整理好的“患者现状摘要 + 可用标准医嘱术语”。`,
+            c2Label: `大脑规划动作`,
+            c2Body: `将自然语言拆解为 2 条清晰动作：① 选择“术后常规静脉补液套餐”；② 选择“静脉滴注基础止痛药（标准剂量）”。`,
+            c3Label: `权限边界检查`,
+            c3Body: `规划结果仅以“待执行结构化草稿”形式输出，大模型没有任何直接修改 HIS 数据库的权限。`
+          },
+          {
+            nodeId: `hands`,
+            state: `info`,
+            badge: `双手精准预录入`,
+            title: `第 3 步：确定性“双手”（RPA/标准接口）在 HIS 试填`,
+            c1Label: `接收确定性指令`,
+            c1Body: `RPA 引擎收到大脑传来的明确步骤 ID、药品规范编码与剂量数值，无需自行揣测语义。`,
+            c2Label: `HIS 系统机械化执行`,
+            c2Body: `严格按照固定界面路径打开“3 床张大爷”住院医嘱栏，依次点击勾选补液与静脉止痛项目并填入频次。`,
+            c3Label: `提交前状态`,
+            c3Body: `表单处于“预录入待校验”状态，尚未正式生效，等待安全阀逐项放行。`
+          },
+          {
+            nodeId: `valve`,
+            state: `ok`,
+            badge: `安全阀校验通过`,
+            title: `第 4 步：规则引擎执行“入库前安检”`,
+            c1Label: `核查规则清单`,
+            c1Body: `逐项核对：给药途径是否与术后禁食冲突、配伍是否相容、单日剂量是否越界、当前医生权限是否匹配。`,
+            c2Label: `校验结果判定`,
+            c2Body: `补液与静脉止痛均为静脉途径（不违背禁食规则），配伍安全、剂量在参考区间内、前置条件全部满足。`,
+            c3Label: `放行指令`,
+            c3Body: `安全阀亮起绿灯，正式签发“允许提交落库”指令，无任何幻觉或口径偏差。`
+          },
+          {
+            nodeId: `commit`,
+            state: `ok`,
+            badge: `落库并沉淀模板`,
+            title: `第 5 步：安全写入 HIS，并沉淀为可复用模板`,
+            c1Label: `最终生效结果`,
+            c1Body: `医嘱正式写入医院生产系统，护士站同步收到执行单，全程保留输入、推理与校验血缘日志。`,
+            c2Label: `组织资产沉淀`,
+            c2Body: `本次跑通的“常规术后补液 + 静脉镇痛”执行流被封装为标准模板存入知识库。`,
+            c3Label: `长期收益`,
+            c3Body: `下次同类型术后医嘱可直接调用已验证模板，执行更快、准确率越用越高。`
+          }
+        ]
+      },
+      conflict: {
+        label: `场景 B：含禁忌冲突医嘱（拦截并自动修正）`,
+        steps: [
+          {
+            nodeId: `semantic`,
+            state: `info`,
+            badge: `语义层捕获风险`,
+            title: `第 1 步：运行态语义层发现“隐形风险状态”`,
+            c1Label: `医生口语指令`,
+            c1Body: `医生匆忙口述：“给 3 床张大爷加个口服消炎药，再开一支常用肾排泄抗菌药”。`,
+            c2Label: `运行态本体实时融合`,
+            c2Body: `语义层立刻联动 EHR 与检验系统，查出两条关键实时事实：① 张大爷术后处于“禁食期”；② 今早刚出“肌酐异常偏高”报告。`,
+            c3Label: `生成的红线约束`,
+            c3Body: `系统立刻算出该患者当前的强约束规则：“禁用口服剂型；禁用具有明显肾毒性风险的药物。”`
+          },
+          {
+            nodeId: `brain`,
+            state: `info`,
+            badge: `大脑初版拆解`,
+            title: `第 2 步：假设大模型未充分消化约束，给出了风险初版计划`,
+            c1Label: `概率性输出隐患`,
+            c1Body: `模拟大模型受口语习惯影响，在初版规划里依然按字面拆解出“录入某口服止痛消炎药 + 某肾毒性抗菌药”。`,
+            c2Label: `如果直连数据库的后果`,
+            c2Body: `在没有闭环的系统里，这条语气笃定、格式完美的医嘱此刻就已经直接写进数据库，酿成医疗事故！`,
+            c3Label: `闭环系统的防火墙`,
+            c3Body: `在安全架构下，这份规划只是一张“草稿”，必须先交由双手预填并接受规则引擎安检。`
+          },
+          {
+            nodeId: `hands`,
+            state: `info`,
+            badge: `双手预填触发检核`,
+            title: `第 3 步：确定性“双手”在 HIS 界面预填并触发步级校验`,
+            c1Label: `预填动作`,
+            c1Body: `RPA 按结构化草稿在 HIS 预录入界面的药品栏填入候选药品编码与给药途径（口服 / 静脉）。`,
+            c2Label: `每步校验同步启动`,
+            c2Body: `在点击最终“确认生效”前，执行引擎把每条待录入项逐一送入规则引擎安全阀。`,
+            c3Label: `隔离保护`,
+            c3Body: `整个过程处于事务隔离或未提交状态，任何报错都不会污染医院正式数据库。`
+          },
+          {
+            nodeId: `valve`,
+            state: `alert`,
+            badge: `红牌拦截 · 打回重规划`,
+            title: `第 4 步：安全阀双双亮红灯！写入前截断并回传报错`,
+            c1Label: `触发的临床公理`,
+            c1Body: `规则 1：术后禁食状态 互斥 口服医嘱；规则 2：今早肌酐异常 拦截 肾毒性药物（需改用非肾排泄方案或调整）。`,
+            c2Label: `硬性截断动作`,
+            c2Body: `规则引擎立即中止 RPA 提交，在界面弹出明确阻断理由，绝不让问题医嘱生效。`,
+            c3Label: `闭环反馈给“大脑”`,
+            c3Body: `系统把精确的报错原因回传给大模型“大脑”，要求大脑依据报错约束重新规划！`
+          },
+          {
+            nodeId: `commit`,
+            state: `ok`,
+            badge: `重规划后安全通过`,
+            title: `第 5 步：大脑修正方案 → 再次通过校验并提示医生复核`,
+            c1Label: `大脑收到反馈后重规划`,
+            c1Body: `大模型根据“禁食互斥口服”与“肌酐异常”报错，自动将口服药改为静脉兼容替代品，并对抗菌药标红弹出替换建议供主治医生确认。`,
+            c2Label: `二次执行与校验`,
+            c2Body: `确定性双手重新在 HIS 填入修正后的合规医嘱，规则引擎复检全部绿灯放行。`,
+            c3Label: `闭环价值体现`,
+            c3Body: `幻觉与疏漏在生效前被彻底拦截修正，既发挥了 AI 的理解力，又守住了医疗 0 容错底线。`
+          }
+        ]
+      }
+    };
+
+    const LITMUS_TEXT = {
+      no: `危险信号！再严密的提示词也只能提高“大概率正确”的比例，无法从原理上消灭概率续写带来的幻觉与过时知识风险。只要缺少生效前的独立校验环节，本质上就是把“不确定”直接写进核心业务，早晚会在真实生产环境爆雷。`,
+      yes: `这才是企业级 AI 落地的正解！通过“统一语义层对齐当前真相 + 大模型只做规划 + 确定性引擎执行并在每步生效前硬校验”，把错误在影响真实业务前就拦下来、改过来，这才是经得起医疗和企业合规审计的工程闭环。`
+    };
+
+    let currentScenarioKey = `conflict`;
+    let currentStepIndex = 3;
+
+    function getCurrentSteps() {
+      return SCENARIOS[currentScenarioKey].steps;
+    }
+
+    function renderStepPills() {
+      const pillsEl = document.getElementById(`step-pills`);
+      if (!pillsEl) return;
+      const steps = getCurrentSteps();
+      pillsEl.innerHTML = steps.map((step, idx) => {
+        const isCurrent = idx === currentStepIndex;
+        const kind = step.state;
+        return `<button type="button" class="step-pill" data-kind="${kind}" ${isCurrent ? `aria-current="step"` : ``} onclick="jumpToStep(${idx})">第 ${idx + 1} 步 · ${step.badge}</button>`;
+      }).join(``);
+    }
+
+    function updateFlowchartHighlight(step) {
+      const nodeIds = [`semantic`, `doctor`, `brain`, `hands`, `valve`, `commit`];
+      nodeIds.forEach((id) => {
+        const rect = document.getElementById(`rect-${id}`);
+        if (!rect) return;
+        rect.setAttribute(`stroke-width`, `1.5`);
+        rect.style.opacity = `0.62`;
+      });
+
+      const activeRect = document.getElementById(`rect-${step.nodeId}`);
+      if (activeRect) {
+        activeRect.setAttribute(`stroke-width`, `3.5`);
+        activeRect.style.opacity = `1`;
+      }
+      if (step.nodeId === `semantic`) {
+        const docRect = document.getElementById(`rect-doctor`);
+        if (docRect) docRect.style.opacity = `1`;
+      }
+
+      const pathFeedback = document.getElementById(`path-valve-feedback`);
+      const pathCommit = document.getElementById(`path-valve-commit`);
+      if (pathFeedback && pathCommit) {
+        if (step.state === `alert`) {
+          pathFeedback.setAttribute(`stroke-width`, `3.5`);
+          pathFeedback.style.opacity = `1`;
+          pathCommit.style.opacity = `0.35`;
+        } else if (step.nodeId === `commit`) {
+          pathCommit.setAttribute(`stroke-width`, `3.5`);
+          pathCommit.style.opacity = `1`;
+          pathFeedback.style.opacity = currentScenarioKey === `conflict` ? `0.8` : `0.25`;
+        } else {
+          pathFeedback.setAttribute(`stroke-width`, `2.2`);
+          pathCommit.setAttribute(`stroke-width`, `2.2`);
+          pathFeedback.style.opacity = currentScenarioKey === `conflict` ? `0.85` : `0.3`;
+          pathCommit.style.opacity = `0.75`;
+        }
+      }
+    }
+
+    function renderInspector() {
+      const steps = getCurrentSteps();
+      const step = steps[currentStepIndex];
+      if (!step) return;
+
+      const card = document.getElementById(`inspector-card`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const badgeEl = document.getElementById(`inspector-badge`);
+      const c1L = document.getElementById(`cell-1-label`);
+      const c1B = document.getElementById(`cell-1-body`);
+      const c2L = document.getElementById(`cell-2-label`);
+      const c2B = document.getElementById(`cell-2-body`);
+      const c3L = document.getElementById(`cell-3-label`);
+      const c3B = document.getElementById(`cell-3-body`);
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+
+      if (card) card.setAttribute(`data-state`, step.state);
+      if (titleEl) titleEl.textContent = step.title;
+      if (badgeEl) {
+        badgeEl.textContent = step.badge;
+        badgeEl.setAttribute(`data-status`, step.state);
+      }
+      if (c1L) c1L.textContent = step.c1Label;
+      if (c1B) c1B.textContent = step.c1Body;
+      if (c2L) c2L.textContent = step.c2Label;
+      if (c2B) c2B.textContent = step.c2Body;
+      if (c3L) c3L.textContent = step.c3Label;
+      if (c3B) c3B.textContent = step.c3Body;
+
+      if (prevBtn) prevBtn.disabled = currentStepIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentStepIndex === steps.length - 1;
+
+      renderStepPills();
+      updateFlowchartHighlight(step);
+    }
+
+    function selectScenario(key) {
+      if (!SCENARIOS[key]) return;
+      currentScenarioKey = key;
+      currentStepIndex = key === `conflict` ? 3 : 0;
+
+      const btnSafe = document.getElementById(`btn-scenario-safe`);
+      const btnConflict = document.getElementById(`btn-scenario-conflict`);
+      if (btnSafe) btnSafe.setAttribute(`aria-pressed`, String(key === `safe`));
+      if (btnConflict) btnConflict.setAttribute(`aria-pressed`, String(key === `conflict`));
+
+      renderInspector();
+    }
+
+    function jumpToStep(idx) {
+      const steps = getCurrentSteps();
+      if (idx < 0 || idx >= steps.length) return;
+      currentStepIndex = idx;
+      renderInspector();
+    }
+
+    function prevStep() {
+      if (currentStepIndex > 0) {
+        currentStepIndex -= 1;
+        renderInspector();
+      }
+    }
+
+    function nextStep() {
+      const steps = getCurrentSteps();
+      if (currentStepIndex < steps.length - 1) {
+        currentStepIndex += 1;
+        renderInspector();
+      }
+    }
+
+    function handleNodeKey(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        jumpToStep(idx);
+      }
+    }
+
+    function filterTable(category) {
+      const tbody = document.getElementById(`compare-tbody`);
+      const chip = document.getElementById(`table-count-chip`);
+      const btnAll = document.getElementById(`filter-all`);
+      const btnSafety = document.getElementById(`filter-safety`);
+      const btnEng = document.getElementById(`filter-eng`);
+
+      if (btnAll) btnAll.setAttribute(`aria-pressed`, String(category === `all`));
+      if (btnSafety) btnSafety.setAttribute(`aria-pressed`, String(category === `safety`));
+      if (btnEng) btnEng.setAttribute(`aria-pressed`, String(category === `eng`));
+
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll(`tr`);
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const rowCat = row.getAttribute(`data-cat`);
+        const show = category === `all` || rowCat === category;
+        row.classList.toggle(`is-hidden`, !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (chip) {
+        chip.textContent = category === `all`
+          ? `当前显示全部 ${visibleCount} 项对比`
+          : `已筛选显示 ${visibleCount} 项关键维度`;
+      }
+    }
+
+    function selectLitmus(choice) {
+      const btnNo = document.getElementById(`litmus-no`);
+      const btnYes = document.getElementById(`litmus-yes`);
+      const feedback = document.getElementById(`litmus-feedback`);
+
+      if (btnNo) btnNo.setAttribute(`aria-pressed`, String(choice === `no`));
+      if (btnYes) btnYes.setAttribute(`aria-pressed`, String(choice === `yes`));
+      if (feedback && LITMUS_TEXT[choice]) {
+        feedback.textContent = LITMUS_TEXT[choice];
+        feedback.setAttribute(`data-status`, choice === `no` ? `alert` : `ok`);
+      }
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderInspector();
+      selectLitmus(`yes`);
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

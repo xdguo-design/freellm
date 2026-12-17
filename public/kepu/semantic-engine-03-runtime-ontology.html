@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- FreeLLM 科普系列 · source: 一次住院医嘱的完整语义工程 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>运行态本体与统一语义层：住院开药前如何自动拦住高危禁忌</title>  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --on-error-container: #7c1812;
+
+      /* Semantic additions */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --on-warning-container: #6e4100;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', 'Noto Sans SC', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', 'Noto Sans SC', sans-serif;
+      --font-label: 'Figtree', 'Noto Sans SC', sans-serif;
+      --font-mono: 'Atkinson Hyperlegible', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Vitals bar & layout shell */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .article-header {
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Key takeaways strip */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.4rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .metric-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Section typography */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reassurance & status chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--on-error-container);
+    }
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--warning) 14%, var(--background));
+      color: var(--on-warning-container);
+    }
+
+    /* Tonal wash band */
+    .wash-band {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Three blind-spot cards */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .blindspot-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .callout-box {
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+      border-left: var(--status-bar-width) solid var(--primary);
+      padding: var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary-container);
+    }
+
+    .callout-box p {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Simulator & Runtime Flow */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .scenario-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-scenario {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn-scenario:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .btn-scenario[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .btn-step-next {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-step-next:hover {
+      background: var(--surface-container);
+    }
+
+    /* Flow layout: SVG diagram + detail inspector */
+    .flow-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .diagram-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .flow-svg-wrap {
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node-box {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+    .svg-node[data-active="true"] .svg-node-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-node[data-outcome="alert"][data-active="true"] .svg-node-box {
+      fill: color-mix(in srgb, var(--error) 8%, var(--background));
+      stroke: var(--error);
+      stroke-width: 2.5;
+    }
+    .svg-node[data-outcome="ok"][data-active="true"] .svg-node-box {
+      fill: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-tab {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .stage-tab[aria-selected="true"] {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Inspector panel */
+    .inspector-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .inspector-panel[data-status="alert"] { border-left-color: var(--error); }
+    .inspector-panel[data-status="ok"] { border-left-color: var(--tertiary); }
+
+    .inspector-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .inspector-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .inspector-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .snapshot-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .snapshot-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .snapshot-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .snapshot-key {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .snapshot-val {
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .snapshot-val[data-tone="alert"] { color: var(--error); }
+    .snapshot-val[data-tone="ok"] { color: var(--secondary); }
+
+    /* eGFR Chart card with Vitals Reference-Range Band */
+    .egfr-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .egfr-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .egfr-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .egfr-chart-wrap {
+      width: 100%;
+      min-height: 220px;
+    }
+
+    .egfr-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .range-band-ok {
+      fill: var(--tertiary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+    .range-band-warn {
+      fill: var(--warning);
+      fill-opacity: 0.08;
+      stroke: none;
+    }
+    .range-band-alert {
+      fill: var(--error);
+      fill-opacity: 0.08;
+      stroke: none;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .vitals-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .vitals-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: bottom;
+    }
+
+    .vitals-table tbody td,
+    .vitals-table tbody th {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .vitals-table tbody tr:last-child td,
+    .vitals-table tbody tr:last-child th {
+      border-bottom: none;
+    }
+
+    .vitals-table tbody th {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      width: 17%;
+    }
+
+    .col-highlight {
+      background: color-mix(in srgb, var(--primary-container) 35%, var(--background));
+    }
+
+    /* Three Locks Grid */
+    .locks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .lock-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .lock-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lock-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lock-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Progressive Disclosure FAQ */
+    .faq-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    details.faq-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.faq-item summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-answer {
+      margin: var(--space-md) 0 0;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    /* Footer source note */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Animation utilities */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 900px) {
+      .asymmetric-split,
+      .flow-workspace,
+      .locks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .wash-band {
+        padding: var(--space-md);
+      }
+      .stage-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vitals-table {
+        min-width: 640px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header -->
+      <header class="article-header">
+        <span class="kicker">一次住院医嘱的完整语义工程 · 第 3 节</span>
+        <h1 class="title">光有一本静态“医学字典”，为什么拦不住开错药？</h1>
+        <p class="lede">
+          住院病房里的风险，往往藏在“昨天还安全、半小时前刚变危急”的时间差里。通过<strong>运行态本体</strong>与<strong>统一语义层</strong>，医院信息系统能把实时电子病历、刚出炉的 eGFR 肾功能检验单和医生权限合成为此刻的“唯一真相源”，在处方真正生效前自动按下急刹车。
+        </p>
+      </header>
+
+      <!-- Three Key Figures / Core Takeaways -->
+      <section aria-label="核心结论概览">
+        <div class="card-grid">
+          <article class="status-card" data-status="info">
+            <span class="metric-label">静态知识底座的局限</span>
+            <p class="metric-value">只懂“通用医学常识”</p>
+            <p class="metric-caption">静态 RDF 字典能写清“肾功能重度受损禁用某药”，却不知道眼前这位患者此刻肾功能到底多少。</p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="metric-label">30 分钟前的决定性信号</span>
+            <p class="metric-value">eGFR 26 mL/min</p>
+            <p class="metric-caption">半小时前刚出炉的一份急查检验单，就能把常规抗感染方案瞬间变成高危肾损伤禁忌。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <span class="metric-label">运行态语义工程防线</span>
+            <p class="metric-value">开药前硬拦截</p>
+            <p class="metric-caption">将病历、化验单与医生权限对齐为“唯一真相源”，高危指令在写入医院 HIS 系统前就被拦下。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 1: Why Static Dictionaries Aren't Enough -->
+      <section class="story-section" aria-labelledby="sec1-heading">
+        <div class="section-head">
+          <span class="section-kicker">01 · 从“死字典”到“活病房”的鸿沟</span>
+          <h2 id="sec1-heading" class="section-title">静态医学字典就像纸质说明书：写满真理，却看不见病床上的变化</h2>
+        </div>
+
+        <div class="asymmetric-split">
+          <div class="blindspot-list">
+            <p class="prose">
+              在第 1 节与第 2 节里，医院已经用标准知识图谱（RDF / OWL）编好了“临床规矩书”——比如明确规定“某抗菌药具有肾毒性，eGFR 低于 30 时严禁使用”“术后禁食患者不能开口服药”。这解决了大家对医学名词“各说各话”的歧义问题。
+            </p>
+            <p class="prose">
+              可一旦回到真实的住院病房，光靠这本静态字典远远不够。想象一下这个场景：<strong>3 床 68 岁的张大爷昨天刚做完手术，昨天抽血时肾功能还勉强过关；但半小时前，检验科刚回传了一张新的抽血报告，显示他的估算肾小球滤过率（eGFR）掉到了 26。</strong>
+            </p>
+            <p class="prose">
+              如果此时只靠一本静态字典，或者只靠大模型去数据库里“瞎猜表名”查数据，就会立刻撞上三大现实盲区：
+            </p>
+          </div>
+
+          <aside class="callout-box" aria-label="三大现实盲区">
+            <h3 class="callout-title">没有运行态本体时，系统卡在哪里？</h3>
+            <p>
+              <strong>盲区 1 · 看不见时间差：</strong>静态规则里没有“张大爷半小时前刚出结果”这个动态上下文。<br><br>
+              <strong>盲区 2 · 跨表猜谜容易出错：</strong>病历在 EMR 表、化验在 LIS 表、医嘱在 HIS 表，直接让大模型写 SQL 很容易误抓三天前的旧化验单。<br><br>
+              <strong>盲区 3 · 管药不管“开药人”：</strong>静态药品库不知道开药医生是住院医师还是主治医师，无法判断其是否具备特殊级药品处方权。
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Runtime Ontology Flow + eGFR Chart -->
+      <section class="story-section wash-band" aria-labelledby="sec2-heading">
+        <div class="section-head">
+          <span class="section-kicker">02 · 核心流转交互演示</span>
+          <h2 id="sec2-heading" class="section-title">运行态本体流转图：多源实时数据如何聚合成“唯一真相源”？</h2>
+          <p class="prose-muted">
+            点击下方不同的临床测试场景，再依次点击流程图的 4 个阶段，亲眼看看统一语义层如何接住半小时前的新化验单，在开药落库前完成拦截。
+          </p>
+        </div>
+
+        <!-- Scenario Selector -->
+        <div class="control-bar">
+          <div class="scenario-group" role="group" aria-label="选择临床推演场景">
+            <button type="button" class="btn-scenario" id="btn-sc-A" aria-pressed="true" onclick="selectScenario('A')">
+              场景 A：30分钟前 eGFR 骤降至 26（高危禁忌）
+            </button>
+            <button type="button" class="btn-scenario" id="btn-sc-B" aria-pressed="false" onclick="selectScenario('B')">
+              场景 B：肾功能正常，但医生越级开特殊药（权限拦截）
+            </button>
+            <button type="button" class="btn-scenario" id="btn-sc-C" aria-pressed="false" onclick="selectScenario('C')">
+              场景 C：eGFR 78 正常且权限合规（安全放行）
+            </button>
+          </div>
+
+          <button type="button" class="btn-step-next" id="btn-next-stage" onclick="nextStage()">
+            <span>推演下一环节</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Flow SVG + Live Inspector -->
+        <div class="flow-workspace">
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">运行态本体与统一语义层流转架构图</h3>
+              <span class="chip" id="diagram-outcome-chip" data-status="alert">高危禁忌 · 自动拦截</span>
+            </div>
+
+            <!-- Interactive SVG Flow Diagram -->
+            <div class="flow-svg-wrap">
+              <svg class="flow-svg" viewBox="0 0 680 390" role="img" aria-label="运行态本体四阶段流转示意图：从静态规则与多源实时数据进入统一语义层推理，最终在开药执行前拦截或放行">
+                <defs>
+                  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                  </marker>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                  </marker>
+                </defs>
+
+                <!-- Connecting lines -->
+                <!-- Stage 1 & 2 into Stage 3 -->
+                <path d="M 190 78 L 245 78 L 245 155 L 270 155" fill="none" stroke="var(--outline)" stroke-width="2" marker-end="url(#arrow-muted)" />
+                <path d="M 190 198 L 270 198" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+                <path d="M 190 278 L 245 278 L 245 215 L 270 215" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+                <path d="M 190 342 L 252 342 L 252 232 L 270 232" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+
+                <!-- Stage 3 to Stage 4 -->
+                <path d="M 462 195 L 502 195" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+
+                <!-- Feedback loop from Stage 4 back to Brain -->
+                <path d="M 588 260 L 588 345 L 366 345 L 366 266" fill="none" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 4" id="svg-feedback-path" marker-end="url(#arrow-muted)" />
+                <text x="478" y="336" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)">校验不通过：原路打回并附带报错依据</text>
+
+                <!-- Node 1: Static RDF -->
+                <g class="svg-node" id="svg-node-1" data-active="true" onclick="selectStage(1)" tabindex="0" role="button" aria-label="第1站：静态临床本体字典">
+                  <rect class="svg-node-box" x="14" y="24" width="176" height="96" rx="10"></rect>
+                  <text x="28" y="48" font-size="11" font-weight="700" fill="var(--primary)">1. 静态规则底座</text>
+                  <text x="28" y="70" font-size="14" font-weight="800" fill="var(--on-surface)">RDF / OWL 临床字典</text>
+                  <text x="28" y="90" font-size="11.5" fill="var(--on-surface-variant)">定义药品禁忌与权限</text>
+                  <text x="28" y="106" font-size="11.5" fill="var(--on-surface-variant)">如：eGFR &lt; 30 禁用</text>
+                </g>
+
+                <!-- Node 2: Live Multi-source Feeds -->
+                <g class="svg-node" id="svg-node-2" data-active="false" onclick="selectStage(2)" tabindex="0" role="button" aria-label="第2站：统一语义层多源接入">
+                  <rect class="svg-node-box" x="14" y="138" width="176" height="226" rx="10"></rect>
+                  <text x="28" y="162" font-size="11" font-weight="700" fill="var(--primary)">2. 统一语义层实时聚合</text>
+
+                  <rect x="26" y="174" width="152" height="46" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                  <text x="36" y="193" font-size="12" font-weight="700" fill="var(--on-surface)">电子病历 (EHR)</text>
+                  <text x="36" y="210" font-size="11" fill="var(--on-surface-variant)" id="svg-ehr-text">术后第2天 · 禁食中</text>
+
+                  <rect x="26" y="228" width="152" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="svg-lab-box"></rect>
+                  <text x="36" y="247" font-size="12" font-weight="700" fill="var(--on-surface)">检验系统 (LIS)</text>
+                  <text x="36" y="263" font-size="11" font-weight="700" fill="var(--error)" id="svg-lab-text">30分前 eGFR = 26</text>
+                  <text x="36" y="276" font-size="10.5" fill="var(--on-surface-variant)">实时时间戳已对齐</text>
+
+                  <rect x="26" y="290" width="152" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                  <text x="36" y="309" font-size="12" font-weight="700" fill="var(--on-surface)">权限中心 (RBAC)</text>
+                  <text x="36" y="325" font-size="11" fill="var(--on-surface-variant)" id="svg-auth-text">住院医师 · 常规处方权</text>
+                </g>
+
+                <!-- Node 3: Runtime Ontology & SSOT -->
+                <g class="svg-node" id="svg-node-3" data-active="false" onclick="selectStage(3)" tabindex="0" role="button" aria-label="第3站：运行态本体与唯一真相源">
+                  <rect class="svg-node-box" x="274" y="114" width="188" height="148" rx="12"></rect>
+                  <text x="290" y="140" font-size="11" font-weight="700" fill="var(--primary)">3. 运行态本体推理中枢</text>
+                  <text x="290" y="164" font-size="15" font-weight="800" fill="var(--on-surface)">唯一真相源 (SSOT)</text>
+                  <line x1="290" y1="176" x2="446" y2="176" stroke="var(--outline-variant)" stroke-width="1"></line>
+                  <text x="290" y="197" font-size="11.5" fill="var(--on-surface-variant)">SPARQL / MQL 语义锁定</text>
+                  <text x="290" y="216" font-size="11.5" fill="var(--on-surface-variant)">拒绝大模型猜 SQL 表</text>
+                  <rect x="290" y="228" width="156" height="24" rx="12" fill="var(--primary-container)"></rect>
+                  <text x="368" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)" id="svg-ssot-badge">实时算得：禁止开具</text>
+                </g>
+
+                <!-- Node 4: Deterministic Guardrail Gate -->
+                <g class="svg-node" id="svg-node-4" data-active="false" data-outcome="alert" onclick="selectStage(4)" tabindex="0" role="button" aria-label="第4站：开药前安全护栏拦截">
+                  <rect class="svg-node-box" x="506" y="126" width="162" height="132" rx="12"></rect>
+                  <text x="520" y="150" font-size="11" font-weight="700" fill="var(--on-surface-variant)">4. 落库前安全门</text>
+                  <text x="520" y="174" font-size="15" font-weight="800" fill="var(--error)" id="svg-gate-title">已拦截高危医嘱</text>
+                  <line x1="520" y1="186" x2="652" y2="186" stroke="var(--outline-variant)" stroke-width="1"></line>
+                  <text x="520" y="206" font-size="11.5" fill="var(--on-surface-variant)" id="svg-gate-line1">阻断写入 HIS 系统</text>
+                  <text x="520" y="224" font-size="11.5" fill="var(--on-surface-variant)" id="svg-gate-line2">保护患者免受肾损伤</text>
+                  <text x="520" y="244" font-size="11" font-weight="700" fill="var(--error)" id="svg-gate-tag">状态：打回重规划</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Stage quick selector -->
+            <div class="stage-tabs" role="tablist" aria-label="流转环节选择">
+              <button type="button" class="stage-tab" id="tab-stage-1" role="tab" aria-selected="true" onclick="selectStage(1)">1. 静态规则</button>
+              <button type="button" class="stage-tab" id="tab-stage-2" role="tab" aria-selected="false" onclick="selectStage(2)">2. 实时聚合</button>
+              <button type="button" class="stage-tab" id="tab-stage-3" role="tab" aria-selected="false" onclick="selectStage(3)">3. 唯一真相源</button>
+              <button type="button" class="stage-tab" id="tab-stage-4" role="tab" aria-selected="false" onclick="selectStage(4)">4. 开药前拦截</button>
+            </div>
+          </div>
+
+          <!-- Live Stage Inspector -->
+          <aside class="inspector-panel" id="inspector-panel" data-status="info" aria-live="polite">
+            <div>
+              <div class="inspector-meta">
+                <span class="chip" id="inspector-step-chip" data-status="info">第 1 站 / 共 4 站</span>
+                <span class="metric-label" style="margin:0;" id="inspector-tech-tag">RDF / OWL 本体层</span>
+              </div>
+              <h3 class="inspector-heading" id="inspector-title">静态规则底座：先立好医学规矩</h3>
+              <p class="inspector-body" id="inspector-desc">
+                系统加载标准化的临床知识图谱。这里只存着“放之四海而皆准”的通用医学公理，例如某类抗菌药物的主要代谢途径、肾功能警戒线以及对应的医生处方权限要求。
+              </p>
+            </div>
+
+            <div class="snapshot-box" id="inspector-snapshot">
+              <div class="snapshot-row">
+                <span class="snapshot-key">拟开具药品</span>
+                <span class="snapshot-val">注射用某肾排泄抗菌药</span>
+              </div>
+              <div class="snapshot-row">
+                <span class="snapshot-key">图谱硬规则</span>
+                <span class="snapshot-val">eGFR &lt; 30 绝对禁忌</span>
+              </div>
+              <div class="snapshot-row">
+                <span class="snapshot-key">权限要求</span>
+                <span class="snapshot-val">特殊使用级需主治及以上</span>
+              </div>
+              <div class="snapshot-row">
+                <span class="snapshot-key">当前阶段局限</span>
+                <span class="snapshot-val" data-tone="alert">尚不知张大爷此刻指标</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Embedded Vitals Chart: eGFR Reference-Range Band -->
+        <div class="egfr-card">
+          <div class="egfr-header">
+            <div>
+              <h3 class="egfr-title">为什么“半小时前刚出炉的 eGFR”能瞬间逆转开药决定？</h3>
+              <p class="prose-muted" style="font-size:0.9375rem;">
+                下图展示 3 床张大爷住院 48 小时内的肾功能（eGFR）变化趋势，以及运行态本体识别出的绿色安全带与红色禁忌区。
+              </p>
+            </div>
+            <span class="chip" id="egfr-status-chip" data-status="alert">最新值 26 · 跌入高危禁忌区</span>
+          </div>
+
+          <div class="egfr-chart-wrap">
+            <svg class="egfr-svg" viewBox="0 0 760 220" role="img" aria-label="患者48小时eGFR变化折线图，含绿色正常参考范围带和红色高危禁忌警戒线">
+              <!-- Reference range bands (Vitals Treatment 5) -->
+              <!-- y scale: 0 -> y=190, 100 -> y=20 (height 170px, 1.7px per unit) -->
+              <!-- eGFR 60 to 100 (Healthy >= 60): y = 20 to 88 -->
+              <rect class="range-band-ok" x="70" y="20" width="640" height="68"></rect>
+              <!-- eGFR 30 to 60 (Caution 30-59): y = 88 to 139 -->
+              <rect class="range-band-warn" x="70" y="88" width="640" height="51"></rect>
+              <!-- eGFR 0 to 30 (Danger < 30): y = 139 to 190 -->
+              <rect class="range-band-alert" x="70" y="139" width="640" height="51"></rect>
+
+              <!-- Horizontal gridlines -->
+              <line x1="70" y1="20" x2="710" y2="20" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="70" y1="88" x2="710" y2="88" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="70" y1="139" x2="710" y2="139" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="70" y1="190" x2="710" y2="190" stroke="var(--outline)" stroke-width="1.2"></line>
+
+              <!-- Y axis labels -->
+              <text x="58" y="24" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">100</text>
+              <text x="58" y="92" text-anchor="end" font-size="11" font-weight="700" fill="var(--secondary)">60</text>
+              <text x="58" y="143" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">30</text>
+              <text x="58" y="194" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">0</text>
+
+              <!-- Zone direct labels -->
+              <text x="702" y="40" text-anchor="end" font-size="11" font-weight="700" fill="var(--secondary)">正常参考范围 (eGFR ≥ 60)</text>
+              <text x="702" y="110" text-anchor="end" font-size="11" font-weight="600" fill="var(--on-warning-container)">减量观察区 (30–59)</text>
+              <text x="702" y="157" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">高危禁忌红线 (eGFR &lt; 30：禁止开具肾毒性药)</text>
+
+              <!-- X axis timestamps -->
+              <text x="120" y="210" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">48小时前（入院初查）</text>
+              <text x="310" y="210" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">24小时前（术后第1天）</text>
+              <text x="480" y="210" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">6小时前（昨夜复查）</text>
+              <text x="640" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">30分钟前（最新出炉）</text>
+
+              <!-- Data polyline (updated dynamically by scenario) -->
+              <polyline id="egfr-line" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="120,67.6 310,98.2 480,115.2 640,145.8"></polyline>
+
+              <!-- Historical dots -->
+              <circle cx="120" cy="67.6" r="4.5" fill="var(--background)" stroke="var(--data-1)" stroke-width="2.5"></circle>
+              <text x="120" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">72</text>
+
+              <circle cx="310" cy="98.2" r="4.5" fill="var(--background)" stroke="var(--data-1)" stroke-width="2.5"></circle>
+              <text x="310" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">54</text>
+
+              <circle cx="480" cy="115.2" r="4.5" fill="var(--background)" stroke="var(--data-1)" stroke-width="2.5"></circle>
+              <text x="480" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">44</text>
+
+              <!-- Latest dynamic dot -->
+              <circle id="egfr-latest-dot" cx="640" cy="145.8" r="6.5" fill="var(--error)" stroke="var(--background)" stroke-width="2"></circle>
+              <text id="egfr-latest-label" x="640" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="var(--error)">26（触发拦截）</text>
+            </svg>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--tertiary); opacity: 0.25;"></span>绿色正常参考带（≥ 60）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--warning); opacity: 0.25;"></span>琥珀色需减量观察区（30–59）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--error); opacity: 0.25;"></span>红色高危禁忌区（&lt; 30）</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: State Comparison Table -->
+      <section class="story-section" aria-labelledby="sec3-heading">
+        <div class="section-head">
+          <span class="section-kicker">03 · 三种工程路线对比</span>
+          <h2 id="sec3-heading" class="section-title">状态对比表：为什么“运行态本体”才是医院敢上线生产的关键？</h2>
+          <p class="prose-muted">
+            把“纯靠大模型猜数据库”“只建静态医学字典”和“运行态本体 + 统一语义层”放在同一张表里对比，差距一目了然。
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="vitals-table">
+            <thead>
+              <tr>
+                <th scope="col">对比维度</th>
+                <th scope="col">裸大模型直连数据库<br>（传统 Schema RAG）</th>
+                <th scope="col">仅靠静态知识字典<br>（静态 RDF / OWL）</th>
+                <th scope="col" class="col-highlight">运行态本体 + 统一语义层<br>（住院医嘱生产架构）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">信息时效性</th>
+                <td>容易把旧表里的历史化验单当成最新结果，无法感知刚发生的病情转折。</td>
+                <td>只记录“通用医学常识”，不知道患者半小时前刚出了什么检验结果。</td>
+                <td class="col-highlight">
+                  <span class="chip" data-status="ok">分钟级实时对齐</span><br>
+                  自动锁定“最近一次有效 eGFR”与当前住院医嘱时间线。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">多源数据整合</th>
+                <td>面对几十张分散的物理表名“盲人摸象”，跨表关联经常出错。</td>
+                <td>仅描述概念层级和理论关系，不直接对接医院业务库表。</td>
+                <td class="col-highlight">
+                  打通电子病历（EHR）、检验系统（LIS）、影像与权限表，收口为统一患者视图。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">查询与推理机制</th>
+                <td>概率性生成 SQL 语句，字段口径不统一时容易“一本正经地胡说”。</td>
+                <td>只能做离线概念校验，缺乏面向当前患者上下文的动态计算。</td>
+                <td class="col-highlight">
+                  <span class="chip" data-status="info">SPARQL + MQL 锁定</span><br>
+                  先锁定标准语义对象，再生成唯一口径的确定性查询。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">医生权限管控</th>
+                <td>通常只做系统外围登录验证，大模型本身不懂处方分级和行列级权限。</td>
+                <td>静态药品字典一般不包含具体某位医生的实时在岗权限与职称授权。</td>
+                <td class="col-highlight">
+                  把基于角色的访问控制（RBAC）与行/列级权限直接嵌入语义层，越级开药当场拦截。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">最终真相源属性</th>
+                <td>无唯一真相源，不同提示词甚至同一句话问两次都可能算出不同结果。</td>
+                <td>只是“规则书的真相源”，不是“此时此地患者状态的真相源”。</td>
+                <td class="col-highlight">
+                  <span class="chip" data-status="ok">当前时刻唯一真相源</span><br>
+                  所有校验、问答与开药动作共享同一份实时上下文。
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">开药前安全结局</th>
+                <td><span class="chip" data-status="alert">极易漏拦幻觉</span><br>错误指令可能直接触达 HIS 写入界面。</td>
+                <td><span class="chip" data-status="warn">只能提示通识</span><br>无法针对患者实时恶化按下硬刹车。</td>
+                <td class="col-highlight">
+                  <span class="chip" data-status="ok">落库前自动硬拦截</span><br>违规即打回重新规划，医疗风险被挡在临床之外。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: The Three Locks Behind Single Source of Truth -->
+      <section class="story-section" aria-labelledby="sec4-heading">
+        <div class="section-head">
+          <span class="section-kicker">04 · 通俗拆解“唯一真相源”</span>
+          <h2 id="sec4-heading" class="section-title">这层防线是怎么炼成的？靠“语义统一 + 确定性取数 + 落库前硬校验”三把锁</h2>
+        </div>
+
+        <div class="locks-grid">
+          <article class="lock-card">
+            <span class="lock-num">第一把锁 · 统一口径</span>
+            <h3 class="lock-title">把“物理迷宫”翻译成“业务唯一真相源”</h3>
+            <p class="lock-desc">
+              同一家医院里，“住院天数”“有效过敏史”“最新肾功能”可能分散在五六个不同系统的字段里，甚至各科室叫法都不一样。统一语义层就像一位全院通用的高级翻译官，把复杂底层表结构封装成唯一的业务对象，确保医生、报表和智能体看的永远是同一份“唯一真相”。
+            </p>
+          </article>
+
+          <article class="lock-card">
+            <span class="lock-num">第二把锁 · 语义锁定</span>
+            <h3 class="lock-title">用 MQL 和 SPARQL 取数，不让模型自己瞎写 SQL</h3>
+            <p class="lock-desc">
+              让概率性的大模型直接手写 SQL 去查患者病历，就像让刚背过几页字典的实习生自己去药房抓药，极易漏掉时间限制或连错表。借助 SPARQL 图谱推理和声明式的 MQL（指标查询语言），系统先把“半小时前、未作废、本患者”等条件死死锁住，再由确定性引擎精准取值。
+            </p>
+          </article>
+
+          <article class="lock-card">
+            <span class="lock-num">第三把锁 · 执行闭环</span>
+            <h3 class="lock-title">大模型只出“草稿”，必须过安检门才落库</h3>
+            <p class="lock-desc">
+              在可靠的医疗智能体架构里，大模型理解医生口语后生成的医嘱步骤，永远只是一份“待审草稿”。在真正交由规则引擎或接口写入 HIS 系统前，每一步都必须经过运行态本体校验——一旦发现 eGFR 越红线或医生权限不足，立刻拦截并把具体报错打回“大脑”重新规划。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Plain-language Q&A -->
+      <section class="story-section" aria-labelledby="sec5-heading">
+        <div class="section-head">
+          <span class="section-kicker">05 · 读者最关心的两个问题</span>
+          <h2 id="sec5-heading" class="section-title">常见疑问与工程边界</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>有了运行态本体自动拦错，是不是就不需要医生把关了？</span>
+              <span class="chip" data-status="info">人机协同</span>
+            </summary>
+            <p class="faq-answer">
+              不是替代医生，而是给忙碌的临床医生配上一位“不眨眼的安全副驾驶”。住院医生每天要管几十位病人，极易在交接班或急查报告刚回传的间隙产生信息盲区；运行态本体负责毫秒级核对最新指标、过敏史与权限，把明确的高危禁忌拦在前面，而最终的临床权衡与救治决策依然牢牢掌握在医生手中。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>如果医院原始病历数据本身有缺失或格式混乱，语义层还能拦住吗？</span>
+              <span class="chip" data-status="warn">数据治理前置</span>
+            </summary>
+            <p class="faq-answer">
+              如果“数据进来就是烂的”，再聪明的推理引擎也难为无米之炊。因此真实的语义工程必须配合三步数据治理：源头定标（不合标准的化验单字段先拦截清洗）、过程监控（监测检验系统传输是否延迟或中断）以及血缘可溯（每一条开药拦截都必须能查清它引用了哪一份检验单、哪一条临床指南规则，做到白盒可审计）。
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Plain-text Sources Attribution -->
+      <footer class="source-footer">
+        <strong>参考资料与工程脉络说明：</strong>本文内容依据《医疗智能体：从静态 RDF 知识到运行态本体与 Agent 闭环》《什么是语义层（IBM）》《数据语义编织：企业级 Data Agent 的必备基建》《AI 落地第一课：数据治理》《企业级 AI 数据分析平台统一语义层实践》以及《2026 企业 AI Agent 安全指南》整理改编，聚焦医疗信息系统语义工程科普，不构成具体临床诊疗建议。
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      A: {
+        id: 'A',
+        outcome: 'alert',
+        outcomeChipText: `高危禁忌 · 自动拦截`,
+        ehrSummary: `术后第2天 · 禁食中`,
+        labText: `30分前 eGFR = 26`,
+        labTone: `alert`,
+        authSummary: `住院医师 · 常规处方权`,
+        ssotBadge: `实时算得：绝对禁忌`,
+        gateTitle: `已拦截高危医嘱`,
+        gateLine1: `阻断写入 HIS 系统`,
+        gateLine2: `避免严重肾功能损伤`,
+        gateTag: `状态：打回重规划`,
+        egfrLatest: 26,
+        egfrLabel: `26（触发高危拦截）`,
+        egfrChip: `最新值 26 · 跌入高危禁忌区`,
+        stages: {
+          1: {
+            stepLabel: `第 1 站 / 共 4 站`,
+            techTag: `RDF / OWL 临床字典`,
+            title: `静态规则底座：先查“字典怎么写”`,
+            desc: `医生口述想为 3 床张大爷开具抗感染注射液。静态 RDF 本体首先给出通用医学规矩：该药物主要经肾脏排泄，当患者 eGFR 低于 30 时属于绝对禁忌；且作为特殊级抗菌药，需具备相应处方权限。`,
+            status: `info`,
+            rows: [
+              { k: `拟开具药品`, v: `某经肾排泄抗菌注射液`, tone: `neutral` },
+              { k: `字典禁忌红线`, v: `eGFR < 30 mL/min 严禁使用`, tone: `neutral` },
+              { k: `关联前置条件`, v: `必须核验最新肾功能与过敏史`, tone: `neutral` },
+              { k: `当前阶段结论`, v: `仅有静态规矩，需取患者实时值`, tone: `neutral` }
+            ]
+          },
+          2: {
+            stepLabel: `第 2 站 / 共 4 站`,
+            techTag: `统一语义层实时聚合`,
+            title: `多源实时接入：抓住 30 分钟前的新化验单`,
+            desc: `统一语义层绕开复杂的底层物理表名，直接把三个关键业务系统对齐到“3 床张大爷”身上：不仅读到电子病历里的“术后第 2 天”，还抓到了 LIS 检验科 30 分钟前刚回传的急查 eGFR = 26。`,
+            status: `alert`,
+            rows: [
+              { k: `电子病历 (EHR)`, v: `68岁 · 术后第2天 · 禁食状态`, tone: `neutral` },
+              { k: `检验单 (30分钟前)`, v: `eGFR = 26 mL/min（重度下降）`, tone: `alert` },
+              { k: `医生权限 (RBAC)`, v: `当前开方人为值班住院医师`, tone: `neutral` },
+              { k: `数据新鲜度校验`, v: `时间戳为 30 分钟前（有效最新）`, tone: `ok` }
+            ]
+          },
+          3: {
+            stepLabel: `第 3 站 / 共 4 站`,
+            techTag: `SPARQL / MQL 上下文推理`,
+            title: `合成“唯一真相源”：算出强约束结论`,
+            desc: `运行态本体引擎通过 SPARQL 推理与 MQL 语义锁定，把静态红线（< 30 禁用）与最新现实（eGFR = 26）拼在一起，生成当前这一秒全院一致的“唯一真相源”：该患者处于肾功能绝对禁忌状态。`,
+            status: `alert`,
+            rows: [
+              { k: `语义锁定查询`, v: `最新 eGFR (26) < 安全阈值 (30)`, tone: `alert` },
+              { k: `冲突规则命中`, v: `高危肾毒性用药禁忌触发`, tone: `alert` },
+              { k: `真相源一致性`, v: `医生端、Agent 与审核端口径完全一致`, tone: `ok` },
+              { k: `生成强约束指令`, v: `禁止放行该医嘱写入 HIS`, tone: `alert` }
+            ]
+          },
+          4: {
+            stepLabel: `第 4 站 / 共 4 站`,
+            techTag: `执行前确定性安全门`,
+            title: `落库前硬拦截：把错药挡在系统门外`,
+            desc: `大模型生成的只是“开药草稿”。当它试图流向 HIS 执行接口时，确定性安全门依据“唯一真相源”当场亮起红灯，拒绝写入数据库，并把“30 分钟前 eGFR 已降至 26”的明确原因打回，提示改用不经肾脏代谢的替代方案。`,
+            status: `alert`,
+            rows: [
+              { k: `执行动作判定`, v: `硬拦截 · 禁止写入 HIS 医嘱表`, tone: `alert` },
+              { k: `拦截核心依据`, v: `30分钟前 eGFR=26，触碰 <30 红线`, tone: `alert` },
+              { k: `反馈闭环动作`, v: `原路打回并推荐非肾毒性替代评估`, tone: `neutral` },
+              { k: `临床安全结果`, v: `成功避免一次药物性急性肾损伤`, tone: `ok` }
+            ]
+          }
+        }
+      },
+      B: {
+        id: 'B',
+        outcome: 'alert',
+        outcomeChipText: `越级开药 · 权限拦截`,
+        ehrSummary: `术后第2天 · 生命体征平稳`,
+        labText: `30分前 eGFR = 78`,
+        labTone: `ok`,
+        authSummary: `住院医师 · 无特殊级权限`,
+        ssotBadge: `实时算得：权限不足`,
+        gateTitle: `已拦截越级处方`,
+        gateLine1: `阻断写入 HIS 系统`,
+        gateLine2: `需上级主治医师复核`,
+        gateTag: `状态：触发权限护栏`,
+        egfrLatest: 78,
+        egfrLabel: `78（肾功能正常）`,
+        egfrChip: `最新值 78 · 处于绿色安全带`,
+        stages: {
+          1: {
+            stepLabel: `第 1 站 / 共 4 站`,
+            techTag: `RDF / OWL 临床字典`,
+            title: `静态规则底座：药品不仅分适应症，还分权限等级`,
+            desc: `在医院静态本体里，抗菌药物被严格划分为非限制使用级、限制使用级和特殊使用级。本次拟开具的药物在图谱中被标注为“特殊使用级”，需要主治或副主任以上医师授权。`,
+            status: `info`,
+            rows: [
+              { k: `拟开具药品`, v: `某特殊使用级广谱抗菌药`, tone: `neutral` },
+              { k: `肾功能规则`, v: `eGFR ≥ 60 可常规剂量使用`, tone: `neutral` },
+              { k: `处方权限公理`, v: `住院医师无权独立开具特殊级`, tone: `neutral` },
+              { k: `当前阶段结论`, v: `需同时核验患者化验与医生资质`, tone: `neutral` }
+            ]
+          },
+          2: {
+            stepLabel: `第 2 站 / 共 4 站`,
+            techTag: `统一语义层实时聚合`,
+            title: `多源实时接入：肾功能过关，但人员权限亮黄灯`,
+            desc: `统一语义层实时拉取数据：张大爷半小时前刚出炉的 eGFR 为 78，肾功能完全达标；但语义层同步接入了医院人员权限中心（RBAC），识别出当前发起医嘱的账号仅为普通住院医师。`,
+            status: `alert`,
+            rows: [
+              { k: `电子病历 (EHR)`, v: `术后感染控制中 · 生命体征稳`, tone: `neutral` },
+              { k: `检验单 (30分钟前)`, v: `eGFR = 78 mL/min（正常范围内）`, tone: `ok` },
+              { k: `医生权限 (RBAC)`, v: `住院医师（仅限非限制/部分限制级）`, tone: `alert` },
+              { k: `权限对齐状态`, v: `语义层已强制绑定开方人角色`, tone: `ok` }
+            ]
+          },
+          3: {
+            stepLabel: `第 3 站 / 共 4 站`,
+            techTag: `SPARQL / MQL 上下文推理`,
+            title: `合成“唯一真相源”：医学可行 ≠ 合规可行`,
+            desc: `如果只查病历和化验单，系统会误以为“可以开”；但统一语义层把“行/列级权限控制”直接融入了真相源推理。当前时刻的唯一真相源判定：患者生理指标允许，但操作主体不具备处方权。`,
+            status: `alert`,
+            rows: [
+              { k: `生理指标校验`, v: `eGFR 78 ≥ 60（满足用药安全）`, tone: `ok` },
+              { k: `权限规则校验`, v: `住院医师 ≠ 特殊级处方权`, tone: `alert` },
+              { k: `真相源综合判定`, v: `合规前提不满足，禁止直接执行`, tone: `alert` },
+              { k: `审计可追溯性`, v: `完整记录工号、时间与拦截规则`, tone: `neutral` }
+            ]
+          },
+          4: {
+            stepLabel: `第 4 站 / 共 4 站`,
+            techTag: `执行前确定性安全门`,
+            title: `落库前硬拦截：自动转请上级医师会诊授权`,
+            desc: `安全护栏在写入 HIS 前拦住了越权操作，避免违规医嘱绕过临床分级管理。系统把拦截理由清晰呈现给医生，并可一键发起上级主治医师协同审核流程。`,
+            status: `alert`,
+            rows: [
+              { k: `执行动作判定`, v: `硬拦截 · 暂存为待授权草稿`, tone: `alert` },
+              { k: `拦截核心依据`, v: `开方医生缺少“特殊使用级”权限`, tone: `alert` },
+              { k: `后续建议动作`, v: `自动推送给值班主治医师审批`, tone: `neutral` },
+              { k: `合规安全结果`, v: `杜绝抗菌药滥用与越权落库风险`, tone: `ok` }
+            ]
+          }
+        }
+      },
+      C: {
+        id: 'C',
+        outcome: 'ok',
+        outcomeChipText: `全部校验通过 · 安全放行`,
+        ehrSummary: `术后第2天 · 进食已恢复`,
+        labText: `30分前 eGFR = 78`,
+        labTone: `ok`,
+        authSummary: `主治医师 · 全项处方权`,
+        ssotBadge: `实时算得：安全合规`,
+        gateTitle: `校验通过 · 安全放行`,
+        gateLine1: `精准写入 HIS 医嘱库`,
+        gateLine2: `全程留痕可审计`,
+        gateTag: `状态：执行闭环完成`,
+        egfrLatest: 78,
+        egfrLabel: `78（安全绿区）`,
+        egfrChip: `最新值 78 · 处于绿色安全带`,
+        stages: {
+          1: {
+            stepLabel: `第 1 站 / 共 4 站`,
+            techTag: `RDF / OWL 临床字典`,
+            title: `静态规则底座：明确药物安全条件与权限门槛`,
+            desc: `静态知识图谱列出所有前置条件：患者需无药物过敏、肾功能 eGFR ≥ 60、非禁食禁忌，且开方医生需具备相应处方资质。`,
+            status: `info`,
+            rows: [
+              { k: `拟开具药品`, v: `常规术后抗感染对症药物`, tone: `neutral` },
+              { k: `肾功能安全线`, v: `要求 eGFR ≥ 60 mL/min`, tone: `neutral` },
+              { k: `权限要求`, v: `主治医师及以上处方权`, tone: `neutral` },
+              { k: `当前阶段结论`, v: `规则清单一一就绪，等待实时核验`, tone: `neutral` }
+            ]
+          },
+          2: {
+            stepLabel: `第 2 站 / 共 4 站`,
+            techTag: `统一语义层实时聚合`,
+            title: `多源实时接入：病历、新化验单与权限全部对齐`,
+            desc: `统一语义层完成三路数据收口：电子病历确认张大爷无过敏且已恢复流质饮食；半小时前刚出炉的 eGFR 为 78；权限中心确认操作者为拥有完整处方权的主治医师。`,
+            status: `ok`,
+            rows: [
+              { k: `电子病历 (EHR)`, v: `无青霉素/头孢过敏 · 恢复进食`, tone: `ok` },
+              { k: `检验单 (30分钟前)`, v: `eGFR = 78 mL/min（安全绿区）`, tone: `ok` },
+              { k: `医生权限 (RBAC)`, v: `主治医师 · 权限校验通过`, tone: `ok` },
+              { k: `数据新鲜度校验`, v: `所有依赖指标均为当前有效态`, tone: `ok` }
+            ]
+          },
+          3: {
+            stepLabel: `第 3 站 / 共 4 站`,
+            techTag: `SPARQL / MQL 上下文推理`,
+            title: `合成“唯一真相源”：所有临床约束全部亮绿灯`,
+            desc: `运行态本体使用 SPARQL 推理与 MQL 语义锁定，验证了“患者指标安全 + 无用药互斥 + 医生权限合规”，输出一份确定性的可执行上下文。`,
+            status: `ok`,
+            rows: [
+              { k: `配伍与禁食校验`, v: `无互斥冲突（通过）`, tone: `ok` },
+              { k: `最新肾功能校验`, v: `eGFR 78 ≥ 60（通过）`, tone: `ok` },
+              { k: `处方权限校验`, v: `主治医师授权有效（通过）`, tone: `ok` },
+              { k: `真相源结论`, v: `允许下发结构化标准医嘱指令`, tone: `ok` }
+            ]
+          },
+          4: {
+            stepLabel: `第 4 站 / 共 4 站`,
+            techTag: `确定性执行引擎`,
+            title: `校验放行：由确定性“双手”精准写入 HIS`,
+            desc: `安全门放行后，指令不依赖大模型临场发挥，而是交由确定性接口或 RPA 引擎按标准字段精准录入 HIS 系统，并把本次血缘日志完整归档，实现安全高效的医嘱闭环。`,
+            status: `ok`,
+            rows: [
+              { k: `执行动作判定`, v: `放行 · 已精准写入 HIS 医嘱库`, tone: `ok` },
+              { k: `剂量与频次核对`, v: `与语义层计算口径 100% 一致`, tone: `ok` },
+              { k: `审计与血缘日志`, v: `已关联 30 分前检验单号与授权记录`, tone: `ok` },
+              { k: `临床安全结果`, v: `一次安全、可追溯的规范住院医嘱`, tone: `ok` }
+            ]
+          }
+        }
+      }
+    };
+
+    let currentScenarioId = 'A';
+    let currentStage = 1;
+
+    function selectScenario(id) {
+      if (!SCENARIOS[id]) return;
+      currentScenarioId = id;
+
+      const btnIds = ['A', 'B', 'C'];
+      btnIds.forEach(function(key) {
+        const btn = document.getElementById('btn-sc-' + key);
+        if (btn) {
+          btn.setAttribute('aria-pressed', key === id ? 'true' : 'false');
+        }
+      });
+
+      renderFlowView();
+    }
+
+    function selectStage(stageNum) {
+      if (stageNum < 1 || stageNum > 4) return;
+      currentStage = stageNum;
+      renderFlowView();
+    }
+
+    function nextStage() {
+      currentStage = currentStage >= 4 ? 1 : currentStage + 1;
+      renderFlowView();
+    }
+
+    function renderFlowView() {
+      const sc = SCENARIOS[currentScenarioId];
+      if (!sc) return;
+      const stageData = sc.stages[currentStage];
+      if (!stageData) return;
+
+      // Update outcome chip
+      const outcomeChip = document.getElementById('diagram-outcome-chip');
+      if (outcomeChip) {
+        outcomeChip.textContent = sc.outcomeChipText;
+        outcomeChip.setAttribute('data-status', sc.outcome);
+      }
+
+      // Update SVG node texts and active highlights
+      const ehrText = document.getElementById('svg-ehr-text');
+      if (ehrText) ehrText.textContent = sc.ehrSummary;
+
+      const labText = document.getElementById('svg-lab-text');
+      if (labText) {
+        labText.textContent = sc.labText;
+        labText.setAttribute('fill', sc.labTone === 'alert' ? 'var(--error)' : 'var(--secondary)');
+      }
+
+      const authText = document.getElementById('svg-auth-text');
+      if (authText) authText.textContent = sc.authSummary;
+
+      const ssotBadge = document.getElementById('svg-ssot-badge');
+      if (ssotBadge) ssotBadge.textContent = sc.ssotBadge;
+
+      const gateTitle = document.getElementById('svg-gate-title');
+      if (gateTitle) {
+        gateTitle.textContent = sc.gateTitle;
+        gateTitle.setAttribute('fill', sc.outcome === 'alert' ? 'var(--error)' : 'var(--secondary)');
+      }
+
+      const gateLine1 = document.getElementById('svg-gate-line1');
+      if (gateLine1) gateLine1.textContent = sc.gateLine1;
+
+      const gateLine2 = document.getElementById('svg-gate-line2');
+      if (gateLine2) gateLine2.textContent = sc.gateLine2;
+
+      const gateTag = document.getElementById('svg-gate-tag');
+      if (gateTag) {
+        gateTag.textContent = sc.gateTag;
+        gateTag.setAttribute('fill', sc.outcome === 'alert' ? 'var(--error)' : 'var(--secondary)');
+      }
+
+      const feedbackPath = document.getElementById('svg-feedback-path');
+      if (feedbackPath) {
+        feedbackPath.setAttribute('opacity', sc.outcome === 'alert' ? '1' : '0.25');
+      }
+
+      // Active states on SVG nodes and stage tabs
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById('svg-node-' + i);
+        if (node) {
+          node.setAttribute('data-active', i === currentStage ? 'true' : 'false');
+          if (i === 4) {
+            node.setAttribute('data-outcome', sc.outcome);
+          }
+        }
+        const tab = document.getElementById('tab-stage-' + i);
+        if (tab) {
+          tab.setAttribute('aria-selected', i === currentStage ? 'true' : 'false');
+        }
+      }
+
+      // Update Inspector Panel
+      const inspectorPanel = document.getElementById('inspector-panel');
+      if (inspectorPanel) {
+        inspectorPanel.setAttribute('data-status', stageData.status);
+      }
+
+      const stepChip = document.getElementById('inspector-step-chip');
+      if (stepChip) {
+        stepChip.textContent = stageData.stepLabel;
+        stepChip.setAttribute('data-status', stageData.status);
+      }
+
+      const techTag = document.getElementById('inspector-tech-tag');
+      if (techTag) techTag.textContent = stageData.techTag;
+
+      const inspTitle = document.getElementById('inspector-title');
+      if (inspTitle) inspTitle.textContent = stageData.title;
+
+      const inspDesc = document.getElementById('inspector-desc');
+      if (inspDesc) inspDesc.textContent = stageData.desc;
+
+      const snapshotBox = document.getElementById('inspector-snapshot');
+      if (snapshotBox) {
+        snapshotBox.innerHTML = stageData.rows.map(function(row) {
+          const toneAttr = row.tone && row.tone !== 'neutral' ? ` data-tone="` + row.tone + `"` : ``;
+          return `<div class="snapshot-row"><span class="snapshot-key">` + row.k + `</span><span class="snapshot-val"` + toneAttr + `>` + row.v + `</span></div>`;
+        }).join('');
+      }
+
+      // Update eGFR SVG Chart (y = 190 - value * 1.7)
+      const latestY = (190 - sc.egfrLatest * 1.7).toFixed(1);
+      const egfrLine = document.getElementById('egfr-line');
+      if (egfrLine) {
+        egfrLine.setAttribute('points', `120,67.6 310,98.2 480,115.2 640,` + latestY);
+      }
+
+      const egfrDot = document.getElementById('egfr-latest-dot');
+      if (egfrDot) {
+        egfrDot.setAttribute('cy', latestY);
+        egfrDot.setAttribute('fill', sc.egfrLatest < 30 ? 'var(--error)' : 'var(--tertiary)');
+      }
+
+      const egfrLabel = document.getElementById('egfr-latest-label');
+      if (egfrLabel) {
+        const labelY = sc.egfrLatest < 30 ? (parseFloat(latestY) - 14).toFixed(1) : (parseFloat(latestY) - 14).toFixed(1);
+        egfrLabel.setAttribute('y', labelY);
+        egfrLabel.textContent = sc.egfrLabel;
+        egfrLabel.setAttribute('fill', sc.egfrLatest < 30 ? 'var(--error)' : 'var(--secondary)');
+      }
+
+      const egfrChip = document.getElementById('egfr-status-chip');
+      if (egfrChip) {
+        egfrChip.textContent = sc.egfrChip;
+        egfrChip.setAttribute('data-status', sc.egfrLatest < 30 ? 'alert' : 'ok');
+      }
+    }
+
+    // Keyboard accessibility for SVG nodes
+    document.addEventListener('DOMContentLoaded', function() {
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById('svg-node-' + i);
+        if (node) {
+          node.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectStage(i);
+            }
+          });
+        }
+      }
+      renderFlowView();
+    });
+  </script>
+</body>
+</html>

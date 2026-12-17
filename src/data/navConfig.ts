@@ -204,6 +204,13 @@ export const NAV_TREE: NavItemConfig[] = [
         icon: 'layers',
       },
       {
+        id: 'kepu-series',
+        label: '住院医嘱语义工程科普',
+        desc: '静态 RDF → 运行态本体 → Agent 闭环 4 篇互动图解',
+        anchor: 'section-kepu-series',
+        icon: 'school',
+      },
+      {
         id: 'wechat-archive',
         label: '公众号归档与 Prompt 库',
         desc: '自有公众号多媒资存储池与 12 套中文实战提示词',
