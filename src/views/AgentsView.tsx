@@ -1,15 +1,27 @@
 import React, { useMemo, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
-import { AGENT_TEMPLATES, CLI_AGENTS, IMAGES, PageId } from '../data/portalData';
+import { AGENT_TEMPLATES, type BriefItem, type PageId } from '../data/portalData';
+import {
+  AGENT_SERIES,
+  seriesArticleToBrief,
+  type ContentOriginType,
+  type SeriesArticle,
+} from '../data/originalContent';
 import { AgentDagCanvas } from '../components/InteractiveCanvases';
-import { CopyButton, ResilientImage } from '../components/PortalUI';
+import { CopyButton } from '../components/PortalUI';
+import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
+import { AdSenseSlot } from '../components/AdSenseSlot';
+import { GeoSummaryBand } from '../components/GeoSummaryBand';
+import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
+import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
 export function AgentsView({
   searchQuery,
   activeSubMenu,
   onOpenBrief,
+  onOpenCustomBrief,
   onNavigate,
   wechatLinks,
   onOpenPoolManager,
@@ -17,17 +29,85 @@ export function AgentsView({
   searchQuery: string;
   activeSubMenu: string;
   onOpenBrief: (id: string) => void;
+  onOpenCustomBrief: (brief: BriefItem) => void;
   onNavigate: (page: PageId, subMenu?: string, anchor?: string) => void;
   wechatLinks: WeChatLinkEntry[];
-  onOpenPoolManager: () => void;
+  onOpenPoolManager?: () => void;
 }) {
+  const [activeSeriesId, setActiveSeriesId] = useState<string>(AGENT_SERIES[0].id);
+  const [originFilter, setOriginFilter] = useState<'all' | ContentOriginType>('all');
   const [activeTplKey, setActiveTplKey] = useState<'review' | 'intel' | 'refactor'>('review');
-  const [cliFilter, setCliFilter] = useState<'all' | 'cli' | 'lean'>('all');
   const [agentTagFilter, setAgentTagFilter] = useState<string>('全部');
 
   const tpl = AGENT_TEMPLATES[activeTplKey];
   const q = searchQuery.trim().toLowerCase();
   const matches = (txt: string) => !q || txt.toLowerCase().includes(q);
+
+  const activeSeries =
+    AGENT_SERIES.find((s) => s.id === activeSeriesId) || AGENT_SERIES[0];
+
+  // Merge user's own WeChat links tagged for 'agents' into the active series if keywords match
+  const channelWechatLinks = wechatLinks.filter((l) => l.channel === 'agents');
+
+  const filteredSeriesArticles = useMemo(() => {
+    const base = activeSeries.articles;
+    // Also convert matching user WeChat articles into series items with 'wechat' origin!
+    const seriesKeyword =
+      activeSeries.id === 'gemini-series'
+        ? /gemini|谷歌|短信|风控|antigravity|deep\s*research/i
+        : activeSeries.id === 'orca-series'
+        ? /orca|dag|舰队|worktree|飞书|telegram/i
+        : activeSeries.id === 'claude-series'
+        ? /claude|anthropic|subagent/i
+        : activeSeries.id === 'codex-oss-series'
+        ? /codex|openhands|pi|ollama/i
+        : /dify|langgraph|manus|agent|工作流/i;
+
+    const matchingWechat: SeriesArticle[] = channelWechatLinks
+      .filter((l) => seriesKeyword.test(`${l.title} ${l.summary} ${l.tags.join(' ')}`))
+      .map((l, idx): SeriesArticle => ({
+        id: `wx-series-${l.id}`,
+        seriesId: activeSeries.id,
+        chapter: `我的公众号 · 实录 ${idx + 1}`,
+        originType: 'wechat' as const,
+        originLabel: `我的公众号 · ${l.sourceAccount}`,
+        title: l.title,
+        summary: l.summary || '来自自有微信公众号内容池的 Agent 实战文章。',
+        date: l.createdAtIso.slice(0, 10),
+        readMinutes: 6,
+        tags: l.tags.length > 0 ? l.tags : ['我的公众号'],
+        externalUrl: l.url,
+        points: [
+          `来源公众号：${l.sourceAccount}`,
+          l.summary || '点击下方按钮直接跳转微信公众号阅读完整图文与视频。',
+        ],
+        checklist: ['已同步到 Agent 专题系列目录'],
+      }));
+
+    const merged = [...matchingWechat, ...base];
+    return merged.filter((art) => {
+      const originOk = originFilter === 'all' || art.originType === originFilter;
+      const searchOk = matches(
+        `${art.title} ${art.summary} ${art.chapter} ${art.tags.join(' ')} ${art.originLabel}`
+      );
+      return originOk && searchOk;
+    });
+  }, [activeSeries, channelWechatLinks, originFilter, q]);
+
+  const seriesCoverMap = useMemo(() => {
+    const preferred: Record<string, string> = {};
+    if (activeSeries.id === 'gemini-series' && filteredSeriesArticles[0]) {
+      preferred[filteredSeriesArticles[0].id] = BESPOKE_IMAGES.geminiSeries;
+    }
+    return assignUniqueCovers(
+      filteredSeriesArticles.map((a) => ({
+        id: a.id,
+        title: a.title,
+        categoryLabel: a.chapter,
+      })),
+      preferred
+    );
+  }, [activeSeries.id, filteredSeriesArticles]);
 
   const allAgentTags = useMemo(() => {
     const tagSet = new Set<string>();
@@ -45,40 +125,251 @@ export function AgentsView({
     return tagOk && searchOk;
   });
 
-  const filteredCli = CLI_AGENTS.filter((a) => {
-    const catOk = cliFilter === 'all' || a.cat === cliFilter;
-    const searchOk = matches(`${a.title} ${a.desc} ${a.cmd} ${a.badge}`);
-    return catOk && searchOk;
-  });
-
-  const channelWechatLinks = wechatLinks.filter((l) => l.channel === 'agents');
+  const totalSeriesArticles = AGENT_SERIES.reduce((sum, s) => sum + s.articles.length, 0);
 
   return (
     <>
-      {/* Interactive Dark-Tech Agent Workflow & Sandbox Builder Hero */}
+      {/* Section 1: Agent Topic Series Hub (Multi-Article Series Architecture) */}
+      <section
+        id="section-cli-agents"
+        aria-label="Agent 专题系列库"
+        className="flex flex-col gap-6 scroll-mt-24"
+      >
+        {/* Top Editorial Banner */}
+        <div className="rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="flex flex-col gap-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-dark-secondary">
+              <span>Agent 专题系列体系</span>
+              <span aria-hidden="true">·</span>
+              <span>{AGENT_SERIES.length} 大核心系列</span>
+              <span aria-hidden="true">·</span>
+              <span>{totalSeriesArticles + channelWechatLinks.length} 篇结构化长文</span>
+            </div>
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+              不止单篇评测：每个主流 Agent 都有完整的避坑与实战系列
+            </h1>
+            <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              围绕同类型 Agent 沉淀完整专题——例如针对 Gemini，从「如何避免海外电话短信验证风控」到百万上下文重构、限流兜底与 MCP 自动化，融合自有公众号文章、原创扩展与精选借鉴，一次讲透。
+            </p>
+          </div>
+          {onOpenPoolManager && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenPoolManager}
+                className="px-4 py-2 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-md whitespace-nowrap"
+              >
+                向系列追加我的公众号文章
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Series Selector Tabs */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" role="tablist" aria-label="选择 Agent 专题系列">
+          {AGENT_SERIES.map((series, idx) => {
+            const active = series.id === activeSeries.id;
+            return (
+              <button
+                key={series.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setActiveSeriesId(series.id);
+                  setOriginFilter('all');
+                }}
+                className={`p-4 rounded-md border text-left transition-colors flex flex-col justify-between gap-2 ${
+                  active
+                    ? 'bg-light-primary text-light-on-primary border-light-primary'
+                    : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary'
+                }`}
+              >
+                <div className="flex items-center justify-between font-mono text-label-sm">
+                  <span className={active ? 'text-light-on-primary/80' : 'text-light-secondary'}>
+                    系列 0{idx + 1}
+                  </span>
+                  <span className="tabular-nums">{series.articles.length} 篇</span>
+                </div>
+                <div className="font-title text-title-md leading-snug">{series.shortName}</div>
+                <p
+                  className={`font-body text-label-md line-clamp-2 ${
+                    active ? 'text-light-on-primary/85' : 'text-light-on-surface-variant'
+                  }`}
+                >
+                  {series.tagline}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Series Header + Origin Filter */}
+        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-5">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div className="flex flex-col gap-1 max-w-2xl">
+              <div className="font-mono text-label-sm text-light-secondary">
+                当前专题系列 · {filteredSeriesArticles.length} 篇连载内容
+              </div>
+              <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+                {activeSeries.name}
+              </h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                {activeSeries.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="按内容来源筛选">
+              {(
+                [
+                  { id: 'all', label: '全部来源' },
+                  { id: 'wechat', label: '我的公众号' },
+                  { id: 'original', label: '本站原创扩展' },
+                  { id: 'curated', label: '整理借鉴' },
+                ] as const
+              ).map((tab) => {
+                const active = originFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setOriginFilter(tab.id)}
+                    className={`px-3 py-1.5 rounded font-label text-label-md whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-light-primary text-light-on-primary'
+                        : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {filteredSeriesArticles.length === 0 ? (
+            <div className="p-6 rounded bg-light-surface-container-low border border-dashed border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="font-body text-body-sm text-light-on-surface-variant">
+                {onOpenPoolManager
+                  ? '该来源筛选下暂无文章。您可以点击右侧把自己的公众号文章绑定到此系列，或切回「全部来源」。'
+                  : '该来源筛选下暂无文章，可切回「全部来源」浏览本系列完整内容。'}
+              </span>
+              {onOpenPoolManager && (
+                <button
+                  type="button"
+                  onClick={onOpenPoolManager}
+                  className="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md shrink-0"
+                >
+                  绑定我的公众号文章
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+              {filteredSeriesArticles.map((article) => {
+                const cover = seriesCoverMap.get(article.id)!;
+                const matchedUrl =
+                  article.externalUrl || findPublishedWeChatUrlForTitle(article.title, wechatLinks);
+                const openSeriesBrief = () => {
+                  const brief = seriesArticleToBrief(article);
+                  onOpenCustomBrief(matchedUrl ? { ...brief, url: matchedUrl } : brief);
+                };
+                return (
+                  <article
+                    key={article.id}
+                    className="h-full flex flex-col justify-between gap-4 p-4 rounded-md bg-light-surface-container-low/50 border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <div className="overflow-hidden rounded border border-light-outline-variant">
+                        <EditorialCover
+                          cover={cover}
+                          alt={article.title}
+                          className="w-full h-36 object-cover"
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-label-sm text-light-on-surface-variant">
+                        <span className="text-light-primary font-semibold">{article.chapter}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-light-secondary">{article.originLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">{article.readMinutes} 分钟</span>
+                      </div>
+
+                      <h3 className="font-title text-title-md text-light-on-surface text-balance">
+                        {article.title}
+                      </h3>
+
+                      <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                        {article.summary}
+                      </p>
+
+                      {article.cmd && (
+                        <div className="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-label-sm text-light-on-surface truncate">
+                          {article.cmd}
+                        </div>
+                      )}
+
+                      <div className="font-mono text-label-sm text-light-on-surface-variant">
+                        {article.tags.join(' · ')}
+                      </div>
+                    </div>
+
+                    <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant gap-2">
+                      <button
+                        type="button"
+                        onClick={openSeriesBrief}
+                        className="font-label text-label-md text-light-primary hover:underline"
+                      >
+                        阅读完整实战拆解 →
+                      </button>
+                      <div className="flex items-center gap-2">
+                        {article.cmd && (
+                          <CopyButton
+                            text={article.cmd}
+                            label="复制命令"
+                            icon="content_copy"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary font-label text-label-sm"
+                          />
+                        )}
+                        {matchedUrl && isSafeExternalUrl(matchedUrl) && (
+                          <a
+                            href={matchedUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-label text-label-sm text-light-secondary hover:underline"
+                          >
+                            公众号原文 ↗
+                          </a>
+                        )}
+                      </div>
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Google AdSense Placement */}
+      <AdSenseSlot placement="feed" />
+
+      {/* Section 2: Interactive Workflow DAG & YAML Exporter */}
       <section
         id="section-workflow-lab"
-        aria-label="Agent 创建与工作流编排实验室"
+        aria-label="Agent 工作流编排与 YAML 模板"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24"
       >
-        {/* Left Animated DAG Canvas (7 cols) */}
-        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[380px] lg:min-h-[460px]">
+        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 overflow-hidden min-h-[340px]">
           <AgentDagCanvas />
-          <div className="relative z-10 p-5 lg:p-6 flex flex-col justify-between gap-5 flex-1 pointer-events-none">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  role="status"
-                  className="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap"
-                >
-                  <span className="font-label text-label-md whitespace-nowrap">
-                    FreeLLM Agent 目录
-                  </span>
-                </span>
-                <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
-                  {freellmData.agents.length} 款精选免费 Agent · 沙箱隔离
-                </span>
-              </div>
+          <div className="relative z-10 p-5 lg:p-6 flex flex-col justify-between gap-4 flex-1 pointer-events-none">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-mono-sm text-dark-secondary">
+                WORKFLOW DAG · 异构模型编排模板
+              </span>
               <div className="flex items-center gap-1.5 pointer-events-auto">
                 {(Object.keys(AGENT_TEMPLATES) as Array<'review' | 'intel' | 'refactor'>).map(
                   (key) => {
@@ -89,10 +380,10 @@ export function AgentsView({
                         key={key}
                         type="button"
                         onClick={() => setActiveTplKey(key)}
-                        className={`px-2.5 py-1 rounded font-label text-label-md transition-colors duration-state-change ${
+                        className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
                           active
                             ? 'bg-dark-primary text-dark-on-primary'
-                            : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant'
+                            : 'bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface'
                         }`}
                       >
                         {item.label}
@@ -103,94 +394,71 @@ export function AgentsView({
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 my-auto max-w-lg">
-              <span className="font-mono text-mono-sm text-dark-secondary">
-                FEATURED FREE AGENTS · CLI · WORKFLOW DAG
-              </span>
-              <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                Agent 中心：16 款精选免费 Agent、CLI 实战与沙箱部署
-              </h1>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                同步自 freellm.top 的真实免费 Agent 清单（含 Manus、Xiaomi MiMo、CNB 等），并配套主流终端 CLI 优化与工作流 YAML 导出。
+            <div className="flex flex-col gap-2 my-auto max-w-lg">
+              <h2 className="font-headline text-headline-md text-dark-on-surface text-balance">
+                把系列文章的方法论沉淀为可执行 YAML 工作流
+              </h2>
+              <p className="font-body text-body-sm text-dark-on-surface-variant">
+                切换审查、定时情报与多仓库重构模板，直接复制沙箱配置挂载免费模型节点。
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dark-outline-variant pointer-events-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-dark-outline-variant pointer-events-auto">
               <code className="font-mono text-mono-sm text-dark-primary truncate">{tpl.cmd}</code>
               <CopyButton
                 text={tpl.cmd.replace(/^\$\s*/, '')}
-                label="复制创建命令"
+                label="复制命令"
                 icon="content_copy"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md hover:opacity-90"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md"
               />
             </div>
           </div>
         </article>
 
-        {/* Right Interactive Manifest & YAML Preview (5 cols) */}
         <aside
-          aria-label="Agent 模板配置预览"
-          className="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4"
+          aria-label="YAML 模板清单"
+          className="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4"
         >
-          <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
-              工作流清单预览 (YAML)
-            </h2>
-            <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-              {tpl.badge}
-            </span>
+          <div className="flex items-center justify-between border-b border-light-outline-variant pb-2.5">
+            <h3 className="font-headline text-headline-sm text-light-on-surface">
+              工作流配置 ({tpl.badge})
+            </h3>
+            <span className="font-mono text-mono-sm text-light-secondary">{tpl.cost}</span>
           </div>
-
-          <pre className="p-4 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
+          <pre className="p-3.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
             {tpl.yaml}
           </pre>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
-              <span className="font-label text-label-md text-light-on-surface-variant">
-                预估单次开销
-              </span>
-              <div className="font-mono text-mono-md text-light-secondary tabular-nums mt-1">
-                {tpl.cost}
-              </div>
-            </div>
-            <div className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
-              <span className="font-label text-label-md text-light-on-surface-variant">安全护栏</span>
-              <div className="font-mono text-mono-md text-light-primary mt-1">{tpl.guard}</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
             <span className="font-body text-body-sm text-light-on-surface-variant">
-              当前焦点二级栏：{activeSubMenu || 'featured-agents'}
+              护栏：{tpl.guard} · 当前子栏 {activeSubMenu || 'cli-agents'}
             </span>
             <CopyButton
               text={tpl.yaml}
-              label="导出 YAML 配置"
+              label="复制 YAML"
               copiedLabel="已复制 YAML"
               icon="download"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md shrink-0"
             />
           </div>
         </aside>
       </section>
 
-      {/* Section 1: Real Synced FreeLLM Featured Agents (16 items) */}
+      {/* Section 3: Compact 16 Free Agent Platforms Directory */}
       <section
         id="section-featured-agents"
-        aria-label="精选免费 Agent 目录"
-        className="flex flex-col gap-5 scroll-mt-24"
+        aria-label="免费 Agent 平台参考目录"
+        className="flex flex-col gap-4 scroll-mt-24"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
-          <div className="flex items-baseline gap-3">
+          <div>
             <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              精选免费 Agent 目录 ({filteredAgents.length}/{freellmData.agents.length})
+              精选免费 Agent 平台目录 ({filteredAgents.length}/{freellmData.agents.length})
             </h2>
-            <span className="hidden md:inline font-mono text-mono-sm text-light-secondary">
-              同步自 xdguo-design/freellm · 点击直达官网
-            </span>
+            <p className="font-body text-body-sm text-light-on-surface-variant">
+              作为系列文章的配套工具入口，支持按标签快速检索官网与免费额度。
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Agent 标签筛选">
+          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Agent 平台标签筛选">
             {allAgentTags.map((tag) => {
               const active = agentTagFilter === tag;
               return (
@@ -200,7 +468,7 @@ export function AgentsView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setAgentTagFilter(tag)}
-                  className={`px-3 py-1 rounded-full font-label text-label-md transition-colors ${
+                  className={`px-2.5 py-1 rounded font-label text-label-sm transition-colors ${
                     active
                       ? 'bg-light-primary text-light-on-primary'
                       : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
@@ -213,420 +481,86 @@ export function AgentsView({
           </div>
         </div>
 
-        {filteredAgents.length === 0 ? (
-          <div className="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-body text-body-md text-light-on-surface-variant">
-            未找到匹配「{searchQuery || agentTagFilter}」的免费 Agent。
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {filteredAgents.map((agent) => {
-              const safeUrl = isSafeExternalUrl(agent.url) ? agent.url : '#';
-              return (
-                <article
-                  key={agent.id}
-                  className="h-full flex flex-col justify-between gap-3 p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:border-light-primary/60 transition-colors"
-                >
-                  <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="w-8 h-8 rounded bg-light-primary text-light-on-primary font-mono text-label-md font-semibold flex items-center justify-center shrink-0">
-                        {agent.mark}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                        {agent.kindZh}
-                      </span>
-                    </div>
-                    <h3 className="font-title text-title-md text-light-on-surface line-clamp-2">
-                      {agent.nameZh}
-                    </h3>
-                    <span className="font-mono text-label-sm text-light-on-surface-variant">
-                      {agent.provider}
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
-                      {agent.descriptionZh}
-                    </p>
-                    <div className="flex flex-wrap gap-1">
-                      {(agent.tagsZh || []).map((t) => (
-                        <span
-                          key={t}
-                          className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          {filteredAgents.map((agent) => {
+            const safeUrl = isSafeExternalUrl(agent.url) ? agent.url : '#';
+            return (
+              <article
+                key={agent.id}
+                className="h-full flex flex-col justify-between gap-3 p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+              >
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 font-mono text-label-sm text-light-on-surface-variant">
+                    <span className="font-semibold text-light-primary">{agent.mark}</span>
+                    <span>{agent.kindZh}</span>
                   </div>
-                  <footer className="flex items-center justify-between pt-2.5 border-t border-light-outline-variant">
-                    <CopyButton
-                      text={agent.url}
-                      label="复制链接"
-                      icon="link"
-                      className="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
-                    />
-                    <a
-                      href={safeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline"
-                    >
-                      <span>访问官网</span>
-                      <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                        open_in_new
-                      </span>
-                    </a>
-                  </footer>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Channel-specific WeChat Official Account Link Pool */}
-      <WeChatLinkGrid
-        title="公众号 · Agent 教程与拆解链接"
-        subtitle="来自公众号存储池的 Agent 实战图文、截图与演示视频链接"
-        links={channelWechatLinks}
-        searchQuery={searchQuery}
-        onOpenPoolManager={onOpenPoolManager}
-        emptyHint="当前「Agent 中心」频道暂无新增的公众号自定义链接"
-      />
-
-      {/* Section 2: Mainstream CLI & Coding Agents */}
-      <section
-        id="section-cli-agents"
-        aria-label="Codex、Claude、Gemini、Pi 与 Orca 实战与优化"
-        className="flex flex-col gap-5 scroll-mt-24"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-2">
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              主流 CLI Agent：介绍、使用与优化
-            </h2>
-            <span className="hidden md:inline font-mono text-mono-sm text-light-on-surface-variant">
-              Codex · Claude · Gemini · Pi · Orca
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Agent 类型筛选">
-            {(
-              [
-                { id: 'all', label: '全部 (5)' },
-                { id: 'cli', label: '官方终端 CLI' },
-                { id: 'lean', label: '极简与编排' },
-              ] as const
-            ).map((btn) => {
-              const active = cliFilter === btn.id;
-              return (
-                <button
-                  key={btn.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCliFilter(btn.id)}
-                  className={`px-3 py-1 rounded-full font-label text-label-md transition-colors ${
-                    active
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
-                  }`}
-                >
-                  {btn.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          {filteredCli.map((agent) => (
-            <article
-              key={agent.id}
-              className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${agent.badgeStyle}`}
-                  >
-                    {agent.badge}
+                  <h3 className="font-title text-title-md text-light-on-surface line-clamp-1">
+                    {agent.nameZh}
+                  </h3>
+                  <span className="font-mono text-label-sm text-light-on-surface-variant">
+                    {agent.provider}
                   </span>
-                  <span className={`font-mono text-mono-sm tabular-nums ${agent.metaColor}`}>
-                    {agent.meta}
-                  </span>
-                </div>
-                <h3 className="font-title text-title-lg text-light-on-surface">{agent.title}</h3>
-                <p className="font-body text-body-sm text-light-on-surface-variant">{agent.desc}</p>
-                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
-                  {agent.cmd}
-                </div>
-                <div className="p-3 rounded bg-light-surface-container-low/80 border border-light-outline-variant flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-primary">核心优化建议</span>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">
-                    {agent.tipPrefix}
-                    {agent.tipCode1 && (
-                      <code className="font-mono text-mono-sm">{agent.tipCode1}</code>
-                    )}
-                    {agent.tipMid}
-                    {agent.tipCode2 && (
-                      <code className="font-mono text-mono-sm">{agent.tipCode2}</code>
-                    )}
-                    {agent.tipSuffix}
+                  <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
+                    {agent.descriptionZh}
                   </p>
                 </div>
-              </div>
-              <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief(agent.id)}
-                  className="font-label text-label-md text-light-primary hover:underline"
-                >
-                  使用与优化详情
-                </button>
-                <CopyButton
-                  text={agent.copyCmd}
-                  label={agent.copyLabel}
-                  icon="content_copy"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md"
-                />
-              </footer>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 3: Open-Source Agent Packages & Cloud Sandbox Pricing */}
-      <section
-        id="section-sandbox-deals"
-        aria-label="开源 Agent 沙箱下载与算力对比"
-        className="flex flex-col gap-5 scroll-mt-24"
-      >
-        <div className="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
-          <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-            开源 Agent 沙箱下载与云端算力对比
-          </h2>
-          <span className="font-mono text-mono-sm text-light-secondary tabular-nums">
-            均支持挂载免费模型 API
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {matches('OpenHands 本地 Agent 沙箱 Docker') && (
-            <article className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
-              <div className="flex flex-col gap-3">
-                <ResilientImage
-                  src={IMAGES.agentHub}
-                  alt="OpenHands 本地沙箱编排"
-                  fallbackLabel="OpenHands Sandbox"
-                  className="w-full h-36 object-cover rounded border border-light-outline-variant"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    开源下载
-                  </span>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                    v2.4.1
-                  </span>
-                </div>
-                <h3 className="font-title text-title-lg text-light-on-surface">
-                  OpenHands 本地 Agent 沙箱
-                </h3>
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  支持浏览器回放、多仓库协同向导与 Git 检查点回滚，Docker 一键拉起。
-                </p>
-                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
-                  docker pull ghcr.io/all-hands-ai/openhands
-                </div>
-              </div>
-              <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief('openhands')}
-                  className="font-label text-label-md text-light-primary hover:underline"
-                >
-                  要点摘要
-                </button>
-                <CopyButton
-                  text="docker pull ghcr.io/all-hands-ai/openhands:2.4.1"
-                  label="复制拉取命令"
-                  icon="download"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-md"
-                />
-              </footer>
-            </article>
-          )}
-
-          {matches('Dify 工作流引擎 MCP 插件 可视化编排') && (
-            <article className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
-              <div className="flex flex-col gap-3">
-                <ResilientImage
-                  src={IMAGES.heroOntology}
-                  alt="Dify 可视化编排与 MCP 市场"
-                  fallbackLabel="Dify Workflow"
-                  className="w-full h-36 object-cover rounded border border-light-outline-variant"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    可视化编排
-                  </span>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                    v1.2.0
-                  </span>
-                </div>
-                <h3 className="font-title text-title-lg text-light-on-surface">
-                  Dify 工作流引擎 + MCP 插件
-                </h3>
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  拖拽式创建知识库与多分支 Agent，原生 MCP Server 市场与免费模型路由插件。
-                </p>
-                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
-                  git clone https://github.com/langgenius/dify
-                </div>
-              </div>
-              <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief('dify')}
-                  className="font-label text-label-md text-light-primary hover:underline"
-                >
-                  要点摘要
-                </button>
-                <CopyButton
-                  text="git clone https://github.com/langgenius/dify"
-                  label="复制克隆命令"
-                  icon="content_copy"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md"
-                />
-              </footer>
-            </article>
-          )}
-
-          {matches('Cline Roo Code 编码代理 IDE 插件') && (
-            <article className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
-              <div className="flex flex-col gap-3">
-                <ResilientImage
-                  src={IMAGES.mcpGit}
-                  alt="Cline IDE 终端编码代理"
-                  fallbackLabel="Cline IDE Agent"
-                  className="w-full h-36 object-cover rounded border border-light-outline-variant"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">
-                    IDE 插件
-                  </span>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                    v3.8
-                  </span>
-                </div>
-                <h3 className="font-title text-title-lg text-light-on-surface">
-                  Cline / Roo Code 编码代理
-                </h3>
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  支持自定义 OpenAI 兼容免费端点、分步审批终端命令以及自动修复类型错误。
-                </p>
-                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface truncate">
-                  code --install-extension saoudrizwan.claude-dev
-                </div>
-              </div>
-              <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief('cline')}
-                  className="font-label text-label-md text-light-primary hover:underline"
-                >
-                  要点摘要
-                </button>
-                <CopyButton
-                  text="code --install-extension saoudrizwan.claude-dev"
-                  label="复制安装命令"
-                  icon="download"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-md"
-                />
-              </footer>
-            </article>
-          )}
-        </div>
-
-        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                <th className="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">
-                  平台 / 方案
-                </th>
-                <th className="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">
-                  核心功能亮点
-                </th>
-                <th className="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">
-                  免费额度 / 开源许可
-                </th>
-                <th className="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">
-                  参考成本
-                </th>
-                <th className="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant text-right">
-                  操作
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-light-outline-variant">
-              <tr className="hover:bg-light-surface-container-low/60">
-                <td className="py-3.5 px-4">
-                  <div className="font-title text-title-sm text-light-on-surface">
-                    E2B Code Interpreter
-                  </div>
-                  <div className="font-body text-body-sm text-light-on-surface-variant">
-                    毫秒级隔离微虚拟机
-                  </div>
-                </td>
-                <td className="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">
-                  150ms 冷启动、Python/Node 原生执行
-                </td>
-                <td className="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">
-                  $100 开发者免费赠金
-                </td>
-                <td className="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
-                  按秒计费 · $0.000014/s
-                </td>
-                <td className="py-3.5 px-4 text-right">
+                <footer className="flex items-center justify-between pt-2.5 border-t border-light-outline-variant">
+                  <CopyButton
+                    text={agent.url}
+                    label="复制链接"
+                    icon="link"
+                    className="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+                  />
                   <a
-                    href="https://e2b.dev/"
+                    href={safeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-label text-label-md text-light-primary hover:underline"
                   >
-                    访问 E2B →
+                    官网 ↗
                   </a>
-                </td>
-              </tr>
-              <tr className="hover:bg-light-surface-container-low/60">
-                <td className="py-3.5 px-4">
-                  <div className="font-title text-title-sm text-light-on-surface">
-                    自部署 OpenHands + 轻量 VPS
-                  </div>
-                  <div className="font-body text-body-sm text-light-on-surface-variant">
-                    数据完全私有 · 挂载免费模型 API
-                  </div>
-                </td>
-                <td className="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">
-                  支持书生 / 智谱 / Gemini 等免费 API 端点
-                </td>
-                <td className="py-3.5 px-4 font-mono text-mono-sm text-light-secondary">
-                  MIT 永久开源
-                </td>
-                <td className="py-3.5 px-4 font-mono text-mono-sm text-light-primary tabular-nums">
-                  $29.9/年 (VPS 成本)
-                </td>
-                <td className="py-3.5 px-4 text-right">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('vps', 'endpoint-latency', 'section-endpoint-latency')}
-                    className="font-label text-label-md text-light-primary hover:underline"
-                  >
-                    看延迟与 VPS →
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </footer>
+              </article>
+            );
+          })}
         </div>
       </section>
+
+      {/* Channel-specific Own WeChat Link Pool */}
+      {channelWechatLinks.length > 0 && (
+        <WeChatLinkGrid
+          id="section-sandbox-deals"
+          title="我的公众号 · Agent 实操图文与演示视频"
+          links={channelWechatLinks}
+          searchQuery={searchQuery}
+          onOpenPoolManager={onOpenPoolManager}
+        />
+      )}
+
+      {/* Quick cross-links & GEO Summary */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <span className="font-body text-body-sm text-light-on-surface-variant">
+          需要配合稳定低延迟的 API 出口节点或自建 OpenHands 沙箱宿主机？
+        </span>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onOpenBrief('openhands')}
+            className="font-label text-label-md text-light-on-surface hover:text-light-primary"
+          >
+            查看 OpenHands 沙箱要点
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('vps', 'endpoint-latency', 'section-endpoint-latency')}
+            className="font-label text-label-md text-light-primary hover:underline"
+          >
+            查看 VPS 与 API 延迟实测 →
+          </button>
+        </div>
+      </div>
+
+      <GeoSummaryBand page="agents" />
     </>
   );
 }

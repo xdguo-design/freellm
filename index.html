@@ -4,16 +4,131 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <title>FreeLLM (freellm.top) — 免费 AI 模型、Agent、Skills 与公众号知识池</title>
-    <meta name="description" content="FreeLLM 实时追踪 81+ 核验免费 AI 模型 API、16 款免费 Agent、98 款 GitHub Skills、20 家端点延迟实测，并以微信公众号作为文章/图片/视频链接内容池。" />
-    <meta property="og:title" content="FreeLLM (freellm.top) — 免费 AI 模型、Agent、Skills 与公众号知识池" />
-    <meta property="og:description" content="FreeLLM 实时追踪 81+ 核验免费 AI 模型 API、16 款免费 Agent、98 款 GitHub Skills、20 家端点延迟实测，并以微信公众号作为文章/图片/视频链接内容池。" />
+    <title>FreeLLM — 最新免费 AI 模型评测、Agent 系列实战与可视化 Skill 实验室</title>
+    <meta
+      name="description"
+      content="FreeLLM 持续核验 2026 最新免费大模型 API 与多维实测评测，提供 Gemini/Claude/Codex Agent 专题系列、可交互动效 Skill 实验室、跨本体与 RAG 多栏目知识库及自有公众号文章池。"
+    />
+    <meta
+      name="keywords"
+      content="免费AI模型,免费大模型API,大模型评测,Gemini CLI教程,Agent系列实战,Claude Code,MCP Skill动效,语义本体,跨本体映射,RAG,GraphRAG,GEO,freellm"
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://freellm.top/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt GEO Index" href="/llms.txt" />
+
+    <!-- OpenGraph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeLLM" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://freellm.top/" />
+    <meta
+      property="og:title"
+      content="FreeLLM — 最新免费 AI 模型评测、Agent 系列实战与可视化 Skill 实验室"
+    />
+    <meta
+      property="og:description"
+      content="剔除过期促销，专注 2026 实测可用的免费大模型 API 评测、Agent 专题系列教程、可交互动效 Skill 实验室与多栏目语义本体知识库。"
+    />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="FreeLLM — 最新免费 AI 模型评测、Agent 系列实战与可视化 Skill 实验室"
+    />
+    <meta
+      name="twitter:description"
+      content="剔除过期促销，专注 2026 实测可用的免费大模型 API 评测、Agent 专题系列教程、可交互动效 Skill 实验室与多栏目语义本体知识库。"
+    />
+
+    <!-- Schema.org Structured Data for SEO & GEO (Generative Engine Optimization) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://freellm.top/#website",
+            "name": "FreeLLM",
+            "url": "https://freellm.top/",
+            "inLanguage": "zh-CN",
+            "description": "面向开发者的中文免费 AI 模型深度评测、Agent 专题系列实战、可视可交互 Skill 实验室与多栏目本体知识库。",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://freellm.top/#home?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://freellm.top/#webapp",
+            "name": "FreeLLM AI 评测与知识门户",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "All",
+            "inLanguage": "zh-CN",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://freellm.top/#dataset-models",
+            "name": "FreeLLM 2026 核验免费大模型 API 与多维实测评测数据集",
+            "description": "包含最新核验可用的免费大模型 API 端点、上下文窗口、速率限制、TTFT 首字延迟、中文编码与 Tool Call 稳定性评分，自动排除已过期与纯付费捆绑促销。",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "dateModified": "2026-12-16",
+            "creator": {
+              "@type": "Organization",
+              "name": "FreeLLM 实验室"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://freellm.top/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "2026 年有哪些稳定可用且国内或全球可接入的免费大模型 API？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FreeLLM 2026-12 实测核验的稳定免费模型包括 Google AI Studio (Gemini 2.5/3.8 Flash 免费层)、DeepSeek-V4.1-Flash 开源免费节点、阿里云百炼 Qwen3-Coder-Plus、智谱 GLM-4.7-Flash 免费层、书生 Intern-S2 国内直连免费 API 以及 Groq Llama-4-Scout。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "使用 Gemini 账号或 Gemini CLI 时如何避免海外手机号短信验证风控？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 FreeLLM Agent 中心的 Gemini 实战系列中总结了固定干净住宅 IP、优先使用已有高信誉度 Google 账号开启 API Key、配合本地聚合网关避免高频切换地区节点等实操避坑方案。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "企业级 AI 知识库除了 RAG 还需要什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "除了向量 RAG 与 GraphRAG，还需要显式语义本体与跨本体映射层（RDF/RDFS/OWL 2/SHACL），用于规范多领域本体之间的实体对齐、约束 Agent 写入边界并支持时空版本演进。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Lato:wght@400;700&family=Source+Code+Pro:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Lato:wght@400;700&family=Source+Code+Pro:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <div id="root"></div>

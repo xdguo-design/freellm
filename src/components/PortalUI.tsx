@@ -94,9 +94,11 @@ export function ResilientImage({
 export function BriefDrawer({
   brief,
   onClose,
+  onGenerateWeChat,
 }: {
   brief: BriefItem | null;
   onClose: () => void;
+  onGenerateWeChat?: (brief: BriefItem) => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -139,14 +141,10 @@ export function BriefDrawer({
       <div className="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6 overflow-y-auto">
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                {brief.code}
-              </span>
-              <span className="text-light-outline-variant">/</span>
-              <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                {brief.cat}
-              </span>
+            <div className="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant">
+              <span className="tabular-nums">{brief.code}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-light-secondary font-semibold">{brief.cat}</span>
             </div>
             <button
               type="button"
@@ -227,6 +225,18 @@ export function BriefDrawer({
                   open_in_new
                 </span>
               </a>
+            )}
+            {onGenerateWeChat && (
+              <button
+                type="button"
+                onClick={() => onGenerateWeChat(brief)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container font-label text-label-md transition-colors duration-state-change"
+              >
+                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                  edit_document
+                </span>
+                <span>生成公众号推草稿箱</span>
+              </button>
             )}
           </div>
           <button
@@ -421,50 +431,49 @@ export function SubscribeModal({
 
 const TICKER_CONTENT: Record<
   PageId,
-  Array<{ text: string; accent?: 'secondary' | 'primary'; dot?: boolean }>
+  Array<{ text: string; accent?: 'secondary' | 'primary' }>
 > = {
   home: [
-    { text: 'FreeLLM 同步 xdguo-design/freellm · 81 条核验免费资源', dot: true },
-    { text: '2026-12-16 日报：OpenAI Skydive 提速 26 倍 · 公众号全文直达', accent: 'primary' },
-    { text: '98 款已核验 GitHub Skills · 16 款免费 Agent 目录' },
-    { text: '微信公众号内容池已启用 · 支持文章 / 图片 / 视频链接入库', accent: 'secondary' },
+    { text: '2026-12 核验 · 只留最新有效免费模型与原创深度实测' },
+    { text: 'Gemini 防电话短信验证系列 · FreeLLM 专题上线', accent: 'primary' },
+    { text: '前端美化水波纹 Skill 现场可点击互动演示', accent: 'secondary' },
+    { text: '自有公众号文章池优先展示 · 零第三方通稿搬运' },
   ],
   models: [
-    { text: '81 条免费模型与 API 优惠 · 人工核验', dot: true },
-    { text: 'Intern-S2 (397B) · 256K 上下文 · 国内直连免费 API', accent: 'primary' },
-    { text: 'GLM-4.7-Flash · 202K 上下文 · BigModel 免费调用', accent: 'secondary' },
-    { text: 'Google AI Studio · Groq · OpenRouter 免费层实时追踪' },
+    { text: '2026-12 模型自研五维评测室 · 已自动剔除过期促销' },
+    { text: 'Gemini 3.8 Flash · DeepSeek-V4.1-Flash · Qwen3-Coder-Plus · Intern-S2', accent: 'primary' },
+    { text: '支持自定义权重排行 + 双模型盲测对比 + 本地评测日志', accent: 'secondary' },
   ],
   agents: [
-    { text: '16 款精选免费 Agent · Manus / Xiaomi MiMo / CNB', dot: true },
-    { text: 'mksglu/context-mode · Coding Agent 省 99% 上下文', accent: 'primary' },
-    { text: 'Codex · Claude Code · Gemini CLI · Pi · Orca 实战优化', accent: 'secondary' },
+    { text: 'Agent 多篇专题系列架构 · 自有公众号 + 原创扩展 + 整理借鉴' },
+    { text: 'Gemini 系列：避开电话短信验证、1M 上下文重构与免费限流降级', accent: 'primary' },
+    { text: 'Claude Code · Codex · OpenHands 沙箱与 DAG 编排实测', accent: 'secondary' },
   ],
   vps: [
-    { text: '20 家官方模型 API 端点大陆直连 RTT 实测', dot: true },
+    { text: '20 家官方模型 API 端点大陆直连 RTT 实测' },
     { text: 'Tokyo CN2 GIA · 38ms · 丢包 0.1%', accent: 'secondary' },
     { text: 'Los Angeles AS9929 · 142ms · $39/年', accent: 'primary' },
     { text: 'RK3588 / N100 边缘推理软路由 · 满载 11W' },
   ],
   skills: [
-    { text: '98 款已核验 GitHub Skills · 附 Stars 与兼容性', dot: true },
-    { text: 'anthropics/docx · ★ 176k · Claude Code / Codex / OpenCode', accent: 'primary' },
-    { text: 'cloudflare/security-audit-skill · 一键安装', accent: 'secondary' },
+    { text: '拒绝干瘪列表 · 每个精选 Skill 均经实测并附现场动态效果' },
+    { text: '主推聚焦：水波纹交互 Shader 美化 Skill（现场点击激起物理波纹）', accent: 'primary' },
+    { text: '涵盖 UI 美化 · 上下文压缩 · 安全审计 · 文档工作流 4 大分类', accent: 'secondary' },
   ],
   ontology: [
-    { text: '公众号文章 / 图片 / 视频存储池实时联动', dot: true },
-    { text: 'W3C RDF 1.2 · RDFS · OWL 2 RL · SHACL 交互实验', accent: 'primary' },
-    { text: '12 套中文实战 Prompt 模板 · 免登录一键复制', accent: 'secondary' },
+    { text: '多栏目 AI 知识库 · 不止 RAG，更关注本体之间的映射与桥接' },
+    { text: 'owl:equivalentClass · skos:exactMatch · SHACL 跨本体约束实测', accent: 'primary' },
+    { text: '融合 RAG / GraphRAG、Agent 长期记忆、自有公众号档案与 Prompt 库', accent: 'secondary' },
   ],
 };
 
 const SEARCH_PLACEHOLDERS: Record<PageId, string> = {
-  home: '搜公众号文章、免费模型、Skills、GitHub 雷达...',
-  models: '筛选 81+ 免费 API、国内直连、开源权重...',
-  agents: '搜 Manus、MiMo、Claude Code、Codex、Pi...',
+  home: '搜我的公众号文章、原创专题、免费模型、Skill 动效...',
+  models: '筛选最新免费模型、国内免梯、开源权重...',
+  agents: '搜 Gemini 避短信验证、Claude Code、Codex 系列...',
   vps: '搜服务商延迟、CN2 GIA、AS9929、RK3588...',
-  skills: '搜 98 款 Skills、MCP、GitHub 雷达...',
-  ontology: '搜公众号归档、RDF、OWL 2、Prompt 模板...',
+  skills: '搜水波纹动效、上下文压缩、安全审计 Skill...',
+  ontology: '搜跨本体映射、GraphRAG、Agent 记忆、Prompt...',
 };
 
 export function PortalShell({
@@ -484,7 +493,7 @@ export function PortalShell({
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onOpenSubscribe: () => void;
-  onOpenWeChatPool: () => void;
+  onOpenWeChatPool?: () => void;
   poolCount: number;
   children: React.ReactNode;
 }) {
@@ -523,9 +532,9 @@ export function PortalShell({
         {/* Desktop Header */}
         <div
           ref={navRef}
-          className="hidden lg:flex max-w-7xl mx-auto px-6 h-16 items-center justify-between gap-4"
+          className="hidden lg:flex max-w-7xl mx-auto px-4 xl:px-6 h-16 items-center justify-between gap-3"
         >
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3 xl:gap-5 min-w-0">
             <a
               href="#home"
               onClick={(e) => {
@@ -533,7 +542,7 @@ export function PortalShell({
                 setOpenDropdown(null);
                 onNavigate('home');
               }}
-              className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded shrink-0"
+              className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded shrink-0"
             >
               <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary font-mono text-label-md font-bold">
                 FL
@@ -548,7 +557,7 @@ export function PortalShell({
               </div>
             </a>
 
-            <nav aria-label="主导航与二级菜单" className="flex items-center gap-1">
+            <nav aria-label="主导航与二级菜单" className="flex items-center gap-0.5 xl:gap-1">
               {NAV_TREE.map((item) => {
                 const isActive = activePage === item.id;
                 const isOpen = openDropdown === item.id;
@@ -571,7 +580,7 @@ export function PortalShell({
                           setOpenDropdown(null);
                         }
                       }}
-                      className={`inline-flex items-center gap-1 px-2.5 py-2 rounded font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                      className={`inline-flex items-center gap-0.5 px-2 py-1.5 rounded font-label text-label-md xl:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
                         isActive
                           ? 'text-light-primary bg-light-surface-container-low'
                           : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low/60'
@@ -579,7 +588,7 @@ export function PortalShell({
                     >
                       <span>{item.label}</span>
                       <span
-                        className={`material-symbols-outlined text-body-md transition-transform ${
+                        className={`material-symbols-outlined text-body-sm transition-transform ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
@@ -649,14 +658,14 @@ export function PortalShell({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="flex items-center gap-2 w-56 xl:w-64 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change"
+              className="flex items-center gap-1.5 w-40 xl:w-48 px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change"
             >
               <span
-                className="material-symbols-outlined text-title-md text-light-on-surface-variant"
+                className="material-symbols-outlined text-title-sm text-light-on-surface-variant shrink-0"
                 aria-hidden="true"
               >
                 search
@@ -667,30 +676,32 @@ export function PortalShell({
                 onChange={(e) => onSearchChange(e.target.value)}
                 aria-label="搜索全站资源与公众号链接"
                 placeholder={SEARCH_PLACEHOLDERS[activePage]}
-                className="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
+                className="w-full min-w-0 bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
               />
             </form>
 
-            <button
-              type="button"
-              onClick={onOpenWeChatPool}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                rss_feed
-              </span>
-              <span className="font-label text-label-md">公众号链接池</span>
-              {poolCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-light-secondary text-light-on-secondary font-mono text-[11px] tabular-nums">
-                  {poolCount}
+            {onOpenWeChatPool && (
+              <button
+                type="button"
+                onClick={onOpenWeChatPool}
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
+              >
+                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                  rss_feed
                 </span>
-              )}
-            </button>
+                <span className="font-label text-label-md">公众号链接池</span>
+                {poolCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-light-secondary text-light-on-secondary font-mono text-[11px] tabular-nums">
+                    {poolCount}
+                  </span>
+                )}
+              </button>
+            )}
 
             <button
               type="button"
               onClick={onOpenSubscribe}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
             >
               <span className="font-label text-label-md">订阅周报</span>
             </button>
@@ -715,16 +726,18 @@ export function PortalShell({
             </a>
 
             <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={onOpenWeChatPool}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-secondary bg-light-secondary-container/50 text-light-on-secondary-container font-label text-label-md"
-              >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  rss_feed
-                </span>
-                <span>链接池</span>
-              </button>
+              {onOpenWeChatPool && (
+                <button
+                  type="button"
+                  onClick={onOpenWeChatPool}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-secondary bg-light-secondary-container/50 text-light-on-secondary-container font-label text-label-md"
+                >
+                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                    rss_feed
+                  </span>
+                  <span>链接池</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onOpenSubscribe}
@@ -832,9 +845,6 @@ export function PortalShell({
                     : ''
                 }`}
               >
-                {item.dot && (
-                  <span className="w-2 h-2 rounded-full bg-dark-secondary" aria-hidden="true" />
-                )}
                 {item.text}
               </span>
               {idx < repeatedTicker.length - 1 && (
@@ -873,17 +883,19 @@ export function PortalShell({
               );
             })}
           </div>
-          <a
-            href="https://github.com/xdguo-design/freellm"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary shrink-0"
-          >
-            <span>GitHub: xdguo-design/freellm</span>
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              open_in_new
-            </span>
-          </a>
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="https://github.com/xdguo-design/freellm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary shrink-0"
+            >
+              <span>GitHub: xdguo-design/freellm</span>
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                open_in_new
+              </span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -903,23 +915,23 @@ export function PortalShell({
               FreeLLM · freellm.top
             </span>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              数据同步自 xdguo-design/freellm 与微信公众号内容存储池（文章 / 图片 / 视频链接）。
+              自有公众号文章池 × 原创深度实测 · 支持 Schema.org / llms.txt GEO 与 Google AdSense。
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-5 font-label text-label-md text-light-on-surface-variant">
             <button
               type="button"
-              onClick={() => onNavigate('models', 'all-offers')}
+              onClick={() => onNavigate('models', 'benchmark-lab')}
               className={activePage === 'models' ? 'text-light-primary' : 'hover:text-light-primary'}
             >
-              免费模型 API
+              模型评测室
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('agents', 'featured-agents')}
+              onClick={() => onNavigate('agents', 'cli-agents')}
               className={activePage === 'agents' ? 'text-light-primary' : 'hover:text-light-primary'}
             >
-              Agent 中心
+              Agent 系列
             </button>
             <button
               type="button"
@@ -933,22 +945,30 @@ export function PortalShell({
               onClick={() => onNavigate('skills', 'verified-skills')}
               className={activePage === 'skills' ? 'text-light-primary' : 'hover:text-light-primary'}
             >
-              Skills · MCP
+              Skill 动效展厅
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('ontology', 'wechat-archive')}
+              onClick={() => onNavigate('ontology', 'dynamic-graph')}
               className={activePage === 'ontology' ? 'text-light-primary' : 'hover:text-light-primary'}
             >
-              公众号归档与知识库
+              多栏目知识库
             </button>
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-mono-sm hover:text-light-primary"
+            >
+              llms.txt (GEO) ↗
+            </a>
             <a
               href="https://github.com/xdguo-design/freellm"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-light-primary"
             >
-              GitHub 仓库 ↗
+              GitHub ↗
             </a>
           </div>
         </div>

@@ -1,0 +1,169 @@
+export const BESPOKE_IMAGES = {
+  geminiSeries: '/src/assets/images/cover_gemini_series_1797399016932.jpg',
+  modelBench: '/src/assets/images/cover_model_bench_1797399017215.jpg',
+  skillRipple: '/src/assets/images/cover_skill_ripple_1797399020754.jpg',
+  ontologyBridge: '/src/assets/images/cover_ontology_bridge_1797399018106.jpg',
+  ragHybrid: '/src/assets/images/cover_rag_hybrid_1797399022912.jpg',
+  vpsGateway: '/src/assets/images/cover_vps_gateway_1797399023237.jpg',
+} as const;
+
+export type EditorialMotif =
+  | 'prism'
+  | 'ripple'
+  | 'graph'
+  | 'lattice'
+  | 'waveform'
+  | 'terminal'
+  | 'strata'
+  | 'compass'
+  | 'matrix'
+  | 'orbit'
+  | 'circuit'
+  | 'arch';
+
+export interface EditorialArtSpec {
+  kind: 'editorial-art';
+  motif: EditorialMotif;
+  paletteIndex: number;
+  seed: number;
+  accentLabel: string;
+  codeMark: string;
+}
+
+export interface PhotoCoverSpec {
+  kind: 'photo';
+  src: string;
+  fallbackArt: EditorialArtSpec;
+}
+
+export type AssignedCover = PhotoCoverSpec | EditorialArtSpec;
+
+const ALL_MOTIFS: EditorialMotif[] = [
+  'prism',
+  'ripple',
+  'graph',
+  'lattice',
+  'waveform',
+  'terminal',
+  'strata',
+  'compass',
+  'matrix',
+  'orbit',
+  'circuit',
+  'arch',
+];
+
+function stableHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function inferPreferredMotif(text: string): EditorialMotif | null {
+  const lower = text.toLowerCase();
+  if (/波纹|ripple|动效|shader|视觉|美化|css/.test(lower)) return 'ripple';
+  if (/本体|ontology|owl|rdf|映射|桥接|图谱/.test(lower)) return 'graph';
+  if (/rag|检索|向量|记忆|memory|知识/.test(lower)) return 'strata';
+  if (/gemini|cli|终端|codex|claude|command|bash/.test(lower)) return 'terminal';
+  if (/模型|评测|benchmark|token|api|延迟|ttft/.test(lower)) return 'waveform';
+  if (/vps|路由|网络|cn2|网关|rk3588|硬件/.test(lower)) return 'circuit';
+  if (/安全|审计|guard|shacl|风控|短信|验证/.test(lower)) return 'compass';
+  if (/编排|dag|orca|dify|workflow|多代理/.test(lower)) return 'lattice';
+  if (/prompt|写作|文档|docx|pdf/.test(lower)) return 'arch';
+  return null;
+}
+
+export function buildEditorialArt(
+  id: string,
+  title: string,
+  accentLabel: string,
+  usedSignatures: Set<string>
+): EditorialArtSpec {
+  const seed = stableHash(`${id}::${title}`);
+  const preferred = inferPreferredMotif(`${title} ${accentLabel}`);
+  const startIdx = preferred ? ALL_MOTIFS.indexOf(preferred) : seed % ALL_MOTIFS.length;
+
+  let chosenMotif: EditorialMotif = ALL_MOTIFS[startIdx];
+  let chosenPalette = seed % 8;
+
+  // Guarantee zero identical (motif, paletteIndex) pair on the same screen
+  for (let attempt = 0; attempt < ALL_MOTIFS.length * 8; attempt++) {
+    const m = ALL_MOTIFS[(startIdx + attempt) % ALL_MOTIFS.length];
+    const p = (seed + attempt) % 8;
+    const sig = `${m}:${p}`;
+    if (!usedSignatures.has(sig)) {
+      chosenMotif = m;
+      chosenPalette = p;
+      usedSignatures.add(sig);
+      break;
+    }
+  }
+
+  const codeMark = `FIG.${String((seed % 89) + 10)}`;
+
+  return {
+    kind: 'editorial-art',
+    motif: chosenMotif,
+    paletteIndex: chosenPalette,
+    seed,
+    accentLabel: accentLabel.slice(0, 22),
+    codeMark,
+  };
+}
+
+export interface CoverAssignableItem {
+  id: string;
+  title: string;
+  coverImage?: string;
+  sourceAccount?: string;
+  categoryLabel?: string;
+}
+
+/**
+ * Guarantees every item in a list receives a visually unique cover:
+ * 1. Real content cover images (e.g. user's mmbiz.qpic.cn) are prioritized first (deduplicated).
+ * 2. Optional preferred bespoke photos are used at most ONCE per list.
+ * 3. Remaining items receive mathematically unique, topic-matched EditorialArtSpec visuals.
+ */
+export function assignUniqueCovers<T extends CoverAssignableItem>(
+  items: T[],
+  preferredPhotos: Record<string, string> = {}
+): Map<string, AssignedCover> {
+  const result = new Map<string, AssignedCover>();
+  const usedPhotoUrls = new Set<string>();
+  const usedArtSignatures = new Set<string>();
+
+  for (const item of items) {
+    const label = item.categoryLabel || item.sourceAccount || 'FreeLLM 原创';
+    const fallbackArt = buildEditorialArt(item.id, item.title, label, usedArtSignatures);
+
+    const directImg = (item.coverImage || '').trim();
+    if (directImg && !usedPhotoUrls.has(directImg)) {
+      usedPhotoUrls.add(directImg);
+      result.set(item.id, {
+        kind: 'photo',
+        src: directImg,
+        fallbackArt,
+      });
+      continue;
+    }
+
+    const preferredImg = preferredPhotos[item.id];
+    if (preferredImg && !usedPhotoUrls.has(preferredImg)) {
+      usedPhotoUrls.add(preferredImg);
+      result.set(item.id, {
+        kind: 'photo',
+        src: preferredImg,
+        fallbackArt,
+      });
+      continue;
+    }
+
+    result.set(item.id, fallbackArt);
+  }
+
+  return result;
+}

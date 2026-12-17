@@ -1,16 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
-import { BriefItem, IMAGES, PageId } from '../data/portalData';
+import type { BriefItem, PageId } from '../data/portalData';
+import {
+  AGENT_SERIES,
+  filterUserOwnWeChatLinks,
+  ORIGINAL_HOME_POSTS,
+  originalPostToBrief,
+} from '../data/originalContent';
+import { BENCHMARK_MODELS, filterActiveLatestOffers } from '../utils/modelBenchmarks';
+import { assignUniqueCovers } from '../utils/mediaRegistry';
 import { HeroNetworkCanvas } from '../components/InteractiveCanvases';
-import { CopyButton, ResilientImage } from '../components/PortalUI';
+import { CopyButton } from '../components/PortalUI';
+import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
+import { AdSenseSlot } from '../components/AdSenseSlot';
+import { GeoSummaryBand } from '../components/GeoSummaryBand';
+import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
 const TYPING_COMMANDS = [
+  'npx skills add freellm/ui-ripple-shader-skill',
+  'npx https://github.com/google-gemini/gemini-cli',
   'claude plugin install mksglu/context-mode',
-  'npx skills add cloudflare/security-audit-skill',
-  'curl https://chat.intern-ai.org.cn/api/v1/chat/completions',
-  'git clone https://github.com/xdguo-design/freellm.git',
+  'docker compose up -d vps-ai-gateway',
 ];
 
 export function HomeView({
@@ -28,12 +40,12 @@ export function HomeView({
   onOpenBrief: (id: string) => void;
   onOpenCustomBrief: (brief: BriefItem) => void;
   wechatLinks: WeChatLinkEntry[];
-  onOpenPoolManager: () => void;
+  onOpenPoolManager?: () => void;
 }) {
   const [heroMode, setHeroMode] = useState<'sphere' | 'wave'>('sphere');
   const [pulseTrigger, setPulseTrigger] = useState(0);
   const [typedCmd, setTypedCmd] = useState(TYPING_COMMANDS[0]);
-  const [accountFilter, setAccountFilter] = useState<string>('all');
+  const [channelTab, setChannelTab] = useState<'all' | PageId>('all');
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,69 +84,72 @@ export function HomeView({
   const q = searchQuery.trim().toLowerCase();
   const matches = (txt: string) => !q || txt.toLowerCase().includes(q);
 
-  const accounts = Array.from(new Set(freellmData.wechatNews.map((n) => n.account))).slice(0, 6);
+  const ownWeChatLinks = useMemo(() => filterUserOwnWeChatLinks(wechatLinks), [wechatLinks]);
+  const { active: activeOffers } = useMemo(() => filterActiveLatestOffers(freellmData.offers), []);
 
-  const filteredWeChatNews = freellmData.wechatNews.filter((n) => {
-    const accOk = accountFilter === 'all' || n.account === accountFilter;
-    const searchOk = matches(`${n.title} ${n.summary} ${n.account} ${n.tags.join(' ')}`);
-    return accOk && searchOk;
-  });
+  const filteredOriginalPosts = useMemo(() => {
+    return ORIGINAL_HOME_POSTS.filter((post) => {
+      const chOk = channelTab === 'all' || post.channel === channelTab;
+      const qOk = matches(`${post.title} ${post.summary} ${post.originLabel} ${post.tags.join(' ')}`);
+      return chOk && qOk;
+    });
+  }, [channelTab, q]);
 
-  const topOffers = freellmData.offers.slice(0, 5);
+  // Every single original post card gets a GUARANTEED unique cover image (0 repeats!)
+  const originalPostCovers = useMemo(() => {
+    const preferred: Record<string, string> = {};
+    ORIGINAL_HOME_POSTS.forEach((p) => {
+      if (p.preferredPhoto) preferred[p.id] = p.preferredPhoto;
+    });
+    return assignUniqueCovers(
+      filteredOriginalPosts.map((p) => ({
+        id: p.id,
+        title: p.title,
+        categoryLabel: p.tags[0] || 'FreeLLM 原创',
+      })),
+      preferred
+    );
+  }, [filteredOriginalPosts]);
+
+  // Sidebar unique non-repeating cover (explicitly distinct from any photo already used in post grid)
+  const sidebarVpsCover = useMemo(
+    () =>
+      assignUniqueCovers([
+        {
+          id: 'home-sidebar-latency-schematic',
+          title: '大陆直连 API 网关延迟实测拓扑',
+          categoryLabel: 'API RTT BENCHMARK',
+        },
+      ]),
+    []
+  );
+
+  const topModels = BENCHMARK_MODELS.slice(0, 5);
   const filteredRadar = freellmData.radar.filter((r) =>
     matches(`${r.name} ${r.title} ${r.summary} ${r.tags.join(' ')}`)
   );
 
-  // Merge user-published Firestore links + highlight current channel/home items
-  const homePoolLinks: WeChatLinkEntry[] =
-    wechatLinks.length > 0
-      ? wechatLinks
-      : freellmData.wechatNews.slice(0, 6).map((n, idx) => ({
-          id: `synced-${idx}`,
-          title: n.title,
-          summary: n.summary,
-          url: n.url,
-          coverImage:
-            idx % 3 === 0 ? IMAGES.heroOntology : idx % 3 === 1 ? IMAGES.agentHub : IMAGES.mcpGit,
-          mediaType: 'article' as const,
-          channel: 'home' as const,
-          subMenu: 'wechat-pool',
-          sourceAccount: n.account,
-          tags: n.tags,
-          status: 'published' as const,
-          featured: idx === 0,
-          authorId: 'freellm-sync',
-          createdAtIso: n.publishedAt,
-          updatedAtIso: n.publishedAt,
-        }));
-
   return (
     <>
-      {/* Hero + FreeLLM Real-Time Free Model Board */}
-      <section aria-label="头条精选与实时免费模型榜" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {/* Hero + Latest 2026-12 Verified Free Model Benchmark Top 5 */}
+      <section aria-label="头条精选与最新免费模型评测榜" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Interactive Dark-Tech Canvas Hero (7 cols) */}
-        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 shadow-lg overflow-hidden min-h-[360px] lg:min-h-[460px]">
+        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 overflow-hidden min-h-[360px] lg:min-h-[450px]">
           <HeroNetworkCanvas mode={heroMode} pulseTrigger={pulseTrigger} />
           <div className="relative z-10 p-5 lg:p-6 flex flex-col justify-between gap-4 lg:gap-5 flex-1 pointer-events-none">
             <div className="flex flex-wrap items-center justify-between gap-2 lg:gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  role="status"
-                  className="inline-flex items-center shrink-0 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container whitespace-nowrap"
-                >
-                  <span className="font-label text-label-md whitespace-nowrap">
-                    每日同步 · {freellmData.dailyHeadline.date}
-                  </span>
-                </span>
-                <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
-                  {freellmData.stats.totalOffers} 免费模型 · {freellmData.stats.totalSkills} Skills
+              <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-dark-secondary tabular-nums">
+                <span>2026-12 最新核验</span>
+                <span aria-hidden="true">·</span>
+                <span className="text-dark-on-surface-variant">
+                  {activeOffers.length} 有效免费渠道 · {AGENT_SERIES.length} 大 Agent 系列
                 </span>
               </div>
               <div className="hidden sm:flex items-center gap-1.5 pointer-events-auto">
                 <button
                   type="button"
                   onClick={() => setHeroMode('sphere')}
-                  className={`px-2.5 py-1 rounded font-label text-label-md transition-colors duration-state-change ${
+                  className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
                     heroMode === 'sphere'
                       ? 'bg-dark-primary text-dark-on-primary'
                       : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant'
@@ -145,7 +160,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => setHeroMode('wave')}
-                  className={`px-2.5 py-1 rounded font-label text-label-md transition-colors duration-state-change ${
+                  className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
                     heroMode === 'wave'
                       ? 'bg-dark-primary text-dark-on-primary'
                       : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant'
@@ -156,7 +171,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => setPulseTrigger((p) => p + 1)}
-                  className="px-2.5 py-1 rounded bg-dark-surface-container text-dark-secondary hover:bg-dark-surface-container-high border border-dark-secondary/40 font-label text-label-md transition-colors duration-state-change"
+                  className="px-2.5 py-1 rounded bg-dark-surface-container text-dark-secondary hover:bg-dark-surface-container-high border border-dark-secondary/40 font-label text-label-md transition-colors"
                 >
                   触发脉冲
                 </button>
@@ -164,15 +179,14 @@ export function HomeView({
             </div>
 
             <div className="flex flex-col gap-3 max-w-xl my-auto">
-              <div className="flex items-center gap-2 font-mono text-mono-sm text-dark-secondary">
-                <span className="inline-block w-2 h-2 rounded-full bg-dark-secondary animate-pulse" />
-                <span>FREELM.TOP × WECHAT CONTENT POOL</span>
+              <div className="font-mono text-mono-sm text-dark-secondary">
+                FREELLM.TOP · 自有公众号内容池 × 深度自研评测
               </div>
               <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                {freellmData.dailyHeadline.titleZh}
+                只留最新可用的免费 AI 模型、深度系列实战与可交互 Skill 动效
               </h1>
               <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                {freellmData.dailyHeadline.summaryZh}
+                以自有微信公众号文章为核心，无现成文章的主题由 FreeLLM 原创扩展补齐。剔除过期优惠与第三方搬运，提供五维模型评测、Agent 系列指南与跨本体多栏目知识库。
               </p>
 
               {/* Live Terminal Typing Command Box */}
@@ -180,13 +194,9 @@ export function HomeView({
                 <div className="flex items-center gap-2 min-w-0 font-mono text-mono-sm">
                   <span className="text-dark-secondary shrink-0">$</span>
                   <span className="text-dark-primary truncate">{typedCmd}</span>
-                  <span
-                    className="inline-block w-2 h-4 bg-dark-secondary animate-pulse shrink-0"
-                    aria-hidden="true"
-                  />
                 </div>
                 <span className="hidden sm:inline font-mono text-label-sm text-dark-on-surface-variant shrink-0">
-                  REAL DATA
+                  LAB VERIFIED
                 </span>
               </div>
             </div>
@@ -195,261 +205,293 @@ export function HomeView({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={onOpenPoolManager}
+                  onClick={() => onNavigate('models', 'all-offers', 'section-benchmark-lab')}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-lg transition-opacity"
                 >
-                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                    add_link
-                  </span>
-                  <span>采集公众号新链接</span>
+                  <span>进入五维模型评测室</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('models', 'all-offers', 'section-offers-table')}
+                  onClick={() => onNavigate('skills', 'verified-skills', 'section-verified-skills')}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-md"
                 >
-                  <span>查看 {freellmData.stats.totalOffers} 条免费模型</span>
+                  <span>体验水波纹 Skill 实验室</span>
                 </button>
               </div>
-              <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
-                公众号池 · 实时更新
-              </span>
+              {onOpenPoolManager && (
+                <button
+                  type="button"
+                  onClick={onOpenPoolManager}
+                  className="font-mono text-mono-sm text-dark-secondary hover:underline"
+                >
+                  + 绑定我的公众号文章
+                </button>
+              )}
             </div>
           </div>
         </article>
 
-        {/* Right Real FreeLLM Ranked Offers Board (5 cols) */}
+        {/* Right Latest Verified 2026-12 Free Model Lab Board (5 cols) */}
         <aside
           id="section-free-board"
-          aria-label="FreeLLM 免费模型 API 实时排行"
-          className="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 gap-4"
+          aria-label="2026-12 免费模型实测榜 Top 5"
+          className="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 gap-4"
         >
           <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
-            <div className="flex items-center gap-2">
-              <span
-                className="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary"
-                role="status"
-                aria-label="已核验"
-              />
+            <div>
               <h2 className="font-headline text-headline-sm text-light-on-surface">
-                FreeLLM 免费资源榜 Top 5
+                2026-12 免费模型实测 Top 5
               </h2>
+              <span className="font-mono text-label-sm text-light-on-surface-variant">
+                已剔除过期促销 · 实测 TTFT 与编码评分
+              </span>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('models', 'all-offers', 'section-offers-table')}
-              className="font-label text-label-md text-light-primary hover:underline"
+              onClick={() => onNavigate('models', 'all-offers', 'section-benchmark-lab')}
+              className="font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
             >
-              全部 {freellmData.stats.totalOffers} 条 →
+              自研评测室 →
             </button>
           </div>
 
           <div className="flex flex-col divide-y divide-light-outline-variant">
-            {topOffers.map((offer) => (
+            {topModels.map((model, idx) => (
               <div
-                key={offer.id}
+                key={model.id}
                 className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
               >
                 <div className="flex flex-col min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-title text-title-sm text-light-on-surface truncate">
-                      {offer.name}
+                    <span className="font-mono text-label-sm text-light-primary tabular-nums">
+                      0{idx + 1}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
-                      {offer.productType.toUpperCase()}
+                    <span className="font-title text-title-sm text-light-on-surface truncate">
+                      {model.name}
+                    </span>
+                    <span className="font-mono text-label-sm text-light-secondary shrink-0">
+                      {model.accessRegion === 'china' ? '国内直连' : model.contextLabel}
                     </span>
                   </div>
                   <span className="font-body text-body-sm text-light-on-surface-variant truncate">
-                    {offer.freeSummary || offer.why}
+                    {model.freeQuota} · TTFT {model.ttftMs}ms · {model.tokensPerSec} t/s
                   </span>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {offer.registerUrl && (
-                    <a
-                      href={offer.registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-sm text-light-primary"
-                    >
-                      直达 ↗
-                    </a>
-                  )}
-                </div>
+                <a
+                  href={model.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-sm text-light-primary shrink-0"
+                >
+                  直达 ↗
+                </a>
               </div>
             ))}
           </div>
 
           <div className="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
             <span className="font-body text-body-sm text-light-on-surface-variant">
-              数据源自 xdguo-design/freellm/data/offers-ranked.json
+              支持自定义五维权重与双模型盲测对比
             </span>
             <button
               type="button"
-              onClick={() => onNavigate('models', 'china-api', 'section-curated-models')}
+              onClick={() => onNavigate('models', 'china-api', 'section-benchmark-lab')}
               className="inline-flex items-center justify-center px-3.5 py-1.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md shrink-0"
             >
-              国内直连 API
+              国内免梯榜
             </button>
           </div>
         </aside>
       </section>
 
-      {/* Section 1: WeChat Official Account Content Pool (Articles / Images / Videos) */}
-      <WeChatLinkGrid
-        id="section-wechat-pool"
-        title="微信公众号内容池（文章 · 图片 · 视频链接）"
-        subtitle={
-          wechatLinks.length > 0
-            ? `已接入云端实时链接池（${wechatLinks.length} 条自定义条目），所有素材先存于微信公众号，此处直达原文、原图与视频。`
-            : '已预载 freellm.top 公众号精选链接；点击右侧「新增公众号链接」登录后即可每日实时追加您公众号里的文章、图片与视频。'
-        }
-        links={homePoolLinks}
-        searchQuery={searchQuery}
-        onOpenPoolManager={onOpenPoolManager}
-      />
+      {/* Section 1: Own WeChat Official Account Articles (When user has added their own links) */}
+      {ownWeChatLinks.length > 0 && (
+        <WeChatLinkGrid
+          id="section-wechat-pool"
+          title="我的微信公众号 · 最新实测与图文视频池"
+          subtitle={`已同步您自有公众号的 ${ownWeChatLinks.length} 条精选内容，所有图片均优先展示原文真实封面，且保证不重样。`}
+          links={ownWeChatLinks}
+          searchQuery={searchQuery}
+          onOpenPoolManager={onOpenPoolManager}
+        />
+      )}
 
-      {/* Section 2: Daily WeChat AI Digest from xdguo-design/freellm/data/news/ */}
+      {/* Section 2: FreeLLM Original Expanded Editorial Articles (Zero 3rd-party recycling, 100% Unique Visuals!) */}
       <section
-        id="section-wechat-daily"
-        aria-label="公众号每日 AI 资讯精选"
-        className={`flex flex-col gap-5 ${
-          activeSubMenu === 'wechat-daily' ? 'ring-1 ring-light-primary/30 rounded-md p-4 bg-light-surface-container-lowest' : ''
+        id={ownWeChatLinks.length === 0 ? 'section-wechat-pool' : 'section-wechat-daily'}
+        aria-label="FreeLLM 原创深度扩展与待绑定公众号专题"
+        className={`flex flex-col gap-5 scroll-mt-24 ${
+          activeSubMenu === 'wechat-daily' ? 'rounded-md' : ''
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div>
             <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              公众号每日 AI 资讯实录 ({freellmData.wechatNews.length} 篇)
+              我的公众号专题 & FreeLLM 原创扩展精选 ({filteredOriginalPosts.length} 篇)
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              同步自 freellm.top 每日公众号聚合源，每条均直连真实 mp.weixin.qq.com 原文
+              优先展示自有公众号文章；未发布主题由本站原创深度扩展补全，绝不照搬第三方媒体通稿，每张专题配图均唯一不重样。
             </p>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto">
-            <button
-              type="button"
-              onClick={() => setAccountFilter('all')}
-              className={`px-3 py-1 rounded-full font-label text-label-md whitespace-nowrap ${
-                accountFilter === 'all'
-                  ? 'bg-light-primary text-light-on-primary'
-                  : 'bg-light-surface-container-low text-light-on-surface-variant'
-              }`}
-            >
-              全部公众号
-            </button>
-            {accounts.map((acc) => (
-              <button
-                key={acc}
-                type="button"
-                onClick={() => setAccountFilter(acc)}
-                className={`px-3 py-1 rounded-full font-label text-label-md whitespace-nowrap ${
-                  accountFilter === acc
-                    ? 'bg-light-primary text-light-on-primary'
-                    : 'bg-light-surface-container-low text-light-on-surface-variant'
-                }`}
-              >
-                {acc}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="按主题频道筛选原创专题">
+            {(
+              [
+                { id: 'all', label: '全部专题' },
+                { id: 'models', label: '模型评测' },
+                { id: 'agents', label: 'Agent 系列' },
+                { id: 'skills', label: 'Skill 动效' },
+                { id: 'ontology', label: '本体与 RAG' },
+                { id: 'vps', label: 'VPS 网关' },
+              ] as const
+            ).map((tab) => {
+              const active = channelTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setChannelTab(tab.id)}
+                  className={`px-3 py-1 rounded font-label text-label-md whitespace-nowrap transition-colors ${
+                    active
+                      ? 'bg-light-primary text-light-on-primary'
+                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredWeChatNews.map((item, idx) => (
-            <article
-              key={item.id}
-              className="p-4 lg:p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-3 hover:border-light-primary/50 transition-colors"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    {item.account}
-                  </span>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                    {item.publishedAt.slice(0, 10)}
-                  </span>
-                </div>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-title text-title-md text-light-on-surface hover:text-light-primary text-balance"
-                >
-                  {item.title}
-                </a>
-                <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  {item.summary}
-                </p>
-              </div>
-              <footer className="flex items-center justify-between pt-2.5 border-t border-light-outline-variant gap-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {item.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded bg-light-surface-container-low font-mono text-label-sm text-light-on-surface-variant"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          {filteredOriginalPosts.map((post, idx) => {
+            const cover = originalPostCovers.get(post.id)!;
+            const matchedWeChatUrl = findPublishedWeChatUrlForTitle(post.title, ownWeChatLinks);
+            const openBriefWithWeChat = () => {
+              const brief = originalPostToBrief(post, idx);
+              onOpenCustomBrief(matchedWeChatUrl ? { ...brief, url: matchedWeChatUrl } : brief);
+            };
+            return (
+              <article
+                key={post.id}
+                className="h-full flex flex-col justify-between gap-3.5 p-4 lg:p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+              >
+                <div className="flex flex-col gap-3">
                   <button
                     type="button"
-                    onClick={() =>
-                      onOpenCustomBrief({
-                        id: item.id,
-                        code: String(idx + 1).padStart(2, '0'),
-                        cat: item.account,
-                        meta: item.publishedAt.slice(0, 10),
-                        title: item.title,
-                        summary: item.summary,
-                        url: item.url,
-                        points: [
-                          `来源公众号：${item.account}（通过微信公众号文章池直连原文）。`,
-                          `标签主题：${item.tags.join(' / ') || 'AI 行业资讯'}。`,
-                          '点击下方「打开原文链接」可直接跳转微信公众平台阅读完整图文与视频内容。',
-                        ],
-                      })
-                    }
-                    className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
+                    onClick={openBriefWithWeChat}
+                    className="block text-left overflow-hidden rounded border border-light-outline-variant group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    摘要
+                    <EditorialCover
+                      cover={cover}
+                      alt={post.title}
+                      className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                    />
                   </button>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline"
-                  >
-                    <span>公众号原文</span>
-                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                      open_in_new
+
+                  <div className="flex items-center justify-between gap-2 font-mono text-label-sm text-light-on-surface-variant">
+                    <span className="text-light-secondary font-semibold truncate">
+                      {matchedWeChatUrl ? '公众号已发布 · 吃饭不刷郭同学' : post.originLabel}
                     </span>
-                  </a>
+                    <span className="tabular-nums shrink-0">{post.date}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={openBriefWithWeChat}
+                    className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary text-balance line-clamp-2"
+                  >
+                    {post.title}
+                  </button>
+
+                  <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
+                    {post.summary}
+                  </p>
+
+                  <div className="font-mono text-label-sm text-light-on-surface-variant truncate">
+                    {post.tags.join(' · ')}
+                  </div>
                 </div>
-              </footer>
-            </article>
-          ))}
+
+                <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant gap-2">
+                  <button
+                    type="button"
+                    onClick={openBriefWithWeChat}
+                    className="font-label text-label-md text-light-primary hover:underline"
+                  >
+                    阅读原创全文 →
+                  </button>
+                  {matchedWeChatUrl ? (
+                    <a
+                      href={matchedWeChatUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+                    >
+                      公众号原文 ↗
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(post.channel, post.subMenu)}
+                      className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+                    >
+                      进入对应频道
+                    </button>
+                  )}
+                </footer>
+              </article>
+            );
+          })}
         </div>
+
+        {/* Own WeChat binding banner (admin-only) */}
+        {onOpenPoolManager && (
+          <div
+            id="section-wechat-bind-banner"
+            className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div className="flex flex-col gap-0.5">
+              <span className="font-title text-title-sm text-light-on-surface">
+                已有自己公众号写的对应文章或封面原图？
+              </span>
+              <span className="font-body text-body-sm text-light-on-surface-variant">
+                在「公众号链接池」粘贴您的 mp.weixin.qq.com 与 mmbiz.qpic.cn 原图链接，前台将优先展示您的公众号原文。
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenPoolManager}
+              className="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md shrink-0 whitespace-nowrap"
+            >
+              管理我的公众号内容池
+            </button>
+          </div>
+        )}
       </section>
 
-      {/* Section 3: GitHub Daily Radar + Quick Channel Shortcuts */}
+      {/* Google AdSense Placement */}
+      <AdSenseSlot placement="feed" />
+
+      {/* Section 3: Open-Source Radar + Portal Overview Sidebar */}
       <section
         id="section-github-radar"
-        aria-label="GitHub 每日开源雷达与全站频道导航"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        aria-label="开源雷达与全站频道导航"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24"
       >
         <div className="lg:col-span-8 flex flex-col gap-4">
           <div className="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
             <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              GitHub 每日高潜开源雷达
+              高潜开源 Skill 与工具雷达
             </h2>
             <button
               type="button"
-              onClick={() => onNavigate('skills', 'mcp-radar', 'section-mcp-radar')}
+              onClick={() => onNavigate('skills', 'verified-skills', 'section-verified-skills')}
               className="font-label text-label-md text-light-primary hover:underline"
             >
-              进入 Skill · MCP 展馆 →
+              进入动态 Skill 展厅 →
             </button>
           </div>
 
@@ -457,16 +499,14 @@ export function HomeView({
             {filteredRadar.map((repo) => (
               <article
                 key={repo.id}
-                className="h-full flex flex-col justify-between gap-3.5 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
+                className="h-full flex flex-col justify-between gap-3.5 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
               >
-                <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
+                    <span className="text-light-secondary font-semibold">
                       {repo.channel.toUpperCase()} · {repo.license || 'OSS'}
                     </span>
-                    <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                      {repo.date}
-                    </span>
+                    <span className="tabular-nums">{repo.date}</span>
                   </div>
                   <a
                     href={repo.repo}
@@ -500,7 +540,7 @@ export function HomeView({
                       text={repo.installCmd}
                       label="复制安装"
                       icon="content_copy"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-sm"
                     />
                   )}
                 </footer>
@@ -509,14 +549,14 @@ export function HomeView({
           </div>
         </div>
 
-        {/* Sticky Sidebar: Real Channel Stats & Ontology Quick Jump */}
-        <aside className="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-28">
-          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-4">
+        {/* Sticky Sidebar */}
+        <aside className="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-24">
+          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
               <h3 className="font-headline text-headline-sm text-light-on-surface">
-                FreeLLM 全站实录概览
+                FreeLLM 核心频道直达
               </h3>
-              <span className="font-mono text-mono-sm text-light-secondary">LIVE</span>
+              <span className="font-mono text-label-sm text-light-secondary">2026-12</span>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <button
@@ -525,10 +565,22 @@ export function HomeView({
                 className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
               >
                 <span className="font-mono text-headline-sm text-light-primary tabular-nums">
-                  {freellmData.stats.totalOffers}
+                  {activeOffers.length}
                 </span>
                 <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
-                  核验免费模型优惠
+                  最新有效免费渠道
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('agents', 'cli-agents')}
+                className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
+              >
+                <span className="font-mono text-headline-sm text-light-secondary tabular-nums">
+                  {AGENT_SERIES.length} 系列
+                </span>
+                <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
+                  Agent 专题教程库
                 </span>
               </button>
               <button
@@ -536,35 +588,23 @@ export function HomeView({
                 onClick={() => onNavigate('skills', 'verified-skills')}
                 className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
               >
-                <span className="font-mono text-headline-sm text-light-secondary tabular-nums">
-                  {freellmData.stats.totalSkills}
-                </span>
-                <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
-                  已验证 GitHub Skills
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('agents', 'featured-agents')}
-                className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
-              >
                 <span className="font-mono text-headline-sm text-light-on-surface tabular-nums">
-                  {freellmData.stats.totalFeaturedAgents}
+                  6 动效
                 </span>
                 <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
-                  精选免费 Agent
+                  亲测可交互 Skill
                 </span>
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('vps', 'endpoint-latency')}
+                onClick={() => onNavigate('ontology', 'dynamic-graph')}
                 className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
               >
                 <span className="font-mono text-headline-sm text-light-secondary tabular-nums">
-                  {freellmData.stats.totalLatencyEndpoints}
+                  4 栏目
                 </span>
                 <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
-                  API 延迟实测端点
+                  本体 × RAG 知识库
                 </span>
               </button>
             </div>
@@ -572,7 +612,7 @@ export function HomeView({
             <div className="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="font-title text-title-sm text-light-on-surface">
-                  语义本体与知识库专题
+                  跨本体映射与知识库专题
                 </span>
                 <button
                   type="button"
@@ -583,30 +623,29 @@ export function HomeView({
                 </button>
               </div>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                含交互式 RDF / RDFS / OWL 2 推理实验室与 12 套中文实战 Prompt 模板。
+                不止 RAG：包含跨本体映射桥接、动态时间切片推理与 Prompt 实战资产。
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('ontology', 'dynamic-graph')}
                 className="mt-1 inline-flex items-center justify-center w-full px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md"
               >
-                进入 AI 知识库 →
+                进入多栏目知识库 →
               </button>
             </div>
           </div>
 
-          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-3">
-            <ResilientImage
-              src={IMAGES.vpsNetwork}
-              alt="VPS 与 API 网关实测"
-              fallbackLabel="API Latency & VPS"
+          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3">
+            <EditorialCover
+              cover={sidebarVpsCover.get('home-sidebar-latency-schematic')!}
+              alt="20 家官方 API 端点大陆直连延迟实测示意图"
               className="w-full h-32 object-cover rounded border border-light-outline-variant"
             />
             <h3 className="font-title text-title-md text-light-on-surface">
-              大陆直连 API 网关延迟实测
+              20 家 API 网关直连延迟实测
             </h3>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              实测 {freellmData.latency.checkedAt} · 20 家服务商官方 API 网关往返 RTT 与可用性状态。
+              实测 {freellmData.latency.checkedAt} · 大陆直连往返 RTT 与 CN2 GIA / AS9929 网关部署方案。
             </p>
             <button
               type="button"
@@ -616,8 +655,13 @@ export function HomeView({
               查看完整延迟测速表 →
             </button>
           </div>
+
+          <AdSenseSlot placement="sidebar" />
         </aside>
       </section>
+
+      {/* GEO Citation Summary */}
+      <GeoSummaryBand page="home" />
     </>
   );
 }

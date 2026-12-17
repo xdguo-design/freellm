@@ -12,6 +12,7 @@ import {
 } from './lib/firebase';
 import { BriefDrawer, PortalShell, SubscribeModal } from './components/PortalUI';
 import { WeChatPoolModal } from './components/WeChatPoolModal';
+import { WeChatStudioModal } from './components/WeChatStudioModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomeView } from './views/HomeView';
 import { ModelsView } from './views/ModelsView';
@@ -19,6 +20,7 @@ import { AgentsView } from './views/AgentsView';
 import { VpsView } from './views/VpsView';
 import { SkillsView } from './views/SkillsView';
 import { OntologyView } from './views/OntologyView';
+import { applyRouteSeoGeo } from './utils/seoGeo';
 
 const VALID_PAGES: PageId[] = ['home', 'models', 'agents', 'vps', 'skills', 'ontology'];
 
@@ -37,6 +39,14 @@ function parseHashRoute(): { page: PageId; subMenu: string } {
   return { page, subMenu: validSub };
 }
 
+function isAdminRouteTrigger(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hashClean = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (hashClean === 'admin' || hashClean.startsWith('admin/')) return true;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('admin') === '1';
+}
+
 function FreeLLMApp() {
   const initial = parseHashRoute();
   const [activePage, setActivePage] = useState<PageId>(initial.page);
@@ -46,10 +56,14 @@ function FreeLLMApp() {
   const [customBrief, setCustomBrief] = useState<BriefItem | null>(null);
   const [subscribeOpen, setSubscribeOpen] = useState(false);
   const [poolOpen, setPoolOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState<boolean>(() => isAdminRouteTrigger());
+  const [studioSeedBrief, setStudioSeedBrief] = useState<BriefItem | null>(null);
 
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [wechatLinks, setWechatLinks] = useState<WeChatLinkEntry[]>([]);
+
+  const isAdmin = isUserAdmin(user);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (nextUser) => {
@@ -59,10 +73,14 @@ function FreeLLMApp() {
     return () => unsub();
   }, []);
 
+  useEffect(() => {
+    applyRouteSeoGeo(activePage);
+  }, [activePage]);
+
   const refreshLinks = useCallback(async () => {
     const staticLinks = await fetchStaticWeChatLinks();
     try {
-      const cloudLinks = isUserAdmin(user)
+      const cloudLinks = isAdmin
         ? await fetchAllLinksForAdmin()
         : await fetchPublishedLinks();
       const seen = new Set(cloudLinks.map((c) => c.url));
@@ -73,7 +91,7 @@ function FreeLLMApp() {
       console.warn('Using static wechat-links.json fallback:', err);
       setWechatLinks(staticLinks);
     }
-  }, [user]);
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!authReady) return;
@@ -82,12 +100,30 @@ function FreeLLMApp() {
 
   useEffect(() => {
     const onHashChange = () => {
+      if (isAdminRouteTrigger()) {
+        setStudioSeedBrief(null);
+        setPoolOpen(false);
+        setStudioOpen(true);
+        return;
+      }
       const next = parseHashRoute();
       setActivePage(next.page);
       setActiveSubMenu(next.subMenu);
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setStudioSeedBrief(null);
+        setPoolOpen(false);
+        setStudioOpen((prev) => !prev);
+      }
+    };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const handleNavigate = (page: PageId, subMenu?: string, anchor?: string) => {
@@ -120,8 +156,35 @@ function FreeLLMApp() {
     }
   };
 
+  const openCustomBrief = (brief: BriefItem) => {
+    setActiveBriefId(null);
+    setCustomBrief(brief);
+  };
+
+  const openStaticBrief = (id: string) => {
+    setCustomBrief(null);
+    setActiveBriefId(id);
+  };
+
+  const openWeChatStudio = (brief: BriefItem | null = null) => {
+    setActiveBriefId(null);
+    setCustomBrief(null);
+    setPoolOpen(false);
+    setStudioSeedBrief(brief);
+    setStudioOpen(true);
+  };
+
+  const closeAdminModals = () => {
+    setStudioOpen(false);
+    setPoolOpen(false);
+    if (typeof window !== 'undefined' && isAdminRouteTrigger()) {
+      window.history.replaceState(null, '', `#${activePage}`);
+    }
+  };
+
   const publishedLinks = wechatLinks.filter((l) => l.status === 'published');
   const activeBrief = customBrief || (activeBriefId ? BRIEFS[activeBriefId] ?? null : null);
+  const adminPoolHandler = isAdmin ? () => setPoolOpen(true) : undefined;
 
   return (
     <PortalShell
@@ -131,7 +194,7 @@ function FreeLLMApp() {
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
       onOpenSubscribe={() => setSubscribeOpen(true)}
-      onOpenWeChatPool={() => setPoolOpen(true)}
+      onOpenWeChatPool={adminPoolHandler}
       poolCount={publishedLinks.length}
     >
       {activePage === 'home' && (
@@ -139,73 +202,59 @@ function FreeLLMApp() {
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
           onNavigate={handleNavigate}
-          onOpenBrief={(id) => {
-            setCustomBrief(null);
-            setActiveBriefId(id);
-          }}
-          onOpenCustomBrief={(brief) => {
-            setActiveBriefId(null);
-            setCustomBrief(brief);
-          }}
+          onOpenBrief={openStaticBrief}
+          onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
       {activePage === 'models' && (
         <ModelsView
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
+          onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
       {activePage === 'agents' && (
         <AgentsView
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
-          onOpenBrief={(id) => {
-            setCustomBrief(null);
-            setActiveBriefId(id);
-          }}
+          onOpenBrief={openStaticBrief}
+          onOpenCustomBrief={openCustomBrief}
           onNavigate={handleNavigate}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
       {activePage === 'vps' && (
         <VpsView
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
-          onOpenBrief={(id) => {
-            setCustomBrief(null);
-            setActiveBriefId(id);
-          }}
+          onOpenBrief={openStaticBrief}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
       {activePage === 'skills' && (
         <SkillsView
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
-          onOpenBrief={(id) => {
-            setCustomBrief(null);
-            setActiveBriefId(id);
-          }}
+          onOpenBrief={openStaticBrief}
+          onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
       {activePage === 'ontology' && (
         <OntologyView
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
-          onOpenBrief={(id) => {
-            setCustomBrief(null);
-            setActiveBriefId(id);
-          }}
+          onOpenBrief={openStaticBrief}
+          onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
-          onOpenPoolManager={() => setPoolOpen(true)}
+          onOpenPoolManager={adminPoolHandler}
         />
       )}
 
@@ -215,14 +264,30 @@ function FreeLLMApp() {
           setActiveBriefId(null);
           setCustomBrief(null);
         }}
+        onGenerateWeChat={isAdmin ? (b) => openWeChatStudio(b) : undefined}
       />
       <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
       <WeChatPoolModal
         open={poolOpen}
-        onClose={() => setPoolOpen(false)}
+        onClose={closeAdminModals}
         user={user}
         links={wechatLinks}
         onRefreshLinks={refreshLinks}
+        onOpenStudio={() => openWeChatStudio(null)}
+      />
+      <WeChatStudioModal
+        open={studioOpen}
+        onClose={closeAdminModals}
+        user={user}
+        seedBrief={studioSeedBrief}
+        defaultChannel={activePage}
+        existingLinks={wechatLinks}
+        onRefreshLinks={refreshLinks}
+        onNavigate={handleNavigate}
+        onOpenPoolManager={() => {
+          setStudioOpen(false);
+          setPoolOpen(true);
+        }}
       />
     </PortalShell>
   );

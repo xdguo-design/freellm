@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Allow Generative AI Answer Engines (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# GEO Index
+# https://freellm.top/llms.txt

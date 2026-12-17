@@ -15,6 +15,8 @@ import {
 import { getNavConfig, NAV_TREE } from '../data/navConfig';
 import freellmData from '../data/freellmSyncedData.json';
 import type { PageId } from '../data/portalData';
+import { formatFirebaseAuthError, type AuthErrorGuidance } from '../utils/wechatBatch';
+import { AuthErrorBanner } from './AuthErrorBanner';
 
 const EMPTY_FORM: WeChatLinkInput = {
   title: '',
@@ -24,7 +26,7 @@ const EMPTY_FORM: WeChatLinkInput = {
   mediaType: 'article',
   channel: 'home',
   subMenu: 'wechat-pool',
-  sourceAccount: '我的公众号',
+  sourceAccount: '吃饭不刷郭同学',
   tags: ['公众号精选'],
   status: 'published',
   featured: false,
@@ -36,12 +38,14 @@ export function WeChatPoolModal({
   user,
   links,
   onRefreshLinks,
+  onOpenStudio,
 }: {
   open: boolean;
   onClose: () => void;
   user: User | null;
   links: WeChatLinkEntry[];
   onRefreshLinks: () => Promise<void>;
+  onOpenStudio?: () => void;
 }) {
   const [form, setForm] = useState<WeChatLinkInput>(EMPTY_FORM);
   const [tagsText, setTagsText] = useState('公众号精选');
@@ -52,6 +56,7 @@ export function WeChatPoolModal({
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<AuthErrorGuidance | null>(null);
   const [syncInfo, setSyncInfo] = useState<string>('');
 
   const isAdmin = isUserAdmin(user);
@@ -154,11 +159,13 @@ export function WeChatPoolModal({
 
   const handleSignIn = async () => {
     setAuthLoading(true);
+    setAuthError(null);
     setErrorMsg('');
     try {
       await signInWithGoogle();
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : '登录失败，请允许弹窗后重试');
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+      setAuthError(formatFirebaseAuthError(e, host));
     } finally {
       setAuthLoading(false);
     }
@@ -388,6 +395,31 @@ export function WeChatPoolModal({
               )}
             </div>
           </div>
+
+          <AuthErrorBanner guidance={authError} onDismiss={() => setAuthError(null)} />
+
+          {onOpenStudio && (
+            <div className="p-4 rounded-md bg-light-primary/5 border border-light-primary/30 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="font-title text-title-sm text-light-on-surface">
+                  个人公众号自动闭环：AI 生成全文 → 自动推送微信草稿箱 → 手动发布后回填本站
+                </span>
+                <span className="font-body text-body-sm text-light-on-surface-variant">
+                  支持直接选用本站原创专题或外部笔记生成排版，推送到你的个人订阅号草稿箱，发表后再一键引入。
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenStudio}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md shrink-0"
+              >
+                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                  edit_document
+                </span>
+                <span>进入公众号创作与推草稿工作台 →</span>
+              </button>
+            </div>
+          )}
 
           {syncInfo && (
             <div className="px-4 py-2.5 rounded bg-light-secondary-container/40 border border-light-secondary/30 font-mono text-mono-sm text-light-on-surface">
