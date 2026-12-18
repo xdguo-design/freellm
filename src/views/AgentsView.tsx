@@ -13,7 +13,7 @@ import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { GeoSummaryBand } from '../components/GeoSummaryBand';
-import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
+import { assignUniqueCovers } from '../utils/mediaRegistry';
 import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
@@ -95,19 +95,14 @@ export function AgentsView({
   }, [activeSeries, channelWechatLinks, originFilter, q]);
 
   const seriesCoverMap = useMemo(() => {
-    const preferred: Record<string, string> = {};
-    if (activeSeries.id === 'gemini-series' && filteredSeriesArticles[0]) {
-      preferred[filteredSeriesArticles[0].id] = BESPOKE_IMAGES.geminiSeries;
-    }
     return assignUniqueCovers(
       filteredSeriesArticles.map((a) => ({
         id: a.id,
         title: a.title,
         categoryLabel: a.chapter,
-      })),
-      preferred
+      }))
     );
-  }, [activeSeries.id, filteredSeriesArticles]);
+  }, [filteredSeriesArticles]);
 
   const allAgentTags = useMemo(() => {
     const tagSet = new Set<string>();

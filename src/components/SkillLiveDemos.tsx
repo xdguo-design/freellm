@@ -36,9 +36,17 @@ const RIPPLE_THEMES = {
   },
 } as const;
 
-export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
+export function RippleEffectDemo({
+  compact = false,
+  fillHeight = false,
+}: {
+  compact?: boolean;
+  fillHeight?: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wavesRef = useRef<RippleWave[]>([]);
+  const isVisibleRef = useRef(true);
   const [themeKey, setThemeKey] = useState<keyof typeof RIPPLE_THEMES>('sapphire');
   const [rippleCount, setRippleCount] = useState(3);
   const [autoRain, setAutoRain] = useState(true);
@@ -66,6 +74,19 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
   }, []);
 
   useEffect(() => {
+    const target = containerRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -90,7 +111,6 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
     resize();
     window.addEventListener('resize', resize);
 
-    // Seed initial graceful ripples so first paint immediately shows wave geometry
     wavesRef.current = [
       { x: width * 0.35, y: height * 0.5, radius: 22, maxRadius: 145, alpha: 0.78, speed: 1.4 },
       { x: width * 0.64, y: height * 0.45, radius: 52, maxRadius: 155, alpha: 0.55, speed: 1.5 },
@@ -98,7 +118,16 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
     ];
 
     let autoTimer = 0;
+    let lastDrawn = false;
     const renderFrame = () => {
+      if (!isVisibleRef.current && lastDrawn) {
+        if (!reducedMotion) {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+        return;
+      }
+      lastDrawn = true;
+
       const theme = themeRef.current;
       ctx.fillStyle = theme.bg;
       ctx.fillRect(0, 0, width, height);
@@ -140,14 +169,12 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
           w.alpha = Math.max(0, (1 - w.radius / w.maxRadius) * 0.9);
         }
         if (w.alpha > 0.02 && w.radius < w.maxRadius) {
-          // Outer caustic ring
           ctx.beginPath();
           ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${theme.ringA}, ${w.alpha.toFixed(3)})`;
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          // Secondary harmonic inner ring
           if (w.radius > 16) {
             ctx.beginPath();
             ctx.arc(w.x, w.y, w.radius * 0.68, 0, Math.PI * 2);
@@ -156,7 +183,6 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
             ctx.stroke();
           }
 
-          // Tertiary subtle echo ring
           if (w.radius > 34) {
             ctx.beginPath();
             ctx.arc(w.x, w.y, w.radius * 0.38, 0, Math.PI * 2);
@@ -165,7 +191,6 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
             ctx.stroke();
           }
 
-          // Impact center glow dot during initial drop
           if (w.radius < 22) {
             ctx.beginPath();
             ctx.arc(w.x, w.y, 3.5, 0, Math.PI * 2);
@@ -196,38 +221,43 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
+      ref={containerRef}
       data-testid="skill-ripple-demo"
       data-ripple-count={rippleCount}
-      className="flex flex-col rounded overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest"
+      className={`flex flex-col rounded-lg overflow-hidden border border-dark-outline-variant/80 bg-[#0B111A] ${
+        fillHeight ? 'h-full' : ''
+      }`}
     >
-      <div className="relative">
+      {/* Integrated Studio Instrument Top Bar — never covers the water canvas */}
+      <div className="px-3.5 py-2 bg-[#080D14] border-b border-white/10 flex items-center justify-between gap-2 font-mono text-[11px]">
+        <span className="text-dark-secondary tabular-nums truncate">
+          点击水面触发谐波扩散 · 累计 {rippleCount} 次
+        </span>
+        <span className="text-dark-on-surface-variant shrink-0">60 FPS · Canvas 2D</span>
+      </div>
+
+      <div className={fillHeight ? 'relative flex-1 min-h-[220px]' : 'relative'}>
         <canvas
           ref={canvasRef}
           onClick={handleSurfaceClick}
           aria-label="水波纹物理扩散实时演示画布，点击任意位置触发波纹"
-          className={`w-full block cursor-crosshair ${compact ? 'h-44' : 'h-60 lg:h-72'}`}
+          className={`w-full block cursor-crosshair ${
+            fillHeight ? 'h-full min-h-[220px]' : compact ? 'h-44' : 'h-60 lg:h-72'
+          }`}
         />
-        <div className="pointer-events-none absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2">
-          <span className="font-mono text-label-sm text-dark-secondary bg-dark-surface-container-lowest/80 px-2 py-0.5 rounded">
-            点击水面触发真实波纹 · 累计 {rippleCount} 次扩散
-          </span>
-          <span className="font-mono text-label-sm text-dark-on-surface-variant bg-dark-surface-container-lowest/80 px-2 py-0.5 rounded">
-            60 FPS Canvas
-          </span>
-        </div>
       </div>
 
-      <div className="px-3 py-2 bg-dark-surface-container border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+      <div className="px-3.5 py-2.5 bg-[#0E141D] border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1 p-0.5 rounded bg-white/5 border border-white/10">
           {(Object.keys(RIPPLE_THEMES) as Array<keyof typeof RIPPLE_THEMES>).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setThemeKey(key)}
-              className={`px-2 py-0.5 rounded font-label text-label-sm transition-colors ${
+              className={`px-2.5 py-1 rounded font-label text-label-sm transition-colors whitespace-nowrap ${
                 themeKey === key
                   ? 'bg-dark-primary text-dark-on-primary'
-                  : 'bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface'
+                  : 'text-dark-on-surface-variant hover:text-white'
               }`}
             >
               {RIPPLE_THEMES[key].label}
@@ -243,14 +273,14 @@ export function RippleEffectDemo({ compact = false }: { compact?: boolean }) {
               const h = canvas ? canvas.getBoundingClientRect().height : 180;
               spawnRipple(w * (0.25 + Math.random() * 0.5), h * (0.3 + Math.random() * 0.4), true);
             }}
-            className="px-2.5 py-0.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-sm hover:opacity-90"
+            className="px-3 py-1 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-sm hover:opacity-90 whitespace-nowrap"
           >
             激起波纹
           </button>
           <button
             type="button"
             onClick={() => setAutoRain((v) => !v)}
-            className="px-2 py-0.5 rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-mono text-label-sm"
+            className="px-2.5 py-1 rounded border border-white/15 text-dark-on-surface-variant hover:text-white font-mono text-label-sm whitespace-nowrap"
           >
             {autoRain ? '自动雨滴：开' : '自动雨滴：关'}
           </button>
@@ -281,7 +311,7 @@ export function GlassKineticDemo() {
       data-testid="skill-glass-demo"
       onMouseMove={handleMove}
       onMouseLeave={() => setTilt({ rx: -4, ry: 6, gx: 65, gy: 30 })}
-      className="h-48 rounded overflow-hidden border border-light-outline-variant relative flex flex-col items-center justify-center p-4 select-none"
+      className="h-52 relative flex flex-col items-center justify-center p-4 select-none"
       style={{
         background:
           'linear-gradient(135deg, #0D1B2A 0%, #16304B 52%, #004E49 100%)',
@@ -326,7 +356,7 @@ export function EditorialBeforeAfterDemo() {
   return (
     <div
       data-testid="skill-editorial-demo"
-      className="h-48 rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between p-3.5"
+      className="h-52 bg-light-surface-container-low flex flex-col justify-between p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-label-sm text-light-on-surface-variant">
@@ -391,7 +421,7 @@ export function ContextCompressionDemo() {
   return (
     <div
       data-testid="skill-context-demo"
-      className="h-48 rounded overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface p-3.5 flex flex-col justify-between"
+      className="h-52 bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-label-sm text-dark-secondary">
@@ -443,7 +473,7 @@ export function SecurityScannerDemo() {
   return (
     <div
       data-testid="skill-security-demo"
-      className="h-48 rounded overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface p-3.5 flex flex-col justify-between"
+      className="h-52 bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono text-label-sm text-dark-secondary">
@@ -483,7 +513,7 @@ export function DocxCraftDemo() {
   return (
     <div
       data-testid="skill-docx-demo"
-      className="h-48 rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low p-3.5 flex flex-col justify-between"
+      className="h-52 bg-light-surface-container-low p-4 flex flex-col justify-between"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono text-label-sm text-light-primary">
@@ -529,6 +559,588 @@ export function DocxCraftDemo() {
 - 帮我做成可以直接发给老板的 word 表格`}
         </pre>
       )}
+    </div>
+  );
+}
+
+export function AuroraMeshDemo() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isVisibleRef = useRef(true);
+  const [palette, setPalette] = useState<'teal' | 'cobalt'>('teal');
+  const [drifting, setDrifting] = useState(true);
+  const [phase, setPhase] = useState(0);
+
+  useEffect(() => {
+    const target = containerRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!drifting || reducedMotion) return;
+    let raf = 0;
+    let t = 0;
+    const step = () => {
+      if (isVisibleRef.current) {
+        t += 0.025;
+        setPhase(t);
+      }
+      raf = window.requestAnimationFrame(step);
+    };
+    raf = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(raf);
+  }, [drifting]);
+
+  const x1 = Math.round(28 + Math.sin(phase) * 14);
+  const y1 = Math.round(35 + Math.cos(phase * 0.8) * 14);
+  const x2 = Math.round(74 + Math.cos(phase * 1.1) * 14);
+  const y2 = Math.round(68 + Math.sin(phase * 0.9) * 12);
+
+  const bgGradient =
+    palette === 'teal'
+      ? `radial-gradient(circle at ${x1}% ${y1}%, rgba(0,168,150,0.42), transparent 55%), radial-gradient(circle at ${x2}% ${y2}%, rgba(37,99,235,0.36), transparent 58%), #0E1722`
+      : `radial-gradient(circle at ${x1}% ${y1}%, rgba(99,102,241,0.45), transparent 55%), radial-gradient(circle at ${x2}% ${y2}%, rgba(14,165,233,0.36), transparent 58%), #0F1426`;
+
+  return (
+    <div
+      ref={containerRef}
+      data-testid="skill-aurora-demo"
+      className="h-52 p-4 flex flex-col justify-between text-white"
+      style={{ background: bgGradient }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[11px] text-dark-secondary">
+          AURORA MESH · WCAG AA ≥ 4.5:1
+        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setPalette((p) => (p === 'teal' ? 'cobalt' : 'teal'))}
+            className="px-2.5 py-0.5 rounded bg-white/15 hover:bg-white/25 font-label text-label-sm text-white whitespace-nowrap"
+          >
+            {palette === 'teal' ? '极光青瓷' : '深空靛蓝'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setDrifting((d) => !d)}
+            className="px-2 py-0.5 rounded border border-white/25 font-mono text-label-sm text-white/90 whitespace-nowrap"
+          >
+            {drifting ? '漂移：开' : '已暂停'}
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <div className="font-headline text-title-md">低频极光柔光流体舞台</div>
+        <p className="font-body text-label-sm text-white/80">
+          3 锚点低频相位漂移，离屏自动休眠，保证前景白字清晰可读。
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function BorderBeamSpotlightDemo() {
+  const [spot, setSpot] = useState({ x: 52, y: 48, active: false });
+  const [beamPaused, setBeamPaused] = useState(false);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSpot({
+      x: Math.round(((e.clientX - rect.left) / rect.width) * 100),
+      y: Math.round(((e.clientY - rect.top) / rect.height) * 100),
+      active: true,
+    });
+  };
+
+  return (
+    <div
+      data-testid="skill-beam-demo"
+      onMouseMove={handleMove}
+      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface relative"
+      style={{
+        backgroundImage: spot.active
+          ? `radial-gradient(180px circle at ${spot.x}% ${spot.y}%, rgba(128,213,203,0.18), transparent 72%), linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)`
+          : 'linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)',
+        backgroundSize: spot.active ? '100% 100%, 24px 24px, 24px 24px' : '24px 24px',
+      }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-dark-secondary">
+          SPOTLIGHT GRID · ({spot.x}%, {spot.y}%)
+        </span>
+        <button
+          type="button"
+          onClick={() => setBeamPaused((p) => !p)}
+          className="px-2 py-0.5 rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant"
+        >
+          {beamPaused ? '恢复巡航' : '锁定聚光'}
+        </button>
+      </div>
+
+      <div className="p-3 rounded border border-dark-secondary/45 bg-dark-surface-container/85 flex items-center justify-between gap-3">
+        <div>
+          <div className="font-title text-title-sm text-dark-on-surface">
+            Border Beam + 指针聚光灯网格
+          </div>
+          <p className="font-body text-label-sm text-dark-on-surface-variant mt-0.5">
+            移入画布观察局部网格点亮，离开即休眠不耗 CPU。
+          </p>
+        </div>
+        <span className="font-mono text-label-sm text-dark-primary shrink-0">
+          {beamPaused ? 'PAUSED' : 'GPU LAYER'}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function ConstellationDemo() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false });
+  const isVisibleRef = useRef(true);
+  const [linkedCount, setLinkedCount] = useState(0);
+
+  useEffect(() => {
+    const target = containerRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 320;
+    let height = 160;
+    let raf = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(240, rect.width);
+      height = Math.max(130, rect.height);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const nodes = Array.from({ length: 26 }, (_, i) => ({
+      x: ((i * 53) % 97) * 0.01 * width,
+      y: ((i * 37) % 89) * 0.01 * height,
+      vx: ((i % 5) - 2) * 0.28 || 0.22,
+      vy: (((i + 2) % 5) - 2) * 0.24 || -0.18,
+    }));
+
+    let frameIdx = 0;
+    let lastDrawn = false;
+    const render = () => {
+      if (!isVisibleRef.current && lastDrawn) {
+        if (!reducedMotion) raf = window.requestAnimationFrame(render);
+        return;
+      }
+      lastDrawn = true;
+
+      ctx.fillStyle = '#0B111A';
+      ctx.fillRect(0, 0, width, height);
+
+      for (const n of nodes) {
+        if (!reducedMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 10 || n.x > width - 10) n.vx *= -1;
+          if (n.y < 10 || n.y > height - 10) n.vy *= -1;
+
+          if (pointerRef.current.active) {
+            const dx = pointerRef.current.x - n.x;
+            const dy = pointerRef.current.y - n.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq > 100 && dSq < 9000) {
+              n.x += dx * 0.018;
+              n.y += dy * 0.018;
+            }
+          }
+        }
+      }
+
+      let links = 0;
+      const maxSq = 88 * 88;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dSq = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
+          if (dSq < maxSq) {
+            links++;
+            const alpha = (1 - Math.sqrt(dSq) / 88) * 0.55;
+            ctx.strokeStyle = `rgba(128, 213, 203, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const n of nodes) {
+        ctx.fillStyle = '#B7C4FF';
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (frameIdx % 12 === 0) {
+        setLinkedCount(links);
+      }
+      frameIdx++;
+      if (!reducedMotion) raf = window.requestAnimationFrame(render);
+    };
+
+    render();
+    return () => {
+      window.removeEventListener('resize', resize);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      data-testid="skill-constellation-demo"
+      className="h-52 bg-[#0B111A] flex flex-col"
+    >
+      {/* Clean top bezel bar — zero collision with floating stars */}
+      <div className="px-3.5 py-2 bg-[#080D14] border-b border-white/10 flex items-center justify-between gap-2 font-mono text-[11px] shrink-0">
+        <span className="text-dark-secondary tabular-nums truncate">
+          移动鼠标磁吸 · 26 节点 · {linkedCount} 条连线
+        </span>
+        <span className="text-dark-on-surface-variant shrink-0">O(N²) 剪枝</span>
+      </div>
+      <canvas
+        ref={canvasRef}
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
+        }}
+        onMouseLeave={() => {
+          pointerRef.current.active = false;
+        }}
+        aria-label="3D 磁吸粒子连线星图实时演示画布"
+        className="w-full flex-1 min-h-0 block cursor-crosshair"
+      />
+    </div>
+  );
+}
+
+const DOCK_APPS = [
+  { id: 'motion', short: 'FM', label: 'Motion 弹簧', tip: 'Spring 物理弹性缩放' },
+  { id: 'shader', short: 'GL', label: 'GLSL 着色器', tip: 'GPU 片段光影渲染' },
+  { id: 'glass', short: 'BG', label: 'Specular 玻璃', tip: '径向高光与 3D 视差' },
+  { id: 'beam', short: 'BM', label: 'Border Beam', tip: '聚焦光束边框巡航' },
+  { id: 'type', short: 'TX', label: 'Text Scramble', tip: '矩阵字符渐进解码' },
+  { id: 'cli', short: 'SK', label: 'SKILL.md', tip: '一键写入项目规范' },
+] as const;
+
+export function MagneticDockDemo() {
+  const [pointerIdx, setPointerIdx] = useState<number | null>(null);
+  const [activeId, setActiveId] = useState<(typeof DOCK_APPS)[number]['id']>('motion');
+
+  const activeApp = DOCK_APPS.find((a) => a.id === activeId) ?? DOCK_APPS[0];
+
+  return (
+    <div
+      data-testid="skill-dock-demo"
+      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface select-none"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-dark-secondary">
+          MAGNETIC DOCK · {activeApp.label}
+        </span>
+        <span className="font-mono text-label-sm text-dark-on-surface-variant">
+          {activeApp.tip}
+        </span>
+      </div>
+
+      <div
+        onMouseLeave={() => setPointerIdx(null)}
+        className="mx-auto px-3 py-2.5 rounded-xl bg-dark-surface-container/90 border border-dark-outline-variant flex items-end gap-2.5"
+      >
+        {DOCK_APPS.map((app, idx) => {
+          const dist = pointerIdx === null ? 99 : Math.abs(pointerIdx - idx);
+          const scale =
+            dist === 0 ? 1.38 : dist === 1 ? 1.18 : dist === 2 ? 1.06 : 1;
+          const lift = dist === 0 ? -8 : dist === 1 ? -3 : 0;
+          const isSelected = app.id === activeId;
+
+          return (
+            <button
+              key={app.id}
+              type="button"
+              onMouseEnter={() => setPointerIdx(idx)}
+              onFocus={() => setPointerIdx(idx)}
+              onClick={() => setActiveId(app.id)}
+              aria-label={app.label}
+              className={`w-10 h-10 rounded-lg font-mono text-label-sm font-semibold flex items-center justify-center transition-transform duration-150 ${
+                isSelected
+                  ? 'bg-dark-secondary text-dark-on-secondary ring-2 ring-dark-primary/70'
+                  : 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:text-dark-secondary'
+              }`}
+              style={{
+                transform: `translateY(${lift}px) scale(${scale})`,
+                transformOrigin: 'bottom center',
+              }}
+            >
+              {app.short}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between font-body text-label-sm text-dark-on-surface-variant">
+        <span>横向滑过或点击 Dock 图标，体验高斯磁吸放大与基线抬升</span>
+        <span className="font-mono text-dark-primary shrink-0">Transform Only</span>
+      </div>
+    </div>
+  );
+}
+
+const SCRAMBLE_PRESETS = [
+  'FREELLM · ZERO-COST FRONTEND MOTION LAB',
+  'REACT BITS DECRYPTED TEXT · 60 FPS GPU',
+  'SHADCN + TAILWIND · ZERO REFLOW RUNTIME',
+] as const;
+
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%*+-/';
+
+export function TextScrambleDemo() {
+  const [presetIdx, setPresetIdx] = useState(0);
+  const targetText = SCRAMBLE_PRESETS[presetIdx];
+  const [displayText, setDisplayText] = useState<string>(targetText);
+  const [runSeed, setRunSeed] = useState(1);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setDisplayText(targetText);
+      return;
+    }
+
+    let step = 0;
+    const totalChars = targetText.length;
+    const timer = window.setInterval(() => {
+      step += 1.25;
+      const resolvedCount = Math.floor(step);
+      const next = targetText
+        .split('')
+        .map((ch, idx) => {
+          if (ch === ' ' || ch === '·' || ch === '-' || idx < resolvedCount) return ch;
+          return GLYPHS[(idx * 7 + Math.floor(step * 3) + runSeed) % GLYPHS.length];
+        })
+        .join('');
+      setDisplayText(next);
+      if (resolvedCount >= totalChars) {
+        window.clearInterval(timer);
+        setDisplayText(targetText);
+      }
+    }, 24);
+
+    return () => window.clearInterval(timer);
+  }, [targetText, runSeed]);
+
+  return (
+    <div
+      data-testid="skill-scramble-demo"
+      onMouseEnter={() => setRunSeed((s) => s + 1)}
+      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-dark-secondary">
+          DECRYPTED TEXT · 字符矩阵解码
+        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setPresetIdx((i) => (i + 1) % SCRAMBLE_PRESETS.length)}
+            className="px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm"
+          >
+            切换文案
+          </button>
+          <button
+            type="button"
+            onClick={() => setRunSeed((s) => s + 1)}
+            className="px-2.5 py-0.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-sm"
+          >
+            重新解码
+          </button>
+        </div>
+      </div>
+
+      <div className="p-3.5 rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-body-md lg:text-title-sm tracking-wide text-dark-primary truncate">
+        {displayText}
+      </div>
+
+      <p className="font-body text-label-sm text-dark-on-surface-variant">
+        移入卡片或点击「重新解码」，锁定等宽字符防抖动，左到右逐帧解密显现。
+      </p>
+    </div>
+  );
+}
+
+export function HologramFoilDemo() {
+  const [foil, setFoil] = useState<'rainbow' | 'titanium'>('rainbow');
+  const [pos, setPos] = useState({ rx: -3, ry: 5, gx: 62, gy: 34 });
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setPos({
+      rx: Math.round((0.5 - py) * 14),
+      ry: Math.round((px - 0.5) * 16),
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+    });
+  };
+
+  const foilOverlay =
+    foil === 'rainbow'
+      ? `radial-gradient(190px circle at ${pos.gx}% ${pos.gy}%, rgba(255,255,255,0.28), transparent 65%), linear-gradient(115deg, rgba(128,213,203,0.18) 12%, rgba(183,196,255,0.22) 48%, rgba(255,181,156,0.18) 84%)`
+      : `radial-gradient(190px circle at ${pos.gx}% ${pos.gy}%, rgba(255,255,255,0.26), transparent 60%), linear-gradient(135deg, rgba(226,232,240,0.14) 0%, rgba(100,116,139,0.08) 50%, rgba(226,232,240,0.18) 100%)`;
+
+  return (
+    <div
+      data-testid="skill-hologram-demo"
+      onMouseMove={handleMove}
+      onMouseLeave={() => setPos({ rx: -3, ry: 5, gx: 62, gy: 34 })}
+      className="h-52 bg-[#0B101B] p-4 flex flex-col items-center justify-center gap-2.5 select-none"
+      style={{ perspective: '780px' }}
+    >
+      <div
+        className="w-full max-w-[280px] p-3.5 rounded-lg border border-white/25 text-white transition-transform duration-150"
+        style={{
+          transform: `rotateX(${pos.rx}deg) rotateY(${pos.ry}deg)`,
+          background: `${foilOverlay}, #111827`,
+        }}
+      >
+        <div className="flex items-center justify-between font-mono text-[11px] text-white/80">
+          <span>{foil === 'rainbow' ? 'HOLOGRAM PRISM' : 'BRUSHED TITANIUM'}</span>
+          <span className="tabular-nums">
+            {pos.rx}° / {pos.ry}°
+          </span>
+        </div>
+        <div className="font-headline text-title-md mt-1.5">3D 全息镭射折射徽章</div>
+        <p className="font-body text-label-sm text-white/80 mt-0.5">
+          双层高光条纹随指针跟手掠过，深色底座保字迹锐利。
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setFoil((f) => (f === 'rainbow' ? 'titanium' : 'rainbow'))}
+        className="px-2.5 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-label text-label-sm border border-white/20"
+      >
+        {foil === 'rainbow' ? '切换：拉丝钛金膜' : '切换：极光全息膜'}
+      </button>
+    </div>
+  );
+}
+
+const TICKER_PRESETS = [
+  { label: 'context-mode 压缩前', value: 128400, unit: 'tokens', ratio: '100.0%' },
+  { label: 'context-mode 压缩后', value: 1780, unit: 'tokens', ratio: '节省 98.6%' },
+  { label: '东京 CN2 网关延迟', value: 38, unit: 'ms RTT', ratio: '稳定直连' },
+] as const;
+
+export function KineticNumberTickerDemo() {
+  const [idx, setIdx] = useState(1);
+  const preset = TICKER_PRESETS[idx];
+  const [displayNum, setDisplayNum] = useState<number>(preset.value);
+  const prevValRef = useRef<number>(preset.value);
+
+  useEffect(() => {
+    const target = preset.value;
+    const start = prevValRef.current;
+    prevValRef.current = target;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || start === target) {
+      setDisplayNum(target);
+      return;
+    }
+
+    const startTime = performance.now();
+    const duration = 520;
+    let raf = 0;
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayNum(Math.round(start + (target - start) * eased));
+      if (progress < 1) {
+        raf = window.requestAnimationFrame(step);
+      }
+    };
+    raf = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(raf);
+  }, [preset.value]);
+
+  return (
+    <div
+      data-testid="skill-ticker-demo"
+      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-dark-secondary">
+          KINETIC TICKER · TABULAR-NUMS
+        </span>
+        <span className="font-mono text-label-sm text-dark-primary">{preset.ratio}</span>
+      </div>
+
+      <div className="p-3 rounded bg-dark-surface-container border border-dark-outline-variant flex items-baseline justify-between gap-2">
+        <span className="font-body text-body-sm text-dark-on-surface-variant">{preset.label}</span>
+        <div className="font-mono text-headline-sm text-dark-secondary tabular-nums">
+          {displayNum.toLocaleString()} <span className="text-label-md text-dark-on-surface-variant">{preset.unit}</span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5">
+        {TICKER_PRESETS.map((p, i) => (
+          <button
+            key={p.label}
+            type="button"
+            onClick={() => setIdx(i)}
+            className={`px-2 py-0.5 rounded font-label text-label-sm transition-colors ${
+              idx === i
+                ? 'bg-dark-primary text-dark-on-primary'
+                : 'bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface'
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

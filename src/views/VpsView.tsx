@@ -6,7 +6,7 @@ import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { GeoSummaryBand } from '../components/GeoSummaryBand';
-import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
+import { assignUniqueCovers } from '../utils/mediaRegistry';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
 const ROUTE_TEXT: Record<'tokyo' | 'sg' | 'lax', string> = {
@@ -135,7 +135,7 @@ export function VpsView({
     matches(`${r.node} ${r.line} ${r.spec} ${r.rtt} ${r.price}`)
   );
 
-  // Guaranteed unique covers across all 3 VPS / Hardware cards
+  // Guaranteed unique topic-matched schematics across all 3 VPS / Hardware cards
   const vpsCoverMap = useMemo(
     () =>
       assignUniqueCovers(
@@ -143,10 +143,7 @@ export function VpsView({
           id: c.id,
           title: c.title,
           categoryLabel: c.badge,
-        })),
-        {
-          'vps-arm64': BESPOKE_IMAGES.vpsGateway,
-        }
+        }))
       ),
     []
   );

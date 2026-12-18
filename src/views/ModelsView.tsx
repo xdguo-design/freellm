@@ -5,7 +5,7 @@ import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import { EditorialCover } from '../components/EditorialCover';
-import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
+import { assignUniqueCovers } from '../utils/mediaRegistry';
 import {
   BENCHMARK_MODELS,
   filterActiveLatestOffers,
@@ -97,10 +97,9 @@ export function ModelsView({
 
   const heroCoverMap = useMemo(
     () =>
-      assignUniqueCovers(
-        [{ id: 'model-bench-hero', title: 'FreeLLM 模型评测实验室', categoryLabel: 'BENCHMARK LAB' }],
-        { 'model-bench-hero': BESPOKE_IMAGES.modelBench }
-      ),
+      assignUniqueCovers([
+        { id: 'model-bench-hero', title: '模型五维评测与延迟图谱 TTFT API Benchmark', categoryLabel: '5-DIM BENCHMARK' },
+      ]),
     []
   );
 
@@ -278,12 +277,12 @@ export function ModelsView({
         <div className="lg:col-span-4 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest flex flex-col">
           <EditorialCover
             cover={heroCoverMap.get('model-bench-hero')!}
-            alt="FreeLLM 光学精密模型评测基准实验室"
+            alt="FreeLLM 五维模型评测与延迟指标架构图"
             className="w-full h-48 lg:h-full object-cover flex-1"
           />
           <div className="p-4 border-t border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-2">
             <span className="font-mono text-mono-sm text-light-on-surface-variant">
-              Fig.01 — 五维加权评测基准
+              Fig.01 — 五维评测与 TTFT 指标图谱
             </span>
             <span className="font-mono text-label-sm text-light-secondary">2026-12 VERIFIED</span>
           </div>

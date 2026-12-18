@@ -60,21 +60,17 @@ test('assignUniqueCovers guarantees zero duplicate photos or art motif+palette p
   assert.equal(assigned.get('item-3')?.kind, 'editorial-art');
 });
 
-test('ORIGINAL_HOME_POSTS each resolve to a distinct photo with zero repetition', () => {
-  const preferred: Record<string, string> = {};
-  ORIGINAL_HOME_POSTS.forEach((p) => {
-    if (p.preferredPhoto) preferred[p.id] = p.preferredPhoto;
-  });
+test('ORIGINAL_HOME_POSTS each resolve to a distinct topic-matched editorial schematic with zero repetition', () => {
   const covers = assignUniqueCovers(
-    ORIGINAL_HOME_POSTS.map((p) => ({ id: p.id, title: p.title, categoryLabel: p.tags[0] })),
-    preferred
+    ORIGINAL_HOME_POSTS.map((p) => ({ id: p.id, title: p.title, categoryLabel: p.tags[0] }))
   );
-  const srcs = new Set<string>();
+  const sigs = new Set<string>();
   for (const post of ORIGINAL_HOME_POSTS) {
     const c = covers.get(post.id);
-    assert.ok(c && c.kind === 'photo', `Post ${post.id} should have bespoke photo`);
-    assert.equal(srcs.has(c.src), false, `Duplicate home post photo: ${c.src}`);
-    srcs.add(c.src);
+    assert.ok(c && c.kind === 'editorial-art', `Post ${post.id} should render bespoke schematic`);
+    const sig = `${c.motif}:${c.paletteIndex}`;
+    assert.equal(sigs.has(sig), false, `Duplicate home post schematic signature: ${sig}`);
+    sigs.add(sig);
   }
 });
 
@@ -158,7 +154,10 @@ test('buildPageJsonLd generates valid CollectionPage + FAQPage schema for every 
     assert.equal(ld['@graph'][0]['@type'], 'CollectionPage');
     assert.equal(ld['@graph'][0].url, `https://freellm.top/#${page}`);
     assert.equal(ld['@graph'][1]['@type'], 'FAQPage');
-    assert.ok(Array.isArray(ld['@graph'][1].mainEntity) && ld['@graph'][1].mainEntity.length >= 1);
+    assert.ok(
+      Array.isArray(ld['@graph'][1].mainEntity) && ld['@graph'][1].mainEntity.length >= 3,
+      `Expected >= 3 FAQ items on ${page}`
+    );
   }
 });
 
@@ -326,27 +325,30 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
     matchPublishedWeChatToSite,
     parseBulkWeChatLinksInput,
   } = await import('./wechatBatch');
-  const { countWeChatArticleChars } = await import('./wechatFormatter');
+  const { countWeChatArticleChars, normalizeInlineGifAssetPath, renderWeChatArticleHtml } =
+    await import('./wechatFormatter');
   const { MODEL_EVAL_DOCS, modelEvalDocToBrief } = await import('../data/modelDocs');
+  const { SKILL_EVAL_DOCS, skillEvalDocToBrief } = await import('../data/skillDocs');
 
   const catalog = buildAutoBatchCatalog();
-  assert.equal(MODEL_EVAL_DOCS.length, 10, 'Expected 10 Models & Benchmarks documentation articles');
-  assert.equal(catalog.length, 37, 'Expected 37 deduplicated site articles (27 + 10 model docs)');
-  assert.equal(new Set(catalog.map((c) => c.id)).size, 37);
+  assert.equal(MODEL_EVAL_DOCS.length, 11, 'Expected 11 Models & Benchmarks documentation articles (including DOC-11)');
+  assert.equal(SKILL_EVAL_DOCS.length, 4, 'Expected 4 Skill dynamic-effect evaluation articles (SKL-01..04)');
+  assert.equal(catalog.length, 42, 'Expected 42 deduplicated site articles (27 + 11 model docs + 4 skill docs)');
+  assert.equal(new Set(catalog.map((c) => c.id)).size, 42);
   assert.equal(
     catalog.some((c) => c.id === 'orig-gemini-nosms'),
     false,
     'Duplicate Gemini SMS post should be deduplicated'
   );
 
-  // Every single one of the 37 catalog articles must exceed 1,200 visible characters
+  // Every single one of the 42 catalog articles must exceed 1,200 visible characters
   for (const item of catalog) {
     const built = buildArticleFromCatalogItem(item, '吃饭不刷郭同学');
     const len = countWeChatArticleChars(built);
     assert.ok(len >= 1200, `Catalog article ${item.id} is too short (${len} chars < 1200)`);
   }
 
-  // Verify every Models & Benchmarks doc is wired into the catalog and preserves rich custom sections
+  // Verify every Models & Benchmarks doc (including DOC-11 Gemini 4 Carbon/Hydrogen)
   for (const doc of MODEL_EVAL_DOCS) {
     const entry = catalog.find((c) => c.id === doc.id);
     assert.ok(entry, `Missing model doc in catalog: ${doc.id}`);
@@ -359,13 +361,43 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
     assert.equal(brief.id, doc.id);
     assert.ok(brief.points.length >= 4);
   }
+  assert.ok(MODEL_EVAL_DOCS.some((d) => d.id === 'model-doc-gemini4-carbon-hydrogen-20261217'));
 
-  // Chunk into WeChat max-8 multi-article draft bundles (37 -> 8, 8, 8, 8, 5)
+  // Verify Skill GIF docs wire valid allowlisted GIF paths & render SMIL SVG cleanly
+  for (const sdoc of SKILL_EVAL_DOCS) {
+    const entry = catalog.find((c) => c.id === sdoc.id);
+    assert.ok(entry, `Missing skill doc in catalog: ${sdoc.id}`);
+    assert.equal(entry.channel, 'skills');
+    assert.ok(entry.inlineGifPaths && entry.inlineGifPaths.length >= 1);
+    for (const gifPath of entry.inlineGifPaths) {
+      assert.ok(normalizeInlineGifAssetPath(gifPath), `Invalid Skill inline GIF path: ${gifPath}`);
+    }
+    const brief = skillEvalDocToBrief(sdoc);
+    assert.equal(brief.id, sdoc.id);
+    assert.ok(brief.points.length >= 4);
+  }
+  const skl03Entry = catalog.find((c) => c.id === 'skill-doc-context-security-workflow')!;
+  const skl03Html = renderWeChatArticleHtml(buildArticleFromCatalogItem(skl03Entry, '吃饭不刷郭同学'), {
+    channel: 'skills',
+    inlineFigures: [{ url: 'https://mmbiz.qpic.cn/demo_beam.gif', caption: '边框流光动图' }],
+  });
+  assert.equal((skl03Html.match(/<svg\b/g) || []).length, 1, 'Single-GIF SKL-03 should render exactly 1 companion SMIL SVG');
+  assert.ok(skl03Html.includes('128,400') || skl03Html.includes('128K'));
+
+  // Non-skill articles without inlineFigures render content-aware SMIL SVG instead of static JPGs
+  const doc11Entry = catalog.find((c) => c.id === 'model-doc-gemini4-carbon-hydrogen-20261217')!;
+  const doc11Html = renderWeChatArticleHtml(buildArticleFromCatalogItem(doc11Entry, '吃饭不刷郭同学'), {
+    channel: 'models',
+    inlineFigures: [],
+  });
+  assert.ok(doc11Html.includes('<svg'), 'Non-skill article should render content-aware SMIL SVG diagrams');
+
+  // Chunk into WeChat max-8 multi-article draft bundles (42 -> 8, 8, 8, 8, 8, 2)
   const bundles = chunkArticlesForMultiDraftBundles(catalog, 8);
-  assert.equal(bundles.length, 5);
+  assert.equal(bundles.length, 6);
   assert.deepEqual(
     bundles.map((b) => b.items.length),
-    [8, 8, 8, 8, 5]
+    [8, 8, 8, 8, 8, 2]
   );
 
   // Match published WeChat articles back to site channels & detect duplicates
@@ -428,7 +460,7 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
 test('selectUnpushedCatalogItems prevents duplicate drafts on repeated automatic runs', async () => {
   const { buildAutoBatchCatalog, selectUnpushedCatalogItems } = await import('./wechatBatch');
   const catalog = buildAutoBatchCatalog();
-  assert.equal(catalog.length, 37);
+  assert.equal(catalog.length, 42);
 
   const first = catalog[0];
   const second = catalog[1];
@@ -442,7 +474,7 @@ test('selectUnpushedCatalogItems prevents duplicate drafts on repeated automatic
   assert.equal(skippedIds.length, 2);
   assert.ok(skippedIds.includes(first.id));
   assert.ok(skippedIds.includes(second.id));
-  assert.equal(unpushed.length, 35);
+  assert.equal(unpushed.length, 40);
   assert.equal(unpushed.some((u) => u.id === first.id || u.id === second.id), false);
 });
 
@@ -526,4 +558,33 @@ test('MEDICAL_SEMANTIC_ARTICLES mounts all 4 existing HTML narratives and syncs 
     '@graph': Array<{ hasPart?: Array<{ url: string }> }>;
   };
   assert.equal(ontoLd['@graph'][0].hasPart?.length, 4);
+});
+
+test('Self-authored FreeLLM Skill catalog provides valid SKILL.md files for every showcase', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+
+  const readmePath = path.resolve(process.cwd(), 'public/skills/README.md');
+  assert.equal(fs.existsSync(readmePath), true, 'Missing public/skills/README.md');
+
+  const slugs = [
+    'ui-water-ripple',
+    'magnetic-cosine-dock',
+    'decrypted-text-scramble',
+    'hologram-foil-card',
+    'kinetic-number-ticker',
+    'glass-kinetic-surface',
+    'aurora-mesh-stage',
+    'border-beam-spotlight',
+    'magnetic-constellation',
+    'editorial-anti-slop',
+  ];
+
+  for (const slug of slugs) {
+    const filePath = path.resolve(process.cwd(), `public/skills/${slug}/SKILL.md`);
+    assert.equal(fs.existsSync(filePath), true, `Missing SKILL.md for ${slug}`);
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.match(content, new RegExp(`^---\\s*\\nname:\\s*${slug}`), `Invalid YAML frontmatter in ${slug}/SKILL.md`);
+    assert.ok(content.length > 400, `SKILL.md for ${slug} looks too brief`);
+  }
 });

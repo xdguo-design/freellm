@@ -1,6 +1,7 @@
 import type { PageId } from '../data/portalData.ts';
 import { AGENT_SERIES, ORIGINAL_HOME_POSTS } from '../data/originalContent.ts';
 import { MODEL_EVAL_DOCS } from '../data/modelDocs.ts';
+import { SKILL_EVAL_DOCS } from '../data/skillDocs.ts';
 import {
   buildFallbackWeChatArticle,
   clampWeChatArticle,
@@ -23,6 +24,7 @@ export interface BatchCatalogItem {
   cmd?: string;
   tags: string[];
   coverAssetPath: string;
+  inlineGifPaths?: string[];
 }
 
 export interface MultiDraftBundle {
@@ -140,7 +142,7 @@ export function buildAutoBatchCatalog(): BatchCatalogItem[] {
     });
   }
 
-  // 3. Dedicated Models & Benchmarks deep documentation series (10 articles)
+  // 3. Dedicated Models & Benchmarks deep documentation series (11 articles)
   for (const doc of MODEL_EVAL_DOCS) {
     if (seenIds.has(doc.id)) continue;
     seenIds.add(doc.id);
@@ -159,6 +161,26 @@ export function buildAutoBatchCatalog(): BatchCatalogItem[] {
     });
   }
 
+  // 4. Skill interactive motion & efficiency lab docs (3 articles with real animated GIFs + SMIL SVG)
+  for (const sdoc of SKILL_EVAL_DOCS) {
+    if (seenIds.has(sdoc.id)) continue;
+    seenIds.add(sdoc.id);
+    catalog.push({
+      id: sdoc.id,
+      groupName: 'Skill 动效与提效实测',
+      title: sdoc.title,
+      channel: 'skills',
+      subMenu: sdoc.subMenu,
+      summary: sdoc.summary,
+      points: sdoc.points,
+      sections: sdoc.sections,
+      cmd: sdoc.cmd,
+      tags: sdoc.tags,
+      coverAssetPath: getDefaultCoverForChannel('skills').assetPath,
+      inlineGifPaths: sdoc.inlineGifPaths,
+    });
+  }
+
   return catalog;
 }
 
@@ -174,6 +196,8 @@ export function buildArticleFromCatalogItem(
     const channelCta =
       item.channel === 'agents'
         ? '觉得这份 Orca / Gemini 实战手册有帮助的话，欢迎点赞、在看并收藏备用！更多完整系列与可执行配置模板已同步至 FreeLLM (freellm.top)。'
+        : item.channel === 'skills'
+        ? '想在浏览器里亲自点击体验文中的水波纹、3D 磁吸粒子、流体玻璃与 Token 压缩交互开关？欢迎访问 FreeLLM Skill 实验室 (freellm.top/#skills) 在线试玩并一键复制安装命令！'
         : '觉得这份实测文档有帮助的话，欢迎点赞、在看并收藏备用！更多免费模型五维评测与双模型竞技场已同步至 FreeLLM (freellm.top)。';
     return clampWeChatArticle({
       title: item.title,

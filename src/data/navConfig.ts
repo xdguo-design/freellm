@@ -83,7 +83,7 @@ export const NAV_TREE: NavItemConfig[] = [
       {
         id: 'model-docs',
         label: '评测深度文档库',
-        desc: '8 篇单模型深测、国内免梯横评与五维方法论文档',
+        desc: '11 篇单模型深测、Gemini 4 与五维方法论文档',
         anchor: 'section-model-docs',
         icon: 'menu_book',
       },
@@ -156,9 +156,16 @@ export const NAV_TREE: NavItemConfig[] = [
       {
         id: 'verified-skills',
         label: '水波纹与可交互 Skill 展厅',
-        desc: '按功能分类的亲测 Skill 与现场可点击动态效果',
+        desc: '四大视觉/提效分类与按需懒加载动态效果（13 款）',
         anchor: 'section-verified-skills',
         icon: 'auto_awesome',
+      },
+      {
+        id: 'vibe-playground',
+        label: '能玩的 AI 编程自学工坊',
+        desc: '免登录 8 关沙盒玩懂 Token、Prompt、Vibe Coding、Git 与 GEO',
+        anchor: 'section-vibe-playground',
+        icon: 'sports_esports',
       },
       {
         id: 'mcp-config',
@@ -207,7 +214,7 @@ export const NAV_TREE: NavItemConfig[] = [
         id: 'kepu-series',
         label: '住院医嘱语义工程科普',
         desc: '静态 RDF → 运行态本体 → Agent 闭环 4 篇互动图解',
-        anchor: 'section-kepu-series',
+        anchor: 'section-medical-semantics',
         icon: 'school',
       },
       {

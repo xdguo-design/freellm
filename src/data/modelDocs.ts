@@ -681,6 +681,71 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
       },
     ],
   },
+  {
+    id: 'model-doc-gemini4-carbon-hydrogen-20261217',
+    code: 'DOC-11',
+    category: 'deep-dive',
+    categoryLabel: '前沿动态解读',
+    subMenu: 'free-api',
+    title: '2026-12-17 模型观察：Gemini 4 Carbon/Hydrogen、Antigravity 蜂群省 24% 与 Titanium 安全专版怎么用？',
+    summary:
+      '系统梳理 2026 年 12 月中旬最新曝光与落地的 Google 模型及编排更新：Gemini 4 Carbon（高难规划）、Gemini 4 Hydrogen（四档思考执行）配合 Antigravity /swarm 蜂群实测省 24% 额度，以及防御型 Gemini Titanium 与 Gemini 3.8 永久免费层的正确分层路径。',
+    date: '2026-12-17',
+    readMinutes: 9,
+    tags: ['Gemini4Carbon', 'Gemini4Hydrogen', 'Antigravity', 'GeminiTitanium'],
+    cmd: 'gemini-api generate "对比 Carbon 规划层与 Hydrogen low/high 思考预算的成本收益边界" -m gemini-4-hydrogen --dry-run',
+    points: [
+      '明确层级分工：Gemini 4 Carbon 面向高难度规划与架构拍板（Preview / 限额档），Gemini 4 Hydrogen 提供 low/medium/high/xhigh 四档思考深度用于高频执行（非“全系永久无限白嫖”）。',
+      'Antigravity 企业蜂群模式（`/swarm`）实测通过「Carbon 拆解全局 DAG + 多路 Hydrogen 并行干活」，在复杂重构任务中比单模型硬推节省约 24% 额度消耗。',
+      '面向系统与安全研究的 Gemini Titanium 专版已在 48 小时内验证自动化零日缺陷定位能力，侧重内建安全审计与补丁验证，普通研发无需为高风险探测接口付费。',
+      '个人开发者零成本最佳实践：日常 80% 整仓阅读与脚本生成依然锚定 Google AI Studio 永久免费层 Gemini 3.8 Flash（15 RPM · 1M 窗口）+ 国内免梯 DeepSeek-V4.1-Flash / GLM-4.7-Flash 兜底。',
+    ],
+    sections: [
+      {
+        heading: '12 月 17 日模型版图剧变：别被“全免费神话”带偏，先看清真实定位',
+        paragraphs: [
+          '截至 2026 年 12 月 17 日，围绕 Google AI Studio、Antigravity 编排平台和新一代 Gemini 4 家族的讨论几乎刷爆了各大开发者社群：一边是以高难系统推理著称的 **Gemini 4 Carbon** 与支持四档思考调节（`low / medium / high / xhigh`）的 **Gemini 4 Hydrogen**，另一边则是专门在安全领域内建漏洞挖掘护栏的 **Gemini Titanium**，再加上刚刚跑通商业化验证的 **Antigravity 蜂群协同（`/swarm`）**。',
+          '但在很多自媒体的情绪化转发里，最容易把个人开发者带进沟里的误区就是“好像所有最顶配的 Gemini 4 Carbon / Titanium 都能当免费白菜随便无限调”。事实恰好相反：FreeLLM 在 2026-12-17 的最新核验里必须把边界划清楚——只有像 **Gemini 3.8 Flash**（15 RPM · 1M 上下文）以及硅基流动/智谱 BigModel 这类明确写入公开定价表免费层的节点才是真正长期零成本的主力；而 Gemini 4 Carbon 与 Titanium 目前仍属于严格限额、Preview 或面向企业/安全研究专项开放的高阶能力。',
+          '只有把「前沿旗舰的真实优势」与「个人零成本可白嫖边界」拆开看清，你才能真正从这波更新里拿到省钱、提效的红利。',
+        ],
+        callout: 'FreeLLM 核验原则：不把 Preview 高阶限额或专项研究版本包装成“永久不限次免费模型”；先用 Gemini 3.8 Flash 免费层打底，再精准把 Carbon / Hydrogen 放到刀刃上。',
+      },
+      {
+        heading: 'Antigravity 蜂群是怎么靠 Carbon + Hydrogen 省下 24% 额度的？',
+        paragraphs: [
+          '过去单模型跑长链路编码任务之所以极其烧钱、烧额度，核心在于它把“顶层架构判断”和“底层批量改十个组件、补八份单测”混在了同一个重型推理思考链里——哪怕只是写一段常规表单校验，它也在后台把最高思考预算拉满。',
+          'Antigravity 最新落地的 **`/swarm` 蜂群架构** 给出了更聪明的异构拆解法：由 **Gemini 4 Carbon** 只在最开始跑 1 轮全局深度思考，切出一份零冲突的任务依赖图（DAG）并锁死每个接口的输入输出契约；随后的并行实施阶段，直接把拆好的纯子任务派发给多个运行在 `low` 或 `medium` 思考预算下的 **Gemini 4 Hydrogen**（或免费层的 Gemini 3.8 Flash / Qwen3-Coder）并发施工，实测总额度消耗不升反降、省下了大约 24%。',
+        ],
+        table: {
+          headers: ['模型 / 模块代号', '2026-12-17 最新定位与可用层级', '核心参数 / 思考档位', '推荐个人/团队工程用法'],
+          rows: [
+            ['Gemini 4 Carbon', 'Preview / 限额高阶规划模型', '深度架构推导与跨仓决策', '仅用于任务拆解首轮、复杂状态机与死锁拍板'],
+            ['Gemini 4 Hydrogen', '开发者核心执行模型（非无限免费）', 'low / medium / high / xhigh 四档思考', '按子任务复杂度调思考预算，拒绝一刀切高消耗'],
+            ['Gemini Titanium', '防御型安全审计专版', '48 小时内验证自动化漏洞排查', '聚焦代码安全审计、依赖风险与护栏内建验证'],
+            ['Gemini 3.8 Flash', 'AI Studio 官方永久免费层（已核验）', '15 RPM · 1M 上下文 · 138 tok/s', '日常 80% 整仓阅读、PDF 解析与批处理绝对主力'],
+          ],
+        },
+        bullets: [
+          '把 `low / medium / high / xhigh` 用在对的地方：写普通单元测试、重命名类型或生成日志总结用 `low`（快且省）；改复杂异步队列、多表事务与核心路由才拉到 `high` 或交给 Carbon。',
+          '记住安全审计专版的启示：不要幻想用“高智商通用对话模型”兼职上线守门员，无论是 Cloudflare Security Audit Skill 还是 Titanium 思路，安全检查必须作为提交前独立确定性环节嵌入流水线。',
+        ],
+      },
+      {
+        heading: '个人开发者 2026-12-17 最优零元复刻方案（无需昂贵订阅）',
+        paragraphs: [
+          '哪怕你手头还没有企业级 Carbon / Antigravity 全量商业席位，也完全可以用开源的 **Orca 多代理舰队 + Gemini CLI / AI Studio 永久免费层 + 国产免梯模型** 1:1 复刻这套省 24% 甚至省 75% 成本的分层思想：',
+        ],
+        code: '# 1. 第 1 层【架构规划官】：用 Gemini 3.8 Flash 免费层一次吃进整仓 @src\ngemini-api generate "输出 3 路无文件冲突的并行改造 DAG，附每个模块输入输出契约" \\\n  -m gemini-3.8-flash\n\n# 2. 第 2 层【并行施工队】：Orca Worktree 并发派单给国产免梯免费主力\n#    - 窗口 A: Qwen3-Coder-Plus（阿里云百炼免费层 · 核心 TypeScript Diff）\n#    - 窗口 B: DeepSeek-V4.1-Flash（硅基流动长期 ¥0 池 · API 与单测补全）\n\n# 3. 第 3 层【提交前安全护栏】：跑通安全体检 + 编译 lint 双重验收\nnpx skills add cloudflare/security-audit-skill && npm run lint',
+        callout: '如果你想同时把这套“强模型出蓝图 + 轻量/免费模型并行交付”的模式可视化落地到桌面端，可以直接切到 FreeLLM「Agent 系列」查看 Orca 5 篇完整实战手册。',
+      },
+      {
+        heading: '年底升级节奏建议：稳住底座，只接真省事的能力',
+        paragraphs: [
+          '2026 年底几乎每周都会冒出让人眼花缭乱的新模型代号和研究新闻，但对于真正在写项目、做产品的个人工程师来说，最稳的心态永远是「底座不动、局部尝鲜」：底座牢牢抓紧 Gemini 3.8 Flash 免费层与国内直连的 DeepSeek / Qwen3 / GLM-4.7 容灾网关；遇到需要深思或蜂群编排的硬骨头时，再按分层思路把 Gemini 4 Hydrogen/Carbon 或 Orca 并行舰队切进去，用最低边际成本稳稳拿满这一轮生产力红利。',
+        ],
+      },
+    ],
+  },
 ];
 
 export function modelEvalDocToBrief(doc: ModelEvalDocument): BriefItem {

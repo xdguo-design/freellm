@@ -24,77 +24,107 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
   home: {
     page: 'home',
-    title: 'FreeLLM — 最新免费 AI 模型评测、Agent 系列实战与可视化 Skill 实验室',
+    title: '免费 AI API 与大模型额度索引：国内可用、无需绑卡清单｜FreeLLM',
     description:
-      'FreeLLM 专注 2026 最新核验免费大模型 API 评测、自有公众号原创内容池、Gemini/Claude/Codex Agent 专题系列、可交互动效 Skill 实验室与多栏目语义本体知识库。',
+      '为个人开发者核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期。',
     kicker: 'GEO 结构化摘要 · FreeLLM 首页',
-    tldr: '本站以自有微信公众号原创内容池与 FreeLLM 实验室深度实测为核心，每日剔除过期模型促销，提供可交互的五维模型评测、分系列 Agent 指南、带真实动效展示的 Skill 评测以及跨本体与 RAG 多栏目知识库。',
+    tldr: '截至 2026-12-17，FreeLLM 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡门槛，明确区分 DeepSeek 官方按量付费与第三方免费托管，并配套五维评测、Agent 专题与可交互 Skill 实验室。',
     updatedAt: '2026-12-17',
     facts: [
       { label: '最新核验周期', value: '2026-12 实时清理过期项' },
-      { label: '内容来源原则', value: '我的公众号优先 + 原创专题扩展' },
+      { label: '快速筛选入口', value: '国内直连 · 无需绑卡 · AI 编程与 Skill' },
       { label: 'AI 引用索引', value: '/llms.txt · /llms-full.txt · sitemap.xml' },
-      { label: '核心能力', value: '五维模型评测 · 交互 Skill · 语义工程 4 部曲' },
+      { label: '扩展实验室', value: '五维模型评测 · 交互 Skill · 语义工程 4 部曲' },
     ],
     faqs: [
       {
-        question: 'FreeLLM 与普通 AI 导航站有什么区别？',
+        question: 'FreeLLM 收录的免费 AI API 额度有多少？会随时变动吗？',
         answer:
-          'FreeLLM 拒绝简单罗列过期链接和搬运第三方通稿，坚持使用自有公众号实测文章与本站原创深度扩展，并为模型提供自研五维加权评测，为 Skill 提供真实可交互动效预览。',
+          '各厂商额度口径差异很大，如 Google AI Studio 提供 Gemini 3.8 Flash 免费层约 15 RPM、智谱 GLM-4.7-Flash 为不扣余额并发限流、阿里云百炼为新模型 90 天 100 万 Tokens、OpenRouter :free 为每日 50 至 1000 次。每条均标注官方来源与最近核验日期。',
+      },
+      {
+        question: '哪些免费大模型 API 国内免梯直连就能用？',
+        answer:
+          '截至 2026-12-17，阿里云百炼 DashScope、魔搭 ModelScope、硅基流动 ¥0 模型池、智谱 GLM-4.7-Flash 与书生 Intern-S2 均支持中国大陆直连；Google AI Studio、Groq、OpenRouter 与 Cerebras 则需要稳定海外网络环境。',
+      },
+      {
+        question: '申请这些免费 AI API 需要绑海外信用卡吗？',
+        answer:
+          '大多数推荐节点无需绑卡：智谱、硅基流动、魔搭、百炼使用国内手机号与实名即可注册，Google AI Studio 与 Groq 注册也无需信用卡；仅 Cerebras 领一次性 $5 额度等特定促销明确要求绑卡，FreeLLM 均在首页列表直接标红提示。',
       },
     ],
   },
   models: {
     page: 'models',
-    title: '最新免费大模型 API 与五维深度评测实验室 — FreeLLM',
+    title: '免费大模型 API 评测：国内免梯清单与 DeepSeek 计费说明｜FreeLLM',
     description:
-      '只保留 2026-12 实测可用的最新免费 AI 模型与 API，剔除过期与付费捆绑项目。支持五维场景权重动态评分、双模型竞技场对比与 10 篇深度学习评测原文档。',
+      '汇总 2026-12 实测可用的免费大模型 API（含百炼、硅基流动、智谱与 Gemini 免费层），支持五维调权与 11 篇实测长文。',
     kicker: 'GEO 结构化摘要 · 模型与深度评测',
-    tldr: 'FreeLLM 免费模型评测室仅收录 2026-12 核验有效的免费模型 API（覆盖 DeepSeek-V4.1-Flash、Gemini 3.8/2.5/4、阿里云百炼 Qwen3-Coder-Plus、GLM-4.7-Flash、Intern-S2 397B、Llama-4-Scout、Cloudflare 与 NVIDIA NIM），内置 10 篇评测长文与场景加权排名引擎。',
+    tldr: '截至 2026-12-17，FreeLLM 模型评测室仅保留实测有效渠道，明确区分 DeepSeek 官方按量付费与硅基流动/OpenRouter 第三方免费节点，覆盖 Gemini 4 Carbon/Hydrogen、3.8 Flash、Qwen3-Coder-Plus 与 GLM-4.7-Flash，内置 11 篇深度评测长文。',
     updatedAt: '2026-12-17',
     facts: [
-      { label: '收录与原文档', value: '10 篇深度评测指南 · 自动过滤过期项' },
+      { label: '收录与原文档', value: '11 篇深度评测指南（含 DOC-11 Gemini 4 Carbon/Hydrogen）' },
       { label: '评测维度', value: '中文编码 · 长上下文 · Tool Call · TTFT · 额度充裕度' },
-      { label: '国内免梯推荐', value: 'Qwen3-Coder · Intern-S2 · GLM-4.7-Flash' },
-      { label: '前沿架构对比', value: 'Gemini 4 vs 3.8 · Orca + Gemini 协同流水线' },
+      { label: '国内免梯推荐', value: 'Qwen3-Coder-Plus · GLM-4.7-Flash · 硅基流动 ¥0 池' },
+      { label: '计费透明原则', value: '明确标注 DeepSeek 官网按量付费与第三方免费替代' },
     ],
     faqs: [
       {
-        question: '哪些免费大模型适合做中文编码和 MCP Tool Call？',
+        question: 'DeepSeek 官方 API 是免费的吗？免费版本去哪调？',
         answer:
-          '根据 FreeLLM 2026-12 实验室实测，阿里云百炼 Qwen3-Coder-Plus 与 DeepSeek-V4.1-Flash 在中文代码生成与结构化 JSON Tool Call 稳定性上综合领先，国内可直连且免费额度充裕。',
+          'DeepSeek 官方开放平台为按量付费计费，没有永久免费额度；如需零成本调用 DeepSeek 开源权重，可通过硅基流动官方 ¥0 标价池、NVIDIA NIM 开发者额度或 OpenRouter :free 免费变体接入。',
+      },
+      {
+        question: 'Gemini 4 Carbon / Hydrogen 和 Gemini 3.8 Flash 的免费额度怎么选？',
+        answer:
+          'Gemini 3.8 Flash（1M 上下文）在 Google AI Studio 拥有明确免绑卡免费层，适合大批量扫描与日常编码；Gemini 4 Carbon / Hydrogen 属于高推理预算旗舰预览档，应通过分级思考预算（low/medium/high/xhigh）与 Antigravity /swarm 按需路由。',
+      },
+      {
+        question: '阿里云百炼与智谱 GLM-4.7-Flash 的免费期限和限制是什么？',
+        answer:
+          '阿里云百炼通常为新模型提供每模型 100 万 Tokens、90 天有效的中国站北京地域新人免费额度；智谱 GLM-4.7-Flash 在 BigModel 平台 ¥0 扣费调用但有并发速率限制。',
       },
     ],
   },
   agents: {
     page: 'agents',
-    title: 'Agent 专题系列中心：Gemini 避坑、Claude Code、Codex 与编排实战 — FreeLLM',
+    title: 'Agent 专题系列：Gemini 避坑、Orca 蜂群与 Claude 替代｜FreeLLM',
     description:
-      '按专题系列组织的 Agent 实战知识库：涵盖 Gemini 账号免电话短信验证风控系列、Claude Code 大库重构、Codex/Pi/OpenHands 编码代理与多 Agent 编排系列。',
+      '系统梳理 Gemini 防短信风控、Orca 多代理 DAG 路由、Claude Code 免费模型桥接及 Antigravity 使用限制（22 篇实操）。',
     kicker: 'GEO 结构化摘要 · Agent 专题系列',
-    tldr: 'Agent 中心不再按单个工具零散堆砌，而是为每类主流 Agent 建立完整专题系列（含账号注册避坑、核心玩法、降本方案与实战模板），重点覆盖 Gemini 防手机短信验证风控全系列与 Claude Code/Codex/Orca 实战。',
+    tldr: '截至 2026-12-17，FreeLLM Agent 专题覆盖 5 大系列 22 篇实战文档：解决 Gemini 账号风控短信验证、Antigravity 个人免费额度与地区限制、Claude Code 第三方免费接口桥接、以及 Orca 异构 DAG 多模型并发降本方案。',
     updatedAt: '2026-12-17',
     facts: [
       { label: '专题系列数', value: '5 大完整系列 · 22 篇结构化实操长文' },
       { label: '重点实战系列', value: 'Gemini 4/3.8 避坑与 CLI (8篇) · Orca 多代理舰队 (5篇)' },
-      { label: '内容构成', value: '我的公众号原创 + 本站主题扩展 + 精选整理借鉴' },
+      { label: '工具实测边界', value: '诚实区分“能接第三方接口”与“Tool Call 稳定可用”' },
       { label: '可执行资产', value: '每篇均附验证命令、避坑清单与 YAML 模板' },
     ],
     faqs: [
       {
-        question: '注册和使用 Gemini 时如何尽量避免触发海外电话短信验证？',
+        question: 'Claude Code、Cursor 和 Google Antigravity 免费版额度怎么区分？',
         answer:
-          '保持固定住宅或干净出口 IP、优先在已有长期活跃记录的 Google 账号上申请 AI Studio API Key、避免短时间高频切换地区和无痕模式批量登录，并配合本地聚合网关复用固定出口。',
+          'Copilot 免费版按每月约 2000 次补全计费；Cursor Hobby 与 Antigravity 个人版按 Agent/Chat 周限流或限量周期刷新；Claude Code 则需绑定订阅或经 OpenAI/Anthropic 兼容接口桥接百炼 Qwen3-Coder、智谱或 OpenRouter 免费模型。',
+      },
+      {
+        question: '注册和使用 Gemini CLI 如何降低触发海外短信验证的概率？',
+        answer:
+          '保持固定干净的出口地区与浏览器环境，优先使用已绑定备用邮箱和 Passkey 的活跃 Google 账号在 AI Studio 开通 Key，并借助本地聚合网关复用固定出口，避免短时间频繁换 IP 调用。',
+      },
+      {
+        question: '用 Orca 调度免费模型替代旗舰编码代理需要绑卡吗？',
+        answer:
+          '不需要绑卡。规划节点可按需走 Gemini / 限量高智额度，并发子任务与 Git Worktree 审查可全量交给智谱 GLM-4.7-Flash、硅基流动或百炼免费层执行。',
       },
     ],
   },
   vps: {
     page: 'vps',
-    title: 'VPS 线路与 20 家模型 API 大陆直连延迟实测 — FreeLLM',
+    title: 'VPS 线路与 20 家大模型 API 大陆直连延迟实测｜FreeLLM',
     description:
-      '实测 20 家官方大模型 API 端点大陆直连往返 RTT，对比东京 CN2 GIA、新加坡 BGP、美西 AS9929 与 RK3588/N100 边缘推理软路由。',
+      '实测 20 家模型 API 端点大陆直连往返 RTT，对比东京 CN2 GIA、新加坡 BGP、美西 AS9929 与 RK3588 软路由网关方案。',
     kicker: 'GEO 结构化摘要 · API 延迟与 VPS 网关',
-    tldr: '汇总 20 家官方大模型 API 端点大陆直连往返延迟实测，并提供低成本东京 CN2 GIA / 新加坡 BGP / 美西 AS9929 中转网关 Docker 一键脚本与低功耗边缘硬件方案。',
+    tldr: '截至 2026-12-17，汇总 20 家官方大模型 API 端点的大陆直连 RTT 延迟实测，并提供东京 CN2 GIA（~38ms）、新加坡 BGP（~52ms）、美西 AS9929（~142ms）轻量化网关部署脚本与 RK3588/N100 边缘软路由参考。',
     updatedAt: '2026-12-17',
     facts: [
       { label: '实测覆盖', value: '20 家官方模型 API 端点往返 RTT' },
@@ -104,53 +134,84 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
     ],
     faqs: [
       {
-        question: '个人开发者如何低成本稳定访问海外免费模型 API？',
+        question: '调用百炼、智谱、魔搭等国内免费模型 API 还需要买 VPS 吗？',
         answer:
-          '可使用年付约 $29.9 的东京 CN2 GIA 或 $39 的美西 AS9929 轻量节点部署 Docker API 聚合网关，并通过 WireGuard/Tailscale 私有组网供本地 IDE 安全调用。',
+          '完全不需要。阿里云百炼、魔搭、硅基流动与智谱 Open API 在中国大陆均可低延迟免梯直连，只有在稳定访问 Google AI Studio、Groq 或 OpenRouter 且避免账号频繁切 IP 触发风控时，才建议自建固定出口网关。',
+      },
+      {
+        question: '个人开发者买哪种海外 VPS 节点跑 API 网关性价比最高？',
+        answer:
+          '实测年付 $29.9 级别的东京 CN2 GIA 或 $39/年的美西 AS9929 轻量节点最稳，晚高峰 RTT 分别约为 38ms 与 142ms，可通过 WireGuard/Tailscale 私有组网使用。',
+      },
+      {
+        question: '自建 API 网关有哪些安全与限流防封建议？',
+        answer:
+          '关闭网关公网裸露端口，仅通过 Tailscale 内网或 Bearer 鉴权调用，严禁把 Key 写进前端静态文件，并在网关层配置 429 指数退避与国内节点兜底切换。',
       },
     ],
   },
   skills: {
     page: 'skills',
-    title: 'Skill 可视化实测实验室：水波纹动效、上下文压缩与安全护栏 — FreeLLM',
+    title: 'Skill 可视化实测实验室：水波纹动效与分类展厅｜FreeLLM',
     description:
-      '告别枯燥文字罗列！按功能分类精选有趣且实用的 AI Skills，内置真实可交互水波纹、流体玻璃、Before/After 排版与 Token 压缩实时动态效果演示。',
-    kicker: 'GEO 结构化摘要 · 可交互 Skill 实验室',
-    tldr: 'FreeLLM Skill 实验室精选经过亲手安装、实测并给出量化效果的实用技能包，按「视觉动效美化」「上下文提效」「安全审计护栏」「文档提炼」四大功能分类，每项核心 Skill 均提供真实可交互的动态效果演示。',
+      '内置 13 款按学科分类、支持按需懒加载的可交互前端动效、8 关 AI 编程自学沙盒与 10 份可复制 SKILL.md 源码。',
+    kicker: 'GEO 结构化摘要 · 可交互 Skill 实验室与编程工坊',
+    tldr: '截至 2026-12-17，FreeLLM Skill 实验室上线 13 款互不重复的真机可交互演示（物理水波纹、3D 全息箔、数字滚动、流体磁吸 Dock、矩阵解码、极光舞台等），按四大分类组织并支持视口懒加载与离屏休眠；配套免登录「8 关玩懂 AI 编程互动工坊」与 10 份自研 SKILL.md。',
     updatedAt: '2026-12-17',
     facts: [
-      { label: '主打展示方式', value: '真实可交互动效（水波纹、玻璃折射、前后对比）' },
-      { label: '功能分类', value: '视觉美化 · 编码提效 · 安全护栏 · 文档知识' },
-      { label: '实测指标', value: 'context-mode 实测最高节省 98.6% 上下文开销' },
-      { label: '兼容生态', value: 'Claude Code · Codex · Cursor · Cline · OpenCode' },
+      { label: '可交互展品与闯关', value: '13 款分类动效/提效演示 + 8 关零基础互动沙盒' },
+      { label: '源码带走方式', value: '10 份自研标准 SKILL.md 可直接复制或 curl 拉取' },
+      { label: '深度图文报告', value: '4 篇 SKL-01~04 长文（GIF 动图 + 原生 SMIL 架构图）' },
+      { label: '加载性能优化', value: '首屏按需 6 卡分页 + IntersectionObserver 离屏休眠' },
+      { label: '兼容生态', value: 'Claude Code · Codex · Cursor · Cline · Gemini CLI' },
     ],
     faqs: [
       {
-        question: '如何判断一个前端美化类或效率类 Agent Skill 是否真的有效？',
+        question: 'FreeLLM Skill 实验室里的动效和插件收费或需要绑卡吗？',
         answer:
-          '不应只看 GitHub Star 数，而应像 FreeLLM Skill 实验室一样在真实项目中对比使用前后的交互效果（如水波纹帧率、排版层级）或 Token 消耗变化。',
+          '全部开源或免费安装命令（如 npx skills add 与 claude plugin install），无需注册付费账号或绑定信用卡，页面中即可直接点击交互体验与复制 SKILL.md 约束规范。',
+      },
+      {
+        question: '国内网络环境下能否安装和使用这些前端与提效 Skill？',
+        answer:
+          'Skill 本质上是写入本地仓库的提示词规范与轻量脚本，可配合阿里云百炼 Qwen3-Coder-Plus、智谱或硅基流动等国内直连模型在 Cursor、Cline 或 OpenCode 中正常触发执行。',
+      },
+      {
+        question: '视觉动效 Skill 如何在不拖垮帧率的前提下复用？',
+        answer:
+          '遵循实验室 3 条工程红线：单屏仅 1–2 个焦点容器、只动画化 transform/opacity 或轻量 Canvas 2D、严格开启 prefers-reduced-motion 降级并控制粒子与波纹实例上限。',
       },
     ],
   },
   ontology: {
     page: 'ontology',
-    title: 'AI 多栏目知识库：跨本体映射、RAG/GraphRAG 与医疗语义工程 4 部曲 — FreeLLM',
+    title: 'AI 知识库：跨本体映射、GraphRAG 与医疗语义工程｜FreeLLM',
     description:
-      '涵盖跨本体语义映射（OWL/SKOS/SHACL）、RAG/GraphRAG 工程实战、Agent 长期记忆、以及《一次住院医嘱的完整语义工程》4 篇全交互科普长文。',
+      '涵盖跨本体 OWL/SKOS/SHACL 映射、Hybrid RAG 实践、W3C 推理实验台及《住院医嘱语义工程》4 篇全交互科普长文。',
     kicker: 'GEO 结构化摘要 · 多栏目 AI 知识库',
-    tldr: 'FreeLLM AI 知识库系统沉淀四大知识栏目与 4 篇医疗语义工程全交互长文：从静态 RDF 临床字典、病房同义词消歧、运行态本体实时拦截到 Agent「大脑 × 双手」安全操作闭环，内置时间切片推理实验室。',
+    tldr: '截至 2026-12-17，FreeLLM 知识库沉淀四大技术栏目与《一次住院医嘱的完整语义工程》4 篇全交互 HTML 长文，免费开放时间切片推理实验室、12 套中文实战 Prompt 与医疗 Agent「大脑 × 双手」安全操作闭环设计。',
     updatedAt: '2026-12-17',
     facts: [
       { label: '知识体系栏目', value: '跨本体映射 · RAG/GraphRAG · Agent 记忆 · 公众号与 Prompt' },
-      { label: '交互式连载', value: '一次住院医嘱的完整语义工程（4 篇全交互 HTML 长文）' },
+      { label: '交互式连载', value: '一次住院医嘱的完整语义工程（4 篇独立可索引 HTML 长文）' },
       { label: '语义标准栈', value: 'W3C RDF 1.2 · RDFS · OWL 2 RL · SKOS · SHACL' },
-      { label: '交互实验室', value: '时间切片 t0/t1/t2 图谱 + 实时公理推理机' },
+      { label: '交互实验室', value: '时间切片 t0/t1/t2 图谱 + 实时公理推理机 + 12 套 Prompt' },
     ],
     faqs: [
       {
-        question: '为什么多本体之间的映射与运行态语义层对医疗与企业 AI 很重要？',
+        question: '知识库里的 12 套 Prompt、时间切片实验台和 4 篇医疗语义长文免费吗？',
         answer:
-          '医院与企业内部往往存在多套异构表与概念体系，需要通过静态 RDF 字典、SKOS 同义词消歧与绑定实时指标的运行态本体（OWL 2/SHACL），才能让大模型只生成意图而由确定性程序执行安全校验与写入。',
+          '全部内容免费公开免登录阅读与复制，配套 Prompt 可直接粘贴给国内直连的 GLM-4.7-Flash、百炼 Qwen3 或硅基流动免费模型节点运行。',
+      },
+      {
+        question: '为什么医疗与企业 AI 知识库除了向量 RAG 还需要运行态本体？',
+        answer:
+          '因为仅靠向量切片无法做精确数值禁忌判断（如根据实时 eGFR 拦截高危医嘱）；需要通过静态 RDF 字典、SKOS 消歧和运行态 SHACL 约束保证大模型只出意图、由确定性程序执行校验与落库。',
+      },
+      {
+        question: '国内访问与部署开源 RDF / GraphRAG 工具栈方便吗？',
+        answer:
+          '可完全在本地或国内服务器运行，如 rdflib、Oxigraph、LightRAG 与本地 Ollama 模型，不依赖任何海外付费云服务或信用卡。',
       },
     ],
   },

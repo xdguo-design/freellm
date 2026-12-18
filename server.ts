@@ -9,10 +9,11 @@ import {
   clampWeChatArticle,
   DEFAULT_WECHAT_PROFILE_CARD_HTML,
   getDefaultCoverForChannel,
-  getSecondaryCoverForChannel,
   normalizeCoverAssetPath,
+  normalizeInlineGifAssetPath,
   renderWeChatArticleHtml,
   translateWeChatApiError,
+  WECHAT_INLINE_GIF_CHOICES,
   type WeChatInlineFigure,
   type WeChatStructuredArticle,
 } from './src/utils/wechatFormatter.ts';
@@ -402,31 +403,56 @@ async function uploadWeChatInlineImage(
   return data.url.replace(/^http:\/\//i, 'https://');
 }
 
+function resolveInlineGifBytes(
+  gifAssetPath: string
+): { buffer: Buffer; mimeType: string; fileName: string; label: string; assetPath: string } | null {
+  const allowedGif = normalizeInlineGifAssetPath(gifAssetPath);
+  if (!allowedGif) return null;
+  const resolvedPath = path.resolve(ALLOWED_IMAGES_DIR, allowedGif.fileName);
+  if (!resolvedPath.startsWith(ALLOWED_IMAGES_DIR + path.sep)) {
+    throw new Error('非法动图路径');
+  }
+  const buffer = fs.readFileSync(resolvedPath);
+  return {
+    buffer,
+    mimeType: 'image/gif',
+    fileName: allowedGif.fileName,
+    label: allowedGif.label,
+    assetPath: allowedGif.assetPath,
+  };
+}
+
 async function getOrUploadWeChatInlineImage(
   appId: string,
   accessToken: string,
   baseUrl: string,
-  coverAssetPath: string,
+  assetPath: string,
   persistedMap?: Record<string, string>
-): Promise<string | null> {
-  const normalized = normalizeCoverAssetPath(coverAssetPath) || getDefaultCoverForChannel('home');
-  const cacheKey = `${appId}:${normalized.assetPath}`;
+): Promise<{ url: string; label: string } | null> {
+  const allowedGif = normalizeInlineGifAssetPath(assetPath);
+  const allowedCover = normalizeCoverAssetPath(assetPath);
+  const target = allowedGif || allowedCover;
+  if (!target) return null;
+
+  const cacheKey = `${appId}:${target.assetPath}`;
   const inMem = cachedInlineImageUrls.get(cacheKey);
-  if (inMem) return inMem;
-  if (persistedMap && persistedMap[normalized.assetPath]) {
-    cachedInlineImageUrls.set(cacheKey, persistedMap[normalized.assetPath]);
-    return persistedMap[normalized.assetPath];
+  if (inMem) return { url: inMem, label: target.label };
+  if (persistedMap && persistedMap[target.assetPath]) {
+    cachedInlineImageUrls.set(cacheKey, persistedMap[target.assetPath]);
+    return { url: persistedMap[target.assetPath], label: target.label };
   }
   try {
-    const cover = await resolveCoverImageBytes(normalized.assetPath, undefined);
-    const url = await uploadWeChatInlineImage(accessToken, baseUrl, cover);
+    const media = allowedGif
+      ? resolveInlineGifBytes(allowedGif.assetPath)!
+      : await resolveCoverImageBytes(allowedCover!.assetPath, undefined);
+    const url = await uploadWeChatInlineImage(accessToken, baseUrl, media);
     cachedInlineImageUrls.set(cacheKey, url);
     if (persistedMap) {
-      persistedMap[normalized.assetPath] = url;
+      persistedMap[target.assetPath] = url;
     }
-    return url;
+    return { url, label: target.label };
   } catch (err) {
-    console.warn(`[FreeLLM WeChat] uploadimg skipped for ${normalized.fileName}:`, err);
+    console.warn(`[FreeLLM WeChat] uploadimg skipped for ${target.fileName}:`, err);
     return null;
   }
 }
@@ -436,43 +462,41 @@ async function buildInlineFiguresForArticle(
   accessToken: string,
   baseUrl: string,
   channel: PageId,
-  primaryAssetPath: string | undefined,
+  inlineGifPaths: string[] | undefined,
   articleTitle: string,
   persistedMap?: Record<string, string>
 ): Promise<WeChatInlineFigure[]> {
-  const primaryChoice =
-    normalizeCoverAssetPath(primaryAssetPath) || getDefaultCoverForChannel(channel);
-  const secondaryChoice = getSecondaryCoverForChannel(channel, primaryChoice.assetPath);
+  // Only upload real animated effect GIFs for Skill dynamic showcase articles (or when explicitly supplied);
+  // other channels embed content-derived WeChat-native SMIL SVG diagrams directly instead of unrelated JPGs.
+  const defaultSkillGifs =
+    channel === 'skills'
+      ? [WECHAT_INLINE_GIF_CHOICES[0].assetPath, WECHAT_INLINE_GIF_CHOICES[1].assetPath]
+      : [];
+  const candidatePaths =
+    Array.isArray(inlineGifPaths) && inlineGifPaths.length > 0
+      ? inlineGifPaths.slice(0, 2)
+      : defaultSkillGifs;
 
-  const figures: WeChatInlineFigure[] = [];
-  const primaryUrl = await getOrUploadWeChatInlineImage(
-    appId,
-    accessToken,
-    baseUrl,
-    primaryChoice.assetPath,
-    persistedMap
-  );
-  if (primaryUrl) {
-    figures.push({
-      url: primaryUrl,
-      caption: `${primaryChoice.label} — ${articleTitle.slice(0, 26)}`,
-      alt: primaryChoice.label,
-    });
+  if (candidatePaths.length === 0) {
+    return [];
   }
 
-  const secondaryUrl = await getOrUploadWeChatInlineImage(
-    appId,
-    accessToken,
-    baseUrl,
-    secondaryChoice.assetPath,
-    persistedMap
-  );
-  if (secondaryUrl && secondaryUrl !== primaryUrl) {
-    figures.push({
-      url: secondaryUrl,
-      caption: `${secondaryChoice.label} · 工程实测架构参考`,
-      alt: secondaryChoice.label,
-    });
+  const figures: WeChatInlineFigure[] = [];
+  for (const gifPath of candidatePaths) {
+    const uploaded = await getOrUploadWeChatInlineImage(
+      appId,
+      accessToken,
+      baseUrl,
+      gifPath,
+      persistedMap
+    );
+    if (uploaded && !figures.some((f) => f.url === uploaded.url)) {
+      figures.push({
+        url: uploaded.url,
+        caption: `${uploaded.label} — ${articleTitle.slice(0, 24)}`,
+        alt: uploaded.label,
+      });
+    }
   }
   return figures;
 }
@@ -495,6 +519,7 @@ async function submitWeChatDraftArticles(
     channel?: PageId;
     coverAssetPath?: string;
     coverImageUrl?: string;
+    inlineGifPaths?: string[];
     needOpenComment?: boolean;
   }>,
   renderContext?: {
@@ -515,7 +540,7 @@ async function submitWeChatDraftArticles(
       accessToken,
       baseUrl,
       channel,
-      item.coverAssetPath,
+      item.inlineGifPaths,
       cleanArticle.title,
       renderContext?.uploadedInlineImages
     );
@@ -523,6 +548,7 @@ async function submitWeChatDraftArticles(
       profileCardHtml: profileHtml,
       inlineFigures,
       channelLabel: CHANNEL_BADGE_MAP[channel] || '原创深度实测',
+      channel,
       includeProfileCard: true,
     });
     const thumbMediaId = await getOrUploadWeChatThumb(
@@ -579,6 +605,7 @@ async function updateWeChatDraftArticleInPlace(
     article: WeChatStructuredArticle;
     channel: PageId;
     coverAssetPath: string;
+    inlineGifPaths?: string[];
     existingThumbMediaId?: string;
   },
   renderContext: {
@@ -592,7 +619,7 @@ async function updateWeChatDraftArticleInPlace(
     accessToken,
     baseUrl,
     item.channel,
-    item.coverAssetPath,
+    item.inlineGifPaths,
     cleanArticle.title,
     renderContext.uploadedInlineImages
   );
@@ -600,6 +627,7 @@ async function updateWeChatDraftArticleInPlace(
     profileCardHtml: renderContext.profileCardHtml || DEFAULT_WECHAT_PROFILE_CARD_HTML,
     inlineFigures,
     channelLabel: CHANNEL_BADGE_MAP[item.channel] || '原创深度实测',
+    channel: item.channel,
     includeProfileCard: true,
   });
 
@@ -1189,6 +1217,7 @@ async function runAutomaticWeChatDraftSync(options?: {
                 article: buildArticleFromCatalogItem(item, author),
                 channel: item.channel,
                 coverAssetPath: item.coverAssetPath,
+                inlineGifPaths: item.inlineGifPaths,
                 existingThumbMediaId: loc.thumbMediaId,
               },
               renderContext
@@ -1250,6 +1279,7 @@ async function runAutomaticWeChatDraftSync(options?: {
             article: buildArticleFromCatalogItem(item, author),
             channel: item.channel,
             coverAssetPath: item.coverAssetPath,
+            inlineGifPaths: item.inlineGifPaths,
             needOpenComment: false,
           }));
           const { mediaId } = await submitWeChatDraftArticles(
@@ -1516,7 +1546,11 @@ async function startServer() {
         ...parsed,
         author: parsed.author || author,
       });
-      const wechatHtml = renderWeChatArticleHtml(article);
+      const reqChannel = (String(body.channel || 'home') as PageId) || 'home';
+      const wechatHtml = renderWeChatArticleHtml(article, {
+        channel: reqChannel,
+        channelLabel: CHANNEL_BADGE_MAP[reqChannel] || '原创深度实测',
+      });
 
       res.json({
         article,

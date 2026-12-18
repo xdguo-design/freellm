@@ -19,7 +19,7 @@ import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
 const TYPING_COMMANDS = [
-  'npx skills add freellm/ui-ripple-shader-skill',
+  'curl -fsSL https://freellm.top/skills/ui-water-ripple/SKILL.md',
   'npx https://github.com/google-gemini/gemini-cli',
   'claude plugin install mksglu/context-mode',
   'docker compose up -d vps-ai-gateway',
@@ -95,19 +95,14 @@ export function HomeView({
     });
   }, [channelTab, q]);
 
-  // Every single original post card gets a GUARANTEED unique cover image (0 repeats!)
+  // Every single original post card gets a GUARANTEED unique topic-matched editorial schematic (0 repeats!)
   const originalPostCovers = useMemo(() => {
-    const preferred: Record<string, string> = {};
-    ORIGINAL_HOME_POSTS.forEach((p) => {
-      if (p.preferredPhoto) preferred[p.id] = p.preferredPhoto;
-    });
     return assignUniqueCovers(
       filteredOriginalPosts.map((p) => ({
         id: p.id,
         title: p.title,
         categoryLabel: p.tags[0] || 'FreeLLM 原创',
-      })),
-      preferred
+      }))
     );
   }, [filteredOriginalPosts]);
 
@@ -180,13 +175,13 @@ export function HomeView({
 
             <div className="flex flex-col gap-3 max-w-xl my-auto">
               <div className="font-mono text-mono-sm text-dark-secondary">
-                FREELLM.TOP · 自有公众号内容池 × 深度自研评测
+                FREELLM.TOP · 免费 AI API 额度索引 × 自研实测对比
               </div>
               <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                只留最新可用的免费 AI 模型、深度系列实战与可交互 Skill 动效
+                免费 AI API 与大模型额度索引：国内可用、无需绑卡清单
               </h1>
               <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                以自有微信公众号文章为核心，无现成文章的主题由 FreeLLM 原创扩展补齐。剔除过期优惠与第三方搬运，提供五维模型评测、Agent 系列指南与跨本体多栏目知识库。
+                持续核验各家免费大模型 API 与 AI 编程工具的额度、限流、地区可用性与注册门槛，并清楚区分官方按量付费与第三方免费托管，配套五维评测、Agent 专题与 Skill 动效实验室。
               </p>
 
               {/* Live Terminal Typing Command Box */}
@@ -205,17 +200,31 @@ export function HomeView({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate('models', 'all-offers', 'section-benchmark-lab')}
+                  onClick={() => onNavigate('models', 'china-api', 'section-benchmark-lab')}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-lg transition-opacity"
                 >
-                  <span>进入五维模型评测室</span>
+                  <span>国内免梯直连 API</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('models', 'free-api', 'section-benchmark-lab')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-md"
+                >
+                  <span>无需绑卡免费清单</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('skills', 'verified-skills', 'section-verified-skills')}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-md"
                 >
-                  <span>体验水波纹 Skill 实验室</span>
+                  <span>编程与 Skill 实验室</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('skills', 'vibe-playground', 'section-vibe-playground')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-dark-secondary/60 text-dark-secondary hover:bg-dark-secondary/10 font-label text-label-md"
+                >
+                  <span>能玩的 AI 编程闯关</span>
                 </button>
               </div>
               {onOpenPoolManager && (

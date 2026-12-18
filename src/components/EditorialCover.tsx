@@ -24,104 +24,146 @@ const EDITORIAL_PALETTES: PaletteTheme[] = [
 
 function renderMotifSvg(spec: EditorialArtSpec, p: PaletteTheme) {
   const s = spec.seed;
-  const shiftX = (s % 24) - 12;
-  const shiftY = ((s >> 4) % 16) - 8;
+  const shiftX = (s % 18) - 9;
+  const shiftY = ((s >> 4) % 12) - 6;
 
   switch (spec.motif) {
     case 'ripple':
       return (
         <g transform={`translate(${shiftX}, ${shiftY})`}>
-          {[22, 42, 64, 88, 114, 142].map((r, i) => (
+          {[20, 38, 58, 80, 104].map((r, i) => (
             <circle
               key={r}
-              cx={200}
-              cy={90}
+              cx={190}
+              cy={88}
               r={r}
               fill="none"
               stroke={i % 2 === 0 ? p.primary : p.secondary}
-              strokeOpacity={0.75 - i * 0.1}
+              strokeOpacity={0.8 - i * 0.12}
               strokeWidth={i === 0 ? 2 : 1.2}
               strokeDasharray={i === 3 ? '5 4' : undefined}
             />
           ))}
-          <circle cx={200} cy={90} r={7} fill={p.primary} />
-          <circle cx={115} cy={122} r={26} fill="none" stroke={p.accent} strokeOpacity={0.45} strokeWidth={1.1} />
-          <circle cx={115} cy={122} r={44} fill="none" stroke={p.accent} strokeOpacity={0.22} strokeWidth={1} />
+          <circle cx={190} cy={88} r={6} fill={p.primary} />
+          <rect x={262} y={40} width={104} height={42} rx={5} fill={p.bg} stroke={p.secondary} strokeWidth={1.3} />
+          <text x={274} y={58} fill={p.secondary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            HARMONIC 60FPS
+          </text>
+          <text x={274} y={73} fill={p.ink} fillOpacity="0.72" fontSize="9" fontFamily="Source Code Pro, monospace">
+            damping: 0.92
+          </text>
+          <circle cx={102} cy={122} r={22} fill="none" stroke={p.accent} strokeOpacity={0.5} strokeWidth={1.1} />
+          <circle cx={102} cy={122} r={38} fill="none" stroke={p.accent} strokeOpacity={0.25} strokeWidth={1} />
         </g>
       );
     case 'graph':
       return (
-        <g transform={`translate(${shiftX * 0.6}, ${shiftY * 0.6})`}>
-          <line x1={76} y1={56} x2={176} y2={48} stroke={p.primary} strokeWidth={1.4} strokeOpacity={0.5} />
-          <line x1={76} y1={56} x2={132} y2={122} stroke={p.secondary} strokeWidth={1.4} strokeOpacity={0.5} />
-          <line x1={176} y1={48} x2={268} y2={74} stroke={p.accent} strokeWidth={1.5} strokeDasharray="4 3" />
-          <line x1={132} y1={122} x2={268} y2={74} stroke={p.primary} strokeWidth={1.4} strokeOpacity={0.55} />
-          <line x1={268} y1={74} x2={330} y2={124} stroke={p.secondary} strokeWidth={1.4} strokeOpacity={0.6} />
-          <line x1={176} y1={48} x2={220} y2={130} stroke={p.primary} strokeWidth={1.1} strokeOpacity={0.4} />
-          {[
-            { cx: 76, cy: 56, r: 10, c: p.primary },
-            { cx: 176, cy: 48, r: 13, c: p.secondary },
-            { cx: 132, cy: 122, r: 9, c: p.primary },
-            { cx: 268, cy: 74, r: 14, c: p.accent },
-            { cx: 220, cy: 130, r: 8, c: p.secondary },
-            { cx: 330, cy: 124, r: 10, c: p.primary },
-          ].map((n, i) => (
-            <g key={i}>
-              <circle cx={n.cx} cy={n.cy} r={n.r + 6} fill={n.c} fillOpacity={0.1} />
-              <circle cx={n.cx} cy={n.cy} r={n.r} fill={p.bg} stroke={n.c} strokeWidth={2} />
-              <circle cx={n.cx} cy={n.cy} r={3.5} fill={n.c} />
-            </g>
-          ))}
+        <g transform={`translate(${shiftX * 0.4}, ${shiftY * 0.4})`}>
+          <rect x={36} y={36} width={108} height={30} rx={4} fill={p.bg} stroke={p.primary} strokeWidth={1.5} />
+          <text x={90} y={55} textAnchor="middle" fill={p.primary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            HIS / Schema A
+          </text>
+          <rect x={36} y={108} width={108} height={30} rx={4} fill={p.bg} stroke={p.secondary} strokeWidth={1.5} />
+          <text x={90} y={127} textAnchor="middle" fill={p.secondary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            SKOS Term
+          </text>
+          <rect x={252} y={36} width={112} height={30} rx={4} fill={p.primary} fillOpacity={0.1} stroke={p.primary} strokeWidth={1.5} />
+          <text x={308} y={55} textAnchor="middle" fill={p.ink} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            OWL 2 Class
+          </text>
+          <rect x={252} y={108} width={112} height={30} rx={4} fill={p.secondary} fillOpacity={0.1} stroke={p.secondary} strokeWidth={1.5} />
+          <text x={308} y={127} textAnchor="middle" fill={p.ink} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            SHACL Rule
+          </text>
+          <line x1={144} y1={51} x2={252} y2={51} stroke={p.primary} strokeWidth={1.6} />
+          <line x1={144} y1={123} x2={252} y2={123} stroke={p.secondary} strokeWidth={1.6} />
+          <line x1={144} y1={58} x2={252} y2={116} stroke={p.accent} strokeWidth={1.3} strokeDasharray="4 3" />
+          <rect x={165} y={40} width={66} height={18} rx={3} fill={p.bg} stroke={p.accent} strokeOpacity={0.6} />
+          <text x={198} y={52} textAnchor="middle" fill={p.accent} fontSize="8.5" fontFamily="Source Code Pro, monospace">
+            owl:equiv
+          </text>
         </g>
       );
     case 'strata':
       return (
-        <g transform={`translate(${shiftX * 0.5}, 0)`}>
-          {[0, 1, 2, 3].map((layer) => (
-            <g key={layer} transform={`translate(0, ${layer * 24})`}>
-              <polygon
-                points="85,54 200,26 315,54 200,82"
-                fill={layer === 0 ? p.primary : layer === 2 ? p.secondary : p.bg}
-                fillOpacity={layer === 0 ? 0.14 : layer === 2 ? 0.14 : 0.85}
-                stroke={layer % 2 === 0 ? p.primary : p.secondary}
-                strokeWidth={1.4}
+        <g>
+          {[
+            { x: 34, label: 'Dense Vector', color: p.primary },
+            { x: 146, label: 'BM25 + RRF', color: p.secondary },
+            { x: 258, label: 'Subgraph', color: p.accent },
+          ].map((box, idx) => (
+            <g key={box.label}>
+              <rect
+                x={box.x}
+                y={40}
+                width={98}
+                height={34}
+                rx={4}
+                fill={box.color}
+                fillOpacity={0.12}
+                stroke={box.color}
+                strokeWidth={1.5}
               />
+              <text
+                x={box.x + 49}
+                y={61}
+                textAnchor="middle"
+                fill={p.ink}
+                fontSize="9.5"
+                fontFamily="Source Code Pro, monospace"
+              >
+                {box.label}
+              </text>
+              <line x1={box.x + 49} y1={74} x2={200} y2={106} stroke={box.color} strokeWidth={1.4} strokeDasharray={idx === 1 ? undefined : '4 3'} />
             </g>
           ))}
-          <line x1={200} y1={24} x2={200} y2={156} stroke={p.accent} strokeWidth={1.5} strokeDasharray="3 3" />
+          <rect x={108} y={106} width={184} height={36} rx={5} fill={p.bg} stroke={p.primary} strokeWidth={1.8} />
+          <text x={200} y={128} textAnchor="middle" fill={p.primary} fontSize="10" fontFamily="Source Code Pro, monospace">
+            SHACL Verified Context
+          </text>
         </g>
       );
     case 'waveform':
       return (
         <g>
           <path
-            d={`M 24 108 Q 76 ${44 + shiftY}, 128 96 T 232 ${84 - shiftY} T 336 96 T 386 72`}
+            d={`M 28 112 Q 82 ${46 + shiftY}, 136 92 T 242 ${74 - shiftY} T 370 54`}
             fill="none"
             stroke={p.primary}
             strokeWidth={2.2}
           />
           <path
-            d={`M 24 122 Q 86 ${78 - shiftY}, 148 112 T 256 ${64 + shiftY} T 376 112`}
+            d={`M 28 124 Q 90 ${86 - shiftY}, 152 108 T 264 ${68 + shiftY} T 370 98`}
             fill="none"
             stroke={p.secondary}
-            strokeWidth={1.6}
+            strokeWidth={1.5}
             strokeDasharray="5 3"
           />
-          {[76, 136, 196, 256, 316].map((x, idx) => {
-            const h = 28 + ((s + idx * 17) % 52);
+          {[
+            { x: 66, label: 'CODE' },
+            { x: 132, label: 'CTX' },
+            { x: 198, label: 'TOOL' },
+            { x: 264, label: 'TTFT' },
+            { x: 330, label: 'QUOTA' },
+          ].map((col, idx) => {
+            const h = 34 + ((s + idx * 17) % 44);
             return (
-              <rect
-                key={x}
-                x={x - 7}
-                y={144 - h}
-                width={14}
-                height={h}
-                rx={2}
-                fill={idx % 2 === 0 ? p.primary : p.secondary}
-                fillOpacity={0.18}
-                stroke={idx % 2 === 0 ? p.primary : p.secondary}
-                strokeOpacity={0.55}
-              />
+              <g key={col.x}>
+                <rect
+                  x={col.x - 10}
+                  y={136 - h}
+                  width={20}
+                  height={h}
+                  rx={2}
+                  fill={idx % 2 === 0 ? p.primary : p.secondary}
+                  fillOpacity={0.18}
+                  stroke={idx % 2 === 0 ? p.primary : p.secondary}
+                  strokeOpacity={0.65}
+                />
+                <text x={col.x} y={149} textAnchor="middle" fill={p.ink} fillOpacity="0.6" fontSize="8" fontFamily="Source Code Pro, monospace">
+                  {col.label}
+                </text>
+              </g>
             );
           })}
         </g>
@@ -129,82 +171,112 @@ function renderMotifSvg(spec: EditorialArtSpec, p: PaletteTheme) {
     case 'terminal':
       return (
         <g>
-          <rect x={44} y={28} width={312} height={124} rx={8} fill="#14181C" stroke={p.primary} strokeOpacity={0.5} />
-          <circle cx={62} cy={44} r={3.5} fill="#EF4444" fillOpacity={0.75} />
-          <circle cx={74} cy={44} r={3.5} fill="#F59E0B" fillOpacity={0.75} />
-          <circle cx={86} cy={44} r={3.5} fill="#10B981" fillOpacity={0.75} />
-          <line x1={44} y1={56} x2={356} y2={56} stroke="#2C323B" />
-          <rect x={62} y={70} width={118 + (s % 60)} height={7} rx={2} fill="#80D5CB" fillOpacity={0.85} />
-          <rect x={62} y={88} width={186 + (s % 45)} height={6} rx={2} fill="#B7C4FF" fillOpacity={0.65} />
-          <rect x={62} y={104} width={142 + (s % 70)} height={6} rx={2} fill="#94A3B8" fillOpacity={0.5} />
-          <rect x={62} y={122} width={96 + (s % 80)} height={7} rx={2} fill="#FFB59C" fillOpacity={0.75} />
+          <rect x={40} y={28} width={320} height={122} rx={7} fill="#12171E" stroke={p.primary} strokeOpacity={0.6} />
+          <circle cx={58} cy={43} r={3.5} fill="#EF4444" fillOpacity={0.8} />
+          <circle cx={70} cy={43} r={3.5} fill="#F59E0B" fillOpacity={0.8} />
+          <circle cx={82} cy={43} r={3.5} fill="#10B981" fillOpacity={0.8} />
+          <text x={344} y={46} textAnchor="end" fill="#64748B" fontSize="9" fontFamily="Source Code Pro, monospace">
+            CLI PIPELINE
+          </text>
+          <line x1={40} y1={55} x2={360} y2={55} stroke="#28313D" />
+          <text x={56} y={77} fill="#80D5CB" fontSize="10" fontFamily="Source Code Pro, monospace">
+            $ gemini-api generate --dry-run
+          </text>
+          <rect x={56} y={89} width={174 + (s % 50)} height={6} rx={2} fill="#B7C4FF" fillOpacity={0.7} />
+          <rect x={56} y={105} width={136 + (s % 60)} height={6} rx={2} fill="#94A3B8" fillOpacity={0.5} />
+          <rect x={56} y={121} width={112 + (s % 70)} height={7} rx={2} fill="#80D5CB" fillOpacity={0.85} />
         </g>
       );
     case 'circuit':
       return (
         <g>
-          <path d="M 32 56 H 128 L 154 82 H 256 L 284 54 H 368" fill="none" stroke={p.primary} strokeWidth={1.8} />
-          <path d="M 32 126 H 104 L 136 98 H 244 L 276 128 H 368" fill="none" stroke={p.secondary} strokeWidth={1.6} />
-          <rect x={166} y={64} width={68} height={52} rx={6} fill={p.bg} stroke={p.primary} strokeWidth={2} />
-          <rect x={182} y={78} width={36} height={24} rx={3} fill={p.primary} fillOpacity={0.16} stroke={p.secondary} />
-          {[76, 128, 284, 332].map((x, idx) => (
-            <circle key={x} cx={x} cy={idx % 2 === 0 ? 56 : 126} r={5} fill={p.bg} stroke={p.accent} strokeWidth={2} />
+          <path d="M 36 58 H 134 L 160 84 H 250 L 278 58 H 364" fill="none" stroke={p.primary} strokeWidth={1.8} />
+          <path d="M 36 124 H 112 L 142 98 H 244 L 274 124 H 364" fill="none" stroke={p.secondary} strokeWidth={1.6} />
+          <rect x={162} y={64} width={80} height={50} rx={5} fill={p.bg} stroke={p.primary} strokeWidth={1.8} />
+          <text x={202} y={86} textAnchor="middle" fill={p.primary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            CN2 / WG
+          </text>
+          <text x={202} y={102} textAnchor="middle" fill={p.secondary} fontSize="9" fontFamily="Source Code Pro, monospace">
+            RTT 38ms
+          </text>
+          {[68, 128, 286, 338].map((x, idx) => (
+            <circle key={x} cx={x} cy={idx % 2 === 0 ? 58 : 124} r={5} fill={p.bg} stroke={p.accent} strokeWidth={2} />
           ))}
         </g>
       );
     case 'compass':
       return (
-        <g transform={`translate(${shiftX * 0.5}, ${shiftY * 0.4})`}>
-          <circle cx={200} cy={90} r={58} fill="none" stroke={p.primary} strokeWidth={1.5} />
-          <circle cx={200} cy={90} r={40} fill="none" stroke={p.secondary} strokeWidth={1.2} strokeDasharray="4 4" />
-          <polygon points="200,34 214,90 200,146 186,90" fill={p.primary} fillOpacity={0.14} stroke={p.primary} strokeWidth={1.4} />
-          <polygon points="144,90 200,78 256,90 200,102" fill={p.secondary} fillOpacity={0.14} stroke={p.secondary} strokeWidth={1.2} />
-          <circle cx={200} cy={90} r={6} fill={p.accent} />
+        <g>
+          {[
+            { x: 32, title: 'LLM Intent', color: p.primary },
+            { x: 152, title: 'SHACL Gate', color: p.accent },
+            { x: 272, title: 'Safe Exec', color: p.secondary },
+          ].map((node, idx) => (
+            <g key={node.title}>
+              <rect
+                x={node.x}
+                y={64}
+                width={96}
+                height={48}
+                rx={5}
+                fill={node.color}
+                fillOpacity={0.11}
+                stroke={node.color}
+                strokeWidth={1.6}
+              />
+              <text x={node.x + 48} y={92} textAnchor="middle" fill={p.ink} fontSize="10" fontFamily="Source Code Pro, monospace">
+                {node.title}
+              </text>
+              {idx < 2 && (
+                <line x1={node.x + 96} y1={88} x2={node.x + 120} y2={88} stroke={p.ink} strokeOpacity={0.5} strokeWidth={1.8} />
+              )}
+            </g>
+          ))}
+          <text x={200} y={42} textAnchor="middle" fill={p.accent} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            DETERMINISTIC GUARDRAIL LOOP
+          </text>
         </g>
       );
     case 'lattice':
       return (
         <g>
-          {[0, 1, 2, 3].map((row) =>
-            [0, 1, 2, 3, 4].map((col) => {
-              const cx = 78 + col * 60 + (row % 2) * 14;
-              const cy = 36 + row * 34;
-              const active = (row + col + s) % 3 === 0;
-              return (
-                <g key={`${row}-${col}`}>
-                  {col < 4 && (
-                    <line x1={cx} y1={cy} x2={cx + 60} y2={cy} stroke={p.primary} strokeOpacity={0.25} />
-                  )}
-                  <rect
-                    x={cx - 7}
-                    y={cy - 7}
-                    width={14}
-                    height={14}
-                    rx={active ? 7 : 2}
-                    fill={active ? p.secondary : p.bg}
-                    fillOpacity={active ? 0.85 : 1}
-                    stroke={active ? p.secondary : p.primary}
-                    strokeWidth={1.4}
-                  />
-                </g>
-              );
-            })
-          )}
+          <rect x={44} y={66} width={84} height={46} rx={5} fill={p.primary} fillOpacity={0.14} stroke={p.primary} strokeWidth={1.7} />
+          <text x={86} y={93} textAnchor="middle" fill={p.primary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            PLANNER
+          </text>
+          {[36, 78, 120].map((cy, idx) => (
+            <g key={cy}>
+              <line x1={128} y1={89} x2={182} y2={cy + 14} stroke={p.secondary} strokeWidth={1.4} />
+              <rect x={182} y={cy} width={96} height={28} rx={4} fill={p.bg} stroke={p.secondary} strokeWidth={1.4} />
+              <text x={230} y={cy + 18} textAnchor="middle" fill={p.ink} fontSize="9" fontFamily="Source Code Pro, monospace">
+                Worker 0{idx + 1}
+              </text>
+              <line x1={278} y1={cy + 14} x2={314} y2={89} stroke={p.accent} strokeWidth={1.3} strokeDasharray="3 3" />
+            </g>
+          ))}
+          <rect x={314} y={66} width={54} height={46} rx={5} fill={p.accent} fillOpacity={0.12} stroke={p.accent} strokeWidth={1.6} />
+          <text x={341} y={93} textAnchor="middle" fill={p.accent} fontSize="9" fontFamily="Source Code Pro, monospace">
+            MERGE
+          </text>
         </g>
       );
     case 'arch':
       return (
         <g>
-          {[0, 1, 2].map((i) => (
-            <path
-              key={i}
-              d={`M ${84 + i * 28} 152 V 92 A ${116 - i * 28} ${66 - i * 14} 0 0 1 ${316 - i * 28} 92 V 152`}
-              fill="none"
-              stroke={i === 0 ? p.primary : i === 1 ? p.secondary : p.accent}
-              strokeWidth={1.8 - i * 0.2}
-            />
-          ))}
-          <line x1={52} y1={152} x2={348} y2={152} stroke={p.ink} strokeOpacity={0.35} strokeWidth={1.5} />
+          <rect x={54} y={38} width={118} height={102} rx={5} fill={p.accent} fillOpacity={0.08} stroke={p.accent} strokeWidth={1.4} strokeDasharray="4 3" />
+          <text x={113} y={62} textAnchor="middle" fill={p.accent} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            RAW 128K
+          </text>
+          <rect x={70} y={76} width={86} height={7} rx={2} fill={p.accent} fillOpacity={0.28} />
+          <rect x={70} y={91} width={76} height={7} rx={2} fill={p.accent} fillOpacity={0.22} />
+          <rect x={70} y={106} width={82} height={7} rx={2} fill={p.accent} fillOpacity={0.18} />
+          <line x1={172} y1={89} x2={224} y2={89} stroke={p.primary} strokeWidth={2} />
+          <rect x={224} y={50} width={122} height={78} rx={5} fill={p.bg} stroke={p.primary} strokeWidth={1.8} />
+          <text x={285} y={76} textAnchor="middle" fill={p.primary} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            DISTILLED 1.8K
+          </text>
+          <rect x={240} y={90} width={90} height={8} rx={2} fill={p.secondary} fillOpacity={0.4} />
+          <rect x={240} y={104} width={68} height={8} rx={2} fill={p.primary} fillOpacity={0.35} />
         </g>
       );
     case 'orbit':
@@ -220,12 +292,12 @@ function renderMotifSvg(spec: EditorialArtSpec, p: PaletteTheme) {
     case 'matrix':
       return (
         <g>
-          {[0, 1, 2, 3, 4, 5].map((i) => {
-            const w = 36 + ((s + i * 29) % 120);
+          {[0, 1, 2, 3, 4].map((i) => {
+            const w = 48 + ((s + i * 29) % 130);
             return (
               <g key={i}>
-                <rect x={54} y={32 + i * 20} width={w} height={11} rx={2} fill={i % 2 === 0 ? p.primary : p.secondary} fillOpacity={0.22 + (i % 3) * 0.14} />
-                <rect x={64 + w} y={32 + i * 20} width={Math.max(24, 240 - w)} height={11} rx={2} fill={p.grid} fillOpacity={0.65} />
+                <rect x={54} y={36 + i * 22} width={w} height={12} rx={2} fill={i % 2 === 0 ? p.primary : p.secondary} fillOpacity={0.28 + (i % 3) * 0.12} />
+                <rect x={62 + w} y={36 + i * 22} width={Math.max(24, 232 - w)} height={12} rx={2} fill={p.grid} fillOpacity={0.75} />
               </g>
             );
           })}
@@ -234,13 +306,26 @@ function renderMotifSvg(spec: EditorialArtSpec, p: PaletteTheme) {
     case 'prism':
     default:
       return (
-        <g transform={`translate(${shiftX * 0.5}, ${shiftY * 0.4})`}>
-          <polygon points="150,144 200,34 250,144" fill={p.bg} stroke={p.primary} strokeWidth={2} />
-          <polygon points="200,34 250,144 222,144" fill={p.primary} fillOpacity={0.12} />
-          <line x1={38} y1={104} x2={172} y2={92} stroke={p.ink} strokeWidth={2} strokeOpacity={0.6} />
-          <line x1={224} y1={84} x2={364} y2={58} stroke={p.primary} strokeWidth={2.2} />
-          <line x1={228} y1={94} x2={364} y2={92} stroke={p.secondary} strokeWidth={2.2} />
-          <line x1={232} y1={104} x2={364} y2={126} stroke={p.accent} strokeWidth={2.2} />
+        <g>
+          <rect x={44} y={40} width={96} height={36} rx={4} fill={p.bg} stroke={p.ink} strokeWidth={1.5} />
+          <text x={92} y={62} textAnchor="middle" fill={p.ink} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+            THINK DEPTH
+          </text>
+          <line x1={140} y1={58} x2={228} y2={46} stroke={p.primary} strokeWidth={1.8} />
+          <line x1={140} y1={58} x2={228} y2={88} stroke={p.secondary} strokeWidth={1.8} />
+          <line x1={140} y1={58} x2={228} y2={130} stroke={p.accent} strokeWidth={1.8} />
+          {[
+            { y: 32, label: 'Carbon / Neon', color: p.primary },
+            { y: 74, label: 'Hydrogen', color: p.secondary },
+            { y: 116, label: '3.8 Flash 1M', color: p.accent },
+          ].map((tier) => (
+            <g key={tier.label}>
+              <rect x={228} y={tier.y} width={128} height={28} rx={4} fill={tier.color} fillOpacity={0.12} stroke={tier.color} strokeWidth={1.4} />
+              <text x={292} y={tier.y + 18} textAnchor="middle" fill={p.ink} fontSize="9.5" fontFamily="Source Code Pro, monospace">
+                {tier.label}
+              </text>
+            </g>
+          ))}
         </g>
       );
   }
@@ -260,12 +345,11 @@ export function EditorialArtCanvas({
     <div
       role="img"
       aria-label={alt}
-      className={`relative overflow-hidden select-none ${className}`}
-      style={{ backgroundColor: p.bg }}
+      className={`relative overflow-hidden select-none bg-light-surface-container-low ${className}`}
     >
       <svg
         viewBox="0 0 400 180"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMid meet"
         className="w-full h-full block"
         aria-hidden="true"
       >
@@ -279,13 +363,14 @@ export function EditorialArtCanvas({
             <path d="M 20 0 L 0 0 0 20" fill="none" stroke={p.grid} strokeWidth="0.7" />
           </pattern>
         </defs>
+        <rect width="400" height="180" fill={p.bg} />
         <rect width="400" height="180" fill={`url(#grid-${spec.seed})`} />
         {renderMotifSvg(spec, p)}
         <text
           x="18"
           y="22"
           fill={p.ink}
-          fillOpacity="0.55"
+          fillOpacity="0.6"
           fontSize="10"
           fontFamily="Source Code Pro, monospace"
         >
@@ -296,7 +381,7 @@ export function EditorialArtCanvas({
           y="166"
           textAnchor="end"
           fill={p.primary}
-          fillOpacity="0.72"
+          fillOpacity="0.78"
           fontSize="10"
           fontFamily="Source Code Pro, monospace"
         >

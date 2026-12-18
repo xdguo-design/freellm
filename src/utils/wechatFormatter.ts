@@ -53,6 +53,40 @@ export const WECHAT_COVER_CHOICES: WeChatCoverChoice[] = [
   },
 ];
 
+export interface WeChatInlineGifChoice {
+  id: string;
+  label: string;
+  assetPath: string;
+  fileName: string;
+}
+
+export const WECHAT_INLINE_GIF_CHOICES: WeChatInlineGifChoice[] = [
+  {
+    id: 'gif-water-ripple',
+    label: '水波纹物理扩散实测动态演示 (60fps Canvas → GIF)',
+    assetPath: '/src/assets/images/demo_skill_ripple.gif',
+    fileName: 'demo_skill_ripple.gif',
+  },
+  {
+    id: 'gif-border-beam',
+    label: 'Magic UI 边框流光与聚光灯网格实时动态演示',
+    assetPath: '/src/assets/images/demo_skill_border_beam.gif',
+    fileName: 'demo_skill_border_beam.gif',
+  },
+  {
+    id: 'gif-aurora-mesh',
+    label: 'Aurora Mesh 极光流体着色器渐变动态演示',
+    assetPath: '/src/assets/images/demo_skill_aurora.gif',
+    fileName: 'demo_skill_aurora.gif',
+  },
+  {
+    id: 'gif-constellation',
+    label: '3D 磁吸粒子连线网络动态交互演示',
+    assetPath: '/src/assets/images/demo_skill_constellation.gif',
+    fileName: 'demo_skill_constellation.gif',
+  },
+];
+
 /**
  * Verified official WeChat account profile widget for「吃饭不刷郭同学」
  * discovered directly from the owner's WeChat Draft Box.
@@ -104,10 +138,12 @@ export interface WeChatInlineFigure {
 export interface WeChatRenderOptions {
   /** Verified official `<mp-common-profile>` wrapper placed at the very top of the article */
   profileCardHtml?: string;
-  /** Up to 2 WeChat-hosted (`mmbiz.qpic.cn`) inline images rendered with editorial frames */
+  /** Up to 2 WeChat-hosted (`mmbiz.qpic.cn`) inline images (e.g. animated GIFs) rendered with editorial frames */
   inlineFigures?: WeChatInlineFigure[];
   /** Optional channel badge label */
   channelLabel?: string;
+  /** Target portal channel for content-matched native SMIL SVG diagrams */
+  channel?: PageId;
   /** Whether to include the top profile card (default: true) */
   includeProfileCard?: boolean;
 }
@@ -156,6 +192,10 @@ const ALLOWED_COVER_MAP = new Map<string, WeChatCoverChoice>(
   WECHAT_COVER_CHOICES.map((c) => [c.assetPath, c])
 );
 
+const ALLOWED_INLINE_GIF_MAP = new Map<string, WeChatInlineGifChoice>(
+  WECHAT_INLINE_GIF_CHOICES.map((g) => [g.assetPath, g])
+);
+
 export function getDefaultCoverForChannel(channel: PageId): WeChatCoverChoice {
   return (
     WECHAT_COVER_CHOICES.find((c) => c.channel === channel) || WECHAT_COVER_CHOICES[0]
@@ -197,6 +237,18 @@ export function normalizeCoverAssetPath(rawPath: string | undefined): WeChatCove
   const trimmed = rawPath.trim();
   if (trimmed.includes('..') || trimmed.includes('\\')) return null;
   return ALLOWED_COVER_MAP.get(trimmed) || null;
+}
+
+/**
+ * Validates an inline animated GIF asset path against the allowlist of real generated effect GIFs.
+ */
+export function normalizeInlineGifAssetPath(
+  rawPath: string | undefined
+): WeChatInlineGifChoice | null {
+  if (!rawPath || typeof rawPath !== 'string') return null;
+  const trimmed = rawPath.trim();
+  if (trimmed.includes('..') || trimmed.includes('\\')) return null;
+  return ALLOWED_INLINE_GIF_MAP.get(trimmed) || null;
 }
 
 export function escapeHtml(raw: string): string {
@@ -261,13 +313,167 @@ function renderNativeTopicCardHtml(card: WeChatVerifiedTopicCard): string {
 function renderInlineFigureHtml(fig: WeChatInlineFigure, figNumber: number): string {
   const safeUrl = (fig.url || '').trim();
   if (!/^https?:\/\//i.test(safeUrl)) return '';
-  const safeCaption = escapeHtml(fig.caption || `FreeLLM 实测配图 ${figNumber}`);
+  const safeCaption = escapeHtml(fig.caption || `FreeLLM 实测动图 ${figNumber}`);
   const safeAlt = escapeHtml(fig.alt || fig.caption || `FreeLLM 配图 ${figNumber}`);
   return (
     `<section style="margin:20px 0 24px;padding:10px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,0.06);">` +
     `<img src="${escapeHtml(safeUrl)}" alt="${safeAlt}" style="display:block;width:100%;height:auto;border-radius:7px;margin:0 auto;" />` +
     `<p style="margin:9px 4px 2px;font-size:12px;color:#64748b;text-align:center;line-height:1.5;letter-spacing:0.3px;">` +
     `<span style="color:#1d4ed8;font-weight:700;">图 ${figNumber}</span> · ${safeCaption}</p>` +
+    `</section>`
+  );
+}
+
+/**
+ * Builds a WeChat-safe native SMIL animated inline `<svg>` diagram directly derived from
+ * the article's real content (benchmark numbers, workflow stages, or live effect mechanics).
+ * Zero `<script>`, zero `on*=` attributes, zero generic filler photos.
+ */
+export function renderContentAwareWeChatSvg(
+  article: WeChatStructuredArticle,
+  channel: PageId,
+  slot: 'hero' | 'mid' = 'hero'
+): { svgHtml: string; caption: string } {
+  const headingNodes = article.sections
+    .map((s) => s.heading.replace(/^\d+[\s.·]+/, '').trim().slice(0, 14))
+    .filter(Boolean);
+  const step1 = escapeHtml(headingNodes[0] || '问题界定与基线');
+  const step2 = escapeHtml(headingNodes[1] || '核心架构与策略');
+  const step3 = escapeHtml(headingNodes[2] || '配置落地与验收');
+  const step4 = escapeHtml(headingNodes[3] || '容灾边界与维护');
+
+  if (channel === 'skills' || /水波纹|流光|极光|磁吸|动效|shader|ripple/i.test(article.title)) {
+    if (slot === 'hero') {
+      return {
+        caption: `微信原生 SVG 动态示意图 · 水波纹物理阻尼扩散与 60fps 合成分层`,
+        svgHtml:
+          `<svg viewBox="0 0 600 220" width="100%" style="display:block;border-radius:7px;background:#0e1722;" xmlns="http://www.w3.org/2000/svg">` +
+          `<defs>` +
+          `<pattern id="wx-grid-skill" width="24" height="24" patternUnits="userSpaceOnUse">` +
+          `<path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(128,213,203,0.12)" stroke-width="0.8"/>` +
+          `</pattern>` +
+          `<linearGradient id="wx-beam-grad" x1="0%" y1="0%" x2="100%" y2="0%">` +
+          `<stop offset="0%" stop-color="#0ea5e9"><animate attributeName="offset" values="-0.4;0.8;-0.4" dur="3.6s" repeatCount="indefinite"/></stop>` +
+          `<stop offset="50%" stop-color="#5eead4"><animate attributeName="offset" values="0;1;0" dur="3.6s" repeatCount="indefinite"/></stop>` +
+          `<stop offset="100%" stop-color="#6366f1"/>` +
+          `</linearGradient>` +
+          `</defs>` +
+          `<rect width="600" height="220" fill="url(#wx-grid-skill)"/>` +
+          `<rect x="18" y="16" width="564" height="188" rx="10" fill="none" stroke="url(#wx-beam-grad)" stroke-width="2" stroke-opacity="0.85"/>` +
+          `<circle cx="210" cy="112" r="14" fill="none" stroke="#80d5cb" stroke-width="2">` +
+          `<animate attributeName="r" values="12;84" dur="2.6s" repeatCount="indefinite"/>` +
+          `<animate attributeName="stroke-opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite"/>` +
+          `</circle>` +
+          `<circle cx="210" cy="112" r="14" fill="none" stroke="#b7c4ff" stroke-width="1.5">` +
+          `<animate attributeName="r" values="10;76" dur="2.6s" begin="0.85s" repeatCount="indefinite"/>` +
+          `<animate attributeName="stroke-opacity" values="0.85;0" dur="2.6s" begin="0.85s" repeatCount="indefinite"/>` +
+          `</circle>` +
+          `<circle cx="210" cy="112" r="5" fill="#5eead4"/>` +
+          `<circle cx="410" cy="96" r="10" fill="none" stroke="#5eead4" stroke-width="1.6">` +
+          `<animate attributeName="r" values="8;64" dur="3s" begin="0.4s" repeatCount="indefinite"/>` +
+          `<animate attributeName="stroke-opacity" values="0.8;0" dur="3s" begin="0.4s" repeatCount="indefinite"/>` +
+          `</circle>` +
+          `<circle cx="410" cy="96" r="4" fill="#93c5fd"/>` +
+          `<text x="34" y="42" fill="#80d5cb" font-size="11" font-family="monospace">CANVAS / CSS COMPOSITOR · 60 FPS ZERO-REFLOW</text>` +
+          `<text x="34" y="188" fill="#cbd5e1" font-size="12" font-family="sans-serif">指针坐标触发谐波扩散 + 边框渐变流光（微信原生 SMIL SVG 动画）</text>` +
+          `</svg>`,
+      };
+    }
+    return {
+      caption: `微信原生 SVG 动态示意图 · context-mode 压缩前 (128K) 与压缩后 (1.8K) 对比`,
+      svgHtml:
+        `<svg viewBox="0 0 600 180" width="100%" style="display:block;border-radius:7px;background:#0f172a;" xmlns="http://www.w3.org/2000/svg">` +
+        `<text x="26" y="34" fill="#94a3b8" font-size="12" font-family="sans-serif">原始 DOM / 构建日志输出（128,400 tokens）</text>` +
+        `<rect x="26" y="44" width="520" height="22" rx="4" fill="#1e293b"/>` +
+        `<rect x="26" y="44" width="490" height="22" rx="4" fill="#ef4444" fill-opacity="0.85">` +
+        `<animate attributeName="width" values="120;490" dur="1.4s" fill="freeze"/>` +
+        `</rect>` +
+        `<text x="524" y="60" fill="#fca5a5" font-size="11" font-family="monospace">96%</text>` +
+        `<text x="26" y="102" fill="#5eead4" font-size="12" font-family="sans-serif">启用 context-mode 后（1,780 tokens · 节省 98.6%）</text>` +
+        `<rect x="26" y="112" width="520" height="22" rx="4" fill="#1e293b"/>` +
+        `<rect x="26" y="112" width="24" height="22" rx="4" fill="#14b8a6">` +
+        `<animate attributeName="width" values="260;24" dur="1.6s" fill="freeze"/>` +
+        `</rect>` +
+        `<text x="60" y="128" fill="#5eead4" font-size="11" font-family="monospace">仅保留根因路径 + 栈顶关键行，免费 RPM 额度翻倍</text>` +
+        `<text x="26" y="160" fill="#94a3b8" font-size="11" font-family="sans-serif">FreeLLM 实验室实测 · 减少冗余噪声干扰与 429 限流</text>` +
+        `</svg>`,
+    };
+  }
+
+  // Extract first table with numeric/metric rows for data-driven SVG chart if available
+  const firstTable = article.sections.find((s) => s.table && s.table.rows.length >= 3)?.table;
+  if (slot === 'mid' && firstTable && firstTable.rows.length > 0) {
+    const rows = firstTable.rows.slice(0, 4);
+    const barColors = ['#1d4ed8', '#047857', '#0284c7', '#4338ca'];
+    const rowSvgs = rows
+      .map((row, idx) => {
+        const label = escapeHtml((row[0] || '').slice(0, 18));
+        const detail = escapeHtml((row[1] || row[2] || '').slice(0, 26));
+        const y = 52 + idx * 38;
+        const targetW = 310 - idx * 34;
+        const col = barColors[idx % barColors.length];
+        return (
+          `<text x="22" y="${y}" fill="#0f172a" font-size="12" font-weight="600" font-family="sans-serif">${label}</text>` +
+          `<rect x="195" y="${y - 13}" width="380" height="18" rx="4" fill="#e2e8f0"/>` +
+          `<rect x="195" y="${y - 13}" width="${targetW}" height="18" rx="4" fill="${col}">` +
+          `<animate attributeName="width" values="40;${targetW}" dur="1.2s" fill="freeze"/>` +
+          `</rect>` +
+          `<text x="203" y="${y}" fill="#ffffff" font-size="10.5" font-family="sans-serif">${detail}</text>`
+        );
+      })
+      .join('');
+    return {
+      caption: `本文实测对比结构图 · ${escapeHtml(article.title.slice(0, 24))}`,
+      svgHtml:
+        `<svg viewBox="0 0 600 205" width="100%" style="display:block;border-radius:7px;background:#f8fafc;" xmlns="http://www.w3.org/2000/svg">` +
+        `<text x="22" y="26" fill="#1d4ed8" font-size="11.5" font-weight="700" font-family="monospace">FREELLM DATA SUMMARY · 核心对比指标拆解</text>` +
+        rowSvgs +
+        `</svg>`,
+    };
+  }
+
+  // Content-matched 4-stage Engineering Pipeline SMIL SVG derived directly from section headings
+  const pipeColors =
+    channel === 'vps'
+      ? { primary: '#0f766e', accent: '#1d4ed8', bg: '#f4f8f7' }
+      : channel === 'ontology'
+      ? { primary: '#047857', accent: '#0369a1', bg: '#f4f8f6' }
+      : { primary: '#1d4ed8', accent: '#047857', bg: '#f4f7fc' };
+
+  return {
+    caption: `工程链路流程图（基于本文 4 个核心步骤生成）`,
+    svgHtml:
+      `<svg viewBox="0 0 600 175" width="100%" style="display:block;border-radius:7px;background:${pipeColors.bg};" xmlns="http://www.w3.org/2000/svg">` +
+      `<text x="22" y="26" fill="${pipeColors.primary}" font-size="11" font-weight="700" font-family="monospace">FREELLM WORKFLOW TOPOLOGY · ${escapeHtml(article.tags.slice(0, 3).join(' / '))}</text>` +
+      `<line x1="75" y1="88" x2="525" y2="88" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 4"/>` +
+      `<circle cx="75" cy="88" r="5" fill="${pipeColors.accent}">` +
+      `<animate attributeName="cx" values="75;525" dur="3.4s" repeatCount="indefinite"/>` +
+      `</circle>` +
+      [
+        { x: 20, label: '01', text: step1, color: pipeColors.primary },
+        { x: 165, label: '02', text: step2, color: pipeColors.accent },
+        { x: 310, label: '03', text: step3, color: pipeColors.primary },
+        { x: 455, label: '04', text: step4, color: '#0f172a' },
+      ]
+        .map(
+          (n) =>
+            `<rect x="${n.x}" y="54" width="125" height="68" rx="8" fill="#ffffff" stroke="#dbe4f5" stroke-width="1.5"/>` +
+            `<rect x="${n.x}" y="54" width="125" height="6" rx="3" fill="${n.color}"/>` +
+            `<text x="${n.x + 10}" y="78" fill="${n.color}" font-size="10.5" font-weight="700" font-family="monospace">STEP ${n.label}</text>` +
+            `<text x="${n.x + 10}" y="102" fill="#0f172a" font-size="11.5" font-weight="600" font-family="sans-serif">${n.text}</text>`
+        )
+        .join('') +
+      `<text x="22" y="152" fill="#64748b" font-size="11" font-family="sans-serif">${escapeHtml(article.title.slice(0, 44))}</text>` +
+      `</svg>`,
+  };
+}
+
+function renderInlineSvgFigureHtml(svgHtml: string, caption: string, figNumber: number): string {
+  return (
+    `<section style="margin:20px 0 24px;padding:10px;background-color:#ffffff;border:1px solid #dbe4f5;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,0.05);">` +
+    svgHtml +
+    `<p style="margin:9px 4px 2px;font-size:12px;color:#64748b;text-align:center;line-height:1.5;letter-spacing:0.3px;">` +
+    `<span style="color:#1d4ed8;font-weight:700;">图 ${figNumber}</span> · ${escapeHtml(caption)}</p>` +
     `</section>`
   );
 }
@@ -408,9 +614,13 @@ export function renderWeChatArticleHtml(
       `</section>`
   );
 
-  // 3. Hero Inline Visual (Figure 1)
+  // 3. Hero Visual: real animated GIF / uploaded figure if provided, otherwise content-derived SMIL SVG diagram
+  const channel: PageId = options?.channel || 'home';
   if (inlineFigures[0]) {
     parts.push(renderInlineFigureHtml(inlineFigures[0], 1));
+  } else {
+    const heroSvg = renderContentAwareWeChatSvg(article, channel, 'hero');
+    parts.push(renderInlineSvgFigureHtml(heroSvg.svgHtml, heroSvg.caption, 1));
   }
 
   // 4. Body Sections (generous vertical rhythm + clean paragraph separation for smart ad placement)
@@ -515,11 +725,22 @@ export function renderWeChatArticleHtml(
 
     parts.push(`</section>`);
 
-    // Insert Secondary Inline Visual (Figure 2) midway through the article
-    if (index === midFigureIndex && inlineFigures[1]) {
-      parts.push(renderInlineFigureHtml(inlineFigures[1], 2));
+    // Insert Secondary Inline Visual (Figure 2): second GIF/image if provided, OR data-driven SMIL SVG chart/diagram
+    if (index === midFigureIndex) {
+      if (inlineFigures[1]) {
+        parts.push(renderInlineFigureHtml(inlineFigures[1], 2));
+      } else {
+        const midSvg = renderContentAwareWeChatSvg(article, channel, 'mid');
+        parts.push(renderInlineSvgFigureHtml(midSvg.svgHtml, midSvg.caption, 2));
+      }
     }
   });
+
+  if (channel === 'skills' && inlineFigures.length >= 2) {
+    const slot = /context-mode|压缩|安全审计/i.test(article.title) ? 'mid' : 'hero';
+    const nativeSvg = renderContentAwareWeChatSvg(article, channel, slot);
+    parts.push(renderInlineSvgFigureHtml(nativeSvg.svgHtml, nativeSvg.caption, inlineFigures.length + 1));
+  }
 
   // 5. Closing CTA Card
   parts.push(

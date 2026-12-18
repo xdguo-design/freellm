@@ -1,7 +1,6 @@
 import type { BriefItem, PageId } from './portalData';
 import type { WeChatLinkEntry } from '../lib/firebase';
 import type { WeChatArticleSection } from '../utils/wechatFormatter';
-import { BESPOKE_IMAGES } from '../utils/mediaRegistry';
 
 export type ContentOriginType = 'wechat' | 'original' | 'curated';
 
@@ -29,7 +28,6 @@ export interface AgentSeries {
   shortName: string;
   tagline: string;
   description: string;
-  coverPhoto?: string;
   articles: SeriesArticle[];
 }
 
@@ -41,7 +39,6 @@ export const AGENT_SERIES: AgentSeries[] = [
     tagline: '防短信风控 · Gemini 4 选型 · 官方 API CLI · Live 音视频 · 托管代理',
     description:
       '围绕当下热度最高的 Google Gemini 生态，从账号防短信风控、1M 百万上下文整仓重构，到最新 Gemini 4 Hydrogen/Neon、官方 gemini-api CLI、Gemini Live 1 与 Deep Research 托管代理，一站讲透。',
-    coverPhoto: BESPOKE_IMAGES.geminiSeries,
     articles: [
       {
         id: 'gemini-no-sms',
@@ -1003,7 +1000,6 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-16',
     readMinutes: 9,
     tags: ['Gemini', '防短信验证', 'Agent 系列'],
-    preferredPhoto: BESPOKE_IMAGES.geminiSeries,
     cmd: 'npx https://github.com/google-gemini/gemini-cli',
     points: [
       '杜绝高污染共享代理池新注册即高频调用 API，优先使用已有长期活跃记录且开启 Passkey 的账号。',
@@ -1023,9 +1019,8 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-16',
     readMinutes: 10,
     tags: ['免费模型评测', 'DeepSeek-V4.1', 'Gemini 3.8'],
-    preferredPhoto: BESPOKE_IMAGES.modelBench,
     points: [
-      '中文仓库编码首选 Qwen3-Coder-Plus 与 DeepSeek-V4.1-Flash，国内直连零阻力。',
+      '中文仓库编码首选 Qwen3-Coder-Plus 与 DeepSeek-V4.1-Flash（硅基流动等免费层），国内直连零阻力。',
       '百万上下文整仓审计与多模态理解首选 Gemini 3.8 Flash，极速路由摘要首选 Groq Llama-4-Scout。',
       '前往「模型与免费」可自由拖动五维权重滑块，生成适合自己业务场景的定制榜单。',
     ],
@@ -1042,7 +1037,6 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-15',
     readMinutes: 8,
     tags: ['Skill 实测', '水波纹动效', '前端美化'],
-    preferredPhoto: BESPOKE_IMAGES.skillRipple,
     cmd: 'npx skills add freellm/ui-ripple-shader-skill',
     points: [
       '视觉美化类 Skill 好不好用不能靠文字吹嘘，必须直接上手点击水波纹和拖动前后对比滑块验收。',
@@ -1061,7 +1055,6 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-15',
     readMinutes: 11,
     tags: ['跨本体映射', 'OWL 2', '知识库'],
-    preferredPhoto: BESPOKE_IMAGES.ontologyBridge,
     points: [
       '不同部门和系统往往维护独立的概念体系，直接硬合并会导致本体爆炸，应使用桥接映射层解耦。',
       '结合时空版本切片（validFrom / validTo），允许业务概念随版本演化而不破坏历史推理。',
@@ -1079,7 +1072,6 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-14',
     readMinutes: 9,
     tags: ['GraphRAG', '混合检索', 'SHACL'],
-    preferredPhoto: BESPOKE_IMAGES.ragHybrid,
     points: [
       '用 RDFS 轻量继承树替代重型人工词典，即可覆盖 80% 的多跳召回扩展需求。',
       '在回答生成前接入 SHACL 校验器，显著拦截数值越界和实体张冠李戴。',
@@ -1097,7 +1089,6 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-13',
     readMinutes: 7,
     tags: ['VPS 网关', 'CN2 GIA', 'RK3588'],
-    preferredPhoto: BESPOKE_IMAGES.vpsGateway,
     cmd: 'docker compose up -d vps-ai-gateway',
     points: [
       '东京 CN2 GIA 晚高峰 RTT 稳定 38ms、丢包 0.1%，4GB 内存可同时常驻聚合网关与 SQLite-vec。',
