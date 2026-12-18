@@ -1,9 +1,9 @@
 # FreeLLM Open Frontend & Engineering Skills Catalog
 
-> 自研即用型 Agent Skills 仓库目录（兼容 Claude Code / Cursor / Codex / Gemini CLI / Cline / OpenCode）。
-> 每个视觉特效都已在 [FreeLLM Skill 可视化实验室](https://freellm.top/#skills) 真机实测渲染。
+> 自研即用型 Agent Skills 仓库目录（兼容 Claude Code / Cursor / Codex / Gemini CLI / Cline / OpenCode / 微信公众号零 JS SVG 排版）。
+> 全站共上线 **42 款可交互前端动效与工程提效展品（5 大分类）**，其中 10 套核心自研特效提供独立静态 `SKILL.md` 下载地址，8 款公众号 SVG 交互提供零 JS `<svg>` 一键源码复制，全量 42 款均支持在 [FreeLLM Skill 可视化实验室](https://freellm.top/#skills) 内一键生成完整 `SKILL.md`。
 
-## 目录结构（共 10 套自研即用 Skill）
+## 静态托管目录结构（10 套独立下载包 + 展厅全量 42 款一键生成）
 
 ```text
 skills/

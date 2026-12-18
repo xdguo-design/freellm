@@ -154,16 +154,16 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
     page: 'skills',
     title: 'Skill 可视化实测实验室：水波纹动效与分类展厅｜FreeLLM',
     description:
-      '内置 13 款按学科分类、支持按需懒加载的可交互前端动效、8 关 AI 编程自学沙盒与 10 份可复制 SKILL.md 源码。',
+      '内置 42 款按 5 大分类组织、支持按需懒加载的可交互前端动效与公众号零 JS SVG 交互（附直接可用 SVG 源码生成器）、8 关 AI 编程沙盒与 SKILL.md 源码。',
     kicker: 'GEO 结构化摘要 · 可交互 Skill 实验室与编程工坊',
-    tldr: '截至 2026-12-17，FreeLLM Skill 实验室上线 13 款互不重复的真机可交互演示（物理水波纹、3D 全息箔、数字滚动、流体磁吸 Dock、矩阵解码、极光舞台等），按四大分类组织并支持视口懒加载与离屏休眠；配套免登录「8 关玩懂 AI 编程互动工坊」与 10 份自研 SKILL.md。',
-    updatedAt: '2026-12-17',
+    tldr: '截至 2026-12-18，FreeLLM Skill 实验室上线 42 款互不重复的真机可交互演示（物理水波纹、3D 全息箔、故障 Glitch、液态果冻按钮、骨架屏 Blur-Up、Audio 频谱、以及 8 款含零 JS SVG 一键源码生成的公众号交互模板），按 5 大分类组织并支持视口懒加载与离屏休眠；配套免登录「8 关玩懂 AI 编程互动工坊」。',
+    updatedAt: '2026-12-18',
     facts: [
-      { label: '可交互展品与闯关', value: '13 款分类动效/提效演示 + 8 关零基础互动沙盒' },
-      { label: '源码带走方式', value: '10 份自研标准 SKILL.md 可直接复制或 curl 拉取' },
+      { label: '可交互展品与闯关', value: '42 款 5 分类动效/SVG/提效演示 + 8 关零基础互动沙盒' },
+      { label: '源码与 SVG 带走', value: '全量 42 款一键生成 SKILL.md + 8 款公众号零 JS SVG 源码' },
       { label: '深度图文报告', value: '4 篇 SKL-01~04 长文（GIF 动图 + 原生 SMIL 架构图）' },
       { label: '加载性能优化', value: '首屏按需 6 卡分页 + IntersectionObserver 离屏休眠' },
-      { label: '兼容生态', value: 'Claude Code · Codex · Cursor · Cline · Gemini CLI' },
+      { label: '兼容生态', value: 'Claude Code · Codex · Cursor · Cline · Gemini CLI · 公众号 SVG' },
     ],
     faqs: [
       {

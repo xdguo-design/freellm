@@ -11,6 +11,19 @@ export const BESPOKE_IMAGES = {
   med04AgentSafety: '/src/assets/images/med_04_agent_safety_loop_1797558333050.jpg',
 } as const;
 
+export const SKILL_SHOWCASE_IMAGES = {
+  crystalRefraction: '/src/assets/images/skill_crystal_refraction_1797580475065.jpg',
+  cyberStage: '/src/assets/images/skill_cyber_keynote_stage_1797580474194.jpg',
+  wireframeBefore: '/src/assets/images/skill_wireframe_before_1797580475211.jpg',
+  luminousAfter: '/src/assets/images/skill_luminous_after_1797580476047.jpg',
+  obsidianTitanium: '/src/assets/images/skill_obsidian_titanium_1797580546563.jpg',
+  biolumLiquid: '/src/assets/images/skill_bioluminescent_liquid_1797580546035.jpg',
+  editorialSealDesk: '/src/assets/images/skill_editorial_seal_desk_1797580546325.jpg',
+  neonRackMatrix: '/src/assets/images/skill_neon_rack_matrix_1797580547303.jpg',
+  winterIceFrost: '/src/assets/images/skill_winter_ice_frost_1797580582273.jpg',
+  alpineTwilightDock: '/src/assets/images/skill_alpine_twilight_dock_1797580584361.jpg',
+} as const;
+
 export type EditorialMotif =
   | 'prism'
   | 'ripple'

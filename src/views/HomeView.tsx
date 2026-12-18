@@ -608,7 +608,7 @@ export function HomeView({
                 className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
               >
                 <span className="font-mono text-headline-sm text-light-on-surface tabular-nums">
-                  13 动效
+                  42 动效
                 </span>
                 <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
                   亲测可交互 Skill

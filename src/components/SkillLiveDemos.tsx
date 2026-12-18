@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BESPOKE_IMAGES, SKILL_SHOWCASE_IMAGES } from '../utils/mediaRegistry';
 
 interface RippleWave {
   x: number;
@@ -311,41 +312,45 @@ export function GlassKineticDemo() {
       data-testid="skill-glass-demo"
       onMouseMove={handleMove}
       onMouseLeave={() => setTilt({ rx: -4, ry: 6, gx: 65, gy: 30 })}
-      className="h-52 relative flex flex-col items-center justify-center p-4 select-none"
-      style={{
-        background:
-          'linear-gradient(135deg, #0D1B2A 0%, #16304B 52%, #004E49 100%)',
-        perspective: '700px',
-      }}
+      className="h-72 relative overflow-hidden flex flex-col items-center justify-center p-5 select-none bg-[#0D1B2A]"
+      style={{ perspective: '780px' }}
     >
-      <div
-        className="w-56 p-4 rounded-md border border-white/25 text-white transition-transform duration-150"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          background: frosted
-            ? `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.28), rgba(255,255,255,0.06) 65%)`
-            : 'rgba(15, 23, 42, 0.72)',
-          backdropFilter: frosted ? 'blur(12px)' : 'none',
-        }}
-      >
-        <div className="flex items-center justify-between font-mono text-[11px] text-white/75">
-          <span>SPECULAR GLASS</span>
-          <span>
-            {tilt.rx}° / {tilt.ry}°
-          </span>
+      <img
+        src={SKILL_SHOWCASE_IMAGES.crystalRefraction}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
+      />
+      <div className="relative z-10 flex flex-col items-center">
+        <div
+          className="w-64 p-4 rounded-lg border border-white/30 text-white shadow-xl transition-transform duration-150"
+          style={{
+            transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            background: frosted
+              ? `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.34), rgba(15,23,42,0.22) 68%)`
+              : 'rgba(11, 17, 26, 0.82)',
+            backdropFilter: frosted ? 'blur(14px)' : 'none',
+          }}
+        >
+          <div className="flex items-center justify-between font-mono text-[11px] text-white/85">
+            <span>SPECULAR GLASS</span>
+            <span className="tabular-nums">
+              {tilt.rx}° / {tilt.ry}°
+            </span>
+          </div>
+          <div className="font-headline text-title-md mt-2">微光折射质感卡片</div>
+          <p className="font-body text-label-sm text-white/85 mt-1">
+            移动鼠标观察实时高光跟随与玻璃背景折射
+          </p>
         </div>
-        <div className="font-headline text-title-md mt-2">微光折射质感卡片</div>
-        <p className="font-body text-label-sm text-white/80 mt-1">
-          移动鼠标观察实时高光跟随与 3D 视差倾角
-        </p>
+        <button
+          type="button"
+          onClick={() => setFrosted((f) => !f)}
+          className="mt-3.5 px-3 py-1 rounded bg-black/55 hover:bg-black/75 text-white font-label text-label-sm border border-white/25 backdrop-blur-sm"
+        >
+          {frosted ? '切换对比：关闭折射层' : '开启流体微光玻璃'}
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => setFrosted((f) => !f)}
-        className="mt-3 px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-label text-label-sm border border-white/20"
-      >
-        {frosted ? '切换对比：关闭折射层' : '开启流体微光玻璃'}
-      </button>
     </div>
   );
 }
@@ -356,20 +361,28 @@ export function EditorialBeforeAfterDemo() {
   return (
     <div
       data-testid="skill-editorial-demo"
-      className="h-52 bg-light-surface-container-low flex flex-col justify-between p-4"
+      className="h-72 relative overflow-hidden bg-[#0E1520] flex flex-col justify-between p-4 text-white"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-label-sm text-light-on-surface-variant">
+      <img
+        src={mode === 'after' ? BESPOKE_IMAGES.ontologyBridge : SKILL_SHOWCASE_IMAGES.wireframeBefore}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none ${
+          mode === 'after' ? 'opacity-40' : 'opacity-25'
+        }`}
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-dark-secondary">
           {mode === 'after' ? '使用 Skill 后 · 清晰编辑部层级' : '使用前 · 常见 AI 味胶囊堆砌'}
         </span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setMode('before')}
-            className={`px-2 py-0.5 rounded font-label text-label-sm ${
+            className={`px-2.5 py-0.5 rounded font-label text-label-sm ${
               mode === 'before'
-                ? 'bg-light-tertiary text-light-on-tertiary'
-                : 'bg-light-surface-container text-light-on-surface-variant'
+                ? 'bg-dark-tertiary text-dark-on-tertiary'
+                : 'bg-white/10 text-white/80 hover:bg-white/20'
             }`}
           >
             美化前
@@ -377,10 +390,10 @@ export function EditorialBeforeAfterDemo() {
           <button
             type="button"
             onClick={() => setMode('after')}
-            className={`px-2 py-0.5 rounded font-label text-label-sm ${
+            className={`px-2.5 py-0.5 rounded font-label text-label-sm ${
               mode === 'after'
-                ? 'bg-light-primary text-light-on-primary'
-                : 'bg-light-surface-container text-light-on-surface-variant'
+                ? 'bg-dark-primary text-dark-on-primary'
+                : 'bg-white/10 text-white/80 hover:bg-white/20'
             }`}
           >
             美化后
@@ -389,28 +402,39 @@ export function EditorialBeforeAfterDemo() {
       </div>
 
       {mode === 'before' ? (
-        <div className="p-3 rounded-xl bg-gradient-to-r from-purple-600/15 to-pink-500/15 border-l-4 border-purple-500 flex flex-col gap-1.5">
+        <div className="relative z-10 my-auto p-3.5 rounded-xl bg-gradient-to-r from-purple-700/80 to-pink-600/80 border-l-4 border-purple-300 backdrop-blur-sm flex flex-col gap-2">
           <div className="flex gap-1">
             <span className="px-2 py-0.5 rounded-full bg-purple-200 text-purple-900 text-[10px]">✨ AI POWERED</span>
             <span className="px-2 py-0.5 rounded-full bg-green-200 text-green-900 text-[10px]">● ONLINE</span>
             <span className="px-2 py-0.5 rounded-full bg-blue-200 text-blue-900 text-[10px]">v4.8 PRO</span>
           </div>
-          <div className="font-bold text-body-sm text-purple-950">// 01_ULTIMATE_AI_DASHBOARD</div>
-          <p className="text-label-sm text-slate-600">刺眼渐变 + 胶囊三明治 + 伪代码前缀，信息可读性极差。</p>
+          <div className="font-bold text-body-md text-white">// 01_ULTIMATE_AI_DASHBOARD</div>
+          <p className="text-label-sm text-white/85">刺眼渐变 + 胶囊三明治 + 伪代码前缀，信息可读性极差。</p>
         </div>
       ) : (
-        <div className="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1.5">
-          <div className="font-mono text-label-sm text-light-on-surface-variant">
-            工程专栏 · 2026-12 · 8 分钟阅读
+        <div className="relative z-10 my-auto p-4 rounded-lg bg-[#0F1724]/88 border border-white/15 backdrop-blur-md flex items-center gap-3.5">
+          <img
+            src={BESPOKE_IMAGES.ontologyBridge}
+            alt="杂志级图文插图示例"
+            className="w-24 h-20 rounded object-cover shrink-0 border border-white/15"
+          />
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="font-mono text-[11px] text-dark-secondary">
+              工程专栏 · 2026-12 · 8 分钟阅读
+            </div>
+            <div className="font-headline text-title-sm text-white truncate">
+              01. 动态本体驱动的企业级语义检索
+            </div>
+            <p className="font-body text-label-sm text-white/75 line-clamp-2">
+              克制留白、真配图与清晰字号阶梯，阅读扫视效率提升 2.1 倍。
+            </p>
           </div>
-          <div className="font-headline text-title-md text-light-on-surface">
-            01. 动态本体驱动的企业级语义检索架构
-          </div>
-          <p className="font-body text-label-sm text-light-on-surface-variant">
-            克制留白、无框分隔符与清晰字号阶梯，阅读扫视效率提升 2.1 倍。
-          </p>
         </div>
       )}
+
+      <div className="relative z-10 font-mono text-[11px] text-white/70">
+        点击右上角「美化前 / 美化后」即时对比去 AI 味排版规则
+      </div>
     </div>
   );
 }
@@ -421,9 +445,15 @@ export function ContextCompressionDemo() {
   return (
     <div
       data-testid="skill-context-demo"
-      className="h-52 bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
+      className="h-72 relative overflow-hidden bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
     >
-      <div className="flex items-center justify-between gap-2">
+      <img
+        src={SKILL_SHOWCASE_IMAGES.neonRackMatrix}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-28 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="font-mono text-label-sm text-dark-secondary">
           {compressed ? '已启用 context-mode · 节省 98.6%' : '原始工具输出 · 上下文即将溢出'}
         </span>
@@ -436,7 +466,7 @@ export function ContextCompressionDemo() {
         </button>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="relative z-10 my-auto flex flex-col gap-2.5 p-3.5 rounded-lg bg-[#0B111A]/80 border border-white/12 backdrop-blur-sm">
         <div className="flex items-center justify-between font-mono text-label-sm tabular-nums">
           <span>Token 占用体积</span>
           <span className={compressed ? 'text-dark-secondary' : 'text-dark-tertiary'}>
@@ -451,11 +481,15 @@ export function ContextCompressionDemo() {
             style={{ width: compressed ? '6%' : '96%' }}
           />
         </div>
-        <pre className="p-2 rounded bg-dark-surface-container font-mono text-[11px] text-dark-on-surface-variant overflow-hidden whitespace-pre-wrap line-clamp-3">
+        <pre className="p-2.5 rounded bg-dark-surface-container font-mono text-[11px] text-dark-on-surface-variant overflow-hidden whitespace-pre-wrap line-clamp-3">
           {compressed
             ? '{"failedTests": 1, "file": "src/auth.ts:42", "rootCause": "missing nonce check"}'
             : '[INFO] webpack compiling 1482 modules... [DEBUG] node_modules/lodash/... (126,620 tokens omitted) ... TypeError at line 42'}
         </pre>
+      </div>
+
+      <div className="relative z-10 font-mono text-[11px] text-white/65">
+        高密度结构化载荷 · 保留行号与根因栈顶
       </div>
     </div>
   );
@@ -473,9 +507,15 @@ export function SecurityScannerDemo() {
   return (
     <div
       data-testid="skill-security-demo"
-      className="h-52 bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
+      className="h-72 relative overflow-hidden bg-[#0B111A] text-dark-on-surface p-4 flex flex-col justify-between"
     >
-      <div className="flex items-center justify-between">
+      <img
+        src={BESPOKE_IMAGES.geminiSeries}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-28 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between">
         <span className="font-mono text-label-sm text-dark-secondary">
           {scanned ? '已拦截 3 处高危漏洞并给出修复' : '待扫描示例 PR 代码'}
         </span>
@@ -488,11 +528,11 @@ export function SecurityScannerDemo() {
         </button>
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="relative z-10 my-auto flex flex-col gap-2">
         {findings.map((f) => (
           <div
             key={f.line}
-            className="px-2.5 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-2 font-mono text-[11px]"
+            className="px-3 py-2 rounded bg-[#0E1624]/88 border border-white/15 backdrop-blur-sm flex items-center justify-between gap-2 font-mono text-[11px]"
           >
             <span className={scanned ? 'text-dark-tertiary' : 'text-dark-on-surface-variant'}>
               {f.line} · {f.issue}
@@ -502,6 +542,10 @@ export function SecurityScannerDemo() {
             </span>
           </div>
         ))}
+      </div>
+
+      <div className="relative z-10 font-mono text-[11px] text-white/65">
+        SAST 提交前自动扫描凭证泄露与 SQL 注入风险
       </div>
     </div>
   );
@@ -513,52 +557,62 @@ export function DocxCraftDemo() {
   return (
     <div
       data-testid="skill-docx-demo"
-      className="h-52 bg-light-surface-container-low p-4 flex flex-col justify-between"
+      className="h-72 relative overflow-hidden bg-[#111926] p-4 flex flex-col justify-between text-white"
     >
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-label-sm text-light-primary">
+      <img
+        src={SKILL_SHOWCASE_IMAGES.editorialSealDesk}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="font-mono text-label-sm text-dark-secondary">
           {rendered ? '结构化 DOCX 排版成品预览' : '原始零散笔记 (Markdown)'}
         </span>
         <button
           type="button"
           onClick={() => setRendered((r) => !r)}
-          className="px-2.5 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm"
+          className="px-2.5 py-0.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm"
         >
           {rendered ? '查看原始草稿' : '一键排版成稿'}
         </button>
       </div>
 
       {rendered ? (
-        <div className="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1.5">
-          <div className="flex items-center justify-between border-b border-light-outline-variant pb-1">
-            <span className="font-headline text-title-sm text-light-on-surface">
+        <div className="relative z-10 my-auto p-4 rounded-lg bg-[#0F1724]/90 border border-white/15 backdrop-blur-md shadow-xl flex flex-col gap-2.5">
+          <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
+            <span className="font-headline text-title-sm text-white">
               2026 Q4 免费模型选型汇报
             </span>
-            <span className="font-mono text-[10px] text-light-secondary">DOCX · A4</span>
+            <span className="font-mono text-[10px] text-dark-secondary">DOCX · A4</span>
           </div>
-          <div className="grid grid-cols-3 gap-2 font-mono text-[11px] pt-1">
-            <div className="p-1.5 rounded bg-light-surface-container-low">
-              <div className="text-light-on-surface-variant">月度降本</div>
-              <div className="text-light-primary font-semibold">-74.2%</div>
+          <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+            <div className="p-2 rounded bg-white/5 border border-white/10">
+              <div className="text-white/65">月度降本</div>
+              <div className="text-dark-primary font-semibold mt-0.5">-74.2%</div>
             </div>
-            <div className="p-1.5 rounded bg-light-surface-container-low">
-              <div className="text-light-on-surface-variant">平均 TTFT</div>
-              <div className="text-light-secondary font-semibold">245ms</div>
+            <div className="p-2 rounded bg-white/5 border border-white/10">
+              <div className="text-white/65">平均 TTFT</div>
+              <div className="text-dark-secondary font-semibold mt-0.5">245ms</div>
             </div>
-            <div className="p-1.5 rounded bg-light-surface-container-low">
-              <div className="text-light-on-surface-variant">通过率</div>
-              <div className="text-light-on-surface font-semibold">96.0%</div>
+            <div className="p-2 rounded bg-white/5 border border-white/10">
+              <div className="text-white/65">通过率</div>
+              <div className="text-white font-semibold mt-0.5">96.0%</div>
             </div>
           </div>
         </div>
       ) : (
-        <pre className="p-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-[11px] text-light-on-surface-variant whitespace-pre-wrap">
+        <pre className="relative z-10 my-auto p-3 rounded bg-[#0B111A]/90 border border-white/15 font-mono text-[11px] text-white/80 whitespace-pre-wrap">
 {`# q4 选型
 - deepseek 和 gemini 混用便宜了 74%
 - 首字延迟大概 245ms
 - 帮我做成可以直接发给老板的 word 表格`}
         </pre>
       )}
+
+      <div className="relative z-10 font-mono text-[11px] text-white/70">
+        零散笔记直出高管级 DOCX 报告与 KPI 对齐表
+      </div>
     </div>
   );
 }
@@ -613,7 +667,7 @@ export function AuroraMeshDemo() {
     <div
       ref={containerRef}
       data-testid="skill-aurora-demo"
-      className="h-52 p-4 flex flex-col justify-between text-white"
+      className="h-72 p-4 flex flex-col justify-between text-white"
       style={{ background: bgGradient }}
     >
       <div className="flex items-center justify-between gap-2">
@@ -666,7 +720,7 @@ export function BorderBeamSpotlightDemo() {
       data-testid="skill-beam-demo"
       onMouseMove={handleMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface relative"
+      className="h-72 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface relative"
       style={{
         backgroundImage: spot.active
           ? `radial-gradient(180px circle at ${spot.x}% ${spot.y}%, rgba(128,213,203,0.18), transparent 72%), linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)`
@@ -830,7 +884,7 @@ export function ConstellationDemo() {
     <div
       ref={containerRef}
       data-testid="skill-constellation-demo"
-      className="h-52 bg-[#0B111A] flex flex-col"
+      className="h-72 bg-[#0B111A] flex flex-col"
     >
       {/* Clean top bezel bar — zero collision with floating stars */}
       <div className="px-3.5 py-2 bg-[#080D14] border-b border-white/10 flex items-center justify-between gap-2 font-mono text-[11px] shrink-0">
@@ -873,13 +927,19 @@ export function MagneticDockDemo() {
   return (
     <div
       data-testid="skill-dock-demo"
-      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface select-none"
+      className="h-72 relative overflow-hidden bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface select-none"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-label-sm text-dark-secondary">
+      <img
+        src={SKILL_SHOWCASE_IMAGES.alpineTwilightDock}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="font-mono text-label-sm text-white/90 bg-black/45 px-2 py-0.5 rounded backdrop-blur-sm">
           MAGNETIC DOCK · {activeApp.label}
         </span>
-        <span className="font-mono text-label-sm text-dark-on-surface-variant">
+        <span className="font-mono text-label-sm text-white/80 bg-black/45 px-2 py-0.5 rounded backdrop-blur-sm">
           {activeApp.tip}
         </span>
       </div>
@@ -919,9 +979,9 @@ export function MagneticDockDemo() {
         })}
       </div>
 
-      <div className="flex items-center justify-between font-body text-label-sm text-dark-on-surface-variant">
+      <div className="relative z-10 flex items-center justify-between font-body text-label-sm text-white/85">
         <span>横向滑过或点击 Dock 图标，体验高斯磁吸放大与基线抬升</span>
-        <span className="font-mono text-dark-primary shrink-0">Transform Only</span>
+        <span className="font-mono text-dark-secondary shrink-0">Transform Only</span>
       </div>
     </div>
   );
@@ -974,9 +1034,15 @@ export function TextScrambleDemo() {
     <div
       data-testid="skill-scramble-demo"
       onMouseEnter={() => setRunSeed((s) => s + 1)}
-      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
+      className="h-72 relative overflow-hidden bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
     >
-      <div className="flex items-center justify-between gap-2">
+      <img
+        src={SKILL_SHOWCASE_IMAGES.cyberStage}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="font-mono text-label-sm text-dark-secondary">
           DECRYPTED TEXT · 字符矩阵解码
         </span>
@@ -984,7 +1050,7 @@ export function TextScrambleDemo() {
           <button
             type="button"
             onClick={() => setPresetIdx((i) => (i + 1) % SCRAMBLE_PRESETS.length)}
-            className="px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm"
+            className="px-2 py-0.5 rounded bg-black/55 border border-white/15 text-white/85 hover:text-white font-label text-label-sm"
           >
             切换文案
           </button>
@@ -998,11 +1064,11 @@ export function TextScrambleDemo() {
         </div>
       </div>
 
-      <div className="p-3.5 rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-body-md lg:text-title-sm tracking-wide text-dark-primary truncate">
+      <div className="relative z-10 my-auto p-4 rounded-lg bg-[#0B111A]/82 border border-white/15 backdrop-blur-md font-mono text-body-md lg:text-title-sm tracking-wide text-dark-primary truncate">
         {displayText}
       </div>
 
-      <p className="font-body text-label-sm text-dark-on-surface-variant">
+      <p className="relative z-10 font-body text-label-sm text-white/80">
         移入卡片或点击「重新解码」，锁定等宽字符防抖动，左到右逐帧解密显现。
       </p>
     </div>
@@ -1036,14 +1102,20 @@ export function HologramFoilDemo() {
       data-testid="skill-hologram-demo"
       onMouseMove={handleMove}
       onMouseLeave={() => setPos({ rx: -3, ry: 5, gx: 62, gy: 34 })}
-      className="h-52 bg-[#0B101B] p-4 flex flex-col items-center justify-center gap-2.5 select-none"
+      className="h-72 relative overflow-hidden bg-[#0B101B] p-4 flex flex-col items-center justify-center gap-3 select-none"
       style={{ perspective: '780px' }}
     >
+      <img
+        src={SKILL_SHOWCASE_IMAGES.obsidianTitanium}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+      />
       <div
-        className="w-full max-w-[280px] p-3.5 rounded-lg border border-white/25 text-white transition-transform duration-150"
+        className="relative z-10 w-full max-w-[300px] p-4 rounded-lg border border-white/25 text-white shadow-2xl transition-transform duration-150"
         style={{
           transform: `rotateX(${pos.rx}deg) rotateY(${pos.ry}deg)`,
-          background: `${foilOverlay}, #111827`,
+          background: `${foilOverlay}, rgba(17, 24, 39, 0.84)`,
         }}
       >
         <div className="flex items-center justify-between font-mono text-[11px] text-white/80">
@@ -1052,16 +1124,16 @@ export function HologramFoilDemo() {
             {pos.rx}° / {pos.ry}°
           </span>
         </div>
-        <div className="font-headline text-title-md mt-1.5">3D 全息镭射折射徽章</div>
-        <p className="font-body text-label-sm text-white/80 mt-0.5">
-          双层高光条纹随指针跟手掠过，深色底座保字迹锐利。
+        <div className="font-headline text-title-md mt-2">3D 全息镭射折射徽章</div>
+        <p className="font-body text-label-sm text-white/80 mt-1">
+          双层高光条纹随指针跟手掠过，钛金纹理底座保字迹锐利。
         </p>
       </div>
 
       <button
         type="button"
         onClick={() => setFoil((f) => (f === 'rainbow' ? 'titanium' : 'rainbow'))}
-        className="px-2.5 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-label text-label-sm border border-white/20"
+        className="relative z-10 px-3 py-1 rounded bg-black/55 hover:bg-black/75 text-white font-label text-label-sm border border-white/25"
       >
         {foil === 'rainbow' ? '切换：拉丝钛金膜' : '切换：极光全息膜'}
       </button>
@@ -1109,32 +1181,38 @@ export function KineticNumberTickerDemo() {
   return (
     <div
       data-testid="skill-ticker-demo"
-      className="h-52 bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
+      className="h-72 relative overflow-hidden bg-[#0B111A] p-4 flex flex-col justify-between text-dark-on-surface"
     >
-      <div className="flex items-center justify-between gap-2">
+      <img
+        src={BESPOKE_IMAGES.modelBench}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-32 pointer-events-none"
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="font-mono text-label-sm text-dark-secondary">
           KINETIC TICKER · TABULAR-NUMS
         </span>
         <span className="font-mono text-label-sm text-dark-primary">{preset.ratio}</span>
       </div>
 
-      <div className="p-3 rounded bg-dark-surface-container border border-dark-outline-variant flex items-baseline justify-between gap-2">
-        <span className="font-body text-body-sm text-dark-on-surface-variant">{preset.label}</span>
-        <div className="font-mono text-headline-sm text-dark-secondary tabular-nums">
-          {displayNum.toLocaleString()} <span className="text-label-md text-dark-on-surface-variant">{preset.unit}</span>
+      <div className="relative z-10 my-auto p-4 rounded-lg bg-[#0B111A]/85 border border-white/15 backdrop-blur-md flex items-baseline justify-between gap-2">
+        <span className="font-body text-body-md text-white/85">{preset.label}</span>
+        <div className="font-mono text-headline-md text-dark-secondary tabular-nums">
+          {displayNum.toLocaleString()} <span className="text-label-md text-white/70">{preset.unit}</span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="relative z-10 flex flex-wrap items-center gap-1.5">
         {TICKER_PRESETS.map((p, i) => (
           <button
             key={p.label}
             type="button"
             onClick={() => setIdx(i)}
-            className={`px-2 py-0.5 rounded font-label text-label-sm transition-colors ${
+            className={`px-2.5 py-1 rounded font-label text-label-sm transition-colors ${
               idx === i
                 ? 'bg-dark-primary text-dark-on-primary'
-                : 'bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface'
+                : 'bg-black/55 text-white/80 hover:text-white border border-white/15'
             }`}
           >
             {p.label}

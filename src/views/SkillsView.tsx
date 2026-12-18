@@ -18,6 +18,46 @@ import {
   SecurityScannerDemo,
   TextScrambleDemo,
 } from '../components/SkillLiveDemos';
+import {
+  AudioSpectrumCanvasDemo,
+  BentoTelemetryGridDemo,
+  BlurTextRevealDemo,
+  ConfettiBurstDemo,
+  ConicBorderDemo,
+  DualMarqueeDemo,
+  FlipWordsDemo,
+  GlitchCyberTextDemo,
+  LampSpotlightDemo,
+  LiquidBlobButtonDemo,
+  MagneticPullButtonDemo,
+  MatrixRainDemo,
+  MeteorsDemo,
+  OrbitingCirclesDemo,
+  ShinyTextDemo,
+  SkeletonBlurUpDemo,
+  SonarRadarDemo,
+  SplitCompareSliderDemo,
+  ThreeDDepthCardDemo,
+  WaveDotMatrixDemo,
+  WeChatSvgAccordionDemo,
+  WeChatSvgCarouselDemo,
+  WeChatSvgDanmakuStampDemo,
+  WeChatSvgEnvelopeDemo,
+  WeChatSvgFlipLotDemo,
+  WeChatSvgHotspotDemo,
+  WeChatSvgScratchRevealDemo,
+  WeChatSvgShutterDemo,
+  WinterFrostSkatersDemo,
+} from '../components/SkillExtraDemos';
+import {
+  buildSkillMdDocument,
+  buildWeChatSvgSnippet,
+  TESTED_SKILL_SHOWCASES,
+  WATER_RIPPLE_SHOWCASE,
+  WECHAT_TECH_GUIDE,
+  type SkillFuncCat,
+  type TestedSkillShowcase,
+} from '../data/skillShowcases';
 import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
@@ -25,306 +65,20 @@ import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import { AiCodingPlayground } from '../components/AiCodingPlayground';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
-export type SkillFuncCat = 'all' | 'shader' | 'material' | 'motion' | 'ops';
+export type { SkillFuncCat };
 
 const INITIAL_BATCH_SIZE = 6;
 
-interface TestedSkillShowcase {
-  id: string;
-  category: Exclude<SkillFuncCat, 'all'>;
-  categoryLabel: string;
-  engineLabel: string;
-  name: string;
-  tagline: string;
-  testedScenario: string;
-  measuredOutcome: string;
-  pitfallTip: string;
-  installCmd: string;
-  skillMdUrl?: string;
-  compatibility: string[];
-  demoKind:
-    | 'glass'
-    | 'hologram'
-    | 'ticker'
-    | 'aurora'
-    | 'beam'
-    | 'constellation'
-    | 'dock'
-    | 'scramble'
-    | 'editorial'
-    | 'context'
-    | 'security'
-    | 'docx';
-  briefPoints: string[];
-}
-
-const WATER_RIPPLE_SHOWCASE: Omit<TestedSkillShowcase, 'demoKind'> = {
-  id: 'skill-water-ripple',
-  category: 'shader',
-  categoryLabel: '物理与粒子画布',
-  engineLabel: 'Canvas 2D · 60 FPS',
-  name: 'UI Water Ripple & Caustic Motion Skill',
-  tagline: '为着陆页、Hero 焦点与交互卡片注入 60fps 物理水波纹扩散与焦散光效',
-  testedScenario: '在 React + Tailwind 门户首页与专题展馆卡片中实测交互点击水波纹与性能开销。',
-  measuredOutcome: '纯 Canvas 2D 合成渲染，零外部 WebGL 依赖，点击即刻触发多层谐波扩散，移动端保持 60fps。',
-  pitfallTip: '务必开启 prefers-reduced-motion 降级并限制同屏并发波纹数 <= 18，避免低端设备掉帧。',
-  installCmd:
-    'mkdir -p .claude/skills/ui-water-ripple && curl -fsSL https://freellm.top/skills/ui-water-ripple/SKILL.md -o .claude/skills/ui-water-ripple/SKILL.md',
-  skillMdUrl: '/skills/ui-water-ripple/SKILL.md',
-  compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
-  briefPoints: [
-    '核心原理：利用阻尼半径递增 + 三层谐波透明度衰减模拟真实水面张力扩散。',
-    '为什么值得装：相比静态渐变背景，点击反馈让技术演示页与产品首屏一眼产生记忆点。',
-    '实测提示词：要求 Agent 把波纹画布与业务文本解耦在 pointer-events-none 图层上，不阻塞按钮点击。',
-  ],
-};
-
-const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
-  {
-    id: 'skill-hologram-foil',
-    category: 'material',
-    categoryLabel: '光影材质与玻璃',
-    engineLabel: 'GPU Transform',
-    name: '3D Holographic Foil & Glint Card Skill',
-    tagline: '指针追踪全息彩虹高光折射卡：支持极光全息与拉丝钛金双膜切换',
-    testedScenario: '用于会员认证卡、限量评测推荐卡与主视觉展柜徽章的微交互折射体验测试。',
-    measuredOutcome: '仅使用 GPU transform 倾角 + 径向光泽偏移，无模糊滤镜开销，60fps 流畅。',
-    pitfallTip: '箔面透明度务必限制在 0.22–0.36，且单屏不超过 2 张全息卡片。',
-    installCmd:
-      'mkdir -p .claude/skills/hologram-foil-card && curl -fsSL https://freellm.top/skills/hologram-foil-card/SKILL.md -o .claude/skills/hologram-foil-card/SKILL.md',
-    skillMdUrl: '/skills/hologram-foil-card/SKILL.md',
-    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
-    demoKind: 'hologram',
-    briefPoints: [
-      '区别于流体毛玻璃：不触发高成本 backdrop-filter 像素卷积，更适合轻薄本。',
-      '规范内含极光全息与拉丝金属两套配色渐变公式，直接复用即可。',
-    ],
-  },
-  {
-    id: 'skill-magnetic-dock',
-    category: 'motion',
-    categoryLabel: '微交互与排版动效',
-    engineLabel: 'Zero Reflow CSS',
-    name: 'Magnetic Cosine Dock & Spring Bar Skill',
-    tagline: '仿桌面 Dock 流体高斯磁吸缩放：滑过工具栏平滑放大并轻盈抬升基线',
-    testedScenario: '用于开发者工具导航栏、快捷 Skill 切换器与多媒体控制坞微交互测试。',
-    measuredOutcome: '纯 transform translateY + scale 合成，0ms 布局重排，触控焦点同步响应。',
-    pitfallTip: '固定外框高度并设定 transform-origin: bottom center，禁止改邻近元素宽高。',
-    installCmd:
-      'mkdir -p .claude/skills/magnetic-cosine-dock && curl -fsSL https://freellm.top/skills/magnetic-cosine-dock/SKILL.md -o .claude/skills/magnetic-cosine-dock/SKILL.md',
-    skillMdUrl: '/skills/magnetic-cosine-dock/SKILL.md',
-    compatibility: ['Claude Code', 'Cursor', 'Codex'],
-    demoKind: 'dock',
-    briefPoints: [
-      '灵感来源：参考 Motion Primitives / macOS Dock 流体交互，去掉笨重第三方 Physics 包。',
-      '实测建议：放 5–7 个核心工具入口体验最佳，过多图标会让横向视野分散。',
-    ],
-  },
-  {
-    id: 'skill-constellation',
-    category: 'shader',
-    categoryLabel: '物理与粒子画布',
-    engineLabel: 'O(N²) Canvas 2D',
-    name: 'Magnetic Constellation Particle Graph Skill',
-    tagline: '26 节点距离平方剪枝星图：鼠标靠近温和磁吸并动态计算连线权重',
-    testedScenario: '在笔记本集显与桌面浏览器测试低开销节点网络与指针磁吸手感。',
-    measuredOutcome: '26 节点实时连线单帧计算耗时 < 0.3ms，离屏自动休眠零后台功耗。',
-    pitfallTip: '先用 dx*dx + dy*dy < R² 剪枝再按需开方，节点数严格锁死 <= 36。',
-    installCmd:
-      'mkdir -p .claude/skills/magnetic-constellation && curl -fsSL https://freellm.top/skills/magnetic-constellation/SKILL.md -o .claude/skills/magnetic-constellation/SKILL.md',
-    skillMdUrl: '/skills/magnetic-constellation/SKILL.md',
-    compatibility: ['Claude Code', 'Gemini CLI', 'OpenCode'],
-    demoKind: 'constellation',
-    briefPoints: [
-      '核心原理：只有当两节点间距低于阈值才计算 sqrt 透明度，计算量立减 70%。',
-      '实用建议：仅用于概念拓扑演示与 Hero 背景，不要放在数据表格背后。',
-    ],
-  },
-  {
-    id: 'skill-text-scramble',
-    category: 'motion',
-    categoryLabel: '微交互与排版动效',
-    engineLabel: 'Monospace Lock',
-    name: 'Decrypted Matrix Text Scramble Skill',
-    tagline: 'React Bits 风格字符矩阵解码：等宽锁定零抖动，由左向右逐帧解密显现',
-    testedScenario: '用于 Hero 副标题首屏亮相、技术参数切换与 AI 终端结果揭示过渡。',
-    measuredOutcome: '等宽字符替换严防折行跳动，支持 prefers-reduced-motion 静止呈现。',
-    pitfallTip: '仅用于短句标题或 KPI 标签（<= 45 字符），严禁给正文加乱码动画。',
-    installCmd:
-      'mkdir -p .claude/skills/decrypted-text-scramble && curl -fsSL https://freellm.top/skills/decrypted-text-scramble/SKILL.md -o .claude/skills/decrypted-text-scramble/SKILL.md',
-    skillMdUrl: '/skills/decrypted-text-scramble/SKILL.md',
-    compatibility: ['Claude Code', 'Gemini CLI', 'Cursor'],
-    demoKind: 'scramble',
-    briefPoints: [
-      '为什么比淡入高级：等宽字距配合随机字符收束，高度契合代码与终端调性。',
-      '性能红线：定时器卸载清理必须严谨，切勿在重渲染时泄漏 interval。',
-    ],
-  },
-  {
-    id: 'skill-kinetic-ticker',
-    category: 'motion',
-    categoryLabel: '微交互与排版动效',
-    engineLabel: 'Tabular Numerals',
-    name: 'Kinetic Tabular Number Ticker Skill',
-    tagline: '等宽防抖动三次方缓动数字滚动：520ms 内丝滑跳变压缩率与网关 RTT',
-    testedScenario: '在数据 KPI 横幅、Token 对比卡片与压测指标切换面板中验证滚动跟手性。',
-    measuredOutcome: '搭配 font-mono tabular-nums，数字跳动时整行文字 0px 左右抖动。',
-    pitfallTip: '缓动时长控制在 450–650ms，切勿做 3 秒慢线性滚动让读者干等。',
-    installCmd:
-      'mkdir -p .claude/skills/kinetic-number-ticker && curl -fsSL https://freellm.top/skills/kinetic-number-ticker/SKILL.md -o .claude/skills/kinetic-number-ticker/SKILL.md',
-    skillMdUrl: '/skills/kinetic-number-ticker/SKILL.md',
-    compatibility: ['Claude Code', 'Codex', 'Cursor'],
-    demoKind: 'ticker',
-    briefPoints: [
-      '核心细节：必须使用 easeOutCubic 曲线（先快后稳），数字对比质感立升一档。',
-      '无障碍红线：检测到 prefers-reduced-motion 立即跳过动画直出终值。',
-    ],
-  },
-  {
-    id: 'skill-glass-kinetic',
-    category: 'material',
-    categoryLabel: '光影材质与玻璃',
-    engineLabel: 'Specular Parallax',
-    name: 'Kinetic Specular Glass Surface Skill',
-    tagline: '跟随鼠标轨迹实时折射高光与微幅 3D 视差的流体玻璃交互组件',
-    testedScenario: '实测用于会员卡、核心模型主推卡与作品集展柜的微交互质感升级。',
-    measuredOutcome: '仅驱动 GPU 合成属性 transform 与径向高光，交互延迟 < 16ms。',
-    pitfallTip: '每屏仅用于 1 个主焦点容器，并保证文字对比度 >= 4.5:1。',
-    installCmd:
-      'mkdir -p .claude/skills/glass-kinetic-surface && curl -fsSL https://freellm.top/skills/glass-kinetic-surface/SKILL.md -o .claude/skills/glass-kinetic-surface/SKILL.md',
-    skillMdUrl: '/skills/glass-kinetic-surface/SKILL.md',
-    compatibility: ['Claude Code', 'Codex', 'Cursor'],
-    demoKind: 'glass',
-    briefPoints: [
-      '核心效果：动态计算局部百分比坐标，同步驱动微幅 X/Y 倾角与径向高光。',
-      '适用边界：暗色画布或摄影背景之上质感最佳；白底密集表格不建议使用。',
-    ],
-  },
-  {
-    id: 'skill-aurora-mesh',
-    category: 'material',
-    categoryLabel: '光影材质与玻璃',
-    engineLabel: '3-Anchor Mesh',
-    name: 'Aurora Mesh Stage Gradient Skill',
-    tagline: '3 锚点低频漂移极光舞台：严守 WCAG AA ≥ 4.5:1 对比度的柔光底色方案',
-    testedScenario: '用于模型发布会卡片与暗色交互 Hero 底层舞台氛围渲染。',
-    measuredOutcome: '零全屏高斯模糊卡顿，离屏自动休眠，兼容无障碍静态降级。',
-    pitfallTip: '严禁超过 4 个高频漂移色块，确保浅色前景文字始终清晰锐利。',
-    installCmd:
-      'mkdir -p .claude/skills/aurora-mesh-stage && curl -fsSL https://freellm.top/skills/aurora-mesh-stage/SKILL.md -o .claude/skills/aurora-mesh-stage/SKILL.md',
-    skillMdUrl: '/skills/aurora-mesh-stage/SKILL.md',
-    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
-    demoKind: 'aurora',
-    briefPoints: [
-      '核心收益：比硬写大面积 box-shadow 更轻量，且无障碍对比度稳定达标。',
-      '适用边界：配合深海青瓷或靛蓝暗底舞台，白字卡片可读性最佳。',
-    ],
-  },
-  {
-    id: 'skill-border-beam',
-    category: 'material',
-    categoryLabel: '光影材质与玻璃',
-    engineLabel: 'Cursor Spotlight',
-    name: 'Magic UI Border Beam & Cursor Spotlight Grid',
-    tagline: '指针移动局部点亮精密坐标网格 + 单焦点边框高光巡航特效',
-    testedScenario: '用于产品特性焦点框与对比卡交互跟手反馈测试。',
-    measuredOutcome: '移出容器自动休眠归位，鼠标跟手坐标仅触发背景层径向重绘。',
-    pitfallTip: '同屏仅允许 1–2 个主卡开启边框流光，全屏套用会产生视觉噪声。',
-    installCmd:
-      'mkdir -p .claude/skills/border-beam-spotlight && curl -fsSL https://freellm.top/skills/border-beam-spotlight/SKILL.md -o .claude/skills/border-beam-spotlight/SKILL.md',
-    skillMdUrl: '/skills/border-beam-spotlight/SKILL.md',
-    compatibility: ['Claude Code', 'Codex', 'Cursor'],
-    demoKind: 'beam',
-    briefPoints: [
-      '解决痛点：把“网页平铺格子”变成有精密仪器感的指针聚光舞台。',
-      '性能要点：绝不动画化 border-width / margin 等引发 Reflow 的布局属性。',
-    ],
-  },
-  {
-    id: 'skill-editorial-craft',
-    category: 'motion',
-    categoryLabel: '微交互与排版动效',
-    engineLabel: 'Typography Rules',
-    name: 'Editorial Anti-Slop Typography Skill',
-    tagline: '一键去除「紫色渐变 + 胶囊三明治」AI 味，自动重构为杂志级排版层级',
-    testedScenario: '把一段典型的 AI 生成 SaaS 卡片交给加载该 Skill 的编码代理做视觉大改。',
-    measuredOutcome: '清除冗余装饰胶囊与伪代码前缀，信息扫视密度均衡，可读性显升。',
-    pitfallTip: '把字体层级、留白比例与反模式清单分三段写入 SKILL.md 命中率最高。',
-    installCmd:
-      'mkdir -p .claude/skills/editorial-anti-slop && curl -fsSL https://freellm.top/skills/editorial-anti-slop/SKILL.md -o .claude/skills/editorial-anti-slop/SKILL.md',
-    skillMdUrl: '/skills/editorial-anti-slop/SKILL.md',
-    compatibility: ['Claude Code', 'Gemini CLI', 'Cline'],
-    demoKind: 'editorial',
-    briefPoints: [
-      '解决痛点：大模型默认爱画圆角彩条和无意义圆点，本规则从源头封杀。',
-      '实测建议：搭配「美化前 / 美化后」对照验真，确保字体与留白落地。',
-    ],
-  },
-  {
-    id: 'skill-context-mode',
-    category: 'ops',
-    categoryLabel: 'Agent 提效与安全',
-    engineLabel: 'Token Distill',
-    name: 'mksglu/context-mode 上下文压缩插件',
-    tagline: '将动辄 10 万 Token 的测试日志与网页 DOM 蒸馏为 1.8K 高密度摘要',
-    testedScenario: '在大型 TypeScript 仓库跑完整单测与 Playwright 调试日志时接入实测。',
-    measuredOutcome: 'Token 体积从 128,400 降至 1,780（节省 98.6%），免费额度翻倍耐用。',
-    pitfallTip: '保留关键行号与报错栈顶 5 行，切勿把错误文件名一起折叠掉。',
-    installCmd: 'claude plugin install mksglu/context-mode',
-    compatibility: ['Claude Code', 'OpenCode', 'Codex'],
-    demoKind: 'context',
-    briefPoints: [
-      '真实收益：防止冗余日志冲散模型注意力，显著减少「越修越乱」。',
-      '配合免费模型：挂载 Gemini / DeepSeek 免费层时可大幅降低触发 TPM 限流概率。',
-    ],
-  },
-  {
-    id: 'skill-security-audit',
-    category: 'ops',
-    categoryLabel: 'Agent 提效与安全',
-    engineLabel: 'SAST Guardrail',
-    name: 'Cloudflare Security Audit Guardrail Skill',
-    tagline: '在提交 PR 前自动扫描密钥泄露、SQL 拼接与不安全链接并给出修复 Diff',
-    testedScenario: '对含表单提交、外部链接渲染与数据库查询的全栈项目做发布前体检。',
-    measuredOutcome: '10 秒内定位硬编码凭证与 XSS 风险点，并自动产出参数化修复方案。',
-    pitfallTip: '将该 Skill 绑定到发布前必检清单，搭配本地 lint 形成双保险。',
-    installCmd: 'npx skills add cloudflare/security-audit-skill',
-    compatibility: ['Claude Code', 'Codex', 'Cursor'],
-    demoKind: 'security',
-    briefPoints: [
-      '重点覆盖：API Key 泄露、未校验外部 URL 协议、越权读写与危险 HTML 注入。',
-      '实测体会：比纯人工肉眼 Review 更稳定，尤其适合个人独立开发者自查。',
-    ],
-  },
-  {
-    id: 'skill-docx-craft',
-    category: 'ops',
-    categoryLabel: 'Agent 提效与安全',
-    engineLabel: 'Doc Pipeline',
-    name: 'Anthropic DOCX / Executive Report Craft Skill',
-    tagline: '把零散会议纪要与评测数据一键排版成高质感 Word / 汇报文档',
-    testedScenario: '输入 Q4 免费模型评测草稿与零散数字，测试生成管理层汇报文档。',
-    measuredOutcome: '自动构建 KPI 摘要卡、对比表格与目录层级，省去 45 分钟手工排版。',
-    pitfallTip: '提前固定字体族、纸张边距与数字对齐规则，避免中英混排错位。',
-    installCmd: 'npx skills add anthropics/skills --skill docx',
-    compatibility: ['Claude Code', 'Codex', 'OpenCode'],
-    demoKind: 'docx',
-    briefPoints: [
-      '适用人群：技术负责人写架构评审、周报与模型选型汇报时的效率倍增器。',
-      '进阶玩法：与本页免费模型基准 CSV 导出联动，自动生成月度评测报告。',
-    ],
-  },
-];
-
 const FUNC_TABS: Array<{ id: SkillFuncCat; label: string; desc: string }> = [
-  { id: 'all', label: `全部样式精选 (${TESTED_SKILL_SHOWCASES.length})`, desc: '首屏按需加载 6 款，减轻浏览器渲染负担' },
-  { id: 'shader', label: '物理与粒子画布', desc: 'Canvas 2D / 物理扩散 / 拓扑星图' },
-  { id: 'material', label: '光影材质与玻璃', desc: '3D 全息箔 / 流体折射 / 极光 / 聚光网格' },
-  { id: 'motion', label: '微交互与排版动效', desc: '高斯磁吸 Dock / 矩阵解码 / 滚动数字 / 抗 AI 味' },
-  { id: 'ops', label: 'Agent 提效与安全', desc: 'Token 压缩 / 安全审计 / 文档自动化' },
+  { id: 'all', label: `全部样式精选 (${TESTED_SKILL_SHOWCASES.length})`, desc: '首屏按需加载 6 款，扩展至数十种特效依然轻快' },
+  { id: 'shader', label: '物理与粒子画布', desc: '星图连线 / 流星拖尾 / 五彩纸屑 / 字符雨 / 雷达 / 波形矩阵 / 频谱' },
+  { id: 'material', label: '光影材质与玻璃', desc: '全息箔 / 流体玻璃 / 极光 / 聚光边框 / 轨道卫星 / 台灯锥光 / 3D 景深 / 流光描边' },
+  { id: 'motion', label: '微交互与文字动效', desc: '磁吸 Dock / 解码 / 滚动数字 / 故障 Glitch / 液态果冻按钮 / 垂直换词 / 跑马灯' },
+  { id: 'wechat-svg', label: '公众号 SVG 交互', desc: '零 JS 展开 / 滑动 / 热区标注 / 长按显影 / 翻牌抽签 / 信封 / 百叶窗 / 弹幕签章' },
+  { id: 'ops', label: '提效网格与安全', desc: 'Bento 网格 / 骨架屏 Blur-Up / Token 压缩 / 安全审计 / 文档自动化' },
 ];
 
-const CLIENT_FILTERS = ['全部客户端', 'Claude Code', 'Cursor', 'Gemini CLI'] as const;
+const CLIENT_FILTERS = ['全部客户端', 'Claude Code', 'Cursor', 'Gemini CLI', '微信公众号'] as const;
 
 const MCP_CONFIG_JSON = `{
   "mcpServers": {
@@ -338,14 +92,29 @@ const MCP_CONFIG_JSON = `{
   }
 }`;
 
-function CopySkillMdButton({ skillMdUrl }: { skillMdUrl: string }) {
+function CopySkillMdButton({
+  skillMdUrl,
+  skill,
+}: {
+  skillMdUrl?: string;
+  skill: Omit<TestedSkillShowcase, 'demoKind'>;
+}) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const handleCopySkill = async () => {
     try {
-      const res = await fetch(skillMdUrl);
-      if (!res.ok) throw new Error('fetch failed');
-      const md = await res.text();
+      let md = '';
+      if (skillMdUrl) {
+        try {
+          const res = await fetch(skillMdUrl);
+          if (res.ok) md = await res.text();
+        } catch {
+          // Fall back cleanly to deterministic generated SKILL.md
+        }
+      }
+      if (!md) {
+        md = buildSkillMdDocument(skill);
+      }
       await navigator.clipboard.writeText(md);
       setStatus('copied');
       window.setTimeout(() => setStatus('idle'), 2000);
@@ -366,6 +135,32 @@ function CopySkillMdButton({ skillMdUrl }: { skillMdUrl: string }) {
         : status === 'error'
           ? '请点源码链接'
           : '复制 SKILL.md'}
+    </button>
+  );
+}
+
+function CopyWeChatSvgButton({ skill }: { skill: Omit<TestedSkillShowcase, 'demoKind'> }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopySvg = async () => {
+    try {
+      const svgCode = buildWeChatSvgSnippet(skill);
+      await navigator.clipboard.writeText(svgCode);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopySvg}
+      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-light-secondary/10 border border-light-secondary/40 text-light-secondary hover:bg-light-secondary/20 font-label text-label-sm whitespace-nowrap shrink-0 transition-colors"
+      title="复制零 JS 纯 SMIL SVG 源码，直接粘进公众号 SVG 工具"
+    >
+      {copied ? '已复制 SVG' : '复制公众号 SVG'}
     </button>
   );
 }
@@ -408,7 +203,7 @@ function ViewportLazyStage({
   }, [hydrated]);
 
   return (
-    <div ref={hostRef} className="w-full h-52 bg-[#0B111A] border-b border-light-outline-variant/80 overflow-hidden">
+    <div ref={hostRef} className="w-full h-72 bg-[#0B111A] border-b border-light-outline-variant/80 overflow-hidden">
       {hydrated ? (
         children
       ) : (
@@ -430,30 +225,88 @@ function ViewportLazyStage({
 
 function renderLiveDemo(kind: TestedSkillShowcase['demoKind']) {
   switch (kind) {
-    case 'dock':
-      return <MagneticDockDemo />;
-    case 'scramble':
-      return <TextScrambleDemo />;
+    case 'constellation':
+      return <ConstellationDemo />;
+    case 'meteors':
+      return <MeteorsDemo />;
+    case 'confetti':
+      return <ConfettiBurstDemo />;
+    case 'matrix-rain':
+      return <MatrixRainDemo />;
+    case 'sonar-radar':
+      return <SonarRadarDemo />;
+    case 'wave-dots':
+      return <WaveDotMatrixDemo />;
+    case 'audio-eq-ring':
+      return <AudioSpectrumCanvasDemo />;
     case 'hologram':
       return <HologramFoilDemo />;
-    case 'ticker':
-      return <KineticNumberTickerDemo />;
     case 'glass':
       return <GlassKineticDemo />;
     case 'aurora':
       return <AuroraMeshDemo />;
     case 'beam':
       return <BorderBeamSpotlightDemo />;
-    case 'constellation':
-      return <ConstellationDemo />;
+    case 'orbiting':
+      return <OrbitingCirclesDemo />;
+    case 'lamp':
+      return <LampSpotlightDemo />;
+    case '3d-depth':
+      return <ThreeDDepthCardDemo />;
+    case 'conic-border':
+      return <ConicBorderDemo />;
+    case 'dock':
+      return <MagneticDockDemo />;
+    case 'scramble':
+      return <TextScrambleDemo />;
+    case 'ticker':
+      return <KineticNumberTickerDemo />;
     case 'editorial':
       return <EditorialBeforeAfterDemo />;
+    case 'flip-words':
+      return <FlipWordsDemo />;
+    case 'blur-text':
+      return <BlurTextRevealDemo />;
+    case 'shiny-text':
+      return <ShinyTextDemo />;
+    case 'marquee':
+      return <DualMarqueeDemo />;
+    case 'split-compare':
+      return <SplitCompareSliderDemo />;
+    case 'magnetic-btn':
+      return <MagneticPullButtonDemo />;
+    case 'glitch-text':
+      return <GlitchCyberTextDemo />;
+    case 'liquid-button':
+      return <LiquidBlobButtonDemo />;
+    case 'winter-frost':
+      return <WinterFrostSkatersDemo />;
+    case 'wx-accordion':
+      return <WeChatSvgAccordionDemo />;
+    case 'wx-carousel':
+      return <WeChatSvgCarouselDemo />;
+    case 'wx-envelope':
+      return <WeChatSvgEnvelopeDemo />;
+    case 'wx-shutter':
+      return <WeChatSvgShutterDemo />;
+    case 'wx-hotspot':
+      return <WeChatSvgHotspotDemo />;
+    case 'wx-scratch':
+      return <WeChatSvgScratchRevealDemo />;
+    case 'wx-flip-lot':
+      return <WeChatSvgFlipLotDemo />;
+    case 'wx-danmaku':
+      return <WeChatSvgDanmakuStampDemo />;
     case 'context':
       return <ContextCompressionDemo />;
     case 'security':
       return <SecurityScannerDemo />;
     case 'docx':
       return <DocxCraftDemo />;
+    case 'bento-grid':
+      return <BentoTelemetryGridDemo />;
+    case 'skeleton-blur':
+      return <SkeletonBlurUpDemo />;
   }
 }
 
@@ -484,6 +337,7 @@ export function SkillsView({
       shader: 0,
       material: 0,
       motion: 0,
+      'wechat-svg': 0,
       ops: 0,
     };
     for (const s of TESTED_SKILL_SHOWCASES) {
@@ -500,7 +354,7 @@ export function SkillsView({
         item.compatibility.some((c) => c.toLowerCase() === clientFilter.toLowerCase());
       const searchOk =
         !q ||
-        `${item.name} ${item.tagline} ${item.categoryLabel} ${item.engineLabel} ${item.testedScenario} ${item.measuredOutcome}`
+        `${item.name} ${item.slug} ${item.sourceRef} ${item.tagline} ${item.categoryLabel} ${item.engineLabel} ${item.testedScenario} ${item.measuredOutcome}`
           .toLowerCase()
           .includes(q);
       return catOk && clientOk && searchOk;
@@ -593,7 +447,7 @@ export function SkillsView({
           </button>
         </div>
         <div className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
-          13 款可交互特效 · 10 份自研 SKILL.md · 离屏自动休眠
+          {TESTED_SKILL_SHOWCASES.length + 1} 款可交互特效 · 5 大分类 · 按需视口懒加载
         </div>
       </nav>
 
@@ -614,27 +468,27 @@ export function SkillsView({
               别再看干巴巴的列表：点开水面，直接验收真实动效与源码规范
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
-              FreeLLM 视觉工坊按「物理画布 / 光影玻璃 / 交互排版 / 提效安全」分类组织，按需唤醒画布并自动休眠离屏帧循环，支持一键复制标准 SKILL.md 带走复用。
+              FreeLLM 视觉工坊按「物理画布 / 光影材质 / 微交互排版 / 公众号 SVG / 提效网格」五大分类组织 {TESTED_SKILL_SHOWCASES.length + 1} 款真机可交互演示，按需唤醒画布并自动休眠离屏帧循环，全站支持一键复制标准 SKILL.md 带走。
             </p>
 
             {/* Clean Architectural 3-Column Hairline Spec Strip (Zero Nested Boxes) */}
             <dl className="grid grid-cols-3 gap-3 pt-3.5 mt-1 border-t border-light-outline-variant/75">
               <div>
-                <dt className="font-label text-[11px] text-light-on-surface-variant">实测帧率</dt>
+                <dt className="font-label text-[11px] text-light-on-surface-variant">实测特效</dt>
                 <dd className="font-mono text-title-sm text-light-primary tabular-nums mt-0.5">
-                  60 FPS
+                  {TESTED_SKILL_SHOWCASES.length + 1} 款交互
                 </dd>
               </div>
               <div className="border-l border-light-outline-variant/70 pl-3">
-                <dt className="font-label text-[11px] text-light-on-surface-variant">外部依赖</dt>
+                <dt className="font-label text-[11px] text-light-on-surface-variant">分类结构</dt>
                 <dd className="font-mono text-title-sm text-light-on-surface tabular-nums mt-0.5">
-                  0 KB
+                  5 大专馆
                 </dd>
               </div>
               <div className="border-l border-light-outline-variant/70 pl-3">
                 <dt className="font-label text-[11px] text-light-on-surface-variant">开源规范</dt>
                 <dd className="font-mono text-title-sm text-light-secondary tabular-nums mt-0.5">
-                  10 SKILL.md
+                  {TESTED_SKILL_SHOWCASES.length + 1} SKILL.md
                 </dd>
               </div>
             </dl>
@@ -666,9 +520,10 @@ export function SkillsView({
                 )}
               </div>
               <div className="flex items-center gap-2">
-                {WATER_RIPPLE_SHOWCASE.skillMdUrl && (
-                  <CopySkillMdButton skillMdUrl={WATER_RIPPLE_SHOWCASE.skillMdUrl} />
-                )}
+                <CopySkillMdButton
+                  skillMdUrl={WATER_RIPPLE_SHOWCASE.skillMdUrl}
+                  skill={WATER_RIPPLE_SHOWCASE}
+                />
                 <CopyButton
                   text={WATER_RIPPLE_SHOWCASE.installCmd}
                   label="复制安装命令"
@@ -696,13 +551,13 @@ export function SkillsView({
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <div className="font-mono text-[11px] text-light-secondary">
-                STYLE DIRECTORY · 按分类切片与视口懒加载
+                STYLE DIRECTORY · {TESTED_SKILL_SHOWCASES.length} 款分类动效与交互规范
               </div>
               <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface mt-0.5">
                 亲测动效与 Skill 样式分类展厅
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-                按「物理画布 / 光影玻璃 / 交互排版 / 提效安全」分层浏览；默认每次仅挂载 6 张展卡并自动暂停离屏帧渲染，扩展至数十种样式依然轻快。
+                覆盖 React Bits / Magic UI / Aceternity 经典样式与公众号零 JS SVG 交互；默认每次仅挂载 6 张展卡并自动暂停离屏帧渲染，扩展至 {TESTED_SKILL_SHOWCASES.length + 1} 款特效依然顺滑。
               </p>
             </div>
             <div className="flex items-center gap-1.5 text-label-sm">
@@ -757,6 +612,25 @@ export function SkillsView({
               );
             })}
           </div>
+
+          {(funcCat === 'wechat-svg' || clientFilter === '微信公众号') && (
+            <div className="p-4 rounded-lg bg-light-surface-container-lowest border border-light-secondary/45 flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-light-secondary">
+                  {WECHAT_TECH_GUIDE.ruleTitle}
+                </span>
+                <span className="font-mono text-[11px] text-light-on-surface-variant">
+                  下方 8 款均提供一键「复制公众号 SVG」零 JS 源码
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-light-on-surface">
+                {WECHAT_TECH_GUIDE.wechatRule} 技术长文最实用 4 款：{WECHAT_TECH_GUIDE.recommendedFour.join(' · ')}。
+              </p>
+              <p className="font-body text-[12px] text-light-on-surface-variant">
+                {WECHAT_TECH_GUIDE.cautionNote}
+              </p>
+            </div>
+          )}
         </header>
 
         {visibleShowcases.length === 0 ? (
@@ -789,44 +663,24 @@ export function SkillsView({
                       {renderLiveDemo(skill.demoKind)}
                     </ViewportLazyStage>
 
-                    <div className="p-5 flex flex-col gap-3.5">
-                      {/* Clean Unboxed Metadata Line */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-light-on-surface-variant">
-                        <span className="text-light-secondary font-semibold">
-                          {String(idx + 1).padStart(2, '0')} · {skill.categoryLabel}
-                        </span>
-                        <span>{skill.compatibility.join(' · ')}</span>
-                      </div>
-
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-title text-title-lg text-light-on-surface leading-snug">
+                    <div className="px-4 py-3.5 flex flex-col gap-1">
+                      <div className="flex items-baseline justify-between gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => openSkillBrief(skill, idx)}
+                          className="text-left min-w-0 flex-1 group"
+                        >
+                          <h3 className="font-title text-title-md text-light-on-surface group-hover:text-light-primary truncate transition-colors">
                             {skill.name}
                           </h3>
-                          <span className="font-mono text-[11px] text-light-on-surface-variant shrink-0">
-                            {skill.engineLabel}
-                          </span>
-                        </div>
-                        <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
-                          {skill.tagline}
-                        </p>
+                        </button>
+                        <span className="font-mono text-[11px] text-light-secondary shrink-0 whitespace-nowrap">
+                          {skill.categoryLabel} · {skill.sourceRef}
+                        </span>
                       </div>
-
-                      {/* Architectural Hairline 2-Column Spec Strip (Zero Nested Boxes) */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 border-t border-light-outline-variant/70">
-                        <div>
-                          <div className="font-label text-[11px] text-light-primary">实测结论</div>
-                          <p className="font-body text-body-sm text-light-on-surface mt-1 leading-relaxed">
-                            {skill.measuredOutcome}
-                          </p>
-                        </div>
-                        <div className="sm:border-l sm:border-light-outline-variant/70 sm:pl-4">
-                          <div className="font-label text-[11px] text-light-secondary">工程红线</div>
-                          <p className="font-body text-body-sm text-light-on-surface-variant mt-1 leading-relaxed">
-                            {skill.pitfallTip}
-                          </p>
-                        </div>
-                      </div>
+                      <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
+                        {skill.tagline}
+                      </p>
                     </div>
                   </div>
 
@@ -853,8 +707,9 @@ export function SkillsView({
                         </>
                       )}
                     </div>
-                    <div className="flex items-center gap-2">
-                      {skill.skillMdUrl && <CopySkillMdButton skillMdUrl={skill.skillMdUrl} />}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {skill.category === 'wechat-svg' && <CopyWeChatSvgButton skill={skill} />}
+                      <CopySkillMdButton skillMdUrl={skill.skillMdUrl} skill={skill} />
                       <CopyButton
                         text={skill.installCmd}
                         label="复制安装"
@@ -873,25 +728,36 @@ export function SkillsView({
                 <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                   当前已加载 {visibleShowcases.length} / {filteredShowcases.length} 款样式展卡（{activeSubMenu || 'verified-skills'}）
                 </span>
-                {remainingCount > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => setVisibleLimit((n) => n + 6)}
-                    className="px-4 py-1.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-md whitespace-nowrap"
-                  >
-                    按需加载剩余 {remainingCount} 款样式 →
-                  </button>
-                ) : (
-                  filteredShowcases.length > INITIAL_BATCH_SIZE && (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleLimit(INITIAL_BATCH_SIZE)}
-                      className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface whitespace-nowrap"
-                    >
-                      收起至首屏精选 {INITIAL_BATCH_SIZE} 款
-                    </button>
-                  )
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {remainingCount > 0 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit((n) => n + 6)}
+                        className="px-4 py-1.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-md whitespace-nowrap"
+                      >
+                        按需加载下 {Math.min(6, remainingCount)} 款 →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit(filteredShowcases.length)}
+                        className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface whitespace-nowrap"
+                      >
+                        展开当前全部 ({filteredShowcases.length})
+                      </button>
+                    </>
+                  ) : (
+                    filteredShowcases.length > INITIAL_BATCH_SIZE && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit(INITIAL_BATCH_SIZE)}
+                        className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface whitespace-nowrap"
+                      >
+                        收起至首屏精选 {INITIAL_BATCH_SIZE} 款
+                      </button>
+                    )
+                  )}
+                </div>
               </div>
             )}
           </>

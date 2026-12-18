@@ -588,3 +588,44 @@ test('Self-authored FreeLLM Skill catalog provides valid SKILL.md files for ever
     assert.ok(content.length > 400, `SKILL.md for ${slug} looks too brief`);
   }
 });
+
+test('TESTED_SKILL_SHOWCASES defines 41 unique categorized showcases + Hero (42 total) and valid 0-JS WeChat SVG / SKILL.md generation', async () => {
+  const {
+    TESTED_SKILL_SHOWCASES,
+    WATER_RIPPLE_SHOWCASE,
+    buildSkillMdDocument,
+    buildWeChatSvgSnippet,
+  } = await import('../data/skillShowcases');
+
+  assert.equal(TESTED_SKILL_SHOWCASES.length, 41);
+  assert.equal(WATER_RIPPLE_SHOWCASE.slug, 'ui-water-ripple');
+  assert.equal(TESTED_SKILL_SHOWCASES.some((s) => s.slug === 'winter-frost-skaters-bar'), true);
+
+  const ids = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.id));
+  const slugs = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.slug));
+  const demoKinds = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.demoKind));
+  assert.equal(ids.size, 41);
+  assert.equal(slugs.size, 41);
+  assert.equal(demoKinds.size, 41);
+
+  const cats = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.category));
+  for (const expectedCat of ['shader', 'material', 'motion', 'wechat-svg', 'ops'] as const) {
+    assert.equal(cats.has(expectedCat), true, `Missing skill category: ${expectedCat}`);
+  }
+
+  for (const skill of [WATER_RIPPLE_SHOWCASE, ...TESTED_SKILL_SHOWCASES]) {
+    const doc = buildSkillMdDocument(skill);
+    assert.match(doc, new RegExp(`^---\\s*\\nname:\\s*${skill.slug}\\b`), `Bad SKILL.md header for ${skill.slug}`);
+    assert.ok(doc.includes(skill.pitfallTip), `SKILL.md missing pitfall tip for ${skill.slug}`);
+  }
+
+  const wechatItems = TESTED_SKILL_SHOWCASES.filter((s) => s.category === 'wechat-svg');
+  assert.equal(wechatItems.length, 8);
+  for (const wx of wechatItems) {
+    const svg = buildWeChatSvgSnippet(wx);
+    assert.match(svg, /<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.equal(/<script\b|\bonclick=/i.test(svg), false, `Found forbidden JS in WeChat SVG ${wx.slug}`);
+  }
+});
+
+

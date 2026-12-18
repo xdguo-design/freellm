@@ -211,7 +211,168 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
-    animation: none;
+  .animate-ticker,
+  .animate-marquee-x,
+  .animate-marquee-reverse,
+  .animate-shimmer-text,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-skeleton-shimmer,
+  .animate-danmaku-x,
+  .animate-glitch-slice,
+  .animate-skate-glide,
+  .animate-snow-drift {
+    animation: none !important;
   }
 }
+
+@keyframes marquee-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-x-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee-x {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 18s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-x-reverse 22s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-x,
+.pause-on-hover:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+.animate-shimmer-text {
+  background-size: 250% 100%;
+  animation: shimmer-sweep 3.2s linear infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbit-spin 16s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-spin 22s linear infinite reverse;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-skeleton-shimmer {
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes danmaku-track {
+  0% {
+    transform: translateX(110%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.animate-danmaku-x {
+  animation: danmaku-track 8.5s linear infinite;
+}
+
+@keyframes glitch-slice {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+  }
+  94% {
+    transform: translate(-2px, 1px);
+  }
+  96% {
+    transform: translate(2px, -1px);
+  }
+  98% {
+    transform: translate(-1px, 0);
+  }
+}
+
+.animate-glitch-slice {
+  animation: glitch-slice 2.4s steps(2, end) infinite;
+}
+
+@keyframes skate-glide {
+  0% {
+    transform: translate3d(26px, 4px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-118px, 14px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-skate-glide {
+  animation: skate-glide 7.5s linear infinite;
+}
+
+@keyframes snow-drift {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-16px, 42px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-snow-drift {
+  animation: snow-drift 4.6s linear infinite;
+}
+

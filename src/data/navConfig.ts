@@ -156,7 +156,7 @@ export const NAV_TREE: NavItemConfig[] = [
       {
         id: 'verified-skills',
         label: '水波纹与可交互 Skill 展厅',
-        desc: '四大视觉/提效分类与按需懒加载动态效果（13 款）',
+        desc: '五大视觉/SVG/提效分类与按需懒加载动态效果（42 款）',
         anchor: 'section-verified-skills',
         icon: 'auto_awesome',
       },

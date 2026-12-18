@@ -10,7 +10,7 @@
 - [免费 AI API 与大模型额度索引 (#home)](https://freellm.top/#home): 聚焦国内可用、无需绑卡与 AI 编程入口，同步自有公众号原创内容池与开源 Skill 雷达。
 - [免费模型与五维评测室 (#models)](https://freellm.top/#models): 明确区分 DeepSeek 官方按量付费与第三方免费池（硅基流动 ¥0 / NVIDIA NIM / OpenRouter :free），覆盖 Gemini 4 Carbon/Hydrogen、Gemini 3.8/2.5 Flash、Qwen3-Coder-Plus、GLM-4.7-Flash、Intern-S2 397B、Groq、Cloudflare Workers AI，提供 11 篇模型评测原文档与双模型竞技场。
 - [Agent 专题系列中心 (#agents)](https://freellm.top/#agents): 覆盖 Gemini 4/3.8 账号避坑与 CLI 系列（8 篇）、Orca 多代理舰队系列（5 篇）、Claude Code 免费接口替代（3 篇）、Codex/Pi/OpenHands（3 篇）与多 Agent 编排对比（3 篇）。
-- [Skill 可视化实测实验室 (#skills)](https://freellm.top/#skills): 按四大分类与视口懒加载架构组织 13 款互不重复的可交互特效与工具演示（首屏仅挂载 6 卡+离屏休眠）、免登录「8 关玩懂 AI 编程互动工坊」、10 份可复制带走的自研 `SKILL.md` 源码及 4 篇 GIF+SVG 实测长文。
+- [Skill 可视化实测实验室 (#skills)](https://freellm.top/#skills): 按五大分类（物理画布 / 光影材质 / 微交互排版 / 公众号 SVG 交互 / 提效网格与安全）与视口懒加载架构组织 42 款互不重复的可交互特效与工具演示（首屏仅挂载 6 卡+离屏休眠）、免登录「8 关玩懂 AI 编程互动工坊」、8 款公众号零 JS `<svg>` 一键源码复制、全量可复制 `SKILL.md` 源码及 4 篇 GIF+SVG 实测长文。
 - [AI 多栏目语义知识库 (#ontology)](https://freellm.top/#ontology): 涵盖跨本体语义映射、Hybrid RAG / GraphRAG、W3C RDF/OWL 2/SHACL 推理实验室、12 套中文 Prompt 与 4 篇医疗语义工程全交互科普长文。
 - [VPS 线路与 API 延迟实测 (#vps)](https://freellm.top/#vps): 20 家官方大模型 API 端点大陆直连 RTT 对比，以及东京 CN2 GIA、新加坡 BGP、美西 AS9929 与 RK3588/N100 边缘软路由部署手册。
 
