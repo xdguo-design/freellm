@@ -8,7 +8,7 @@ import {
   originalPostToBrief,
 } from '../data/originalContent';
 import { BENCHMARK_MODELS, filterActiveLatestOffers } from '../utils/modelBenchmarks';
-import { assignUniqueCovers } from '../utils/mediaRegistry';
+import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
 import { HeroNetworkCanvas } from '../components/InteractiveCanvases';
 import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
@@ -95,14 +95,22 @@ export function HomeView({
     });
   }, [channelTab, q]);
 
-  // Every single original post card gets a GUARANTEED unique topic-matched editorial schematic (0 repeats!)
+  // Every single original post card gets a GUARANTEED unique topic-matched bespoke 16:9 illustration (0 repeats!)
   const originalPostCovers = useMemo(() => {
     return assignUniqueCovers(
       filteredOriginalPosts.map((p) => ({
         id: p.id,
         title: p.title,
         categoryLabel: p.tags[0] || 'FreeLLM 原创',
-      }))
+      })),
+      {
+        'orig-gemini-nosms': BESPOKE_IMAGES.geminiSeries,
+        'orig-model-eval-2026': BESPOKE_IMAGES.modelBench,
+        'orig-skill-ripple-lab': BESPOKE_IMAGES.skillRipple,
+        'orig-inter-ontology': BESPOKE_IMAGES.ontologyBridge,
+        'orig-hybrid-rag': BESPOKE_IMAGES.ragHybrid,
+        'orig-vps-cn2-gateway': BESPOKE_IMAGES.vpsGateway,
+      }
     );
   }, [filteredOriginalPosts]);
 
@@ -385,50 +393,52 @@ export function HomeView({
             return (
               <article
                 key={post.id}
-                className="h-full flex flex-col justify-between gap-3.5 p-4 lg:p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+                className="h-full flex flex-col justify-between rounded-lg overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/85 hover:border-light-primary/60 transition-colors"
               >
-                <div className="flex flex-col gap-3">
+                <div>
                   <button
                     type="button"
                     onClick={openBriefWithWeChat}
-                    className="block text-left overflow-hidden rounded border border-light-outline-variant group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="block w-full text-left overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
                     <EditorialCover
                       cover={cover}
                       alt={post.title}
-                      className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                      className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   </button>
 
-                  <div className="flex items-center justify-between gap-2 font-mono text-label-sm text-light-on-surface-variant">
-                    <span className="text-light-secondary font-semibold truncate">
-                      {matchedWeChatUrl ? '公众号已发布 · 吃饭不刷郭同学' : post.originLabel}
-                    </span>
-                    <span className="tabular-nums shrink-0">{post.date}</span>
-                  </div>
+                  <div className="p-5 flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-light-on-surface-variant">
+                      <span className="text-light-secondary font-semibold truncate">
+                        {matchedWeChatUrl ? '公众号已发布 · 吃饭不刷郭同学' : post.originLabel}
+                      </span>
+                      <span className="tabular-nums shrink-0">{post.date}</span>
+                    </div>
 
-                  <button
-                    type="button"
-                    onClick={openBriefWithWeChat}
-                    className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary text-balance line-clamp-2"
-                  >
-                    {post.title}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={openBriefWithWeChat}
+                      className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary text-balance line-clamp-2 leading-snug"
+                    >
+                      {post.title}
+                    </button>
 
-                  <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
-                    {post.summary}
-                  </p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3 leading-relaxed">
+                      {post.summary}
+                    </p>
 
-                  <div className="font-mono text-label-sm text-light-on-surface-variant truncate">
-                    {post.tags.join(' · ')}
+                    <div className="font-mono text-[11px] text-light-on-surface-variant truncate pt-1">
+                      {post.tags.join(' · ')}
+                    </div>
                   </div>
                 </div>
 
-                <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant gap-2">
+                <footer className="flex items-center justify-between px-5 py-3 bg-light-surface-container-low/45 border-t border-light-outline-variant/75 gap-2">
                   <button
                     type="button"
                     onClick={openBriefWithWeChat}
-                    className="font-label text-label-md text-light-primary hover:underline"
+                    className="font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
                   >
                     阅读原创全文 →
                   </button>
@@ -445,7 +455,7 @@ export function HomeView({
                     <button
                       type="button"
                       onClick={() => onNavigate(post.channel, post.subMenu)}
-                      className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+                      className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary whitespace-nowrap"
                     >
                       进入对应频道
                     </button>
@@ -598,7 +608,7 @@ export function HomeView({
                 className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-left"
               >
                 <span className="font-mono text-headline-sm text-light-on-surface tabular-nums">
-                  6 动效
+                  13 动效
                 </span>
                 <span className="block font-label text-label-sm text-light-on-surface-variant mt-0.5">
                   亲测可交互 Skill
