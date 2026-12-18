@@ -8,6 +8,12 @@ import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { GeoSummaryBand } from '../components/GeoSummaryBand';
+import { HtmlArticleModal } from '../components/HtmlArticleModal';
+import {
+  MEDICAL_SEMANTIC_ARTICLES,
+  medicalArticleToBrief,
+  type MedicalSemanticArticle,
+} from '../data/medicalSeries';
 import { assignUniqueCovers, BESPOKE_IMAGES } from '../utils/mediaRegistry';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
@@ -209,6 +215,7 @@ export function OntologyView({
   const [activeStackKey, setActiveStackKey] = useState<keyof typeof STACK_DATA>('rdf');
   const [activeAxiomKey, setActiveAxiomKey] = useState<keyof typeof AXIOMS>('transitive');
   const [promptCat, setPromptCat] = useState<string>('all');
+  const [activeHtmlArticle, setActiveHtmlArticle] = useState<MedicalSemanticArticle | null>(null);
 
   useEffect(() => {
     if (activeSubMenu === 'dynamic-graph') setActiveColumn('inter-ontology');
@@ -244,6 +251,11 @@ export function OntologyView({
           { id: 'guide-enterprise', title: '企业显式语义层', categoryLabel: 'OWL 2 DL' },
           { id: 'guide-dynamic', title: '动态本体与时空切片', categoryLabel: 'TEMPORAL' },
           { id: 'guide-graphrag', title: 'GraphRAG 神经符号检索', categoryLabel: 'GRAPHRAG' },
+          ...MEDICAL_SEMANTIC_ARTICLES.map((item) => ({
+            id: item.id,
+            title: item.shortTitle,
+            categoryLabel: item.part,
+          })),
         ],
         {
           'onto-bridge-cover': BESPOKE_IMAGES.ontologyBridge,
@@ -251,6 +263,18 @@ export function OntologyView({
         }
       ),
     []
+  );
+
+  const filteredMedicalArticles = useMemo(
+    () =>
+      MEDICAL_SEMANTIC_ARTICLES.filter(
+        (item) =>
+          !q ||
+          `${item.part} ${item.title} ${item.shortTitle} ${item.subtitle} ${item.summary} ${item.tags.join(' ')}`
+            .toLowerCase()
+            .includes(q)
+      ),
+    [q]
   );
 
   const promptCategories = useMemo(() => {
@@ -986,8 +1010,110 @@ export function OntologyView({
         </div>
       </section>
 
+      {/* Interactive 4-Part Medical Semantic Engineering & Agent Safety Series */}
+      <section
+        id="section-medical-semantics"
+        aria-label="交互式科普连载：一次住院医嘱的完整语义工程"
+        className="flex flex-col gap-4 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
+          <div>
+            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+              交互式科普连载：一次住院医嘱的完整语义工程（4 篇全交互长文）
+            </h2>
+            <p className="font-body text-body-sm text-light-on-surface-variant">
+              从静态 RDF 临床字典、病房黑话消歧、运行态本体实时拦截到 Agent「大脑 × 双手」安全操作闭环，点击即可站内交互阅读或新标签全屏打开。
+            </p>
+          </div>
+          <span className="font-mono text-label-sm text-light-secondary">
+            {filteredMedicalArticles.length} / {MEDICAL_SEMANTIC_ARTICLES.length} 篇交互图解专题
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          {filteredMedicalArticles.map((article) => (
+            <article
+              key={article.id}
+              className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+            >
+              <div className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveHtmlArticle(article)}
+                  className="block text-left overflow-hidden rounded border border-light-outline-variant group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                  <EditorialCover
+                    cover={columnCovers.get(article.id)!}
+                    alt={article.title}
+                    className="w-full h-36 object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                  />
+                </button>
+
+                <div className="flex items-center justify-between gap-2 font-mono text-label-sm">
+                  <span className="text-light-primary font-semibold">
+                    {article.part} · {article.code}
+                  </span>
+                  <span className="text-light-on-surface-variant tabular-nums">
+                    {article.duration}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveHtmlArticle(article)}
+                  className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary text-balance"
+                >
+                  {article.shortTitle}
+                </button>
+
+                <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                  {article.summary}
+                </p>
+
+                <div className="font-mono text-label-sm text-light-secondary">
+                  交互模块：{article.interactiveHighlights.join(' · ')}
+                </div>
+              </div>
+
+              <footer className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveHtmlArticle(article)}
+                    className="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary hover:opacity-90 font-label text-label-md"
+                  >
+                    交互阅读全文
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCustomBrief(medicalArticleToBrief(article))}
+                    className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
+                  >
+                    要点速览
+                  </button>
+                </div>
+                <a
+                  href={article.htmlPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+                >
+                  独立页面打开 ↗
+                </a>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <AdSenseSlot placement="article" />
       <GeoSummaryBand page="ontology" />
+
+      <HtmlArticleModal
+        article={activeHtmlArticle}
+        onClose={() => setActiveHtmlArticle(null)}
+        onSelectArticle={(next) => setActiveHtmlArticle(next)}
+      />
     </>
   );
 }

@@ -488,6 +488,42 @@ test('freellmSyncedData active offers include 2026-12 additions and exclude depr
   assert.ok(skippedIds.length >= 26, `Expected at least 26 baseline-covered articles, got ${skippedIds.length}`);
 });
 
+test('MEDICAL_SEMANTIC_ARTICLES mounts all 4 existing HTML narratives and syncs with GEO sitemap/llms/JSON-LD', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { MEDICAL_SEMANTIC_ARTICLES, medicalArticleToBrief } = await import('../data/medicalSeries');
 
+  assert.equal(MEDICAL_SEMANTIC_ARTICLES.length, 4);
+  const ids = new Set(MEDICAL_SEMANTIC_ARTICLES.map((a) => a.id));
+  assert.equal(ids.size, 4);
 
+  const sitemap = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf8');
+  const llmsFull = fs.readFileSync(path.resolve(process.cwd(), 'public/llms-full.txt'), 'utf8');
+  const robotsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf8');
 
+  assert.match(robotsTxt, /OAI-SearchBot/);
+  assert.match(robotsTxt, /PerplexityBot/);
+  assert.match(robotsTxt, /Sitemap: https:\/\/freellm\.top\/sitemap\.xml/);
+  assert.match(llmsTxt, /llms-full\.txt/);
+  assert.match(llmsFull, /科普篇 04/);
+
+  for (const article of MEDICAL_SEMANTIC_ARTICLES) {
+    assert.ok(article.htmlPath.startsWith('/assets/aistudio/'));
+    const diskPath = path.resolve(process.cwd(), 'public', article.htmlPath.replace(/^\//, ''));
+    assert.equal(fs.existsSync(diskPath), true, `Missing HTML file on disk: ${diskPath}`);
+    assert.ok(sitemap.includes(article.canonicalUrl), `Missing canonical URL in sitemap: ${article.canonicalUrl}`);
+    assert.ok(llmsTxt.includes(article.canonicalUrl), `Missing canonical URL in llms.txt: ${article.canonicalUrl}`);
+    assert.ok(llmsFull.includes(article.canonicalUrl), `Missing canonical URL in llms-full.txt: ${article.canonicalUrl}`);
+
+    const brief = medicalArticleToBrief(article);
+    assert.equal(brief.id, article.id);
+    assert.equal(brief.url, article.htmlPath);
+    assert.ok(brief.points.length >= 4);
+  }
+
+  const ontoLd = buildPageJsonLd('ontology', 'https://freellm.top') as {
+    '@graph': Array<{ hasPart?: Array<{ url: string }> }>;
+  };
+  assert.equal(ontoLd['@graph'][0].hasPart?.length, 4);
+});

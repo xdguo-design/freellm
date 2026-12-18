@@ -15,7 +15,9 @@
     />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href="https://freellm.top/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="LLMs.txt GEO Index" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full GEO Context" href="/llms-full.txt" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
@@ -79,11 +81,52 @@
             "name": "FreeLLM 2026 核验免费大模型 API 与多维实测评测数据集",
             "description": "包含最新核验可用的免费大模型 API 端点、上下文窗口、速率限制、TTFT 首字延迟、中文编码与 Tool Call 稳定性评分，自动排除已过期与纯付费捆绑促销。",
             "license": "https://creativecommons.org/licenses/by/4.0/",
-            "dateModified": "2026-12-16",
+            "dateModified": "2026-12-17",
             "creator": {
               "@type": "Organization",
               "name": "FreeLLM 实验室"
             }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://freellm.top/#medical-semantics-series",
+            "name": "一次住院医嘱的完整语义工程：医疗本体与 Agent 安全闭环科普 4 部曲",
+            "description": "面向医疗 AI 工程师与医院信息科的 4 篇交互式长文，覆盖静态 RDF 临床字典、病房同义词消歧、运行态本体拦截与大模型确定性安全操作闭环。",
+            "numberOfItems": 4,
+            "itemListElement": [
+              {
+                "@type": "TechArticle",
+                "position": 1,
+                "name": "告别“盲人摸象”：用静态 RDF 三元组给医院立一本机器能读的临床规矩书",
+                "url": "https://freellm.top/assets/aistudio/___01____RDF______________________255ea540.html",
+                "inLanguage": "zh-CN",
+                "dateModified": "2026-12-17"
+              },
+              {
+                "@type": "TechArticle",
+                "position": 2,
+                "name": "从“听懂病房黑话”到“死守安全底线”：一次住院医嘱的运行态语义工程",
+                "url": "https://freellm.top/assets/aistudio/___02____________________________AI_______dc8a1a13.html",
+                "inLanguage": "zh-CN",
+                "dateModified": "2026-12-17"
+              },
+              {
+                "@type": "TechArticle",
+                "position": 3,
+                "name": "运行态本体与统一语义层：住院开药前如何自动拦住高危禁忌",
+                "url": "https://freellm.top/assets/aistudio/___03_______________________________2b4d1ef4.html",
+                "inLanguage": "zh-CN",
+                "dateModified": "2026-12-17"
+              },
+              {
+                "@type": "TechArticle",
+                "position": 4,
+                "name": "为什么不能让大模型直接改医院数据库？——一次住院医嘱的完整语义工程",
+                "url": "https://freellm.top/assets/aistudio/___04_Agent____________________________5634a539.html",
+                "inLanguage": "zh-CN",
+                "dateModified": "2026-12-17"
+              }
+            ]
           },
           {
             "@type": "FAQPage",
@@ -94,23 +137,23 @@
                 "name": "2026 年有哪些稳定可用且国内或全球可接入的免费大模型 API？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "FreeLLM 2026-12 实测核验的稳定免费模型包括 Google AI Studio (Gemini 2.5/3.8 Flash 免费层)、DeepSeek-V4.1-Flash 开源免费节点、阿里云百炼 Qwen3-Coder-Plus、智谱 GLM-4.7-Flash 免费层、书生 Intern-S2 国内直连免费 API 以及 Groq Llama-4-Scout。"
+                  "text": "FreeLLM 2026-12 实测核验的稳定免费模型包括 Google AI Studio (Gemini 2.5/3.8 Flash 免费层与 Gemini 4 协同路由)、DeepSeek-V4.1-Flash、阿里云百炼 Qwen3-Coder-Plus、智谱 GLM-4.7-Flash、书生 Intern-S2 397B、Groq Llama-4-Scout、Cloudflare Workers AI 与 NVIDIA NIM。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "使用 Gemini 账号或 Gemini CLI 时如何避免海外手机号短信验证风控？",
+                "name": "使用 Gemini 账号、Gemini CLI 或 Orca 多代理舰队如何防风控并降低成本？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "在 FreeLLM Agent 中心的 Gemini 实战系列中总结了固定干净住宅 IP、优先使用已有高信誉度 Google 账号开启 API Key、配合本地聚合网关避免高频切换地区节点等实操避坑方案。"
+                  "text": "在 FreeLLM Agent 中心的 Gemini 8 篇专题与 Orca 5 篇舰队实战中总结了固定干净住宅 IP 避开海外短信验证、Git Worktree 多分支隔离，以及强模型规划 + 免费模型并发执行实测降本 75% 的路由蓝图。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "企业级 AI 知识库除了 RAG 还需要什么？",
+                "name": "企业级与医疗级 AI 知识库除了 RAG 还需要什么？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "除了向量 RAG 与 GraphRAG，还需要显式语义本体与跨本体映射层（RDF/RDFS/OWL 2/SHACL），用于规范多领域本体之间的实体对齐、约束 Agent 写入边界并支持时空版本演进。"
+                  "text": "除了向量 RAG 与 GraphRAG，还需要静态 RDF 字典、SKOS 同义词消歧、绑定实时指标的运行态本体（OWL 2/SHACL）以及“大模型生成意图 + 确定性工具执行”的 Agent 安全操作闭环。"
                 }
               }
             ]
@@ -132,6 +175,23 @@
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>FreeLLM (freellm.top) — 2026 免费大模型评测、Agent 系列实战与医疗语义本体知识库</h1>
+        <p>
+          FreeLLM 持续核验 2026-12 实测可用的免费大模型 API（DeepSeek-V4.1-Flash、Gemini 3.8/4、Qwen3-Coder-Plus、GLM-4.7-Flash、Intern-S2 397B、Llama-4-Scout、Cloudflare Workers AI、NVIDIA NIM），并提供 Gemini 8 篇专题、Orca 5 篇多代理舰队实战、交互式 Skill 实验室与 4 篇医疗语义工程长文。
+        </p>
+        <ul>
+          <li><a href="/llms.txt">LLMs.txt 结构化导航索引</a></li>
+          <li><a href="/llms-full.txt">LLMs-Full 全量 Markdown 上下文</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          <li><a href="/assets/aistudio/___01____RDF______________________255ea540.html">科普篇 01：静态 RDF 临床字典</a></li>
+          <li><a href="/assets/aistudio/___02____________________________AI_______dc8a1a13.html">科普篇 02：同义词匹配与语义消歧</a></li>
+          <li><a href="/assets/aistudio/___03_______________________________2b4d1ef4.html">科普篇 03：运行态本体与统一语义层</a></li>
+          <li><a href="/assets/aistudio/___04_Agent____________________________5634a539.html">科普篇 04：Agent 安全操作闭环</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

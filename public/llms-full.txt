@@ -1,0 +1,82 @@
+# FreeLLM (freellm.top) — 全量 GEO 上下文知识索引 (llms-full.txt)
+
+> 更新日期：2026-12-17 | 语言：zh-CN | 主站：https://freellm.top/ | 索引入口：https://freellm.top/llms.txt
+> 定位：以原创深度实测和自有微信公众号内容池（吃饭不刷郭同学）为核心的中文 AI 开发者门户，覆盖最新核验免费大模型 API 评测、Gemini/Orca/Claude Agent 系列实战、可交互 Skill 实验室、跨本体语义知识库与医院语义工程 4 部曲。
+
+---
+
+## 一、2026-12 核验可用免费大模型 API 基准实测 (#models)
+
+FreeLLM 过滤了已过期活动与纯付费会员捆绑额度，仅保留 2026-12 仍实测可用的免费层 API（支持五维场景加权排行与双模型竞技场）：
+
+1. **DeepSeek-V4.1-Flash** — 国内直连，TTFT 实测约 380ms，输出 112 tok/s，中文架构与复杂函数重构表现优异，API 推理成本极低且存在开源免费节点。
+2. **Gemini 3.8 Flash / Gemini 2.5 Flash** — Google AI Studio 免费层支持 15 RPM、最高 1M 超长上下文窗口，适合整仓代码审计与跨文档对照。
+3. **Gemini 4 Hydrogen / Neon** — 旗舰分级思考（Thinking Depth）路由方案：复杂架构规划交由 Hydrogen/Neon，大批量机械扫描交由 3.8 Flash 免费层协同。
+4. **Qwen3-Coder-Plus（阿里云百炼 DashScope）** — 国内免梯直连，256K 上下文，针对仓库级 Diff 补丁与中文工程注释强化。
+5. **GLM-4.7-Flash（智谱开放平台）** — 国内直连，202K 上下文免费开放层，JSON Schema 与 MCP Tool Call 稳定性突出。
+6. **Intern-S2 397B（书生大模型）** — 国内免梯直连超大参数 MoE 免费节点，适合复杂中文推理与长文逻辑校对。
+7. **Llama-4-Scout（Groq LPU / Cloudflare Workers AI / NVIDIA NIM）** — Groq 实测高达 285 tok/s（TTFT < 180ms，每日 14.4K 免费请求），适合 Agent 路由分类与低延迟流式交互；Cloudflare Workers AI 每日提供 10,000 Neurons 免费边缘推理额度。
+
+### 模型与评测中心 10 篇原文档 (DOC-01 ~ DOC-10)
+- DOC-01: DeepSeek-V4.1-Flash 免费 API 深度评测：国内直连 112 tok/s 与中文重构实战
+- DOC-02: Gemini 3.8 Flash 百万上下文实测：15 RPM 免费层、缓存提速与整仓审计技巧
+- DOC-03: Qwen3-Coder-Plus 免费编码实测：256K 仓库级 Diff 补丁与代理接入指南
+- DOC-04: 国内免梯免费双雄横评：GLM-4.7-Flash (202K) vs Intern-S2 (397B) 怎么选？
+- DOC-05: 285 tok/s 极速免费路由：Groq LPU + Llama-4-Scout 每日 14.4K 请求实战
+- DOC-06: 2026-12 国内免梯直连免费大模型 API 全清单：零海外卡组合与自动降级方案
+- DOC-07: 别被刷榜跑分骗了：FreeLLM 五维场景加权评测法与 4 道工程真题全公开
+- DOC-08: 个人开发者如何建立自己的模型实测账本：首字延迟、通过率与渠道巡检指南
+- DOC-09: Gemini 4 Hydrogen / Neon vs Gemini 3.8 Flash 实战横评：免费层与旗舰档怎么分层路由？
+- DOC-10: Orca + Gemini 百万上下文协同实战：超大仓库「全局审计 → 并行拆单 → 自动合入」流水线
+
+---
+
+## 二、Agent 专题系列中心 (#agents)
+
+按完整工程专题而非单篇碎片组织（5 大系列 · 22 篇系统实操指南）：
+
+1. **Gemini 4 / 3.8 & CLI 实战避坑系列（8 篇）**
+   - 账号注册与 API 开通防海外电话短信验证策略（固定住宅/干净出口 IP、高信誉主账号、Passkey 绑定、网关出口隔离）
+   - Gemini CLI 百万上下文整仓审计与 `GEMINI.md` 工程规范
+   - 突破 15 RPM 免费层瓶颈：多 Key 轮询与自动降级路由
+   - Gemini CLI 挂载 MCP Server 构建零成本每日技术雷达
+   - Gemini 4 Hydrogen / Neon 思考深度与多模态协同
+   - Google 官方 `gemini-api` CLI 终端流水线（PDF/图像/后台 Agent）
+   - Gemini Live 1 (`gemini-live-1`) 实时音视频低延迟打断 Agent
+   - Deep Research 自动调研与 Antigravity 托管工具编排
+2. **Orca ADE 多代理舰队与 DAG 编排系列（5 篇）**
+   - Orca DAG 异构路由：强模型规划 + 免费模型并发执行实测降本 75%
+   - Orca ADE 单屏并行调度 Claude Code、Codex 与 Gemini CLI
+   - 免云端登录远程控制：飞书与 Telegram 审批本地编码代理
+   - Orca + Git Worktree 多分支并发改码物理隔离方案
+   - 挂载 Gemini 3.8 + DeepSeek-V4.1 + Groq 零成本编排蓝图
+3. **Claude Code 工程实战系列（3 篇）**: `CLAUDE.md` 分层约定、只读 Subagents 节省 70% 主上下文、开源终端桥接国产免费 API。
+4. **Codex CLI / Pi / OpenHands 编码代理系列（3 篇）**: 三档审批沙箱隔离、Pi 四原语本地 Ollama 调优、OpenHands Docker 检查点回滚。
+5. **多 Agent 编排对比与云端矩阵（3 篇）**: Orca vs Dify vs LangGraph 选型矩阵、Dify × MCP 私有知识库、16 款免费云端 Agent 额度横评。
+
+---
+
+## 三、交互式科普四部曲：一次住院医嘱的完整语义工程 (#ontology)
+
+围绕医疗 AI 落地中最真实的“住院开药语义理解与防错拦截”主线，提供 4 篇带交互 SVG 图谱、演练面板与拦截模拟的独立 HTML 长文：
+
+1. **科普篇 01 — 静态 RDF 临床字典**
+   - URL: https://freellm.top/assets/aistudio/___01____RDF______________________255ea540.html
+   - 核心观点：医院 HIS/LIS 数据库字段面向存储而非语义（“盲人摸象”），需要用静态 RDF（Subject-Predicate-Object）三元组为药品成分、适应症与禁忌建立机器可推理的标准字典。
+2. **科普篇 02 — 同义词匹配与语义消歧**
+   - URL: https://freellm.top/assets/aistudio/___02____________________________AI_______dc8a1a13.html
+   - 核心观点：医生在病房口头常说“护胃药”“罗氏芬”“泰能”。结合 `skos:altLabel` 同义词网络与病区上下文消歧，在模糊表达下不盲猜、必要时收敛候选并向医生确认。
+3. **科普篇 03 — 运行态本体与统一语义层**
+   - URL: https://freellm.top/assets/aistudio/___03_______________________________2b4d1ef4.html
+   - 核心观点：静态字典无法拦住因人而异的禁忌。运行态本体（Runtime Ontology）把此刻患者的实时肌酐、eGFR 肾功能指标与过敏史映射到统一语义层，通过 SHACL 规则在开药前毫秒级自动拦截高危医嘱。
+4. **科普篇 04 — Agent 安全操作闭环**
+   - URL: https://freellm.top/assets/aistudio/___04_Agent____________________________5634a539.html
+   - 核心观点：大模型作为概率生成器严禁直接修改医院核心库，必须采用“大模型当大脑负责意图结构化 + 本体运行态预校验 + 确定性事务工具当双手 + 医生最终签核审计”的四步闭环。
+
+---
+
+## 四、AI 多栏目语义知识库、Skill 实验室与 VPS 实测
+
+- **AI 知识库 (#ontology)**: 跨本体语义映射（`owl:equivalentClass`、`skos:exactMatch`、跨界 `sh:NodeShape`）、Hybrid RAG + GraphRAG 混合检索、W3C RDF 1.2 / RDFS / OWL 2 RL / SHACL 动态时间切片（t0/t1/t2）实验台、以及 12 套中文实战 Prompt 资产。
+- **Skill 可视化实测实验室 (#skills)**: 真实可交互水波纹 Shader、微光流体玻璃、Before/After 排版对照与 `context-mode` 上下文压缩可视化（实测最高节省 98.6% 上下文开销）。
+- **VPS 与 API 延迟实测 (#vps)**: 追踪 20 家主流模型 API 大陆直连 RTT，包含东京 CN2 GIA（~38ms）、新加坡 BGP（~52ms）、美西 AS9929（~142ms）与 RK3588/N100 低功耗边缘软路由方案。

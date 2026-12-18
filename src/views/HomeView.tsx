@@ -612,7 +612,7 @@ export function HomeView({
             <div className="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="font-title text-title-sm text-light-on-surface">
-                  跨本体映射与知识库专题
+                  医疗本体 × Agent 安全科普 4 部曲
                 </span>
                 <button
                   type="button"
@@ -623,14 +623,14 @@ export function HomeView({
                 </button>
               </div>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                不止 RAG：包含跨本体映射桥接、动态时间切片推理与 Prompt 实战资产。
+                含静态 RDF、病房黑话消歧、运行态本体拦截与 Agent 闭环 4 篇交互长文，及跨本体映射实验室。
               </p>
               <button
                 type="button"
-                onClick={() => onNavigate('ontology', 'dynamic-graph')}
+                onClick={() => onNavigate('ontology', 'dynamic-graph', 'section-medical-semantics')}
                 className="mt-1 inline-flex items-center justify-center w-full px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md"
               >
-                进入多栏目知识库 →
+                阅读 4 篇语义工程交互科普 →
               </button>
             </div>
           </div>

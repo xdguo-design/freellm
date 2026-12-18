@@ -1,7 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Allow Generative AI Answer Engines (GEO)
+# Allow Generative AI Search & Answer Engines (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -11,7 +15,13 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Anthropic-ai
 Allow: /
 
 User-agent: Google-Extended
@@ -20,5 +30,11 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-# GEO Index
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://freellm.top/sitemap.xml
+
+# GEO Indexes (llmstxt.org)
 # https://freellm.top/llms.txt
+# https://freellm.top/llms-full.txt

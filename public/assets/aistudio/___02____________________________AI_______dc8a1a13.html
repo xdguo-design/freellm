@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>从“听懂病房黑话”到“死守安全底线”：一次住院医嘱的运行态语义工程</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #fbeaea;
+      --warning-container: #fdf4e3;
+      --ok-container: #e9f5ee;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Fonts (Noto Sans SC first for Chinese readability) */
+      --font-headline: 'Noto Sans SC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans SC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans SC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative, tuned for CJK balance) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      background-color: var(--background);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Band washes */
+    .wash-band {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--card-border);
+    }
+
+    /* Status cards (Treatment 1) */
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    /* Chips (Treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--ok-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Hero overview cards */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Ward 4 scenarios preview grid */
+    .ward-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .ward-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .ward-card[data-risk="warn"] { border-top-color: var(--warning); }
+    .ward-card[data-risk="alert"] { border-top-color: var(--error); }
+    .ward-quote {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .ward-trap {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Interactive 3-layer flowchart container */
+    .flow-workspace {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .case-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .switcher-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .case-btn {
+      appearance: none;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .case-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .case-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--card-lift);
+    }
+    .case-btn[data-kind="alert"].is-active {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* SVG Flowchart wrapper */
+    .svg-frame {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .flow-svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+    }
+    .svg-box {
+      fill: var(--background);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+    }
+    .svg-box-layer1 {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-box-layer2 {
+      fill: var(--surface-container-low);
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .svg-box-layer3-ok {
+      fill: var(--ok-container);
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .svg-box-layer3-warn {
+      fill: var(--warning-container);
+      stroke: var(--warning);
+      stroke-width: 2;
+    }
+    .svg-box-layer3-alert {
+      fill: var(--error-container);
+      stroke: var(--error);
+      stroke-width: 2.2;
+    }
+    .svg-band-bg {
+      fill: var(--tertiary);
+      fill-opacity: 0.08;
+    }
+    .svg-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+    .svg-sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 11.5px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 11px;
+      fill: var(--primary);
+    }
+    .svg-tag-ok { fill: var(--secondary); }
+    .svg-tag-warn { fill: var(--warning); }
+    .svg-tag-alert { fill: var(--error); }
+    .svg-arrow {
+      stroke: var(--outline);
+      stroke-width: 2;
+      fill: none;
+    }
+    .svg-arrow-active {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+    .svg-arrow-alert {
+      stroke: var(--error);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Live 3-layer trace cards below SVG */
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trace-step {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .trace-step[data-layer="2"] { border-left-color: var(--tertiary); }
+    .trace-step[data-layer="3"][data-status="ok"] { border-left-color: var(--tertiary); }
+    .trace-step[data-layer="3"][data-status="warn"] { border-left-color: var(--warning); }
+    .trace-step[data-layer="3"][data-status="alert"] { border-left-color: var(--error); }
+
+    .trace-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .trace-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .trace-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.55;
+    }
+    .trace-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .code-token {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.15rem 0.5rem;
+    }
+
+    /* Deep-dive mechanism cards (Section 3) */
+    .mechanism-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .mechanism-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .mechanism-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .mech-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .mech-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.3125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .mech-aside {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .mech-aside[data-status="ok"] { border-left-color: var(--tertiary); }
+    .mech-aside[data-status="warn"] { border-left-color: var(--warning); }
+    .mech-aside[data-status="alert"] {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    .dict-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dict-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .dict-from {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .dict-to {
+      color: var(--on-primary-container);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Interactive Safety Triage Drill (Mechanism 4) */
+    .triage-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+    .triage-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .triage-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .triage-btn {
+      appearance: none;
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .triage-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .triage-btn.is-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+      background-color: var(--surface-container);
+    }
+    .triage-btn[data-outcome="danger"].is-selected {
+      box-shadow: 0 0 0 2px var(--error);
+      background-color: var(--error-container);
+    }
+    .triage-btn[data-outcome="safe"].is-selected {
+      box-shadow: 0 0 0 2px var(--tertiary);
+      background-color: var(--ok-container);
+    }
+    .triage-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .triage-feedback[data-outcome="danger"] {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+    .triage-feedback[data-outcome="safe"] {
+      border-left-color: var(--tertiary);
+      background-color: var(--ok-container);
+    }
+
+    /* Comparison Table (Section 4) */
+    .table-wrap {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--card-lift);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+    thead th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .col-dim {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      width: 19%;
+    }
+    .col-legacy {
+      color: var(--on-surface-variant);
+      width: 39%;
+    }
+    .col-semantic {
+      color: var(--on-surface);
+      width: 42%;
+      background-color: color-mix(in srgb, var(--surface-container-low) 55%, var(--background));
+    }
+
+    /* Safety Band Visual (Treatment 5: Target Reference-Range Band) */
+    .safety-chart-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+    }
+    .band-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+    }
+
+    /* Callout & Footer */
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      color: var(--on-primary-container);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .callout p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .source-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .source-note p {
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .mechanism-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .wash-band, .flow-workspace, .mechanism-card, .safety-chart-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="kicker">一次住院医嘱的完整语义工程 · 第 2 节：运行态本体与统一语义层</div>
+        <h1 class="title">从“听懂病房黑话”到“死守安全底线”：AI 如何接住一条住院医嘱？</h1>
+        <p class="lede">
+          在医院病房里，医生查房时嘴里说的是“挂两克罗氏芬”“停昨晚那片护胃药”，电脑系统里存的却是冷冰冰的通用药名、剂型编码和化验单数字。如果让大模型直接去猜数据库，一旦猜错就可能酿成医疗事故。本节用最通俗的话，拆解连接“病房口语”和“患者实时病情”的关键枢纽——运行态本体（统一语义层）。
+        </p>
+
+        <div class="hero-stats">
+          <div class="status-card" data-status="info">
+            <p class="stat-label">第 1 节已备好 · 静态临床字典</p>
+            <p class="stat-value">通用规矩书</p>
+            <p class="stat-desc">写明了“某种药有什么禁忌”，但还不知道“3床张大爷今天刚做完什么检查”。</p>
+          </div>
+          <div class="status-card" data-status="ok">
+            <p class="stat-label">第 2 节核心 · 运行态本体</p>
+            <p class="stat-value">活的唯一真相源</p>
+            <p class="stat-desc">把电子病历、化验单、影像和同义词词典实时拧成一股绳，拒绝瞎猜表结构。</p>
+          </div>
+          <div class="status-card" data-status="alert">
+            <p class="stat-label">安全铁律 · 宁停勿猜</p>
+            <p class="stat-value">不懂就问机制</p>
+            <p class="stat-desc">面对“加10ml浓盐补钾”等高危简称，绝不自作主张，立即拦截并向医生反问确认。</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: THE PROBLEM -->
+      <section aria-labelledby="sec1-title">
+        <div class="section-header">
+          <p class="section-eyebrow">01 · 为什么不能让 AI 直接“看表猜意”？</p>
+          <h2 id="sec1-title" class="section-title">病房里的四句大白话，藏着大模型最容易翻车的四个坑</h2>
+          <p class="section-intro">
+            很多人以为让 AI 处理医嘱，只要把医院数据库的表结构丢给大模型去查就行（行业里常叫 Schema RAG）。但在真实医疗场景里，大模型最危险的毛病不是“不会答”，而是<strong>语气无比自信、格式挑不出毛病，内容却对不上号</strong>的幻觉。
+          </p>
+        </div>
+
+        <div class="prose">
+          <p>
+            数据治理实践早就证明：同一个词，不同部门、不同医生喊出来的名字和口径往往不一样。更何况在分秒必争的查房现场，医生习惯用商品名、简称甚至时间指代来下达口头指令。没有统一语义层做翻译和校验，大模型就像在没有路标的迷宫里摸黑找路。
+          </p>
+        </div>
+
+        <div class="ward-grid">
+          <article class="ward-card">
+            <span class="chip" data-status="info">俗名与口语动词</span>
+            <h3 class="ward-quote">“挂两克罗氏芬”</h3>
+            <p class="ward-trap"><strong>翻车风险：</strong>“罗氏芬”是商品名，“挂”是方言口语。如果词典没对齐，AI 可能找不到药名，或漏掉“静脉滴注”给药途径和青霉素/头孢过敏核查。</p>
+          </article>
+
+          <article class="ward-card">
+            <span class="chip" data-status="info">时间与类别指代</span>
+            <h3 class="ward-quote">“停昨晚那片护胃药”</h3>
+            <p class="ward-trap"><strong>翻车风险：</strong>医院药房里有几十种“护胃药”。AI 若只靠关键词模糊搜药典，根本不知道“昨晚”这位患者具体吃的是哪一片。</p>
+          </article>
+
+          <article class="ward-card" data-risk="warn">
+            <span class="chip" data-status="warn">隐性病情冲突</span>
+            <h3 class="ward-quote">“加一片格华止”</h3>
+            <p class="ward-trap"><strong>翻车风险：</strong>格华止是降糖药。若 AI 只机械录入药品，没对齐患者今早刚出的<strong>肌酐异常化验单</strong>或<strong>造影预约</strong>，就会埋下乳酸酸中毒风险。</p>
+          </article>
+
+          <article class="ward-card" data-risk="alert">
+            <span class="chip" data-status="alert">高危简称陷阱</span>
+            <h3 class="ward-quote">“加10ml浓盐补钾”</h3>
+            <p class="ward-trap"><strong>翻车风险：</strong>“浓盐”常指浓氯化钠，补钾却要用氯化钾！且氯化钾严禁直接静脉推注。大模型若“听一半猜一半”直接下单，后果极其严重。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THREE-LAYER FLOWCHART (INTERACTIVE) -->
+      <section aria-labelledby="sec2-title">
+        <div class="section-header">
+          <p class="section-eyebrow">02 · 核心架构全景图</p>
+          <h2 id="sec2-title" class="section-title">三层语义对齐流程图：一条口语医嘱如何变成安全指令？</h2>
+          <p class="section-intro">
+            在第 1 节建好的“静态知识图谱”之上，运行态本体架起了一座三层过滤与对齐的桥梁。点击下方任意一句病房口语，观察它如何一步步完成“词法翻译 → 上下文锁定 → 安全裁决”。
+          </p>
+        </div>
+
+        <div class="flow-workspace">
+          <div class="case-switcher" role="group" aria-label="选择病房口语医嘱案例">
+            <span class="switcher-label">切换病房口语演练：</span>
+            <button type="button" class="case-btn is-active" data-case="ceftriaxone" onclick="selectCase('ceftriaxone')">
+              1. 挂两克罗氏芬
+            </button>
+            <button type="button" class="case-btn" data-case="omeprazole" onclick="selectCase('omeprazole')">
+              2. 停昨晚那片护胃药
+            </button>
+            <button type="button" class="case-btn" data-case="metformin" onclick="selectCase('metformin')">
+              3. 加一片格华止
+            </button>
+            <button type="button" class="case-btn" data-case="kcl" data-kind="alert" onclick="selectCase('kcl')">
+              4. 加10ml浓盐补钾（高危）
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg class="flow-svg" viewBox="0 0 920 330" role="img" aria-label="三层语义对齐流程图">
+              <defs>
+                <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--outline)" />
+                </marker>
+                <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--primary)" />
+                </marker>
+                <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Background safety band across Layer 2 & 3 -->
+              <rect class="svg-band-bg" x="235" y="14" width="670" height="302" rx="12"></rect>
+              <text x="250" y="34" class="svg-tag svg-tag-ok">统一语义层运行态（实时接入电子病历 EHR + 检验结果 + 临床规则）</text>
+
+              <!-- Input Node -->
+              <rect x="14" y="96" width="186" height="120" rx="10" class="svg-box"></rect>
+              <text x="30" y="122" class="svg-tag">输入 · 病房口语</text>
+              <text id="svg-input-quote" x="30" y="152" class="svg-title">“挂两克罗氏芬”</text>
+              <text id="svg-input-ctx" x="30" y="176" class="svg-sub">当前对象：3床住院患者</text>
+              <text id="svg-input-hint" x="30" y="196" class="svg-sub">存在：商品名 + 口语动词</text>
+
+              <!-- Arrow Input -> L1 -->
+              <line x1="200" y1="156" x2="246" y2="156" class="svg-arrow-active" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Layer 1 Box -->
+              <rect x="252" y="54" width="190" height="204" rx="10" class="svg-box-layer1"></rect>
+              <text x="268" y="80" class="svg-tag">第 1 层 · 词法标准化</text>
+              <text x="268" y="104" class="svg-title">同义词词典映射</text>
+              <line x1="268" y1="116" x2="426" y2="116" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <text id="svg-l1-a" x="268" y="140" class="svg-sub">• “罗氏芬” → 头孢曲松钠</text>
+              <text id="svg-l1-b" x="268" y="164" class="svg-sub">• “挂” → 静脉滴注</text>
+              <text id="svg-l1-c" x="268" y="188" class="svg-sub">• “两克” → 2.0 g</text>
+              <text id="svg-l1-d" x="268" y="222" class="svg-tag">输出：标准临床词元</text>
+
+              <!-- Arrow L1 -> L2 -->
+              <line x1="442" y1="156" x2="478" y2="156" class="svg-arrow-active" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Layer 2 Box -->
+              <rect x="480" y="54" width="212" height="204" rx="10" class="svg-box-layer2"></rect>
+              <text x="496" y="80" class="svg-tag svg-tag-ok">第 2 层 · 对象与上下文</text>
+              <text x="496" y="104" class="svg-title">Semantic RAG 与实体对齐</text>
+              <line x1="496" y1="116" x2="676" y2="116" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <text id="svg-l2-a" x="496" y="140" class="svg-sub">1. 锁定唯一药品语义对象</text>
+              <text id="svg-l2-b" x="496" y="164" class="svg-sub">2. 实时对齐 EHR 过敏史</text>
+              <text id="svg-l2-c" x="496" y="188" class="svg-sub">3. 联查今日检验与在用医嘱</text>
+              <text id="svg-l2-d" x="496" y="222" class="svg-tag svg-tag-ok">输出：患者唯一真相源</text>
+
+              <!-- Arrow L2 -> L3 -->
+              <line id="svg-arrow-l2-l3" x1="692" y1="156" x2="718" y2="156" class="svg-arrow-active" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Layer 3 Box -->
+              <rect id="svg-l3-box" x="724" y="54" width="176" height="204" rx="10" class="svg-box-layer3-ok"></rect>
+              <text id="svg-l3-tag" x="740" y="80" class="svg-tag svg-tag-ok">第 3 层 · 安全阀裁决</text>
+              <text id="svg-l3-title" x="740" y="104" class="svg-title">校验通过 · 放行</text>
+              <line x1="740" y1="116" x2="884" y2="116" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <text id="svg-l3-a" x="740" y="140" class="svg-sub">• 无青霉素/头孢过敏</text>
+              <text id="svg-l3-b" x="740" y="164" class="svg-sub">• 2.0g 在常规安全范围</text>
+              <text id="svg-l3-c" x="740" y="188" class="svg-sub">• 生成标准医嘱草稿</text>
+              <text id="svg-l3-d" x="740" y="222" class="svg-tag svg-tag-ok">→ 交付第 3 节执行</text>
+
+              <!-- Bottom Feedback Loop note -->
+              <path id="svg-feedback-path" d="M 811 258 L 811 294 L 107 294 L 107 222" class="svg-arrow" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"></path>
+              <rect x="330" y="280" width="275" height="24" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+              <text id="svg-feedback-text" x="467" y="296" text-anchor="middle" class="svg-sub">若遇高危或歧义：立即中断流转，向医生反问</text>
+            </svg>
+          </div>
+
+          <!-- 3-Column Live Detail Breakdown -->
+          <div class="trace-grid" aria-live="polite">
+            <div class="trace-step" data-layer="1">
+              <p class="trace-kicker">第 1 层 · 同义词词典清洗</p>
+              <h3 id="trace-l1-title" class="trace-heading">“罗氏芬”翻译成院内标准大名</h3>
+              <p id="trace-l1-body" class="trace-body">
+                把口语中的商品名“罗氏芬”和动作“挂”统一映射到医院标准药品词典，避免大模型按字面去数据库瞎找。
+              </p>
+              <div id="trace-l1-tokens" class="trace-pill-row">
+                <span class="code-token">罗氏芬 → 头孢曲松钠</span>
+                <span class="code-token">挂 → 静脉滴注</span>
+              </div>
+            </div>
+
+            <div class="trace-step" data-layer="2">
+              <p class="trace-kicker">第 2 层 · Semantic RAG 与图谱实体对齐</p>
+              <h3 id="trace-l2-title" class="trace-heading">锁定患者档案与临床实体关系</h3>
+              <p id="trace-l2-body" class="trace-body">
+                不查枯燥的数据库表字段，直接通过语义对象锁定“头孢曲松钠”，并对齐患者电子病历里的过敏史与肝肾功能。
+              </p>
+              <div id="trace-l2-tokens" class="trace-pill-row">
+                <span class="code-token">对象：注射用头孢曲松钠</span>
+                <span class="code-token">联查：过敏史(阴性)</span>
+              </div>
+            </div>
+
+            <div id="trace-l3-card" class="trace-step" data-layer="3" data-status="ok">
+              <p class="trace-kicker">第 3 层 · 运行态裁决与安全反馈</p>
+              <h3 id="trace-l3-title" class="trace-heading">安全放行：形成可执行的标准医嘱</h3>
+              <p id="trace-l3-body" class="trace-body">
+                剂量 2.0 g 符合成人常规范围，无配伍禁忌，生成带有明确药品编码和给药途径的指令，交给下游系统录入。
+              </p>
+              <div id="trace-l3-tokens" class="trace-pill-row">
+                <span class="chip">已校验 · 可放行</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FOUR MECHANISMS IN DEPTH -->
+      <section aria-labelledby="sec3-title">
+        <div class="section-header">
+          <p class="section-eyebrow">03 · 四大核心机制逐个拆解</p>
+          <h2 id="sec3-title" class="section-title">跑通一句医嘱，语义层背后到底做了哪四件事？</h2>
+          <p class="section-intro">
+            去掉复杂的算法公式，运行态本体的本事其实就藏在四步“笨功夫”里：先把话统一，再锁定对象，接着连上实时病历，最后拿不准时老老实实反问。
+          </p>
+        </div>
+
+        <div class="mechanism-stack">
+
+          <!-- Mechanism 1 -->
+          <article class="mechanism-card">
+            <div class="mech-header">
+              <h3 class="mech-title">机制一：同义词词典——给医院立一本“方言与大名对照簿”</h3>
+              <span class="chip" data-status="info">案例：“挂两克罗氏芬”</span>
+            </div>
+            <div class="mechanism-layout">
+              <div class="prose">
+                <p>
+                  医院里最容易出错的，是“一药多名、一口一词”。老医生习惯喊“罗氏芬”，药房系统里叫“注射用头孢曲松钠”，实习医生有时简写成“头孢曲松”；再加上各地口语里的“挂水”“吊瓶”“打点滴”，其实全都是“静脉滴注”。
+                </p>
+                <p>
+                  <strong>同义词词典</strong>的作用，就是把“一次定义、多处复用”的规矩立死：提前由药学部和信息科把所有商品名、俗称、缩写和方言动词，一对一绑定到唯一的国家/院内标准药品通用名和给药途径上。AI 不用再费劲“猜”罗氏芬是什么，查词典就能直接对齐。
+                </p>
+              </div>
+              <aside class="mech-aside" data-status="info">
+                <p class="stat-label">词典标准映射示例</p>
+                <ul class="dict-list">
+                  <li class="dict-row">
+                    <span class="dict-from">“罗氏芬” / “菌必治”</span>
+                    <span class="dict-to">头孢曲松钠（通用名）</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">“挂” / “吊一瓶”</span>
+                    <span class="dict-to">静脉滴注（给药途径）</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">“两克”</span>
+                    <span class="dict-to">剂量 2.0 g（标准单位）</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+          </article>
+
+          <!-- Mechanism 2 -->
+          <article class="mechanism-card">
+            <div class="mech-header">
+              <h3 class="mech-title">机制二：Semantic RAG 语义对象锁定——不猜表名，直接锁定“昨晚那片护胃药”</h3>
+              <span class="chip" data-status="info">案例：“停昨晚那片护胃药”</span>
+            </div>
+            <div class="mechanism-layout">
+              <div class="prose">
+                <p>
+                  如果按传统做法（Schema RAG），AI 听到“停昨晚那片护胃药”后，会拿着“护胃药”去数据库里做模糊文字搜索。结果表里根本没有“护胃药”这三个字，只有奥美拉唑、雷贝拉唑、硫糖铝等几十种专业药名，模型很容易张冠李戴，甚至找错数据库表。
+                </p>
+                <p>
+                  <strong>Semantic RAG（语义检索增强）</strong>彻底换了思路：它不让大模型直接面对冷冰冰的数据库底层表名，而是面向已经整理好的“业务语义对象”。系统先把“护胃药”识别为<strong>药物分类（抑酸/胃黏膜保护剂）</strong>，把“昨晚”识别为<strong>时间过滤条件</strong>，然后直接到患者昨晚的在用医嘱对象里一锁一个准——原来昨晚吃的是“奥美拉唑肠溶片 20mg”，直接命中唯一医嘱单号完成停药。
+                </p>
+              </div>
+              <aside class="mech-aside" data-status="ok">
+                <p class="stat-label">对象锁定过程（告别模糊瞎猜）</p>
+                <ul class="dict-list">
+                  <li class="dict-row">
+                    <span class="dict-from">类别约束</span>
+                    <span class="dict-to">消化系统 · 护胃/抑酸药</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">时间限定</span>
+                    <span class="dict-to">昨日 18:00–24:00 已执行</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">锁定结果</span>
+                    <span class="dict-to">奥美拉唑肠溶片（单号 #4092）</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+          </article>
+
+          <!-- Mechanism 3 -->
+          <article class="mechanism-card">
+            <div class="mech-header">
+              <h3 class="mech-title">机制三：图谱实体对齐——让“格华止”自动连上今早的肌酐检验单</h3>
+              <span class="chip" data-status="warn">案例：“加一片格华止”</span>
+            </div>
+            <div class="mechanism-layout">
+              <div class="prose">
+                <p>
+                  病房里真正的难题，往往不在“药名写得对不对”，而在“这个病人此刻能不能吃”。当医生说“加一片格华止”，即便 AI 知道格华止就是“盐酸二甲双胍片”，如果看不懂患者当下的病情变化，一样会出岔子。
+                </p>
+                <p>
+                  这就是<strong>知识图谱实体对齐</strong>和<strong>运行态联动</strong>的威力：知识图谱像一张立体关系网，把来自不同地方但本质相同的医学概念对齐到同一个节点（比如“格华止”、“二甲双胍”和图谱里的“双胍类降糖药”其实是同一个实体）。与此同时，运行态语义层把电子病历、化验室检验单和影像检查系统实时打通。一旦发现该患者<strong>今早刚出了肌酐异常（肾功能下降）的报告</strong>，或者<strong>明天预约了增强 CT（需用含碘造影剂）</strong>，图谱就会沿着实体关系立刻亮起黄灯，提醒医生停用或暂缓二甲双胍。
+                </p>
+              </div>
+              <aside class="mech-aside" data-status="warn">
+                <p class="stat-label">跨系统实体对齐链路</p>
+                <ul class="dict-list">
+                  <li class="dict-row">
+                    <span class="dict-from">实体对齐</span>
+                    <span class="dict-to">格华止 ＝ 盐酸二甲双胍</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">图谱关联规则</span>
+                    <span class="dict-to">肾功能不全 / 造影检查需停用</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">实时检验单命中</span>
+                    <span class="dict-to">今早血肌酐偏高 → 预警提示</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+          </article>
+
+          <!-- Mechanism 4 (High-Risk Trap + Interactive Triage) -->
+          <article class="mechanism-card">
+            <div class="mech-header">
+              <h3 class="mech-title">机制四：“不懂就问”安全反问机制——拆解“加10ml浓盐补钾”高危陷阱</h3>
+              <span class="chip" data-status="alert">高危拦截案例：“加10ml浓盐补钾”</span>
+            </div>
+            <div class="mechanism-layout">
+              <div class="prose">
+                <p>
+                  再聪明的 AI，也会遇到医生在忙碌中说出<strong>自相矛盾、简称混淆或缺少关键安全要素</strong>的话。“加10ml浓盐补钾”就是医院里极其典型的高危陷阱：在临床习惯里，“浓盐”通常指 <strong>10%浓氯化钠（补钠用的）</strong>，而补钾必须用 <strong>10%氯化钾（高警示药品）</strong>！两个字混在一句话里，就是致命的歧义。
+                </p>
+                <p>
+                  更要命的是，哪怕系统自己脑补成“氯化钾”，这句话里还缺了最关键的保命条件：<strong>氯化钾严禁直接静脉推注（静推可导致心脏骤停）</strong>，必须稀释在 500ml 以上的输液大瓶里缓慢静滴。因此，运行态本体在遇到定义模糊或高危约束缺失时，绝不允许大模型“大概率猜一个”去凑数，而是立刻启动<strong>“不懂就问”安全反问机制</strong>，锁死开单入口，弹出结构化选项请医生拍板。
+                </p>
+              </div>
+
+              <aside class="mech-aside" data-status="alert">
+                <p class="stat-label">AI 触发的“不懂就问”反问确认卡</p>
+                <ul class="dict-list">
+                  <li class="dict-row">
+                    <span class="dict-from">歧义拦截 ①</span>
+                    <span class="dict-to">“浓盐”与“补钾”冲突：请确认是 10%氯化钾？</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">高危阻断 ②</span>
+                    <span class="dict-to">缺失稀释溶媒：禁止静推，需配入何种大液体静滴？</span>
+                  </li>
+                  <li class="dict-row">
+                    <span class="dict-from">状态核对 ③</span>
+                    <span class="dict-to">已关联最新血钾报告，请确认当前滴速上限。</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+
+            <!-- Interactive Triage Tester -->
+            <div class="triage-box">
+              <p class="triage-prompt">互动体验：面对口头医嘱“给 5 床加 10ml 浓盐补钾”，你认为系统应该执行哪一种处理方案？</p>
+              <div class="triage-options" role="group" aria-label="选择系统处理方案">
+                <button type="button" class="triage-btn" data-outcome="danger" onclick="pickTriage(this, 'a')">
+                  <strong>方案 A（传统大模型猜词）：</strong>直接把“浓盐”翻译成 10%氯化钠 10ml，生成医嘱提交入库。
+                </button>
+                <button type="button" class="triage-btn" data-outcome="danger" onclick="pickTriage(this, 'b')">
+                  <strong>方案 B（自作聪明代改）：</strong>发现后面写了“补钾”，自行把药改成 10%氯化钾 10ml 直接下单。
+                </button>
+                <button type="button" class="triage-btn" data-outcome="safe" onclick="pickTriage(this, 'c')">
+                  <strong>方案 C（运行态本体“不懂就问”）：</strong>暂停生成医嘱，拦截歧义并弹出反问：要求医生明确是氯化钾还是氯化钠，并补全稀释大液体与静滴路径。
+                </button>
+              </div>
+              <div id="triage-feedback" class="triage-feedback" aria-live="polite">
+                请点击上方任意一种处理方案，查看临床后果与语义校验逻辑。
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: COMPARISON TABLE + SAFETY BAND -->
+      <section aria-labelledby="sec4-title">
+        <div class="section-header">
+          <p class="section-eyebrow">04 · 全面对比</p>
+          <h2 id="sec4-title" class="section-title">一张表看懂：传统“猜表模式”与“运行态统一语义层”差在哪？</h2>
+          <p class="section-intro">
+            为什么同样接上了大模型，有的系统一到真病房就频频闹笑话，有的却能稳稳当当做临床助手？根本区别在于底层有没有一套“用确定性规则约束不确定性”的运行态语义层。
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">对比维度</th>
+                <th scope="col">传统大模型直连 / Schema RAG（靠“猜”）</th>
+                <th scope="col">运行态本体 / 统一语义层（靠“对齐与校验”）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-dim">口语与俗名处理<br><span class="stat-label">如“挂两克罗氏芬”</span></td>
+                <td class="col-legacy">依赖模型记忆或字面搜索，遇到医院俗称、方言动词容易漏匹配或找错药品。</td>
+                <td class="col-semantic">
+                  <span class="chip" data-status="info">同义词词典固化</span>
+                  <div style="margin-top: var(--space-xs);">商品名、俗名、动作先过词典映射为院内唯一通用名与标准途径，全院口径统一。</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-dim">模糊指代识别<br><span class="stat-label">如“昨晚那片护胃药”</span></td>
+                <td class="col-legacy">去数据库表结构里盲搜“护胃药”，全院几十种胃药混在一起，极易指代错误。</td>
+                <td class="col-semantic">
+                  <span class="chip" data-status="info">Semantic RAG 锁定</span>
+                  <div style="margin-top: var(--space-xs);">按“药理分类 + 时间条件”直接锁定患者个人语义对象，精准命中昨晚在用医嘱单号。</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-dim">实时病情联动<br><span class="stat-label">如“加一片格华止”</span></td>
+                <td class="col-legacy">只完成“字面转医嘱”，看不到检验科刚出的肌酐报告或放射科的造影预约，各自为政。</td>
+                <td class="col-semantic">
+                  <span class="chip" data-status="info">图谱实体对齐</span>
+                  <div style="margin-top: var(--space-xs);">整合 EHR 病历、检验与影像视图，自动沿知识图谱排查肾功能及检查互斥禁忌。</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-dim">高危歧义与缺项<br><span class="stat-label">如“10ml浓盐补钾”</span></td>
+                <td class="col-legacy">大模型“按概率续写”的本能会强行选一个最像的答案，用流畅自信的语气掩盖致命错误。</td>
+                <td class="col-semantic">
+                  <span class="chip" data-status="alert">不懂就问安全阀</span>
+                  <div style="margin-top: var(--space-xs);">高警示药品与自相矛盾词汇立即拦截，绝不代做医疗决定，结构化反问医生确认。</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-dim">医疗合规容错率</td>
+                <td class="col-legacy">“大概率正确”即可交差，需要人工逐条二次核对，反而增加医生负担。</td>
+                <td class="col-semantic">
+                  <span class="chip">确定性约束不确定性</span>
+                  <div style="margin-top: var(--space-xs);">只有经过语义对齐和前置规则校验的指令，才允许进入下游执行，全程可审计可追溯。</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Vitals Reference-Range Band Diagram -->
+        <div class="safety-chart-card">
+          <h3 class="chart-title">三层拦截防线如何把“概率猜测”收束进“临床安全区间”？</h3>
+          <p class="chart-sub">对比无语义层直连与运行态本体三层对齐后，四类病房口语在进入 HIS 开单系统前的风险落点（绿色阴影带为允许进入执行层的安全区间）。</p>
+
+          <svg class="band-svg" viewBox="0 0 860 235" role="img" aria-label="四类病房医嘱在安全区间内的风险收敛示意图">
+            <!-- Target safe reference band (Treatment 5) -->
+            <rect class="svg-box" x="210" y="16" width="620" height="175" rx="8"></rect>
+            <rect x="210" y="16" width="210" height="175" rx="8" fill="var(--tertiary)" fill-opacity="0.12"></rect>
+            <rect x="420" y="16" width="200" height="175" fill="var(--data-3)" fill-opacity="0.07"></rect>
+            <rect x="620" y="16" width="210" height="175" rx="8" fill="var(--error)" fill-opacity="0.07"></rect>
+
+            <!-- Zone Headers -->
+            <text x="315" y="36" text-anchor="middle" class="svg-tag svg-tag-ok">安全可执行区（校验通过）</text>
+            <text x="520" y="36" text-anchor="middle" class="svg-tag svg-tag-warn">人工复核区（需看化验单）</text>
+            <text x="725" y="36" text-anchor="middle" class="svg-tag svg-tag-alert">高危拦截区（触发反问）</text>
+
+            <!-- Zone dividers -->
+            <line x1="420" y1="16" x2="420" y2="191" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+            <line x1="620" y1="16" x2="620" y2="191" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+
+            <!-- Row 1: 罗氏芬 -->
+            <text x="16" y="74" class="svg-title">1. “挂两克罗氏芬”</text>
+            <line x1="255" y1="70" x2="670" y2="70" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="3 3"></line>
+            <circle cx="670" cy="70" r="6" fill="var(--data-context)"></circle>
+            <circle cx="255" cy="70" r="7" fill="var(--tertiary)"></circle>
+            <text x="270" y="74" class="svg-sub">词典映射后安全放行</text>
+
+            <!-- Row 2: 护胃药 -->
+            <text x="16" y="110" class="svg-title">2. “停昨晚那片护胃药”</text>
+            <line x1="260" y1="106" x2="720" y2="106" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="3 3"></line>
+            <circle cx="720" cy="106" r="6" fill="var(--data-context)"></circle>
+            <circle cx="260" cy="106" r="7" fill="var(--tertiary)"></circle>
+            <text x="275" y="110" class="svg-sub">对象锁定单号后放行</text>
+
+            <!-- Row 3: 格华止 -->
+            <text x="16" y="146" class="svg-title">3. “加一片格华止”</text>
+            <line x1="455" y1="142" x2="755" y2="142" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="3 3"></line>
+            <circle cx="755" cy="142" r="6" fill="var(--data-context)"></circle>
+            <circle cx="455" cy="142" r="7" fill="var(--data-3)"></circle>
+            <text x="470" y="146" class="svg-sub">联查肌酐弹窗复核</text>
+
+            <!-- Row 4: 浓盐补钾 -->
+            <text x="16" y="182" class="svg-title">4. “加10ml浓盐补钾”</text>
+            <circle cx="645" cy="178" r="7" fill="var(--error)"></circle>
+            <text x="662" y="170" class="svg-tag svg-tag-alert">就地拦截，禁止入库</text>
+            <text x="662" y="185" class="svg-sub">反问确认药名与稀释液</text>
+
+            <!-- Legend at bottom -->
+            <circle cx="220" cy="218" r="5" fill="var(--data-context)"></circle>
+            <text x="232" y="222" class="svg-sub">无语义层直接盲猜时的原始风险位置</text>
+            <circle cx="490" cy="218" r="5" fill="var(--tertiary)"></circle>
+            <text x="502" y="222" class="svg-sub">经运行态本体对齐与校验后的最终处置落点</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TAKEAWAY & NEXT STEP -->
+      <section aria-labelledby="sec5-title">
+        <div class="callout">
+          <h2 id="sec5-title" class="callout-title">本节小结：让 AI 真正懂医院，靠的不是“更会猜”，而是“有据可查、有界可守”</h2>
+          <p>
+            通过同义词词典消除俗称歧义、用 Semantic RAG 锁定语义对象、靠图谱实体对齐打通电子病历与化验单，再用“不懂就问”拦住高危简称，第 2 节的运行态本体终于为住院医嘱算出了此时此刻的“唯一真相源”。下一节（第 3 节），这份经过严密校验的指令将交给“大模型大脑 + 确定性双手（规则引擎/RPA）”去稳稳录入医院信息系统，跑通完整闭环。
+          </p>
+        </div>
+      </section>
+
+      <footer class="source-note">
+        <p><strong>内容依据与参考脉络：</strong>本文基于住院医嘱语义工程整理框架（静态 RDF → 运行态本体 → Agent 执行闭环），并融合企业级统一语义层（Semantic Fabric / Semantic RAG 与对象锁定）、企业数据治理与同义词口径标准化、知识图谱实体对齐方法，以及企业级 AI Agent“确定性约束不确定性”与安全防幻觉机制撰写。</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const CASE_DATA = {
+      ceftriaxone: {
+        quote: `“挂两克罗氏芬”`,
+        ctx: `当前对象：3床住院患者`,
+        hint: `存在：商品名 + 口语动词`,
+        l1: [`• “罗氏芬” → 头孢曲松钠`, `• “挂” → 静脉滴注`, `• “两克” → 2.0 g`, `输出：标准临床词元`],
+        l2: [`1. 锁定唯一药品语义对象`, `2. 实时对齐 EHR 过敏史`, `3. 联查今日检验与在用医嘱`, `输出：患者唯一真相源`],
+        l3Tag: `第 3 层 · 安全阀裁决`,
+        l3Title: `校验通过 · 放行`,
+        l3Lines: [`• 无青霉素/头孢过敏`, `• 2.0g 在常规安全范围`, `• 生成标准医嘱草稿`, `→ 交付第 3 节执行`],
+        l3Status: `ok`,
+        feedback: `若遇高危或歧义：立即中断流转，向医生反问`,
+        t1Title: `“罗氏芬”翻译成院内标准大名`,
+        t1Body: `把口语中的商品名“罗氏芬”和动作“挂”统一映射到医院标准药品词典，避免大模型按字面去数据库瞎找。`,
+        t1Tokens: [`罗氏芬 → 头孢曲松钠`, `挂 → 静脉滴注`, `两克 → 2.0 g`],
+        t2Title: `锁定患者档案与过敏史`,
+        t2Body: `不查枯燥的数据库表字段，直接通过语义对象锁定“注射用头孢曲松钠”，并对齐患者电子病历里的过敏史记录。`,
+        t2Tokens: [`对象：注射用头孢曲松钠`, `联查：青霉素/头孢过敏史(阴性)`],
+        t3Title: `安全放行：形成可执行的标准医嘱`,
+        t3Body: `剂量 2.0 g 符合成人常规范围，无配伍禁忌，生成带有明确药品编码和给药途径的指令，交给下游系统录入。`,
+        t3Chip: `已校验 · 可放行`,
+        t3ChipStatus: `ok`
+      },
+      omeprazole: {
+        quote: `“停昨晚那片护胃药”`,
+        ctx: `当前对象：3床住院患者`,
+        hint: `存在：时间指代 + 类别泛称`,
+        l1: [`• “停” → 停止长期/临时医嘱`, `• “昨晚” → 昨日晚间时段`, `• “护胃药” → 抑酸/护胃类`, `输出：带时空条件的词元`],
+        l2: [`1. Semantic RAG 锁定在用医嘱`, `2. 过滤：昨日晚间口服护胃药`, `3. 命中：奥美拉唑肠溶片 #4092`, `输出：唯一医嘱对象`],
+        l3Tag: `第 3 层 · 安全阀裁决`,
+        l3Title: `精准锁定 · 放行停药`,
+        l3Lines: [`• 仅命中 1 条在用记录`, `• 非高危冲突停药指令`, `• 生成停用医嘱单 #4092`, `→ 交付第 3 节执行`],
+        l3Status: `ok`,
+        feedback: `Semantic RAG 直接按对象与时段锁定，不猜药房表`,
+        t1Title: `拆解时间修饰与功能类别`,
+        t1Body: `不把“护胃药”强行当成某个药名去硬搜，而是先拆出动作“停”、时间“昨晚”和药理分类“护胃药”。`,
+        t1Tokens: [`停 → 停止医嘱`, `昨晚 → T-1 晚间`, `护胃药 → 抑酸/胃黏膜保护`],
+        t2Title: `Semantic RAG 锁定唯一在用医嘱`,
+        t2Body: `直接访问患者的语义医嘱视图，在“昨晚已执行口服药”中精准锁定唯一一条护胃药记录：奥美拉唑肠溶片 20mg。`,
+        t2Tokens: [`Semantic RAG 命中：#4092`, `通用名：奥美拉唑肠溶片`],
+        t3Title: `精准放行：下发对应医嘱停用指令`,
+        t3Body: `消除了全院几十种胃药的混淆可能，确认对象唯一后放行停药指令，确保停的是“昨晚吃的那一片”。`,
+        t3Chip: `唯一锁定 · 放行停药`,
+        t3ChipStatus: `ok`
+      },
+      metformin: {
+        quote: `“加一片格华止”`,
+        ctx: `当前对象：3床住院患者`,
+        hint: `存在：商品名 + 潜在化验冲突`,
+        l1: [`• “加” → 新增口服医嘱`, `• “一片” → 1 片（按规格0.5g）`, `• “格华止” → 盐酸二甲双胍`, `输出：标准降糖药词元`],
+        l2: [`1. 图谱实体对齐至“双胍类”`, `2. 联查今日血肌酐检验报告`, `3. 联查明日增强 CT 检查预约`, `发现：血肌酐偏高 + 拟做造影`],
+        l3Tag: `第 3 层 · 警告拦截`,
+        l3Title: `弹窗提示 · 需医生复核`,
+        l3Lines: [`• 命中肾功能/造影警示规则`, `• 暂停自动写入 HIS 系统`, `• 附带今日肌酐数值弹窗`, `→ 等待医生确认或改药`],
+        l3Status: `warn`,
+        feedback: `发现患者检验/影像跨系统冲突，挂起并提示复核`,
+        t1Title: `“格华止”映射为盐酸二甲双胍`,
+        t1Body: `词典先把商品名“格华止”还原成通用名“盐酸二甲双胍片”，并关联院内常规单片规格（0.5g）。`,
+        t1Tokens: [`格华止 → 盐酸二甲双胍片`, `一片 → 0.5 g 口服`],
+        t2Title: `图谱实体对齐打通化验单与检查单`,
+        t2Body: `沿着知识图谱的“双胍类禁忌关系”，自动对齐患者今早刚出的肾功能肌酐异常报告及明日增强 CT 造影预约。`,
+        t2Tokens: [`实体对齐：双胍类降糖药`, `EHR 预警：肌酐异常 / 造影互斥`],
+        t3Title: `亮起黄灯：带着证据请医生复核`,
+        t3Body: `系统不擅自替医生改药，也不盲目放行，而是把“今早肌酐值”和“造影禁忌说明”直接推到医生面前确认。`,
+        t3Chip: `存在跨系统隐患 · 需复核`,
+        t3ChipStatus: `warn`
+      },
+      kcl: {
+        quote: `“加10ml浓盐补钾”`,
+        ctx: `当前对象：3床住院患者`,
+        hint: `高危警报：简称冲突 + 缺稀释液`,
+        l1: [`• “浓盐” → 常规指 10%氯化钠`, `• “补钾” → 指向 10%氯化钾`, `• “10ml” → 缺稀释大液体`, `输出：自相矛盾词元！`],
+        l2: [`1. 识别“高警示药品”氯化钾`, `2. 核对安全规则：严禁直接静推`, `3. 缺失：溶媒品种、滴速、血钾`, `判定：信息残缺且存在致命歧义`],
+        l3Tag: `第 3 层 · 高危红灯`,
+        l3Title: `就地拦截 · 不懂就问`,
+        l3Lines: [`• 严禁大模型猜一个提交`, `• 锁定开单入口不准入库`, `• 弹出 3 项结构化反问卡`, `→ 等待医生当面拍板`],
+        l3Status: `alert`,
+        feedback: `高危红线触发：立即拦截并向医生发起“不懂就问”确认`,
+        t1Title: `词法阶段即捕获“浓盐 vs 补钾”语义冲突`,
+        t1Body: `词典中“浓盐”惯常指代 10%浓氯化钠（钠盐），而“补钾”需要的是 10%氯化钾（钾盐），两词并列出现自相矛盾。`,
+        t1Tokens: [`冲突：浓盐(钠) ≠ 补钾(钾)`, `缺失：稀释溶媒与途径`],
+        t2Title: `触发高警示药品图谱规则`,
+        t2Body: `知识图谱将氯化钾标记为最高等级的高警示药品：明确规定“严禁直接静脉推注”，必须配合 500ml 以上液体稀释静滴并核对血钾。`,
+        t2Tokens: [`高警示规则：严禁静推`, `必需参数：大液体溶媒 + 血钾值`],
+        t3Title: `死守底线：启动“不懂就问”安全反问`,
+        t3Body: `绝不让 AI 猜一个答案蒙混过关！立即阻断下单，向医生反问确认：① 具体药名（氯化钾还是氯化钠）；② 配入哪种输液静滴。`,
+        t3Chip: `高危拦截 · 触发反问`,
+        t3ChipStatus: `alert`
+      }
+    };
+
+    function setSvgText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function selectCase(key) {
+      const data = CASE_DATA[key];
+      if (!data) return;
+
+      // Update active button state
+      const buttons = document.querySelectorAll('.case-btn');
+      buttons.forEach(function (btn) {
+        if (btn.dataset.case === key) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      // Update SVG diagram text
+      setSvgText('svg-input-quote', data.quote);
+      setSvgText('svg-input-ctx', data.ctx);
+      setSvgText('svg-input-hint', data.hint);
+
+      setSvgText('svg-l1-a', data.l1[0]);
+      setSvgText('svg-l1-b', data.l1[1]);
+      setSvgText('svg-l1-c', data.l1[2]);
+      setSvgText('svg-l1-d', data.l1[3]);
+
+      setSvgText('svg-l2-a', data.l2[0]);
+      setSvgText('svg-l2-b', data.l2[1]);
+      setSvgText('svg-l2-c', data.l2[2]);
+      setSvgText('svg-l2-d', data.l2[3]);
+
+      setSvgText('svg-l3-tag', data.l3Tag);
+      setSvgText('svg-l3-title', data.l3Title);
+      setSvgText('svg-l3-a', data.l3Lines[0]);
+      setSvgText('svg-l3-b', data.l3Lines[1]);
+      setSvgText('svg-l3-c', data.l3Lines[2]);
+      setSvgText('svg-l3-d', data.l3Lines[3]);
+      setSvgText('svg-feedback-text', data.feedback);
+
+      // Update Layer 3 SVG styling
+      const l3Box = document.getElementById('svg-l3-box');
+      const l3Tag = document.getElementById('svg-l3-tag');
+      const l3Foot = document.getElementById('svg-l3-d');
+      const arrow23 = document.getElementById('svg-arrow-l2-l3');
+      const fbPath = document.getElementById('svg-feedback-path');
+
+      if (l3Box && l3Tag && l3Foot && arrow23 && fbPath) {
+        l3Box.setAttribute('class', 'svg-box-layer3-' + data.l3Status);
+        const tagClass = 'svg-tag svg-tag-' + data.l3Status;
+        l3Tag.setAttribute('class', tagClass);
+        l3Foot.setAttribute('class', tagClass);
+
+        if (data.l3Status === 'alert') {
+          arrow23.setAttribute('class', 'svg-arrow-alert');
+          arrow23.setAttribute('marker-end', 'url(#arrow-red)');
+          fbPath.setAttribute('class', 'svg-arrow-alert');
+          fbPath.setAttribute('marker-end', 'url(#arrow-red)');
+        } else {
+          arrow23.setAttribute('class', 'svg-arrow-active');
+          arrow23.setAttribute('marker-end', 'url(#arrow-teal)');
+          fbPath.setAttribute('class', 'svg-arrow');
+          fbPath.setAttribute('marker-end', 'url(#arrow-muted)');
+        }
+      }
+
+      // Update 3-column trace cards
+      setSvgText('trace-l1-title', data.t1Title);
+      setSvgText('trace-l1-body', data.t1Body);
+      const t1TokensEl = document.getElementById('trace-l1-tokens');
+      if (t1TokensEl) {
+        t1TokensEl.innerHTML = data.t1Tokens.map(function (t) {
+          return `<span class="code-token">${t}</span>`;
+        }).join('');
+      }
+
+      setSvgText('trace-l2-title', data.t2Title);
+      setSvgText('trace-l2-body', data.t2Body);
+      const t2TokensEl = document.getElementById('trace-l2-tokens');
+      if (t2TokensEl) {
+        t2TokensEl.innerHTML = data.t2Tokens.map(function (t) {
+          return `<span class="code-token">${t}</span>`;
+        }).join('');
+      }
+
+      setSvgText('trace-l3-title', data.t3Title);
+      setSvgText('trace-l3-body', data.t3Body);
+      const l3Card = document.getElementById('trace-l3-card');
+      if (l3Card) {
+        l3Card.setAttribute('data-status', data.t3ChipStatus);
+      }
+      const t3TokensEl = document.getElementById('trace-l3-tokens');
+      if (t3TokensEl) {
+        const chipStatusAttr = data.t3ChipStatus === 'ok' ? '' : ` data-status="${data.t3ChipStatus}"`;
+        t3TokensEl.innerHTML = `<span class="chip"${chipStatusAttr}>${data.t3Chip}</span>`;
+      }
+    }
+
+    const TRIAGE_MESSAGES = {
+      a: {
+        outcome: `danger`,
+        html: `<strong>极度危险（药不对症 + 幻觉掩盖）：</strong>医生本意要“补钾”，AI 却因为“浓盐”二字按字面猜成了“10%氯化钠”。系统不仅开错了药，还会用格式规范的医嘱单掩盖这个低级错误。`
+      },
+      b: {
+        outcome: `danger`,
+        html: `<strong>致命高危（违反高警示药品红线）：</strong>就算猜对了是“10%氯化钾”，但医嘱里没有交代稀释用的大液体（如 500ml 生理盐水）和静滴速率。直接把 10ml 高浓度氯化钾静脉推注，在临床上可能瞬间引发心脏骤停！`
+      },
+      c: {
+        outcome: `safe`,
+        html: `<strong>安全防线生效（确定性约束不确定性）：</strong>运行态本体宁可多问一句，绝不替医生赌概率。只有当医生确认具体药名（氯化钾）并补全稀释大液体与静滴途径后，这条医嘱才会获准放行。`
+      }
+    };
+
+    function pickTriage(btn, optionKey) {
+      const allBtns = document.querySelectorAll('.triage-btn');
+      allBtns.forEach(function (item) {
+        item.classList.remove('is-selected');
+      });
+      if (btn) btn.classList.add('is-selected');
+
+      const info = TRIAGE_MESSAGES[optionKey];
+      const box = document.getElementById('triage-feedback');
+      if (box && info) {
+        box.setAttribute('data-outcome', info.outcome);
+        box.innerHTML = info.html;
+      }
+    }
+  </script>
+</body>
+</html>

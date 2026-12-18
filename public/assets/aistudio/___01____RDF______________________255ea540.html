@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>告别“盲人摸象”：用静态 RDF 三元组给医院立一本机器能读的临床规矩书</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals palette & surface tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --tertiary-container: #e4f3ea;
+      --error: #b3261e;
+      --error-container: #fceceb;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --warning-container: #fdf4e3;
+      --warning-text: #7a4800;
+      --data-4: #5c5fb0;
+      --data-4-container: #ededf9;
+      --data-4-text: #3d4085;
+      --data-context: #b8c7ca;
+
+      /* 2. Typography adjusted for Simplified Chinese + Vitals */
+      --font-headline: 'Noto Sans SC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans SC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans SC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared semantic, type scale, spacing & motion tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      --display-size: clamp(1.875rem, 1.35rem + 2.4vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Hero / Header */
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+    }
+
+    .kicker-muted {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Key figure strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .status-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .status-card-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .status-card-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .status-card[data-status="ok"] .status-card-caption { color: var(--secondary); }
+    .status-card[data-status="alert"] .status-card-caption { color: var(--error); }
+
+    /* Sections */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose + .prose {
+      margin-top: var(--space-sm);
+    }
+
+    /* Banded surface container */
+    .wash-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--warning-text);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn[aria-pressed="true"]:hover,
+    .btn.is-active:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* Interactive HIS Table rows */
+    .his-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .his-row:hover {
+      background: var(--surface-container-low);
+    }
+
+    .his-row.is-selected {
+      background: var(--surface-container);
+    }
+
+    /* Split diagnostic layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Triple anatomy & transformer */
+    .triple-anatomy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .triple-slot {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .triple-slot--subject { border-top: 4px solid var(--primary); }
+    .triple-slot--predicate { border-top: 4px solid var(--data-4); }
+    .triple-slot--object { border-top: 4px solid var(--tertiary); }
+
+    .triple-slot-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .triple-slot-term {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .triple-slot-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .triple-arrow {
+      font-family: var(--font-label);
+      font-weight: 800;
+      color: var(--outline);
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    /* Triple list output */
+    .triple-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .triple-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .node-pill {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .node-pill--drug {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .node-pill--rel {
+      background: var(--data-4-container);
+      color: var(--data-4-text);
+      border-radius: var(--rounded-full);
+    }
+
+    .node-pill--rel-alert {
+      background: var(--error-container);
+      color: var(--error);
+      border-radius: var(--rounded-full);
+    }
+
+    .node-pill--target {
+      background: var(--tertiary-container);
+      color: var(--secondary);
+    }
+
+    .node-pill--target-warn {
+      background: var(--warning-container);
+      color: var(--warning-text);
+    }
+
+    .triple-explain {
+      grid-column: 1 / -1;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    /* SVG Flowchart & Knowledge Graph */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagram-caption {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .flow-svg, .graph-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 640px;
+    }
+
+    /* SVG semantic classes */
+    .svg-box-active {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    .svg-box-muted {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+    }
+
+    .svg-box-white {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+
+    .svg-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 14px;
+      fill: var(--on-surface);
+    }
+
+    .svg-title-primary {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 14px;
+      fill: var(--on-primary-container);
+    }
+
+    .svg-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+
+    .svg-badge {
+      fill: var(--primary);
+    }
+
+    .svg-badge-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 11px;
+      fill: var(--on-primary);
+    }
+
+    .svg-connector {
+      stroke: var(--outline);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .svg-connector-active {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Interactive Graph SVG nodes & edges */
+    .kg-edge {
+      stroke: var(--data-context);
+      stroke-width: 2;
+      fill: none;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .kg-edge.is-highlighted {
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+
+    .kg-edge.is-alert.is-highlighted {
+      stroke: var(--error);
+      stroke-width: 3;
+    }
+
+    .kg-edge.is-dimmed {
+      opacity: 0.25;
+    }
+
+    .kg-edge-label-bg {
+      fill: var(--background);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .kg-edge-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+    }
+
+    .kg-edge-label.is-alert {
+      fill: var(--error);
+    }
+
+    .kg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .kg-node.is-dimmed {
+      opacity: 0.3;
+    }
+
+    .kg-node-rect {
+      fill: var(--background);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    .kg-node--drug .kg-node-rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    .kg-node--drug.is-active .kg-node-rect {
+      fill: var(--primary);
+      stroke: var(--primary-hover);
+    }
+
+    .kg-node--drug.is-active .kg-node-text {
+      fill: var(--on-primary);
+    }
+
+    .kg-node--drug.is-active .kg-node-sub {
+      fill: var(--primary-container);
+    }
+
+    .kg-node--check .kg-node-rect {
+      fill: var(--tertiary-container);
+      stroke: var(--tertiary);
+    }
+
+    .kg-node--state .kg-node-rect {
+      fill: var(--error-container);
+      stroke: var(--error);
+    }
+
+    .kg-node--route .kg-node-rect {
+      fill: var(--warning-container);
+      stroke: var(--data-3);
+    }
+
+    .kg-node-text {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 13px;
+      fill: var(--on-surface);
+      text-anchor: middle;
+    }
+
+    .kg-node-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+    }
+
+    /* Legend strip */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      display: inline-block;
+    }
+
+    .legend-dot--check { border-color: var(--tertiary); background: var(--tertiary-container); }
+    .legend-dot--route { border-color: var(--data-3); background: var(--warning-container); }
+    .legend-dot--state { border-color: var(--error); background: var(--error-container); }
+
+    /* Scenario Mini-Check */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .scenario-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .scenario-card:hover {
+      background: var(--surface-container-low);
+    }
+
+    .scenario-card[aria-pressed="true"] {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .scenario-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .scenario-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Takeaway cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .triple-anatomy {
+        grid-template-columns: 1fr;
+      }
+      .triple-arrow {
+        transform: rotate(90deg);
+      }
+      .triple-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .wash-band, .panel-card, .diagram-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="kicker-row">
+          <span class="kicker">一次住院医嘱的完整语义工程 · 第 1 节</span>
+          <span class="kicker-muted">静态设计态 · 临床知识图谱入门</span>
+        </div>
+        <h1 class="title">告别“盲人摸象”：用静态 RDF 三元组给医院立一本机器能读的临床规矩书</h1>
+        <p class="lede">
+          医院里的信息系统每天记录着海量数据，但对人工智能来说，传统数据库就像一本“只留数字、不讲规矩”的流水账。要把大模型接入住院医嘱流程，第一步不是急着让它开药，而是用 W3C 标准的 <strong>RDF 三元组</strong>，把罗氏芬、二甲双胍、奥美拉唑背后的临床常识写成一张机器能读懂的“静态规则图谱”。
+        </p>
+
+        <div class="summary-strip">
+          <div class="status-card" data-status="alert">
+            <div class="status-card-label">传统 HIS 数据库痛点</div>
+            <div class="status-card-value">表与表彼此孤立</div>
+            <div class="status-card-caption">只有药品名称和价格，没有“过敏、禁食、肾功能”等隐性前提</div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="status-card-label">静态 RDF 核心结构</div>
+            <div class="status-card-value">主语 — 关系 — 宾语</div>
+            <div class="status-card-caption">用极简的“三元组”句子，把临床规矩写成机器可读的常识底座</div>
+          </div>
+          <div class="status-card">
+            <div class="status-card-label">静态设计态定位</div>
+            <div class="status-card-value">全院统一的临床字典</div>
+            <div class="status-card-caption">不绑定某一位具体患者，而是事先固化可复用的用药规则网络</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: THE DILEMMA IN TRADITIONAL HIS TABLES -->
+      <section class="section reveal" aria-labelledby="sec1-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">一、痛点从哪来</span>
+          <h2 class="section-title" id="sec1-heading">传统 HIS 数据库表里躺着 3 种常用药，为什么 AI 一读就“抓瞎”？</h2>
+        </div>
+
+        <p class="prose">
+          在医院信息系统（HIS）和电子病历中，“患者、医嘱、药品、过敏史、检验项目”通常分散存储在几十甚至上百张不同的二维数据表里。更麻烦的是，不同科室和系统对同一个概念的叫法与统计口径往往不一致，而且数据表里通常只记录“孤立的字段和数字”，却把最重要的<strong>临床上下文与用药忌讳</strong>留在了医生的大脑和纸质说明书里。
+        </p>
+        <p class="prose">
+          如果直接让大语言模型去猜测这些数据库表结构，就像让一个没学过医的人“盲人摸象”，极易张冠李戴。点击下方模拟 HIS 药品字典表中的任意一行，看看人类医生一眼能看穿、但传统数据表里却完全“隐身”的用药红线：
+        </p>
+
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">传统 HIS 药品基础字典表（模拟）</h3>
+              <span class="chip" data-status="info">点击药品行查看隐藏盲区</span>
+            </div>
+            <div class="table-wrap" style="box-shadow: none; border: none;">
+              <table aria-label="传统 HIS 药品字典表示例">
+                <thead>
+                  <tr>
+                    <th>药品编码</th>
+                    <th>通用名（商品名）</th>
+                    <th>默认给药途径</th>
+                    <th>常规剂型</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="his-row is-selected" id="his-row-rocephin" onclick="selectHisDrug('rocephin')" tabindex="0" onkeydown="handleRowKey(event, 'rocephin')">
+                    <td class="tabular">DRUG_1042</td>
+                    <td><strong>头孢曲松钠（罗氏芬）</strong></td>
+                    <td>静脉滴注</td>
+                    <td>注射用粉针剂</td>
+                  </tr>
+                  <tr class="his-row" id="his-row-metformin" onclick="selectHisDrug('metformin')" tabindex="0" onkeydown="handleRowKey(event, 'metformin')">
+                    <td class="tabular">DRUG_2085</td>
+                    <td><strong>二甲双胍</strong></td>
+                    <td>口服</td>
+                    <td>缓释片 / 普通片</td>
+                  </tr>
+                  <tr class="his-row" id="his-row-omeprazole" onclick="selectHisDrug('omeprazole')" tabindex="0" onkeydown="handleRowKey(event, 'omeprazole')">
+                    <td class="tabular">DRUG_3119</td>
+                    <td><strong>奥美拉唑</strong></td>
+                    <td>口服 / 静脉</td>
+                    <td>肠溶胶囊 / 注射剂</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="status-card-caption" style="margin: 0;">
+              提示：在传统关系型数据库中，这张表只回答“药叫什么、怎么给、多少钱”，不会记录它与检验单、手术状态之间的制约关系。
+            </p>
+          </div>
+
+          <div class="status-card" id="his-blindspot-card" data-status="alert" aria-live="polite">
+            <div class="status-card-label" id="blindspot-label">当前选中：头孢曲松钠（罗氏芬）</div>
+            <div class="status-card-value" id="blindspot-title">只靠数据表，AI 看不到“过敏与皮试前提”</div>
+            <p class="prose" id="blindspot-desc" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+              HIS 药品表里只写了“静脉滴注”。它没有告诉机器：头孢曲松钠属于三代头孢菌素，开具前必须核查患者的青霉素或头孢类药物过敏史，且通常关联皮试等前置安全规则。纯靠查表，AI 无法知道该去哪张表里拦下高危医嘱。
+            </p>
+            <div style="margin-top: var(--space-md);">
+              <span class="chip" data-status="alert" id="blindspot-risk">隐患：表内无约束，漏核过敏史风险高</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHAT IS A STATIC RDF TRIPLE -->
+      <section class="section reveal" aria-labelledby="sec2-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">二、核心拆解</span>
+          <h2 class="section-title" id="sec2-heading">什么是静态 RDF 三元组？其实就像给机器写“主谓宾”短句</h2>
+        </div>
+
+        <p class="prose">
+          为了把临床业务知识真正“装进”数据里，语义工程采用万维网联盟（W3C）标准的 <strong>RDF（资源描述框架）</strong> 与本体语言（OWL）。听起来很学术，其实它的最小零件极其朴素，叫做<strong>三元组（Triple）</strong>——永远只由三个部分组成：<strong>实体（主语）— 关系（谓语）— 实体（宾语）</strong>。
+        </p>
+
+        <div class="wash-band">
+          <h3 class="diagram-caption">图 1：一条临床 RDF 三元组的极简解剖（不用数学公式，只看主谓宾）</h3>
+          <div class="triple-anatomy" role="img" aria-label="RDF三元组结构示意图：主语实体罗氏芬，通过谓语关系需要先核查，指向宾语实体过敏史与皮试状态">
+            <div class="triple-slot triple-slot--subject">
+              <div class="triple-slot-role">1. 主语（实体 A）</div>
+              <div class="triple-slot-term">罗氏芬（头孢曲松钠）</div>
+              <div class="triple-slot-note">要描述的临床对象：某个具体药品</div>
+            </div>
+            <div class="triple-arrow" aria-hidden="true">→</div>
+            <div class="triple-slot triple-slot--predicate">
+              <div class="triple-slot-role">2. 谓语（关系 / 规则）</div>
+              <div class="triple-slot-term">前置条件 / 需要核查</div>
+              <div class="triple-slot-note">标准化的关系动词，明确约束方向</div>
+            </div>
+            <div class="triple-arrow" aria-hidden="true">→</div>
+            <div class="triple-slot triple-slot--object">
+              <div class="triple-slot-role">3. 宾语（实体 B）</div>
+              <div class="triple-slot-term">β-内酰胺类过敏史 / 皮试</div>
+              <div class="triple-slot-note">关联的检验项目、生理状态或禁忌</div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <span style="font-family: var(--font-headline); font-weight: 800; font-size: 1rem;">
+                动手切换：把 3 种常用药的说明书“翻译”成静态 RDF 三元组
+              </span>
+              <div class="btn-row" role="group" aria-label="选择药品查看 RDF 三元组">
+                <button type="button" class="btn is-active" id="btn-triple-rocephin" aria-pressed="true" onclick="selectTripleDrug('rocephin')">罗氏芬（头孢曲松钠）</button>
+                <button type="button" class="btn" id="btn-triple-metformin" aria-pressed="false" onclick="selectTripleDrug('metformin')">二甲双胍</button>
+                <button type="button" class="btn" id="btn-triple-omeprazole" aria-pressed="false" onclick="selectTripleDrug('omeprazole')">奥美拉唑</button>
+              </div>
+            </div>
+
+            <div class="triple-list" id="triple-output" aria-live="polite">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <h3 class="callout-title">为什么叫“静态”RDF？</h3>
+          <p>
+            因为在这个阶段，图谱里写的是<strong>全院通用、长期稳定的临床公理</strong>——比如“术后禁食状态与口服医嘱互斥”“二甲双胍需关注肾功能（肌酐）”。它还没有填入“3 床张大爷今早的肌酐数值”，就像一本印好规矩的《临床用药字典》，等待下一步在运行时结合具体患者的病历数据发挥作用。
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FLOWCHART & INTERACTIVE CLINICAL RULE GRAPH -->
+      <section class="section reveal" aria-labelledby="sec3-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">三、从短句到网络</span>
+          <h2 class="section-title" id="sec3-heading">三元组首尾相连，织成一张“临床规则图谱”</h2>
+        </div>
+
+        <p class="prose">
+          单条三元组只是一句孤立的规则。但当“奥美拉唑肠溶胶囊”和“二甲双胍片”都指向同一个<strong>“口服给药途径”</strong>节点，而“口服医嘱”又与<strong>“术后禁食状态”</strong>通过“互斥”边连在一起时，原本分散在各个药品里的规则就自然汇合成了一张网——这就是<strong>临床规则图谱</strong>。
+        </p>
+
+        <!-- FLOWCHART: WHERE SECTION 1 SITS -->
+        <div class="diagram-frame">
+          <p class="diagram-caption">图 2：一次住院医嘱语义工程全景流程图（第 1 节“静态规则图谱”位于最前端地基）</p>
+          <div class="svg-scroll">
+            <svg class="flow-svg" viewBox="0 0 920 210" role="img" aria-label="住院医嘱语义工程三阶段流程图：散落信息通过标准建模成为第1步静态RDF临床规则图谱，再进入第2步运行态语义中枢和第3步智能体执行闭环">
+              <defs>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+                <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+              </defs>
+
+              <!-- Step 0: Raw sources -->
+              <rect x="10" y="34" width="180" height="142" rx="12" class="svg-box-white"></rect>
+              <text x="100" y="64" text-anchor="middle" class="svg-title">零散源头信息</text>
+              <text x="100" y="92" text-anchor="middle" class="svg-sub">HIS 药品字典表</text>
+              <text x="100" y="114" text-anchor="middle" class="svg-sub">药品说明书 / 禁忌</text>
+              <text x="100" y="136" text-anchor="middle" class="svg-sub">临床诊疗指南</text>
+              <text x="100" y="158" text-anchor="middle" class="svg-sub">检验前置要求</text>
+
+              <line x1="190" y1="105" x2="232" y2="105" class="svg-connector-active" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Step 1: Active Highlight -->
+              <rect x="238" y="20" width="234" height="170" rx="14" class="svg-box-active"></rect>
+              <rect x="254" y="34" width="104" height="24" rx="12" class="svg-badge"></rect>
+              <text x="306" y="50" text-anchor="middle" class="svg-badge-text">第 1 节核心位置</text>
+              <text x="355" y="82" text-anchor="middle" class="svg-title-primary">1. 静态设计态</text>
+              <text x="355" y="106" text-anchor="middle" class="svg-title-primary">RDF 临床规则图谱</text>
+              <text x="355" y="134" text-anchor="middle" class="svg-sub">把药名、检验、途径、禁忌</text>
+              <text x="355" y="154" text-anchor="middle" class="svg-sub">写成标准“实体-关系-实体”</text>
+              <text x="355" y="174" text-anchor="middle" class="svg-sub">形成机器可读的临床字典</text>
+
+              <line x1="472" y1="105" x2="514" y2="105" class="svg-connector" marker-end="url(#arrow-gray)"></line>
+
+              <!-- Step 2: Runtime (Preview) -->
+              <rect x="520" y="34" width="180" height="142" rx="12" class="svg-box-muted"></rect>
+              <text x="610" y="64" text-anchor="middle" class="svg-title">2. 运行态本体</text>
+              <text x="610" y="88" text-anchor="middle" class="svg-sub">（后续章节展开）</text>
+              <text x="610" y="116" text-anchor="middle" class="svg-sub">接入患者实时病历</text>
+              <text x="610" y="138" text-anchor="middle" class="svg-sub">与今早检验结果</text>
+              <text x="610" y="160" text-anchor="middle" class="svg-sub">动态算出当前禁忌</text>
+
+              <line x1="700" y1="105" x2="742" y2="105" class="svg-connector" marker-end="url(#arrow-gray)"></line>
+
+              <!-- Step 3: Agent Loop (Preview) -->
+              <rect x="748" y="34" width="162" height="142" rx="12" class="svg-box-muted"></rect>
+              <text x="829" y="64" text-anchor="middle" class="svg-title">3. 校验与执行</text>
+              <text x="829" y="88" text-anchor="middle" class="svg-sub">（后续章节展开）</text>
+              <text x="829" y="116" text-anchor="middle" class="svg-sub">大模型拆解医嘱</text>
+              <text x="829" y="138" text-anchor="middle" class="svg-sub">规则拦截高危操作</text>
+              <text x="829" y="160" text-anchor="middle" class="svg-sub">安全落库 HIS</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE KNOWLEDGE GRAPH -->
+        <div class="diagram-frame">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <p class="diagram-caption">图 3：交互式静态临床规则图谱（点击任意药品节点，点亮它的临床关系网）</p>
+            <div class="btn-row">
+              <button type="button" class="btn is-active" id="graph-btn-all" aria-pressed="true" onclick="focusGraphNode('all')">全部图谱</button>
+              <button type="button" class="btn" id="graph-btn-rocephin" aria-pressed="false" onclick="focusGraphNode('rocephin')">聚焦罗氏芬</button>
+              <button type="button" class="btn" id="graph-btn-metformin" aria-pressed="false" onclick="focusGraphNode('metformin')">聚焦二甲双胍</button>
+              <button type="button" class="btn" id="graph-btn-omeprazole" aria-pressed="false" onclick="focusGraphNode('omeprazole')">聚焦奥美拉唑</button>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot"></span> 药品实体</span>
+            <span class="legend-item"><span class="legend-dot legend-dot--check"></span> 前置检验 / 评估节点</span>
+            <span class="legend-item"><span class="legend-dot legend-dot--route"></span> 给药途径 / 剂型节点</span>
+            <span class="legend-item"><span class="legend-dot legend-dot--state"></span> 禁忌 / 冲突状态节点</span>
+          </div>
+
+          <div class="svg-scroll">
+            <svg class="graph-svg" viewBox="0 0 880 390" role="img" aria-label="交互式临床规则知识图谱，展示罗氏芬、二甲双胍、奥美拉唑与皮试、肾功能肌酐、口服途径和术后禁食状态之间的关系">
+              <defs>
+                <marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+                <marker id="kg-arrow-alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"></path>
+                </marker>
+                <marker id="kg-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"></path>
+                </marker>
+              </defs>
+
+              <!-- Edges -->
+              <!-- Rocephin -> Allergy/Skin test -->
+              <path id="edge-roc-1" data-group="rocephin" class="kg-edge is-highlighted" d="M 190 70 C 280 70, 320 55, 420 55" marker-end="url(#kg-arrow)"></path>
+              <rect x="260" y="44" width="98" height="22" rx="11" class="kg-edge-label-bg" data-group="rocephin"></rect>
+              <text x="309" y="59" class="kg-edge-label" data-group="rocephin">需要前置核查</text>
+
+              <!-- Rocephin -> IV route -->
+              <path id="edge-roc-2" data-group="rocephin" class="kg-edge is-highlighted" d="M 190 85 C 275 85, 330 132, 420 132" marker-end="url(#kg-arrow)"></path>
+              <rect x="262" y="102" width="90" height="22" rx="11" class="kg-edge-label-bg" data-group="rocephin"></rect>
+              <text x="307" y="117" class="kg-edge-label" data-group="rocephin">默认给药途径</text>
+
+              <!-- Metformin -> Renal / Creatinine -->
+              <path id="edge-met-1" data-group="metformin" class="kg-edge is-highlighted" d="M 190 190 C 280 190, 330 212, 420 212" marker-end="url(#kg-arrow)"></path>
+              <rect x="256" y="188" width="102" height="22" rx="11" class="kg-edge-label-bg" data-group="metformin"></rect>
+              <text x="307" y="203" class="kg-edge-label" data-group="metformin">依赖指标评估</text>
+
+              <!-- Metformin -> Oral route -->
+              <path id="edge-met-2" data-group="metformin" class="kg-edge is-highlighted" d="M 190 205 C 285 205, 320 296, 420 296" marker-end="url(#kg-arrow)"></path>
+              <rect x="262" y="246" width="84" height="22" rx="11" class="kg-edge-label-bg" data-group="metformin"></rect>
+              <text x="304" y="261" class="kg-edge-label" data-group="metformin">属于给药途径</text>
+
+              <!-- Omeprazole -> Oral route -->
+              <path id="edge-ome-1" data-group="omeprazole" class="kg-edge is-highlighted" d="M 190 318 C 280 318, 330 306, 420 306" marker-end="url(#kg-arrow)"></path>
+              <rect x="256" y="302" width="98" height="22" rx="11" class="kg-edge-label-bg" data-group="omeprazole"></rect>
+              <text x="305" y="317" class="kg-edge-label" data-group="omeprazole">肠溶片剂型属于</text>
+
+              <!-- Omeprazole -> IV route -->
+              <path id="edge-ome-2" data-group="omeprazole" class="kg-edge is-highlighted" d="M 190 302 C 260 280, 290 144, 420 144" marker-end="url(#kg-arrow)"></path>
+              <rect x="218" y="220" width="92" height="22" rx="11" class="kg-edge-label-bg" data-group="omeprazole"></rect>
+              <text x="264" y="235" class="kg-edge-label" data-group="omeprazole">注射剂可切换</text>
+
+              <!-- Right-side Rule Connections -->
+              <!-- Allergy history -> Rocephin conflict -->
+              <path id="edge-rule-1" data-group="rocephin" class="kg-edge is-alert is-highlighted" d="M 590 55 L 675 55" marker-end="url(#kg-arrow-alert)"></path>
+              <rect x="602" y="31" width="60" height="20" rx="10" class="kg-edge-label-bg" data-group="rocephin"></rect>
+              <text x="632" y="45" class="kg-edge-label is-alert" data-group="rocephin">触发拦截</text>
+
+              <!-- Renal check -> Metformin conflict -->
+              <path id="edge-rule-2" data-group="metformin" class="kg-edge is-alert is-highlighted" d="M 590 212 L 675 212" marker-end="url(#kg-arrow-alert)"></path>
+              <rect x="598" y="188" width="68" height="20" rx="10" class="kg-edge-label-bg" data-group="metformin"></rect>
+              <text x="632" y="202" class="kg-edge-label is-alert" data-group="metformin">异常禁用</text>
+
+              <!-- Oral route -> Post-op fasting conflict -->
+              <path id="edge-rule-3" data-group="metformin omeprazole" class="kg-edge is-alert is-highlighted" d="M 590 302 L 675 302" marker-end="url(#kg-arrow-alert)"></path>
+              <rect x="602" y="278" width="60" height="20" rx="10" class="kg-edge-label-bg" data-group="metformin omeprazole"></rect>
+              <text x="632" y="292" class="kg-edge-label is-alert" data-group="metformin omeprazole">严格互斥</text>
+
+              <!-- Nodes Column 1: Drugs -->
+              <g class="kg-node kg-node--drug" id="node-rocephin" data-group="rocephin" onclick="focusGraphNode('rocephin')" tabindex="0" onkeydown="handleGraphKey(event, 'rocephin')">
+                <rect x="20" y="46" width="170" height="58" rx="10" class="kg-node-rect"></rect>
+                <text x="105" y="71" class="kg-node-text">罗氏芬（头孢曲松钠）</text>
+                <text x="105" y="90" class="kg-node-sub">三代头孢类抗菌药</text>
+              </g>
+
+              <g class="kg-node kg-node--drug" id="node-metformin" data-group="metformin" onclick="focusGraphNode('metformin')" tabindex="0" onkeydown="handleGraphKey(event, 'metformin')">
+                <rect x="20" y="166" width="170" height="58" rx="10" class="kg-node-rect"></rect>
+                <text x="105" y="191" class="kg-node-text">二甲双胍</text>
+                <text x="105" y="210" class="kg-node-sub">常见口服降糖药</text>
+              </g>
+
+              <g class="kg-node kg-node--drug" id="node-omeprazole" data-group="omeprazole" onclick="focusGraphNode('omeprazole')" tabindex="0" onkeydown="handleGraphKey(event, 'omeprazole')">
+                <rect x="20" y="286" width="170" height="58" rx="10" class="kg-node-rect"></rect>
+                <text x="105" y="311" class="kg-node-text">奥美拉唑</text>
+                <text x="105" y="330" class="kg-node-sub">胃酸抑制剂（双剂型）</text>
+              </g>
+
+              <!-- Nodes Column 2: Checks & Routes -->
+              <g class="kg-node kg-node--check" data-group="rocephin">
+                <rect x="420" y="28" width="170" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="505" y="52" class="kg-node-text">过敏史 / 皮试核查</text>
+                <text x="505" y="70" class="kg-node-sub">β-内酰胺类安全前提</text>
+              </g>
+
+              <g class="kg-node kg-node--route" data-group="rocephin omeprazole">
+                <rect x="420" y="110" width="170" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="505" y="134" class="kg-node-text">静脉滴注途径</text>
+                <text x="505" y="152" class="kg-node-sub">不经消化道吸收</text>
+              </g>
+
+              <g class="kg-node kg-node--check" data-group="metformin">
+                <rect x="420" y="185" width="170" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="505" y="209" class="kg-node-text">肾功能 / 肌酐检验</text>
+                <text x="505" y="227" class="kg-node-sub">评估乳酸酸中毒风险</text>
+              </g>
+
+              <g class="kg-node kg-node--route" data-group="metformin omeprazole">
+                <rect x="420" y="275" width="170" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="505" y="299" class="kg-node-text">口服医嘱途径</text>
+                <text x="505" y="317" class="kg-node-sub">需经胃肠道给药</text>
+              </g>
+
+              <!-- Nodes Column 3: Clinical Constraints / States -->
+              <g class="kg-node kg-node--state" data-group="rocephin">
+                <rect x="678" y="28" width="182" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="769" y="52" class="kg-node-text">过敏阳性禁用</text>
+                <text x="769" y="70" class="kg-node-sub">需更换非头孢类抗菌药</text>
+              </g>
+
+              <g class="kg-node kg-node--state" data-group="metformin">
+                <rect x="678" y="185" width="182" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="769" y="209" class="kg-node-text">重度肾损 / 造影停药</text>
+                <text x="769" y="227" class="kg-node-sub">避免发生严重代谢风险</text>
+              </g>
+
+              <g class="kg-node kg-node--state" data-group="metformin omeprazole">
+                <rect x="678" y="275" width="182" height="54" rx="10" class="kg-node-rect"></rect>
+                <text x="769" y="299" class="kg-node-text">术后禁食状态</text>
+                <text x="769" y="317" class="kg-node-sub">口服禁止，需改用静脉替代</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="status-card" id="graph-readout" data-status="info" aria-live="polite">
+            <div class="status-card-label" id="graph-readout-label">图谱视角：全院静态临床规则网络</div>
+            <p class="prose" id="graph-readout-text" style="margin: 0; font-size: 0.975rem;">
+              这张图谱展示了“关系共享”的威力：<strong>二甲双胍</strong>与<strong>奥美拉唑肠溶片</strong>虽然治的病完全不同，但在图谱里都连向同一个“口服医嘱途径”节点。因此只要把“术后禁食状态 — 互斥 — 口服医嘱”写进图谱一次，所有口服药的禁食冲突就一次性全部覆盖了，而且图谱还标出了奥美拉唑可以切换至“静脉滴注途径”作为安全替代方案。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SIDE-BY-SIDE COMPARISON TABLE -->
+      <section class="section reveal" aria-labelledby="sec4-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">四、一表看懂本质差异</span>
+          <h2 class="section-title" id="sec4-heading">传统 HIS 数据库表 vs. 静态 RDF 临床规则图谱</h2>
+        </div>
+
+        <p class="prose">
+          很多人会问：既然医院已经有成熟的 SQL 数据库表了，为什么还要费力气多建一套静态 RDF 规则图谱？因为数据库表擅长“记账和存记录”，而 RDF 图谱擅长“表达概念关系与业务规则”。两者的定位完全不同：
+        </p>
+
+        <div class="table-wrap">
+          <table aria-label="传统 HIS 数据库表与静态 RDF 临床规则图谱对比表">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>传统 HIS 关系型数据库表</th>
+                <th>静态 RDF 三元组与临床规则图谱</th>
+                <th>工程价值差异</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>信息组织方式</strong></td>
+                <td>二维平面表格（行与列），患者、药品、检验结果各存各的表</td>
+                <td>网状知识图谱，用“实体 — 关系 — 实体”直接把概念连起来</td>
+                <td><span class="chip">消除信息孤岛</span></td>
+              </tr>
+              <tr>
+                <td><strong>业务含义表达</strong></td>
+                <td>只存冰冷字段（如 <span class="tabular">DRUG_1042</span>、单价、规格），没有临床解释</td>
+                <td>把适应症、前置检验、配伍禁忌直接写成机器可读的语义规则</td>
+                <td><span class="chip">数据自带语义</span></td>
+              </tr>
+              <tr>
+                <td><strong>AI 读取与推理方式</strong></td>
+                <td>大模型靠猜表名和列名写 SQL，跨表关联极易出错或产生幻觉</td>
+                <td>顺着图谱里的关系边直接检索与逻辑推导，路径清晰可解释</td>
+                <td><span class="chip" data-status="info">告别盲人摸象</span></td>
+              </tr>
+              <tr>
+                <td><strong>罗氏芬（头孢曲松钠）</strong></td>
+                <td>仅记录“注射用头孢曲松钠，静脉滴注”，无法自动关联过敏风险</td>
+                <td>明确记录 <span class="tabular">罗氏芬 → 需核查 → 过敏史/皮试</span>，漏查即预警</td>
+                <td><span class="chip" data-status="ok">前置规则固化</span></td>
+              </tr>
+              <tr>
+                <td><strong>二甲双胍</strong></td>
+                <td>仅记录片剂规格与零售价，与检验科“肌酐表”毫无字面关联</td>
+                <td>明确记录 <span class="tabular">二甲双胍 → 依赖评估 → 肾功能/肌酐</span>，肾损自动受限</td>
+                <td><span class="chip" data-status="ok">跨科知识联通</span></td>
+              </tr>
+              <tr>
+                <td><strong>奥美拉唑</strong></td>
+                <td>口服胶囊与注射液只是两条互不相干的编码，不知术后不能吞咽</td>
+                <td>通过 <span class="tabular">口服途径 ← 互斥 → 术后禁食</span> 拦截口服，并关联静脉替代</td>
+                <td><span class="chip" data-status="ok">自动识别冲突与替代</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INTERACTIVE MINI-CHECK + TAKEAWAYS -->
+      <section class="section reveal" aria-labelledby="sec5-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">五、实战推演</span>
+          <h2 class="section-title" id="sec5-heading">小测验：当医嘱指令遇上静态规则图谱，图谱如何一眼识破冲突？</h2>
+        </div>
+
+        <p class="prose">
+          点击下面任意一个住院临床场景，看看当医生口述医嘱时，静态 RDF 图谱提供的“临床规矩”是如何精准定位风险点的（这也正是第 2 节“运行态本体”能够起飞的前提）：
+        </p>
+
+        <div class="scenario-grid" role="group" aria-label="住院医嘱风险识别场景选择">
+          <button type="button" class="scenario-card" id="scen-btn-1" aria-pressed="true" onclick="selectScenario(1)">
+            <span class="chip" data-status="alert" style="align-self: flex-start;">场景 A · 术后病房</span>
+            <span class="scenario-title">给刚做完腹部手术的禁食患者开“奥美拉唑肠溶胶囊”</span>
+            <span class="scenario-desc">看看图谱如何识别剂型冲突并给出替代路径</span>
+          </button>
+
+          <button type="button" class="scenario-card" id="scen-btn-2" aria-pressed="false" onclick="selectScenario(2)">
+            <span class="chip" data-status="warn" style="align-self: flex-start;">场景 B · 内分泌与肾科交叉</span>
+            <span class="scenario-title">给即将做增强 CT 或肌酐明显升高的患者续开“二甲双胍”</span>
+            <span class="scenario-desc">看看图谱如何跨过“药房”与“检验科”的隔阂</span>
+          </button>
+
+          <button type="button" class="scenario-card" id="scen-btn-3" aria-pressed="false" onclick="selectScenario(3)">
+            <span class="chip" data-status="info" style="align-self: flex-start;">场景 C · 抗感染首剂</span>
+            <span class="scenario-title">新入院患者未录入完整过敏史，拟开具“罗氏芬（头孢曲松钠）”</span>
+            <span class="scenario-desc">看看图谱如何触发前置安全核查</span>
+          </button>
+        </div>
+
+        <div class="status-card" id="scenario-result" data-status="ok" aria-live="polite">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="wash-band" style="margin-top: var(--space-md);">
+          <h3 class="panel-title">第 1 节核心小结：走稳医嘱语义工程的第一步</h3>
+          <div class="card-grid">
+            <div class="status-card">
+              <div class="status-card-label">1. 数据先有“语义”</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                传统 HIS 表格只存事实碎片，静态 RDF 用“实体 — 关系 — 实体”把临床常识装进数据里，让机器第一次真正读懂药品背后的规矩。
+              </p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="status-card-label">2. 规则可共享复用</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                无需为几千种药逐一写死重复代码，只需把“口服途径互斥术后禁食”等核心关系织入图谱，就能批量约束所有同类药品。
+              </p>
+            </div>
+            <div class="status-card" data-status="warn">
+              <div class="status-card-label">3. 承上启下待“激活”</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                静态图谱好比“静止的交通法规”。在下一节中，我们会看到运行态本体如何把患者当天的电子病历与检验单接入进来，让规矩真正跑起来。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <div><strong>参考资料与知识来源：</strong>医疗智能体语义工程实践笔记（静态 RDF/OWL 临床字典与住院医嘱闭环架构）、W3C RDF/OWL 语义网标准、企业级数据治理与统一语义层工程方法论。</div>
+        <div>说明：文中药物示例（罗氏芬/头孢曲松钠、二甲双胍、奥美拉唑）仅用于科普说明临床知识图谱的逻辑建模原理，不构成实际临床诊疗建议。</div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const HIS_DRUGS = {
+      rocephin: {
+        label: `当前选中：头孢曲松钠（罗氏芬 · DRUG_1042）`,
+        title: `只靠数据表，AI 看不到“过敏与皮试前提”`,
+        desc: `HIS 药品字典里只写了“静脉滴注、注射用粉针剂”。它没有告诉机器：罗氏芬属于三代头孢菌素，开具前必须核查患者的青霉素或头孢类过敏史，并严格遵循皮试等前置安全规则。纯靠查表，AI 无法知道该跨表去核对哪几项安全记录。`,
+        risk: `隐患：表内无约束，漏核过敏史风险高`
+      },
+      metformin: {
+        label: `当前选中：二甲双胍（DRUG_2085）`,
+        title: `只靠数据表，AI 联想不到“检验科的肌酐值”`,
+        desc: `药品表里只有“口服、缓释片/普通片”。它不会提醒机器：二甲双胍经肾脏排泄，开药前必须关注肾功能（如血肌酐、估算肾小球滤过率），在严重肾功能不全或使用含碘造影剂前后需按规范停用。药物表和检验表在传统数据库里互不认识。`,
+        risk: `隐患：跨表语义断层，易忽略肾功能禁忌`
+      },
+      omeprazole: {
+        label: `当前选中：奥美拉唑（DRUG_3119）`,
+        title: `只靠数据表，AI 分不清“术后禁食能不能吞胶囊”`,
+        desc: `传统表里只是把“肠溶胶囊”和“注射剂”并列记为两种规格。如果患者刚做完胃肠手术处于“禁食状态”，人类医生会立刻避开胶囊、改开注射液；但大模型只看平铺的表格，很难意识到“术后禁食”与“口服给药”之间的硬性互斥关系。`,
+        risk: `隐患：剂型与临床状态隔离，易开错口服医嘱`
+      }
+    };
+
+    const TRIPLE_DATA = {
+      rocephin: [
+        {
+          s: `罗氏芬（头孢曲松钠）`,
+          p: `属于药物类别`,
+          o: `三代头孢菌素类抗菌药`,
+          pAlert: false,
+          oWarn: false,
+          explain: `先通过“属于”关系给药品贴上专业分类标签，让机器知道它归入哪一类抗生素管理。`
+        },
+        {
+          s: `三代头孢菌素类抗菌药`,
+          p: `需要先核查`,
+          o: `过敏史 / 皮试检验状态`,
+          pAlert: false,
+          oWarn: true,
+          explain: `把“开药前必须核查过敏或皮试”写成类级规则，同一类药无需重复手写。`
+        },
+        {
+          s: `头孢类过敏阳性状态`,
+          p: `严格互斥（禁用）`,
+          o: `罗氏芬医嘱`,
+          pAlert: true,
+          oWarn: true,
+          explain: `一旦在运行阶段查出患者过敏阳性，这条静态互斥三元组会直接成为拦截依据。`
+        }
+      ],
+      metformin: [
+        {
+          s: `二甲双胍`,
+          p: `依赖前置评估`,
+          o: `肾功能 / 血肌酐检验`,
+          pAlert: false,
+          oWarn: true,
+          explain: `把药房的“二甲双胍”与检验科的“血肌酐”正式挂钩，打通跨科室语义盲区。`
+        },
+        {
+          s: `重度肾功能不全 / 造影检查`,
+          p: `严格互斥（禁用）`,
+          o: `二甲双胍医嘱`,
+          pAlert: true,
+          oWarn: true,
+          explain: `在静态规则中固化禁忌边界，防止肾排泄受阻引发乳酸酸中毒风险。`
+        },
+        {
+          s: `二甲双胍片`,
+          p: `属于给药途径`,
+          o: `口服医嘱`,
+          pAlert: false,
+          oWarn: false,
+          explain: `标明给药途径后，它就会自动继承“口服医嘱”上的所有通用约束（如禁食互斥）。`
+        }
+      ],
+      omeprazole: [
+        {
+          s: `奥美拉唑肠溶胶囊`,
+          p: `属于给药途径`,
+          o: `口服医嘱`,
+          pAlert: false,
+          oWarn: false,
+          explain: `把剂型拆解出来，明确胶囊必须走消化道“口服”途径。`
+        },
+        {
+          s: `术后禁食状态`,
+          p: `严格互斥（禁止）`,
+          o: `口服医嘱`,
+          pAlert: true,
+          oWarn: true,
+          explain: `这是住院场景最经典的公理之一：凡是术后禁食期，所有连向“口服医嘱”的药物一律拦截。`
+        },
+        {
+          s: `奥美拉唑注射液`,
+          p: `同药理可替代方案`,
+          o: `静脉滴注医嘱`,
+          pAlert: false,
+          oWarn: false,
+          explain: `图谱不仅能“说不”，还能通过同成分不同剂型的关系边，告诉系统可以切换为静脉滴注。`
+        }
+      ]
+    };
+
+    const GRAPH_READOUTS = {
+      all: {
+        label: `图谱视角：全院静态临床规则网络`,
+        status: `info`,
+        text: `这张图谱展示了“关系共享”的威力：<strong>二甲双胍</strong>与<strong>奥美拉唑肠溶片</strong>虽然治的病完全不同，但在图谱里都连向同一个“口服医嘱途径”节点。因此只要把“术后禁食状态 — 互斥 — 口服医嘱”写进图谱一次，所有口服药的禁食冲突就一次性全部覆盖了，而且图谱还标出了奥美拉唑可以切换至“静脉滴注途径”作为安全替代方案。`
+      },
+      rocephin: {
+        label: `已聚焦：罗氏芬（头孢曲松钠）规则子网`,
+        status: `info`,
+        text: `顺着<strong>罗氏芬</strong>的蓝色连线向右看：它直接连向“过敏史 / 皮试核查”，再连向“过敏阳性禁用”。同时它走“静脉滴注途径”，不受“术后禁食”的限制。整条规则链条干净明确，机器无需猜测。`
+      },
+      metformin: {
+        label: `已聚焦：二甲双胍规则子网`,
+        status: `info`,
+        text: `<strong>二甲双胍</strong>在图谱里有两条关键防线：上方连向“肾功能 / 肌酐检验 → 异常禁用”，下方连向“口服医嘱途径 → 术后禁食互斥”。只要触碰其中任何一条红线，静态规则都会在第一时间亮起红灯。`
+      },
+      omeprazole: {
+        label: `已聚焦：奥美拉唑双剂型规则子网`,
+        status: `info`,
+        text: `<strong>奥美拉唑</strong>在图谱中清晰分岔：肠溶片走下方“口服途径”，会撞上“术后禁食互斥”；注射剂走上方“静脉滴注途径”，可以绕开禁食限制。这就是为什么机器懂了图谱，就能协助医生在术后安全切换剂型。`
+      }
+    };
+
+    const SCENARIOS = {
+      1: {
+        status: `alert`,
+        label: `图谱拦截命中 · 奥美拉唑口服冲突`,
+        title: `命中规则路径：术后禁食状态 —[严格互斥]→ 口服医嘱 ←[属于]— 奥美拉唑肠溶胶囊`,
+        desc: `即使大模型一时疏忽、按照平时的习惯开了“奥美拉唑肠溶胶囊 1 粒口服”，静态规则图谱会立刻把“肠溶胶囊”映射到“口服医嘱”，发现它与患者的“术后禁食”前提直接冲突；同时顺着“注射剂可切换 → 静脉滴注途径”这条边，提示改开“注射用奥美拉唑钠”。`
+      },
+      2: {
+        status: `warn`,
+        label: `图谱预警命中 · 二甲双胍跨科风险`,
+        title: `命中规则路径：二甲双胍 —[依赖评估]→ 肾功能 / 肌酐检验 —[异常禁用]→ 重度肾损 / 造影停药`,
+        desc: `在传统 HIS 里，药品表管不着检验科的肌酐单。但在静态 RDF 图谱中，“依赖评估”这条关系把它们死死绑在一起。系统只要读到这条静态规则，就知道开二甲双胍前必须先去抓取最新的肾功能与检查预约状态，避免盲目续方。`
+      },
+      3: {
+        status: `info`,
+        label: `图谱前置提醒 · 罗氏芬安全核查`,
+        title: `命中规则路径：罗氏芬（头孢曲松钠）—[需要前置核查]→ 过敏史 / 皮试核查 —[触发拦截]→ 过敏阳性禁用`,
+        desc: `在传统数据库里，新入院患者过敏史字段为空可能被当成“无过敏”。而静态 RDF 图谱把“过敏史/皮试核查”定义为必经的前置条件节点：没有明确阴性或安全核查记录，流程就无法直接放行，必须提示补充核查。`
+      }
+    };
+
+    function selectHisDrug(drugKey) {
+      const keys = [`rocephin`, `metformin`, `omeprazole`];
+      keys.forEach(function (k) {
+        const row = document.getElementById(`his-row-${k}`);
+        if (row) {
+          if (k === drugKey) {
+            row.classList.add(`is-selected`);
+          } else {
+            row.classList.remove(`is-selected`);
+          }
+        }
+      });
+
+      const data = HIS_DRUGS[drugKey];
+      if (!data) return;
+
+      const labelEl = document.getElementById(`blindspot-label`);
+      const titleEl = document.getElementById(`blindspot-title`);
+      const descEl = document.getElementById(`blindspot-desc`);
+      const riskEl = document.getElementById(`blindspot-risk`);
+
+      if (labelEl) labelEl.textContent = data.label;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (riskEl) riskEl.textContent = data.risk;
+    }
+
+    function handleRowKey(event, drugKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectHisDrug(drugKey);
+      }
+    }
+
+    function selectTripleDrug(drugKey) {
+      const keys = [`rocephin`, `metformin`, `omeprazole`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`btn-triple-${k}`);
+        if (btn) {
+          const active = k === drugKey;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+
+      const listEl = document.getElementById(`triple-output`);
+      const items = TRIPLE_DATA[drugKey];
+      if (!listEl || !items) return;
+
+      listEl.innerHTML = items.map(function (item) {
+        const relClass = item.pAlert ? `node-pill node-pill--rel-alert` : `node-pill node-pill--rel`;
+        const targetClass = item.oWarn ? `node-pill node-pill--target-warn` : `node-pill node-pill--target`;
+        return `
+          <div class="triple-item">
+            <span class="node-pill node-pill--drug">${item.s}</span>
+            <span class="triple-arrow" aria-hidden="true">→</span>
+            <span class="${relClass}">${item.p}</span>
+            <span class="triple-arrow" aria-hidden="true">→</span>
+            <span class="${targetClass}">${item.o}</span>
+            <div class="triple-explain">${item.explain}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function focusGraphNode(target) {
+      const btns = [`all`, `rocephin`, `metformin`, `omeprazole`];
+      btns.forEach(function (b) {
+        const btnEl = document.getElementById(`graph-btn-${b}`);
+        if (btnEl) {
+          const active = b === target;
+          btnEl.classList.toggle(`is-active`, active);
+          btnEl.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+
+      const edges = document.querySelectorAll(`.kg-edge`);
+      edges.forEach(function (edge) {
+        const groups = (edge.getAttribute(`data-group`) || ``).split(` `);
+        const match = target === `all` || groups.indexOf(target) !== -1;
+        edge.classList.toggle(`is-highlighted`, match);
+        edge.classList.toggle(`is-dimmed`, !match);
+        if (edge.classList.contains(`is-alert`)) {
+          edge.setAttribute(`marker-end`, match ? `url(#kg-arrow-alert)` : `url(#kg-arrow-muted)`);
+        } else {
+          edge.setAttribute(`marker-end`, match ? `url(#kg-arrow)` : `url(#kg-arrow-muted)`);
+        }
+      });
+
+      const edgeLabels = document.querySelectorAll(`.kg-edge-label, .kg-edge-label-bg`);
+      edgeLabels.forEach(function (lbl) {
+        const groups = (lbl.getAttribute(`data-group`) || ``).split(` `);
+        const match = target === `all` || groups.indexOf(target) !== -1;
+        lbl.style.opacity = match ? `1` : `0.25`;
+      });
+
+      const nodes = document.querySelectorAll(`.kg-node`);
+      nodes.forEach(function (node) {
+        const groups = (node.getAttribute(`data-group`) || ``).split(` `);
+        const match = target === `all` || groups.indexOf(target) !== -1;
+        node.classList.toggle(`is-dimmed`, !match);
+        if (node.id && node.id.indexOf(`node-`) === 0) {
+          node.classList.toggle(`is-active`, node.id === `node-${target}`);
+        }
+      });
+
+      const readout = GRAPH_READOUTS[target];
+      if (!readout) return;
+
+      const cardEl = document.getElementById(`graph-readout`);
+      const labelEl = document.getElementById(`graph-readout-label`);
+      const textEl = document.getElementById(`graph-readout-text`);
+
+      if (cardEl) cardEl.setAttribute(`data-status`, readout.status);
+      if (labelEl) labelEl.textContent = readout.label;
+      if (textEl) textEl.innerHTML = readout.text;
+    }
+
+    function handleGraphKey(event, target) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        focusGraphNode(target);
+      }
+    }
+
+    function selectScenario(num) {
+      [1, 2, 3].forEach(function (n) {
+        const btn = document.getElementById(`scen-btn-${n}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, n === num ? `true` : `false`);
+        }
+      });
+
+      const data = SCENARIOS[num];
+      const box = document.getElementById(`scenario-result`);
+      if (!data || !box) return;
+
+      box.setAttribute(`data-status`, data.status);
+      box.innerHTML = `
+        <div class="status-card-label">${data.label}</div>
+        <div class="status-card-value" style="font-size: 1.15rem;">${data.title}</div>
+        <p class="prose" style="margin-top: var(--space-sm); font-size: 0.975rem;">${data.desc}</p>
+      `;
+    }
+
+    function initPage() {
+      selectTripleDrug(`rocephin`);
+      selectScenario(1);
+
+      if (`IntersectionObserver` in window) {
+        const reveals = document.querySelectorAll(`.reveal`);
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        document.querySelectorAll(`.reveal`).forEach(function (el) {
+          el.classList.add(`is-visible`);
+        });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPage);
+  </script>
+</body>
+</html>

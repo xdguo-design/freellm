@@ -29,6 +29,22 @@ export function GeoSummaryBand({ page }: { page: PageId }) {
           >
             llms.txt ↗
           </a>
+          <a
+            href="/llms-full.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-mono-sm text-light-secondary hover:underline whitespace-nowrap"
+          >
+            llms-full ↗
+          </a>
+          <a
+            href="/sitemap.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-mono-sm text-light-on-surface-variant hover:underline whitespace-nowrap"
+          >
+            sitemap ↗
+          </a>
           <CopyButton
             text={citationText}
             label="复制引用摘要"
