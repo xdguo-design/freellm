@@ -741,7 +741,7 @@ export function PortalShell({
               onClick={() => onNavigate('models')}
               className={navLinkClass(activePage === 'models')}
             >
-              免费模型
+              模型介绍
             </button>
             <button
               type="button"
@@ -889,7 +889,7 @@ export function PortalShell({
             {(
               [
                 { id: 'home', label: '画廊', icon: 'dashboard' },
-                { id: 'models', label: '免费模型', icon: 'neurology' },
+                { id: 'models', label: '模型介绍', icon: 'neurology' },
                 { id: 'agents', label: '教程与技巧', icon: 'menu_book' },
                 { id: 'skills', label: '风格与特效', icon: 'auto_awesome' },
                 { id: 'vps', label: '上线部署', icon: 'cloud_upload' },
@@ -998,7 +998,7 @@ export function PortalShell({
                 {(
                   [
                     { id: 'home', label: '画廊首页' },
-                    { id: 'models', label: '免费模型雷达' },
+                    { id: 'models', label: '模型介绍' },
                     { id: 'agents', label: 'AI 助手教程' },
                     { id: 'skills', label: '风格与特效' },
                     { id: 'vps', label: '零成本部署' },
@@ -1061,7 +1061,7 @@ export function PortalShell({
               画廊
             </button>
             <button type="button" onClick={() => onNavigate('models')} className="hover:text-light-primary">
-              免费模型
+              模型介绍
             </button>
             <button type="button" onClick={() => onNavigate('agents')} className="hover:text-light-primary">
               教程与技巧

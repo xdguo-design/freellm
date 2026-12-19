@@ -19,7 +19,6 @@ import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import {
   assignUniqueCovers,
   BESPOKE_IMAGES,
@@ -728,7 +727,6 @@ export function AgentsView({
         </div>
       </div>
 
-      <GeoSummaryBand page="agents" />
 
       {/* Tool Steps Detail Modal */}
       {activeToolModal && (

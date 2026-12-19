@@ -30,32 +30,11 @@ export const NAV_TREE: NavItemConfig[] = [
         anchor: 'section-site-builder',
         icon: 'tune',
       },
-      {
-        id: 'wechat-pool',
-        label: '我的公众号与灵感专题',
-        desc: '做站顺便读：自有公众号与 FreeLLM 原创扩展文章',
-        anchor: 'section-wechat-pool',
-        icon: 'rss_feed',
-      },
-      {
-        id: 'free-board',
-        label: '2026-12 模型实测 Top 5',
-        desc: '剔除过期优惠后的最新可用免费模型速览',
-        anchor: 'section-free-board',
-        icon: 'neurology',
-      },
-      {
-        id: 'github-radar',
-        label: '高潜开源雷达',
-        desc: '经手实测的开源 Skill 与工具追踪',
-        anchor: 'section-github-radar',
-        icon: 'radar',
-      },
     ],
   },
   {
     id: 'models',
-    label: '免费模型',
+    label: '模型介绍',
     shortLabel: '模型',
     icon: 'neurology',
     subMenus: [

@@ -1,12 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import freellmData from '../data/freellmSyncedData.json';
 import type { BriefItem, PageId } from '../data/portalData';
-import {
-  AGENT_SERIES,
-  filterUserOwnWeChatLinks,
-  ORIGINAL_HOME_POSTS,
-  originalPostToBrief,
-} from '../data/originalContent';
+import { filterUserOwnWeChatLinks } from '../data/originalContent';
 import {
   SJ_STYLE_OPTIONS,
   SJ_TEMPLATES,
@@ -14,7 +8,6 @@ import {
   type SjTemplate,
 } from '../data/sjGalleryData';
 import type { FontPersonalityId, LayoutDensityId } from '../data/themeUniverse';
-import { BENCHMARK_MODELS } from '../utils/modelBenchmarks';
 import {
   buildStepByStepPrompts,
   DEFAULT_SITE_RECIPE,
@@ -26,7 +19,6 @@ import {
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { SiteRecipeBuilder } from '../components/SiteRecipeBuilder';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import { CopyButton } from '../components/PortalUI';
 import { TemplateDetailModal } from '../components/TemplateDetailModal';
 import type { WeChatLinkEntry } from '../lib/firebase';
@@ -146,19 +138,10 @@ export function HomeView({
     });
   }, [activeAisle, activeStage, activeStyle, searchQuery]);
 
-  const ownWeChatLinks = useMemo(() => filterUserOwnWeChatLinks(wechatLinks), [wechatLinks]);
-
-  const filteredOriginalPosts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return ORIGINAL_HOME_POSTS;
-    return ORIGINAL_HOME_POSTS.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q) ||
-        p.originLabel.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
+  const homeWeChatLinks = useMemo(
+    () => filterUserOwnWeChatLinks(wechatLinks).filter((l) => l.channel === 'home'),
+    [wechatLinks]
+  );
 
   const applyTemplateToRecipe = (tpl: SjTemplate, paletteIdx?: number) => {
     setSelectedTemplate(tpl);
@@ -207,8 +190,6 @@ export function HomeView({
   };
 
   const livePromptPreview = useMemo(() => buildStepByStepPrompts(recipe), [recipe]);
-  const radarRepos = useMemo(() => (freellmData.radar || []).slice(0, 6), []);
-  const topModels = useMemo(() => BENCHMARK_MODELS.slice(0, 5), []);
 
   return (
     <div className="flex flex-col gap-8">
@@ -492,161 +473,19 @@ export function HomeView({
         )}
       </section>
 
-      {/* Preserved Existing Section 2: 我的公众号与灵感专题 */}
-      <section id="section-wechat-pool" className="flex flex-col gap-5 scroll-mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-headline text-headline-md text-light-on-surface">
-              做站顺便读：公众号精选与原创专题
-            </h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-              同步自 Cloud Firestore 与静态基线，持续沉淀零基础造物、免费模型与实战笔记。
-            </p>
-          </div>
-          {onOpenPoolManager && (
-            <button
-              type="button"
-              onClick={onOpenPoolManager}
-              className="px-3.5 py-1.5 rounded-lg border border-light-secondary text-light-secondary font-label text-label-sm hover:bg-sj-secondary-container/40 whitespace-nowrap"
-            >
-              管理公众号文章池
-            </button>
-          )}
-        </div>
-
-        <WeChatLinkGrid
-          links={ownWeChatLinks.slice(0, 6)}
-          searchQuery={searchQuery}
-          title="自有公众号更新"
-          subtitle="点击直接阅读最新公众号长文"
-          onOpenPoolManager={onOpenPoolManager}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {filteredOriginalPosts.slice(0, 3).map((post, idx) => (
-            <article
-              key={post.id}
-              className="rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-5 flex flex-col justify-between gap-3 hover:border-light-primary transition-colors"
-            >
-              <div className="flex flex-col gap-2">
-                <span className="font-label text-label-sm text-light-secondary">
-                  {post.originLabel} · {post.readMinutes} 分钟阅读
-                </span>
-                <h3 className="font-title text-title-md text-light-on-surface leading-snug line-clamp-2">
-                  {post.title}
-                </h3>
-                <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
-                  {post.summary}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
-                className="self-start font-label text-label-sm text-light-primary hover:underline"
-              >
-                展开全文摘要 →
-              </button>
-            </article>
-          ))}
-        </div>
-
-        {AGENT_SERIES.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {AGENT_SERIES.slice(0, 4).map((series) => (
-              <button
-                key={series.id}
-                type="button"
-                onClick={() => onNavigate('agents', 'cli-agents')}
-                className="text-left p-4 rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant hover:border-light-primary transition-colors flex flex-col gap-1.5"
-              >
-                <span className="font-label text-label-sm text-light-primary">
-                  专题系列 · {series.articles.length} 篇
-                </span>
-                <span className="font-title text-title-sm text-light-on-surface">
-                  {series.name}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Preserved Existing Section 3: 2026-12 免费模型实测速览 + 开源雷达 */}
-      <section id="section-free-board" className="grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
-        <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-6 flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-headline text-headline-md text-light-on-surface">
-              2026-12 免费模型实测 Top 5
-            </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('models')}
-              className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
-            >
-              进入模型雷达 →
-            </button>
-          </div>
-          <div className="divide-y divide-sj-outline-variant">
-            {topModels.map((m) => (
-              <div key={m.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-col gap-0.5 min-w-0">
-                  <span className="font-title text-title-sm text-light-on-surface">{m.name}</span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    {m.provider} · {m.contextLabel} · {m.accessRegion === 'china' ? '国内直连' : '需出海出口'}
-                  </span>
-                </div>
-                <span className="font-mono text-mono-sm text-light-secondary tabular-nums">
-                  {m.ttftMs}ms 首字
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div
-          id="section-github-radar"
-          className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-6 flex flex-col gap-4 scroll-mt-20"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-headline text-headline-md text-light-on-surface">
-              高潜开源雷达
-            </h2>
-            <button
-              type="button"
-              onClick={() => onOpenBrief('mcp-ctx')}
-              className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
-            >
-              查看精选
-            </button>
-          </div>
-          <div className="flex flex-col gap-2.5">
-            {radarRepos.map((repo, idx) => (
-              <a
-                key={`${repo.id}-${idx}`}
-                href={repo.repo || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-sj-surface border border-sj-outline-variant hover:border-light-primary transition-colors flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0">
-                  <div className="font-mono text-mono-sm text-light-on-surface truncate">
-                    {repo.name}
-                  </div>
-                  <div className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
-                    {repo.summary}
-                  </div>
-                </div>
-                <span className="font-mono text-mono-sm text-light-primary shrink-0">
-                  {repo.license}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      {homeWeChatLinks.length > 0 && (
+        <section id="section-wechat-pool" className="flex flex-col gap-4 scroll-mt-20">
+          <WeChatLinkGrid
+            links={homeWeChatLinks.slice(0, 6)}
+            searchQuery={searchQuery}
+            title="主页综合公众号更新"
+            subtitle="仅展示标记为「主页」频道的公众号文章"
+            onOpenPoolManager={onOpenPoolManager}
+          />
+        </section>
+      )}
 
       <AdSenseSlot placement="feed" slotId="home-mid-feed" />
-      <GeoSummaryBand page="home" />
 
       {/* Split-Screen Editorial Detail Modal with Live Interactive Demos */}
       <TemplateDetailModal

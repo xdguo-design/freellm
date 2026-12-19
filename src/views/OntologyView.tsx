@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
 import { AXIOMS, ONTO_TOOLS, STACK_DATA, type BriefItem } from '../data/portalData';
-import { filterUserOwnWeChatLinks } from '../data/originalContent';
+import {
+  filterUserOwnWeChatLinks,
+  ORIGINAL_HOME_POSTS,
+  originalPostToBrief,
+} from '../data/originalContent';
 import {
   SJ_HERO_IMAGES,
   SJ_KB_ARTICLES,
@@ -13,7 +17,6 @@ import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import { HtmlArticleModal } from '../components/HtmlArticleModal';
 import {
   MEDICAL_SEMANTIC_ARTICLES,
@@ -1083,7 +1086,45 @@ export function OntologyView({
       </section>
 
       <AdSenseSlot placement="article" />
-      <GeoSummaryBand page="ontology" />
+      {(() => {
+        const ontologyOriginalPosts = ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'ontology');
+        if (ontologyOriginalPosts.length === 0) return null;
+        return (
+          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">
+              本体与 Hybrid RAG 原创专题
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {ontologyOriginalPosts.map((post, idx) => (
+                <article
+                  key={post.id}
+                  className="rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col justify-between gap-2.5 hover:border-light-primary transition-colors"
+                >
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-light-secondary">
+                      {post.originLabel} · {post.readMinutes} 分钟阅读
+                    </span>
+                    <h3 className="font-title text-title-md text-light-on-surface leading-snug">
+                      {post.title}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+                      {post.summary}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
+                    className="self-start font-label text-label-sm text-light-primary hover:underline"
+                  >
+                    展开全文摘要 →
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
 
       <HtmlArticleModal
         article={activeHtmlArticle}

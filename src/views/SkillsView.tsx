@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
 import type { BriefItem } from '../data/portalData';
 import { SKILL_EVAL_DOCS, skillEvalDocToBrief } from '../data/skillDocs';
+import { ORIGINAL_HOME_POSTS, originalPostToBrief } from '../data/originalContent';
 import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import {
   SJ_EFFECTS,
@@ -91,7 +92,6 @@ import {
 import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import { AiCodingPlayground } from '../components/AiCodingPlayground';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
@@ -597,6 +597,7 @@ function renderLiveDemo(kind: TestedSkillShowcase['demoKind']) {
 export function SkillsView({
   searchQuery,
   activeSubMenu,
+  onOpenBrief,
   onOpenCustomBrief,
   wechatLinks,
   onOpenPoolManager,
@@ -1209,6 +1210,56 @@ export function SkillsView({
         </div>
       </section>
 
+      {/* Moved from HomeView: 高潜开源雷达 (GitHub Radar) */}
+      {(freellmData.radar || []).length > 0 && (
+        <section
+          id="section-github-radar"
+          aria-label="高潜开源雷达"
+          className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm scroll-mt-24"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/75 pb-2.5">
+            <div>
+              <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+                高潜开源雷达
+              </h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                经手实测的开源 Skill、MCP 与效率工具追踪。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenBrief('mcp-ctx')}
+              className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+            >
+              查看精选摘要 →
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {(freellmData.radar || []).slice(0, 6).map((repo, idx) => (
+              <a
+                key={`${repo.id}-${idx}`}
+                href={repo.repo || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-lg bg-white border border-sj-outline-variant hover:border-light-primary transition-colors flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <div className="font-mono text-mono-sm text-light-on-surface truncate">
+                    {repo.name}
+                  </div>
+                  <div className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
+                    {repo.summary}
+                  </div>
+                </div>
+                <span className="font-mono text-mono-sm text-light-primary shrink-0">
+                  {repo.license}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Section 4: Skill Deep Evaluation & Animated GIF Articles */}
       <section aria-label="Skill 动效与提效实测长文" className="flex flex-col gap-4 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
@@ -1286,6 +1337,45 @@ export function SkillsView({
         </div>
       </section>
 
+      {(() => {
+        const skillOriginalPosts = ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'skills');
+        if (skillOriginalPosts.length === 0) return null;
+        return (
+          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">
+              Skill 动效原创拆解
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {skillOriginalPosts.map((post, idx) => (
+                <article
+                  key={post.id}
+                  className="rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col justify-between gap-2.5 hover:border-light-primary transition-colors"
+                >
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-light-secondary">
+                      {post.originLabel} · {post.readMinutes} 分钟阅读
+                    </span>
+                    <h3 className="font-title text-title-md text-light-on-surface leading-snug">
+                      {post.title}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+                      {post.summary}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
+                    className="self-start font-label text-label-sm text-light-primary hover:underline"
+                  >
+                    展开全文摘要 →
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
       {channelWechatLinks.length > 0 && (
         <WeChatLinkGrid
           title="我的公众号 · Skill 动效实测与拆解"
@@ -1295,7 +1385,6 @@ export function SkillsView({
         />
       )}
 
-      <GeoSummaryBand page="skills" />
 
       {/* Preview Locked Prompt Modal */}
       {previewEffect && (

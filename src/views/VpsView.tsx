@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
+import type { BriefItem } from '../data/portalData';
+import { ORIGINAL_HOME_POSTS, originalPostToBrief } from '../data/originalContent';
 import {
   SJ_DEPLOY_ARTICLES,
   SJ_DEPLOY_HOSTS,
@@ -12,7 +14,6 @@ import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { GeoSummaryBand } from '../components/GeoSummaryBand';
 import {
   assignUniqueCovers,
   BESPOKE_IMAGES,
@@ -88,12 +89,14 @@ export function VpsView({
   searchQuery,
   activeSubMenu,
   onOpenBrief,
+  onOpenCustomBrief,
   wechatLinks,
   onOpenPoolManager,
 }: {
   searchQuery: string;
   activeSubMenu: string;
   onOpenBrief: (id: string) => void;
+  onOpenCustomBrief?: (brief: BriefItem) => void;
   wechatLinks: WeChatLinkEntry[];
   onOpenPoolManager?: () => void;
 }) {
@@ -717,7 +720,47 @@ tailscale up --advertise-routes=10.10.0.0/24`}
         />
       )}
 
-      <GeoSummaryBand page="vps" />
+      {(() => {
+        const vpsOriginalPosts = ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'vps');
+        if (vpsOriginalPosts.length === 0) return null;
+        return (
+          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">
+              VPS 网关与网络实测专题
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {vpsOriginalPosts.map((post, idx) => (
+                <article
+                  key={post.id}
+                  className="rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col justify-between gap-2.5 hover:border-light-primary transition-colors"
+                >
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-light-secondary">
+                      {post.originLabel} · {post.readMinutes} 分钟阅读
+                    </span>
+                    <h3 className="font-title text-title-md text-light-on-surface leading-snug">
+                      {post.title}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+                      {post.summary}
+                    </p>
+                  </div>
+                  {onOpenCustomBrief && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
+                      className="self-start font-label text-label-sm text-light-primary hover:underline"
+                    >
+                      展开全文摘要 →
+                    </button>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
 
       {/* Host Steps Modal */}
       {activeHost && (

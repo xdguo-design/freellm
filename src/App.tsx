@@ -290,6 +290,7 @@ function FreeLLMApp() {
           searchQuery={searchQuery}
           activeSubMenu={activeSubMenu}
           onOpenBrief={openStaticBrief}
+          onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
           onOpenPoolManager={adminPoolHandler}
         />

@@ -1,0 +1,961 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeLLM — 风格与特效展厅</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#001551',
+        'secondary': '#006A63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A0F1E8',
+        'on-secondary-container': '#00201D',
+        'surface': '#F7F9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF0FF',
+        'surface-container': '#E0E1F4',
+        'on-surface': '#191C1E',
+        'on-surface-variant': '#434655',
+        'outline': '#C4C5D7',
+        'outline-variant': '#E0E3E5',
+        'terminal-bg': '#0B111A',
+        'on-terminal': '#E6ECF5',
+        'terminal-accent': '#84D5CC',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: "Lato", "Noto Sans SC", sans-serif;
+      background-image: radial-gradient(rgba(0, 55, 176, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .font-headline, .font-display { font-family: "Newsreader", "Noto Sans SC", serif; }
+    .font-mono { font-family: "Source Code Pro", "Noto Sans SC", monospace; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes rippleExpand {
+      0% { transform: scale(0.25); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes dropletDrop {
+      0% { transform: translateY(-38px) scale(0.8); opacity: 0; }
+      35% { opacity: 1; }
+      70% { transform: translateY(0px) scale(1); opacity: 1; }
+      100% { transform: translateY(4px) scale(1.3); opacity: 0; }
+    }
+    @keyframes cloudDriftA {
+      0%, 100% { transform: translateX(-18px) translateY(0px) scale(1); }
+      50% { transform: translateX(22px) translateY(-5px) scale(1.06); }
+    }
+    @keyframes cloudDriftB {
+      0%, 100% { transform: translateX(20px) translateY(2px) scale(1.04); }
+      50% { transform: translateX(-22px) translateY(-4px) scale(0.96); }
+    }
+    @keyframes planeFly {
+      0% { transform: translate(-70px, 24px) rotate(-12deg) scale(0.85); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translate(0px, -6px) rotate(-4deg) scale(1.05); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(85px, -28px) rotate(-10deg) scale(0.9); opacity: 0; }
+    }
+    @keyframes blobOrbitA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(34px, -10px) scale(1.12); }
+    }
+    @keyframes blobOrbitB {
+      0%, 100% { transform: translate(0px, 0px) scale(1.05); }
+      50% { transform: translate(-34px, 10px) scale(0.92); }
+    }
+    @keyframes laserSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes waveChar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes glitchPulse {
+      0%, 88%, 100% { transform: translate(0, 0); }
+      90% { transform: translate(-3px, 1px); }
+      93% { transform: translate(3px, -1px); }
+      96% { transform: translate(-2px, -1px); }
+    }
+    @keyframes confettiPop {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(180deg); opacity: 0; }
+    }
+    .anim-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .anim-ripple-1 { animation: rippleExpand 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .anim-ripple-2 { animation: rippleExpand 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.85s infinite; }
+    .anim-ripple-3 { animation: rippleExpand 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.7s infinite; }
+    .anim-droplet { animation: dropletDrop 2.6s ease-in infinite; }
+    .anim-cloud-a { animation: cloudDriftA 7s ease-in-out infinite; }
+    .anim-cloud-b { animation: cloudDriftB 9s ease-in-out infinite; }
+    .anim-plane { animation: planeFly 3.8s ease-in-out infinite; }
+    .anim-blob-a { animation: blobOrbitA 3.6s ease-in-out infinite; }
+    .anim-blob-b { animation: blobOrbitB 3.6s ease-in-out infinite; }
+    .anim-laser { animation: laserSpin 3.2s linear infinite; }
+    .anim-wave { animation: waveChar 1.6s ease-in-out infinite; }
+    .anim-glitch { animation: glitchPulse 2.8s steps(2, end) infinite; }
+    .anim-confetti { animation: confettiPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .sky-backdrop {
+      background: linear-gradient(180deg, #CFE8EE 0%, #DFEFF3 26%, #EDF6F8 58%, #F7F9FB 100%);
+    }
+    @keyframes mistDriftA {
+      0%, 100% { transform: translateX(-60px) translateY(0px); }
+      50% { transform: translateX(90px) translateY(-6px); }
+    }
+    @keyframes mistDriftB {
+      0%, 100% { transform: translateX(70px) translateY(0px); }
+      50% { transform: translateX(-85px) translateY(6px); }
+    }
+    @keyframes boatSailAcross {
+      0% { transform: translateX(-280px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(160px); opacity: 0; }
+    }
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.8deg); }
+    }
+    @keyframes oarRow {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes waterRipple {
+      0% { transform: scaleX(0.6) scaleY(0.65); opacity: 0.85; }
+      100% { transform: scaleX(1.6) scaleY(1.35); opacity: 0; }
+    }
+    @keyframes riverFlow {
+      0% { transform: translateX(0px); opacity: 0.25; }
+      50% { opacity: 0.65; }
+      100% { transform: translateX(-90px); opacity: 0.25; }
+    }
+    @keyframes birdGlide {
+      0% { transform: translateX(-120px) translateY(8px) scale(0.9); opacity: 0; }
+      15% { opacity: 0.65; }
+      50% { transform: translateX(40px) translateY(-10px) scale(1); opacity: 0.7; }
+      85% { opacity: 0.65; }
+      100% { transform: translateX(190px) translateY(-4px) scale(0.92); opacity: 0; }
+    }
+    .anim-mist-a { animation: mistDriftA 11s ease-in-out infinite; }
+    .anim-mist-b { animation: mistDriftB 14s ease-in-out infinite; }
+    .anim-boat-sail { animation: boatSailAcross 18s linear infinite; }
+    .anim-boat-bob { animation: boatBob 3.2s ease-in-out infinite; transform-origin: 50% 65%; }
+    .anim-oar-row { animation: oarRow 2.2s ease-in-out infinite; transform-origin: 94px 70px; }
+    .anim-water-ripple-1 { animation: waterRipple 2.4s ease-out infinite; transform-origin: center; }
+    .anim-water-ripple-2 { animation: waterRipple 2.4s ease-out 0.8s infinite; transform-origin: center; }
+    .anim-water-ripple-3 { animation: waterRipple 2.4s ease-out 1.6s infinite; transform-origin: center; }
+    .anim-river-flow { animation: riverFlow 5.5s linear infinite; }
+    .anim-bird-glide { animation: birdGlide 14s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 诗意山水：两岸猿声啼不住，轻舟已过万重山 · 动态轻舟涟漪背景 (pointer-events-none) -->
+  <div class="sky-backdrop pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-white/55 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-secondary-container/30 blur-3xl"></div>
+
+    <svg class="absolute inset-x-0 top-12 w-full h-[593px] opacity-70" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" data-stitch-vh="h-[593px]===h-[58vh]">
+      <defs>
+        <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8BB5C4" stop-opacity="0.34"></stop>
+          <stop offset="100%" stop-color="#DFEFF3" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5E8FA0" stop-opacity="0.38"></stop>
+          <stop offset="100%" stop-color="#EDF6F8" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3E6E80" stop-opacity="0.32"></stop>
+          <stop offset="100%" stop-color="#F2F8F9" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 240 Q140 120 290 195 T600 165 T930 140 T1240 185 L1440 150 L1440 420 L0 420 Z" fill="url(#mtnFar)"></path>
+      <path d="M0 290 Q110 175 230 250 T510 230 T830 210 T1150 245 T1440 205 L1440 460 L0 460 Z" fill="url(#mtnMid)"></path>
+      <path d="M0 320 C90 210 180 235 280 340 L280 520 L0 520 Z" fill="url(#mtnNear)"></path>
+      <path d="M1440 310 C1330 190 1220 225 1110 345 L1110 520 L1440 520 Z" fill="url(#mtnNear)"></path>
+    </svg>
+
+    <svg class="anim-bird-glide absolute top-20 left-[48%] w-24 text-secondary" viewBox="0 0 120 40" fill="none">
+      <path d="M10 20 Q18 12 26 20 Q34 12 42 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      <path d="M58 14 Q64 8 70 14 Q76 8 82 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.75"></path>
+    </svg>
+
+    <svg class="anim-mist-a absolute top-24 left-[5%] w-56 md:w-80 text-white/75" viewBox="0 0 280 70" fill="currentColor">
+      <path d="M25 56h230c14 0 24-9 24-20s-10-19-22-20c-5-10-18-16-34-16-14 0-27 6-33 15-7-4-16-6-26-6-18 0-33 8-38 20-5-2-11-3-18-3-14 0-26 7-29 17-10 1-18 7-18 13z"></path>
+    </svg>
+    <svg class="anim-mist-b absolute top-40 right-[12%] w-48 md:w-72 text-white/65" viewBox="0 0 280 70" fill="currentColor">
+      <path d="M25 56h230c14 0 24-9 24-20s-10-19-22-20c-5-10-18-16-34-16-14 0-27 6-33 15-7-4-16-6-26-6-18 0-33 8-38 20-5-2-11-3-18-3-14 0-26 7-29 17-10 1-18 7-18 13z"></path>
+    </svg>
+
+    <svg class="anim-river-flow absolute top-44 right-[2%] w-[420px] opacity-55" viewBox="0 0 420 40" fill="none">
+      <path d="M20 14 Q70 9 120 14 T220 14 T320 14" stroke="#5E8FA0" stroke-width="1.4" stroke-linecap="round"></path>
+      <path d="M90 26 Q140 21 190 26 T290 26 T390 26" stroke="#84D5CC" stroke-width="1.2" stroke-linecap="round"></path>
+    </svg>
+
+    <div class="anim-boat-sail absolute top-28 right-[10%] md:right-[14%] w-48 md:w-64">
+      <svg viewBox="0 0 240 120" fill="none" class="anim-boat-bob w-full h-auto drop-shadow-sm">
+        <ellipse class="anim-water-ripple-1" cx="122" cy="86" rx="70" ry="12" stroke="#3E6E80" stroke-opacity="0.4" stroke-width="1.5"></ellipse>
+        <ellipse class="anim-water-ripple-2" cx="114" cy="88" rx="56" ry="9" stroke="#006A63" stroke-opacity="0.35" stroke-width="1.3"></ellipse>
+        <ellipse class="anim-water-ripple-3" cx="106" cy="89" rx="44" ry="7" stroke="#5E8FA0" stroke-opacity="0.3" stroke-width="1.1"></ellipse>
+        <path d="M18 86 Q54 81 88 86" stroke="#5E8FA0" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M6 92 Q46 88 78 93" stroke="#5E8FA0" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"></path>
+        <path d="M74 75 Q125 87 186 71 Q166 84 124 85 Q90 85 74 75 Z" fill="#2C4A57"></path>
+        <path d="M84 74 Q125 81 176 70" stroke="#84D5CC" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"></path>
+        <path d="M106 74 C108 58 134 56 142 73 Z" fill="#3E6E80"></path>
+        <path d="M112 74 C114 62 132 60 137 73" stroke="#CFE8EE" stroke-opacity="0.65" stroke-width="1"></path>
+        <circle cx="96" cy="63" r="3.5" fill="#2C4A57"></circle>
+        <path d="M92 67 L100 67 L102 75 L90 75 Z" fill="#2C4A57"></path>
+        <line class="anim-oar-row" x1="94" y1="70" x2="76" y2="87" stroke="#2C4A57" stroke-width="2" stroke-linecap="round"></line>
+        <path d="M88 88 Q128 93 172 87" stroke="#2C4A57" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 3-Tier Header (Cross-Screen Parity) -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-[1400px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0 shrink-0">
+        <a href="../freellm-home/FreeLLMHome.html" class="flex items-center gap-gutter-sm min-w-0 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-DEFAULT">
+          <span class="w-8 h-8 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2"></rect>
+              <rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" opacity="0.75"></rect>
+              <rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" opacity="0.75"></rect>
+              <rect x="9" y="9" width="5.5" height="5.5" rx="1.2"></rect>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">FreeLLM</span>
+        </a>
+        <span class="hidden xl:inline-block pl-gutter-md border-l border-outline-variant font-body text-body-md text-on-surface-variant whitespace-nowrap">
+          不会写提示词，也能做出好看的东西。
+        </span>
+      </div>
+
+      <nav aria-label="主导航" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../freellm-home/FreeLLMHome.html" class="whitespace-nowrap font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-gutter-md" data-design-text-token="label-lg">画廊</a>
+        <a href="../freellm-models/FreeLLMModels.html" class="whitespace-nowrap font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-gutter-md" data-design-text-token="label-lg">免费模型</a>
+        <a href="../freellm-tutorials/FreeLLMTutorials.html" class="whitespace-nowrap font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-gutter-md" data-design-text-token="label-lg">教程与技巧</a>
+
+        <div class="relative">
+          <button id="btn-more-nav" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 whitespace-nowrap font-label text-label-lg text-primary border-b-2 border-primary py-gutter-md">
+            <span data-design-text-token="label-lg">更多 · 特效</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="more-nav-menu" hidden class="absolute right-0 top-full mt-1 w-44 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-lg py-gutter-xs z-50">
+            <a href="#effects-top" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label text-label-md text-primary bg-primary-container/40">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">auto_awesome</span>
+              <span>风格与特效</span>
+            </a>
+            <a href="../freellm-deploy/FreeLLMDeploy.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label text-label-md text-on-surface hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">rocket_launch</span>
+              <span>上线部署</span>
+            </a>
+            <a href="../freellm-knowledge/FreeLLMKnowledge.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label text-label-md text-on-surface hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">menu_book</span>
+              <span>AI 知识库</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="btn-open-search" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="搜索特效" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </button>
+
+        <button id="btn-open-pack-nav" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flight_takeoff</span>
+          <span data-design-text-token="label-lg">我的起飞包 (<span id="pack-count" class="tabular-nums">2</span>)</span>
+        </button>
+
+        <button id="btn-mobile-menu" type="button" aria-label="打开菜单" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-on-surface-variant border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-panel" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm">
+      <nav aria-label="移动端导航" class="grid grid-cols-2 gap-gutter-xs">
+        <a href="../freellm-home/FreeLLMHome.html" class="px-gutter-sm py-gutter-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">画廊</a>
+        <a href="../freellm-models/FreeLLMModels.html" class="px-gutter-sm py-gutter-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">免费模型</a>
+        <a href="../freellm-tutorials/FreeLLMTutorials.html" class="px-gutter-sm py-gutter-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">教程与技巧</a>
+        <a href="#effects-top" class="px-gutter-sm py-gutter-xs rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-md">风格与特效</a>
+        <a href="../freellm-deploy/FreeLLMDeploy.html" class="px-gutter-sm py-gutter-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">上线部署</a>
+        <a href="../freellm-knowledge/FreeLLMKnowledge.html" class="px-gutter-sm py-gutter-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">AI 知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="effects-top" class="relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-gutter-md md:px-page-margin pt-gutter-xl pb-56 md:pb-48">
+
+    <!-- 极简视觉标题 + 分类切换（不堆文字，看图即懂） -->
+    <section class="flex flex-col gap-gutter-md mb-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          局部特效建材货架
+        </h1>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs md:pb-0">
+          <button type="button" data-eff-cat="all" aria-pressed="true" class="eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">全部 12</button>
+          <button type="button" data-eff-cat="liquid" aria-pressed="false" class="eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary">水波液态</button>
+          <button type="button" data-eff-cat="mask" aria-pressed="false" class="eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary">镂空遮罩</button>
+          <button type="button" data-eff-cat="interact" aria-pressed="false" class="eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary">交互手感</button>
+          <button type="button" data-eff-cat="ambient" aria-pressed="false" class="eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary">流光氛围</button>
+        </div>
+      </div>
+
+      <!-- 先选页面，再指定局部挂载部位（仅限官方 Skill 固定提示词） -->
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">当前页面：<strong id="current-page-name">拍立得宝宝成长馆</strong></span>
+          <span class="font-label text-label-sm text-on-surface-variant">挂载到哪个部位：</span>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="选择局部特效挂载部位">
+            <button type="button" data-slot="Hero 封面背景" class="slot-pill px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm">Hero 封面背景</button>
+            <button type="button" data-slot="主标题文字" class="slot-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm hover:border-primary">主标题文字</button>
+            <button type="button" data-slot="核心操作按钮" class="slot-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm hover:border-primary">核心操作按钮</button>
+            <button type="button" data-slot="作品卡片网格" class="slot-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm hover:border-primary">作品卡片网格</button>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-secondary">仅使用官方 Skill 固定提示词 · 不自由改写</span>
+      </div>
+    </section>
+
+    <!-- 局部 Skill 特效实时画廊 (每张卡片都是可动/可点的局部特效舞台，不与首页模板重复) -->
+    <section aria-label="局部 Skill 特效实时画廊">
+      <div id="effects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- Live interactive local skill effect stages rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal (点进去看局部特效代码参数与官方固定提示词) -->
+  <dialog id="effect-detail-dialog" class="m-auto w-[calc(100%-24px)] max-w-2xl rounded-xl bg-surface-container-lowest text-on-surface border border-outline-variant p-0 shadow-2xl backdrop:bg-on-surface/40">
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">局部特效详情</h2>
+          <span id="detail-badge" class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">局部 Skill</span>
+        </div>
+        <button id="btn-close-detail" type="button" aria-label="关闭详情" class="w-9 h-9 rounded-DEFAULT bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div id="detail-stage" class="aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant relative"></div>
+        <p id="detail-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"></p>
+        <div class="rounded-lg bg-terminal-bg text-on-terminal p-gutter-md font-mono text-mono-md leading-relaxed border border-outline-variant">
+          <div class="text-terminal-accent text-label-sm font-label mb-1">官方 Skill 固定提示词（不可随意更改）：</div>
+          <div id="detail-prompt"></div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+          <span id="detail-spec" class="font-mono text-mono-md text-secondary">仅动画 transform / opacity · 支持静态降级</span>
+          <button id="btn-detail-add" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90">加入我的创建栏</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 底部悬浮「官方 Skill 固定提示词输出栏」 (Shell Parity) -->
+  <aside aria-label="官方 Skill 提示词输出栏" class="fixed bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[980px] z-40 flex flex-col gap-gutter-xs">
+    <div class="bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-xl shadow-[0_12px_32px_-8px_rgba(25,28,30,0.12)] p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span id="chip-page-label" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">已选页面：拍立得宝宝成长馆</span>
+          <span id="chip-slot-label" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">挂载部位：Hero 封面背景</span>
+          <span id="chip-motion-label" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">已选 Skill：2 个</span>
+        </div>
+        <a href="../freellm-home/FreeLLMHome.html" class="font-label text-label-sm text-primary hover:underline">返回画廊选页面</a>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <input id="plain-input" type="text" readonly aria-label="官方 Skill 固定提示词" value="【已锁定页面：拍立得宝宝成长馆｜挂载：Hero 封面背景】仅套用官方 Skill：水滴波纹扩散 + 飞机飞过镂空" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+        <button id="btn-copy-skill-prompt" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:border-primary shrink-0">复制官方提示词</button>
+        <a href="../freellm-home/FreeLLMHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md md:px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">生成我的起飞包</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const EFFECTS = [
+        {
+          id: 'eff-ripple',
+          title: '水滴波纹扩散',
+          cat: 'liquid',
+          badge: '可点击交互',
+          spec: '挂载位置：页面点击 / 按钮水波反馈 · CSS + JS',
+          desc: '点击任意位置即可荡开真实水波同心圆，适合封面背景、点击反馈与禅意/科技感着陆页。',
+          stageClass: 'bg-primary-container/55',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden" data-ripple-pond>
+              <div class="pointer-events-none absolute w-16 h-16 rounded-full border-2 border-primary/60 anim-ripple-1"></div>
+              <div class="pointer-events-none absolute w-16 h-16 rounded-full border-2 border-secondary/50 anim-ripple-2"></div>
+              <div class="pointer-events-none absolute w-16 h-16 rounded-full border border-primary/35 anim-ripple-3"></div>
+              <div class="pointer-events-none w-3.5 h-5 rounded-full bg-primary shadow-md anim-droplet" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+            </div>`
+        },
+        {
+          id: 'eff-clouds',
+          title: '云彩流动变换',
+          cat: 'ambient',
+          badge: '局部氛围层',
+          spec: '挂载位置：Hero 顶部 / 天空卡片 · 纯 SVG 60fps',
+          desc: '多层柔光云朵错速漂移与呼吸变形，为旅游、亲子、户外或天气类页面注入轻盈空气感。',
+          stageClass: 'bg-secondary-container/45',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 240 160" class="w-full h-full" aria-hidden="true">
+                <circle cx="182" cy="42" r="20" fill="currentColor" class="text-primary/25"></circle>
+                <g class="anim-cloud-a text-surface-container-lowest" fill="currentColor">
+                  <ellipse cx="95" cy="82" rx="44" ry="22"></ellipse>
+                  <circle cx="78" cy="70" r="20"></circle>
+                  <circle cx="110" cy="66" r="24"></circle>
+                </g>
+                <g class="anim-cloud-b text-surface-container-lowest/85" fill="currentColor">
+                  <ellipse cx="152" cy="112" rx="48" ry="20"></ellipse>
+                  <circle cx="136" cy="102" r="18"></circle>
+                  <circle cx="168" cy="98" r="22"></circle>
+                </g>
+              </svg>
+            </div>`
+        },
+        {
+          id: 'eff-plane-cutout',
+          title: '飞机飞过镂空',
+          cat: 'mask',
+          badge: '镂空遮罩',
+          spec: '挂载位置：主标题 / 品牌标语 · SVG + 遮罩路径',
+          desc: '纸飞机划破巨型镂空大字并留下一道虚线航迹，极适合个人主页、旅行日记与新品发布头图。',
+          stageClass: 'bg-surface-container-low',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <span class="pointer-events-none select-none font-headline text-[64px] leading-none tracking-tight font-semibold text-transparent" style="-webkit-text-stroke: 2px #0037B0;">FLY</span>
+              <svg viewBox="0 0 220 120" class="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
+                <path d="M 18 96 Q 108 66 202 24" fill="none" stroke="#006A63" stroke-width="2" stroke-dasharray="5 5" opacity="0.65"></path>
+              </svg>
+              <div class="pointer-events-none absolute anim-plane text-primary">
+                <span class="material-symbols-outlined text-[34px]" aria-hidden="true">flight</span>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-metaball',
+          title: '液态融球气泡',
+          cat: 'liquid',
+          badge: 'Gooey 滤镜',
+          spec: '挂载位置：加载态 / 悬浮气泡 · SVG 滤镜',
+          desc: '两个光球靠近时像水银一样自然融合、分离时拉出粘连丝，自带高级实验感。',
+          stageClass: 'bg-terminal-bg',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <svg class="absolute w-0 h-0" aria-hidden="true">
+                <defs>
+                  <filter id="goo-effect">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"></feGaussianBlur>
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"></feColorMatrix>
+                  </filter>
+                </defs>
+              </svg>
+              <div class="relative w-44 h-24 flex items-center justify-center" style="filter: url(#goo-effect);">
+                <div class="w-14 h-14 rounded-full bg-terminal-accent anim-blob-a"></div>
+                <div class="w-12 h-12 rounded-full bg-primary-container anim-blob-b"></div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-spotlight',
+          title: '聚光灯镂空探照',
+          cat: 'mask',
+          badge: '随鼠标探照',
+          spec: '挂载位置：暗色卡片 / 隐藏彩蛋 · CSS Mask',
+          desc: '鼠标移上去像手电筒一样照亮底层暗藏的网格与几何图案，适合暗黑极客风与交互彩蛋。',
+          stageClass: 'bg-terminal-bg',
+          renderStage: () => `
+            <div data-spotlight-stage class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <div class="pointer-events-none absolute inset-0 opacity-35" style="background-image: radial-gradient(#84D5CC 2px, transparent 2px); background-size: 16px 16px;"></div>
+              <div class="spotlight-beam pointer-events-none absolute w-36 h-36 rounded-full bg-terminal-accent/35 blur-xl transition-transform duration-150"></div>
+              <span class="pointer-events-none relative font-mono text-mono-md text-on-terminal tracking-widest border border-terminal-accent/50 px-gutter-md py-gutter-xs rounded-full bg-terminal-bg/70">SPOTLIGHT</span>
+            </div>`
+        },
+        {
+          id: 'eff-laser-border',
+          title: '激光流光描边',
+          cat: 'ambient',
+          badge: '流光边框',
+          spec: '挂载位置：核心 CTA 按钮 / 会员卡片 · CSS Conic',
+          desc: '一道高光沿组件边缘 360 度匀速巡航，不抢正文风头，却能一眼锁住用户注意力。',
+          stageClass: 'bg-terminal-bg',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <div class="relative p-[2px] rounded-xl overflow-hidden">
+                <div class="pointer-events-none absolute -inset-12 anim-laser" style="background: conic-gradient(from 0deg, transparent 0 240deg, #84D5CC 300deg, #DCE1FF 340deg, transparent 360deg);"></div>
+                <div class="relative px-gutter-lg py-gutter-md rounded-[10px] bg-terminal-bg text-on-terminal font-label text-label-lg flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[18px] text-terminal-accent" aria-hidden="true">bolt</span>
+                  <span>流光描边组件</span>
+                </div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-holo-tilt',
+          title: '3D 炫彩全息卡',
+          cat: 'interact',
+          badge: '悬停 3D 倾角',
+          spec: '挂载位置：作品集卡片 / 徽章 · 3D Perspective',
+          desc: '随指针角度实时倾斜卡片并折射斜向高光，让普通卡片瞬间拥有实体收藏卡的质感。',
+          stageClass: 'bg-primary-container/40',
+          renderStage: () => `
+            <div data-tilt-stage class="relative w-full h-full flex items-center justify-center overflow-hidden" style="perspective: 600px;">
+              <div class="tilt-card w-36 h-24 rounded-xl bg-gradient-to-br from-primary via-primary/85 to-secondary p-gutter-sm flex flex-col justify-between text-on-primary shadow-xl transition-transform duration-150 group-hover:rotate-x-6 group-hover:-rotate-y-6">
+                <div class="flex items-center justify-between">
+                  <span class="w-4 h-4 rounded-full bg-on-primary/30"></span>
+                  <span class="font-mono text-[11px] opacity-80">3D</span>
+                </div>
+                <span class="font-label text-label-sm">HOLO CARD</span>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-magnetic',
+          title: '磁吸弹性按钮',
+          cat: 'interact',
+          badge: '悬停磁吸',
+          spec: '挂载位置：主操作按钮 / 悬浮导航 · Transform',
+          desc: '指针靠近时按钮会轻微被“吸”向光标，离开后弹性回位，手感极佳。',
+          stageClass: 'bg-surface-container',
+          renderStage: () => `
+            <div data-magnet-stage class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <div class="magnet-pill px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md shadow-lg transition-transform duration-200 group-hover:scale-105 flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ads_click</span>
+                <span>靠近我试试</span>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-confetti',
+          title: '彩带粒子爆破',
+          cat: 'interact',
+          badge: '点击爆破',
+          spec: '挂载位置：提交成功 / 抽奖 / 打卡 · 轻量粒子',
+          desc: '点击按钮瞬间炸出彩色几何纸屑并自然飘散，给用户满满的正向情绪回馈。',
+          stageClass: 'bg-secondary-container/40',
+          renderStage: () => `
+            <div data-confetti-stage class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <button type="button" data-confetti-btn class="relative z-10 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-md shadow-md hover:scale-105 active:scale-95 transition-transform">点我撒花</button>
+            </div>`
+        },
+        {
+          id: 'eff-wave-type',
+          title: '波浪文字扭曲',
+          cat: 'mask',
+          badge: '动态字效',
+          spec: '挂载位置：品牌名 / 趣味标语 · Stagger CSS',
+          desc: '每个字母按正弦相位错峰起伏，不用任何视频或 GIF 就能做出活泼的动态排版。',
+          stageClass: 'bg-primary-container/50',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <div class="flex items-center gap-1 font-headline text-[36px] text-primary select-none">
+                <span class="inline-block anim-wave" style="animation-delay:0s;">W</span>
+                <span class="inline-block anim-wave" style="animation-delay:0.15s;">A</span>
+                <span class="inline-block anim-wave" style="animation-delay:0.3s;">V</span>
+                <span class="inline-block anim-wave" style="animation-delay:0.45s;">E</span>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-glitch',
+          title: '霓虹故障脉冲',
+          cat: 'ambient',
+          badge: '赛博微震',
+          spec: '挂载位置：潮玩徽章 / AI 状态标 · Steps 动画',
+          desc: '间歇性轻度像素错位与色差抖动，瞬间点亮 AI 工具、游戏或潮牌页面的街头科技感。',
+          stageClass: 'bg-terminal-bg',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <div class="relative font-mono text-[26px] font-bold tracking-widest anim-glitch select-none">
+                <span class="absolute -left-0.5 text-terminal-accent opacity-75">GLITCH</span>
+                <span class="relative text-on-terminal">GLITCH</span>
+              </div>
+            </div>`
+        },
+        {
+          id: 'eff-constellation',
+          title: '星轨粒子连线',
+          cat: 'liquid',
+          badge: '拓扑连线',
+          spec: '挂载位置：数据/知识库卡片背景 · SVG 节点',
+          desc: '轻盈浮动的星点与虚线轨道彼此呼应，适合 AI 知识库、模型实验室与开发者工具。',
+          stageClass: 'bg-surface-container-low',
+          renderStage: () => `
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 220 150" class="w-full h-full" aria-hidden="true">
+                <g stroke="#0037B0" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="4 4">
+                  <line x1="48" y1="44" x2="112" y2="78"></line>
+                  <line x1="112" y1="78" x2="174" y2="48"></line>
+                  <line x1="112" y1="78" x2="152" y2="118"></line>
+                  <line x1="48" y1="44" x2="66" y2="114"></line>
+                </g>
+                <g class="anim-float">
+                  <circle cx="48" cy="44" r="6" fill="#0037B0"></circle>
+                  <circle cx="112" cy="78" r="8" fill="#006A63"></circle>
+                  <circle cx="174" cy="48" r="5" fill="#0037B0"></circle>
+                  <circle cx="152" cy="118" r="6" fill="#0037B0" opacity="0.7"></circle>
+                  <circle cx="66" cy="114" r="5" fill="#006A63" opacity="0.7"></circle>
+                </g>
+              </svg>
+            </div>`
+        }
+      ];
+
+      const SKILL_PROMPTS = {
+        'eff-ripple': '[Skill: click-ripple-pond] 仅在指定容器内注入水滴下落与同心圆波纹扩散（仅动画 transform/opacity，pointer-events:none，不改动页面其余布局）。',
+        'eff-clouds': '[Skill: layered-svg-clouds] 仅在指定区域背景层叠加两层柔光 SVG 云朵慢速漂移（支持 prefers-reduced-motion 静态降级）。',
+        'eff-plane-cutout': '[Skill: plane-knockout-title] 仅在主标题层应用镂空描边文字 + 纸飞机虚线航迹飞过动画，不修改正文排版。',
+        'eff-metaball': '[Skill: gooey-metaball-orb] 仅在指定装饰位注入 SVG feGaussianBlur + feColorMatrix 液态融球动画。',
+        'eff-spotlight': '[Skill: cursor-spotlight-mask] 仅在暗色卡片层启用随光标移动的聚光灯径向遮罩，默认居中照明。',
+        'eff-laser-border': '[Skill: conic-laser-border] 仅在指定按钮或卡片外框叠加 2px 旋转渐变流光描边，保持内部内容静止可读。',
+        'eff-holo-tilt': '[Skill: 3d-holo-tilt-card] 仅在指定卡片启用 600px 透视悬停倾角反馈，离开后平滑回正。',
+        'eff-magnetic': '[Skill: magnetic-pill-button] 仅对指定主操作按钮启用指针靠近磁吸微移与弹性回弹。',
+        'eff-confetti': '[Skill: click-confetti-burst] 仅在按钮点击瞬间在按钮中心触发 12 枚轻量几何彩带粒子散开并自动销毁。',
+        'eff-wave-type': '[Skill: stagger-wave-text] 仅对指定短标题逐字施加错峰正弦上下波浪动画。',
+        'eff-glitch': '[Skill: subtle-rgb-glitch] 仅对指定徽章文字施加低频 2.8s 间歇性像素微震脉冲。',
+        'eff-constellation': '[Skill: svg-constellation-net] 仅在指定背景容器绘制轻盈浮动星点与虚线拓扑连线。'
+      };
+
+      let activeCat = 'all';
+      let activeSlot = 'Hero 封面背景';
+      let selectedPageName = '拍立得宝宝成长馆';
+      let selectedEffects = ['eff-ripple', 'eff-plane-cutout'];
+      let currentDetail = null;
+
+      try {
+        const raw = localStorage.getItem('freellm_recipe_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.templateTitle) selectedPageName = parsed.templateTitle;
+          if (parsed.slot) activeSlot = parsed.slot;
+        }
+      } catch (e) {}
+
+      function buildLockedPrompt() {
+        const names = selectedEffects.map(id => {
+          const found = EFFECTS.find(x => x.id === id);
+          return found ? `${found.title}(${id})` : id;
+        });
+        return `【已锁定页面：${selectedPageName}｜挂载部位：${activeSlot}】严格仅套用官方 Skill 提示词：${names.join(' + ') || '暂未选择'}`;
+      }
+
+      function syncToStorage() {
+        try {
+          const raw = localStorage.getItem('freellm_recipe_v1');
+          const data = raw ? JSON.parse(raw) : {};
+          data.effects = selectedEffects;
+          data.slot = activeSlot;
+          data.lockedPrompt = buildLockedPrompt();
+          localStorage.setItem('freellm_recipe_v1', JSON.stringify(data));
+        } catch (e) {}
+        document.getElementById('current-page-name').textContent = selectedPageName;
+        document.getElementById('chip-page-label').textContent = `已选页面：${selectedPageName}`;
+        document.getElementById('chip-slot-label').textContent = `挂载部位：${activeSlot}`;
+        document.getElementById('chip-motion-label').textContent = `已选 Skill：${selectedEffects.length} 个`;
+        document.getElementById('pack-count').textContent = String(1 + selectedEffects.length);
+        document.getElementById('plain-input').value = buildLockedPrompt();
+      }
+
+      function renderEffects() {
+        const grid = document.getElementById('effects-grid');
+        const list = EFFECTS.filter(e => activeCat === 'all' || e.cat === activeCat);
+        grid.innerHTML = '';
+
+        list.forEach(eff => {
+          const added = selectedEffects.includes(eff.id);
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'group flex flex-col gap-gutter-sm';
+
+          card.innerHTML = `
+            <div data-open-detail="${eff.id}" class="relative aspect-[4/3] w-full rounded-xl overflow-hidden border ${added ? 'border-primary ring-2 ring-primary/25' : 'border-outline-variant'} ${eff.stageClass} cursor-pointer">
+              ${eff.renderStage()}
+              <span class="pointer-events-none absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/90 text-on-surface font-label text-label-sm border border-outline-variant">${eff.badge}</span>
+              <button type="button" data-eff-id="${eff.id}" aria-label="${eff.title}" class="btn-add-eff absolute top-gutter-sm right-gutter-sm z-10 px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shadow-sm transition-colors duration-state-change ${added ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest/95 border border-outline-variant text-on-surface hover:border-primary'}">
+                ${added ? '已加入 ✓' : '+ 加入'}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.eff-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-eff-cat');
+          document.querySelectorAll('.eff-pill').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md'
+              : 'eff-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary';
+          });
+          renderEffects();
+        });
+      });
+
+      const detailDialog = document.getElementById('effect-detail-dialog');
+      const gridEl = document.getElementById('effects-grid');
+
+      gridEl.addEventListener('mousemove', (e) => {
+        const magnet = e.target.closest('[data-magnet-stage]');
+        if (magnet) {
+          const r = magnet.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 28;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 22;
+          const pill = magnet.querySelector('.magnet-pill');
+          if (pill) pill.style.transform = `translate(${dx}px, ${dy}px) scale(1.05)`;
+        }
+
+        const tilt = e.target.closest('[data-tilt-stage]');
+        if (tilt) {
+          const r = tilt.getBoundingClientRect();
+          const rx = -(((e.clientY - r.top) / r.height) - 0.5) * 22;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 26;
+          const card = tilt.querySelector('.tilt-card');
+          if (card) card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+
+        const spot = e.target.closest('[data-spotlight-stage]');
+        if (spot) {
+          const r = spot.getBoundingClientRect();
+          const x = e.clientX - r.left - r.width / 2;
+          const y = e.clientY - r.top - r.height / 2;
+          const beam = spot.querySelector('.spotlight-beam');
+          if (beam) beam.style.transform = `translate(${x}px, ${y}px)`;
+        }
+      });
+
+      gridEl.addEventListener('mouseleave', (e) => {
+        const magnet = e.target.closest('[data-magnet-stage]');
+        if (magnet) {
+          const pill = magnet.querySelector('.magnet-pill');
+          if (pill) pill.style.transform = '';
+        }
+        const tilt = e.target.closest('[data-tilt-stage]');
+        if (tilt) {
+          const card = tilt.querySelector('.tilt-card');
+          if (card) card.style.transform = '';
+        }
+      }, true);
+
+      gridEl.addEventListener('click', (e) => {
+        const confettiBtn = e.target.closest('[data-confetti-btn]');
+        if (confettiBtn) {
+          const stage = confettiBtn.closest('[data-confetti-stage]');
+          const colors = ['bg-primary', 'bg-secondary', 'bg-primary-container', 'bg-secondary-container'];
+          for (let i = 0; i < 12; i++) {
+            const dot = document.createElement('span');
+            const angle = (Math.PI * 2 * i) / 12;
+            const dist = 36 + Math.random() * 28;
+            dot.className = `pointer-events-none absolute w-2.5 h-2.5 rounded-sm ${colors[i % colors.length]} anim-confetti`;
+            dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+            dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+            stage.appendChild(dot);
+            setTimeout(() => dot.remove(), 950);
+          }
+          return;
+        }
+
+        const addBtn = e.target.closest('.btn-add-eff');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-eff-id');
+          selectedEffects = selectedEffects.includes(id)
+            ? selectedEffects.filter(x => x !== id)
+            : [...selectedEffects, id];
+          syncToStorage();
+          renderEffects();
+          return;
+        }
+
+        const stage = e.target.closest('[data-open-detail]');
+        if (stage) {
+          const eff = EFFECTS.find(x => x.id === stage.getAttribute('data-open-detail'));
+          if (!eff) return;
+          currentDetail = eff;
+          document.getElementById('detail-title').textContent = eff.title;
+          document.getElementById('detail-badge').textContent = eff.badge;
+          document.getElementById('detail-desc').textContent = eff.desc;
+          document.getElementById('detail-spec').textContent = eff.spec;
+          document.getElementById('detail-prompt').textContent = `【目标页面：${selectedPageName}｜挂载部位：${activeSlot}】\n${SKILL_PROMPTS[eff.id] || ''}`;
+          const detailStage = document.getElementById('detail-stage');
+          detailStage.className = `aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant relative ${eff.stageClass}`;
+          detailStage.innerHTML = eff.renderStage();
+          detailDialog.showModal();
+        }
+      });
+
+      document.querySelectorAll('.slot-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSlot = btn.getAttribute('data-slot');
+          document.querySelectorAll('.slot-pill').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'slot-pill px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm'
+              : 'slot-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm hover:border-primary';
+          });
+          syncToStorage();
+        });
+      });
+
+      document.getElementById('btn-copy-skill-prompt').addEventListener('click', () => {
+        const text = buildLockedPrompt();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const btn = document.getElementById('btn-copy-skill-prompt');
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => { btn.textContent = '复制官方提示词'; }, 1600);
+      });
+
+      document.getElementById('btn-close-detail').addEventListener('click', () => detailDialog.close());
+      document.getElementById('btn-detail-add').addEventListener('click', () => {
+        if (currentDetail && !selectedEffects.includes(currentDetail.id)) {
+          selectedEffects.push(currentDetail.id);
+          syncToStorage();
+          renderEffects();
+        }
+        detailDialog.close();
+      });
+
+      const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+      const mobileNavPanel = document.getElementById('mobile-nav-panel');
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileNavPanel.hidden;
+        mobileNavPanel.hidden = !open;
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      const moreNavBtn = document.getElementById('btn-more-nav');
+      const moreNavMenu = document.getElementById('more-nav-menu');
+      if (moreNavBtn && moreNavMenu) {
+        moreNavBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = moreNavMenu.hidden;
+          moreNavMenu.hidden = !open;
+          moreNavBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!moreNavMenu.hidden && !moreNavMenu.contains(e.target) && e.target !== moreNavBtn) {
+            moreNavMenu.hidden = true;
+            moreNavBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      syncToStorage();
+      renderEffects();
+    })();
+  </script>
+
+
+</body></html>
