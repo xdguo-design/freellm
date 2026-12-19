@@ -32,16 +32,15 @@ import { TemplateDetailModal } from '../components/TemplateDetailModal';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
 const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
-  { key: 'all', label: '全部' },
+  { key: 'featured', label: '精选' },
+  { key: 'life-personal', label: '生活·个人' },
   { key: 'family-k9', label: '家庭·K-9' },
+  { key: 'business', label: '商业·餐饮' },
+  { key: 'ecommerce', label: '电商零售' },
   { key: 'medical', label: '医疗健康' },
   { key: 'dashboard', label: '智慧大屏' },
   { key: 'industrial', label: '工业·B2B' },
-  { key: 'ecommerce', label: '电商零售' },
-  { key: 'business', label: '商业主业' },
-  { key: 'landing', label: '落地页' },
-  { key: 'design', label: '设计与工具' },
-  { key: '3d', label: '3D 互动' },
+  { key: '3d-event', label: '3D·活动' },
 ];
 
 const K9_STAGE_FILTERS = [
@@ -108,7 +107,7 @@ export function HomeView({
   onOpenRecipeDrawer?: () => void;
   onOpenCommunity?: () => void;
 }) {
-  const [activeAisle, setActiveAisle] = useState<SjAisleKey>('all');
+  const [activeAisle, setActiveAisle] = useState<SjAisleKey>('featured');
   const [activeStage, setActiveStage] = useState<string>('all');
   const [activeStyle, setActiveStyle] = useState<string>('all');
   const [selectedTemplate, setSelectedTemplate] = useState<SjTemplate | null>(null);
@@ -121,8 +120,15 @@ export function HomeView({
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return SJ_TEMPLATES.filter((t) => {
-      if (activeAisle !== 'all' && t.aisle !== activeAisle) return false;
-      if (activeAisle === 'family-k9' && activeStage !== 'all') {
+      // Search globally across all templates when user types a query
+      if (!q) {
+        if (activeAisle === 'featured') {
+          if (!t.featured) return false;
+        } else if (t.aisle !== activeAisle) {
+          return false;
+        }
+      }
+      if (!q && activeAisle === 'family-k9' && activeStage !== 'all') {
         const hay = `${t.gradeStage || ''} ${t.tags.join(' ')} ${t.title}`;
         if (!hay.includes(activeStage)) return false;
       }
@@ -209,11 +215,11 @@ export function HomeView({
       {/* Ultra-compact gallery header — zero clutter, immediately showcases Row 1 */}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
         <div className="flex flex-col gap-1 min-w-0">
-          <h1 className="font-headline text-[26px] leading-[1.2] md:text-[34px] font-semibold text-slate-900 tracking-tight">
+          <h1 className="font-headline text-[26px] leading-[1.2] md:text-[34px] font-semibold text-slate-900 tracking-tight text-balance">
             先喜欢上一个样子，再把它变成你的。
           </h1>
           <p className="text-sm text-slate-500">
-            {SJ_TEMPLATES.length} 套真实场景模板（幼儿园至初中家庭学习 + 医疗 / 大屏 / 工业 / 电商），点开即可体验动态演示与复制同款提示词。
+            精选 12 套高频可交互样板，按分类浏览共 {SJ_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
           </p>
         </div>
 
@@ -369,20 +375,13 @@ export function HomeView({
                 )}
               </div>
 
-              <div className="flex flex-col gap-1.5 px-0.5">
+              <div className="flex flex-col gap-1 px-0.5">
                 <h2 className="font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary transition-colors truncate">
                   {tpl.shortTitle}
                 </h2>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {tpl.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded bg-slate-100/90 text-slate-500 text-[11px] leading-tight whitespace-nowrap"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs text-slate-500 truncate">
+                  {tpl.tags.slice(0, 3).join(' · ')}
+                </p>
               </div>
             </article>
           );
@@ -394,7 +393,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => {
-                setActiveAisle('all');
+                setActiveAisle('featured');
                 setActiveStage('all');
                 setActiveStyle('all');
               }}
