@@ -1,0 +1,1943 @@
+import imgPolaroidBaby from '../assets/images/tpl_polaroid_baby_1797675812726.jpg';
+import imgDarkAiSaas from '../assets/images/tpl_dark_ai_saas_1797675812561.jpg';
+import imgPourOverCafe from '../assets/images/tpl_pour_over_cafe_1797675813905.jpg';
+import imgRetroPixelArcade from '../assets/images/tpl_retro_pixel_arcade_1797675817366.jpg';
+import imgSongDynastyGarden from '../assets/images/tpl_song_dynasty_garden_1797675814364.jpg';
+import imgKidsPictureBook from '../assets/images/tpl_kids_picture_book_1797675824351.jpg';
+import imgKidsDesktop from '../assets/images/tpl_kids_desktop_1797677224641.jpg';
+import imgEnglishReader from '../assets/images/tpl_english_reader_1797677424866.jpg';
+import imgErrorNotebook from '../assets/images/tpl_error_notebook_1797677424699.jpg';
+import imgKidsQuiz from '../assets/images/tpl_kids_quiz_1797677224936.jpg';
+import imgK9StudyPlanner from '../assets/images/tpl_k9_study_planner_1797677458201.jpg';
+import imgJuniorScienceLab from '../assets/images/tpl_junior_science_lab_1797677432401.jpg';
+import imgSmartDashboard from '../assets/images/tpl_smart_dashboard_1797677224230.jpg';
+import imgOntologyMonitor from '../assets/images/tpl_ontology_monitor_1797677305857.jpg';
+import imgDeviceInspect from '../assets/images/tpl_device_inspect_1797677226229.jpg';
+import imgPediatricClinic from '../assets/images/tpl_pediatric_clinic_1797677226525.jpg';
+import imgInternetHospital from '../assets/images/tpl_internet_hospital_1797677225915.jpg';
+import imgSmartFarm from '../assets/images/tpl_smart_farm_1797677384749.jpg';
+import imgPetHospital from '../assets/images/tpl_pet_hospital_1797677353727.jpg';
+import imgLogisticsFleet from '../assets/images/tpl_logistics_fleet_1797677354275.jpg';
+import imgHomeRenovation from '../assets/images/tpl_home_renovation_1797677353314.jpg';
+import img3dDrinkMenu from '../assets/images/tpl_3d_drink_menu_1797677307159.jpg';
+import img3dClothingRack from '../assets/images/tpl_3d_clothing_rack_1797677307302.jpg';
+import imgChristmasQrTree from '../assets/images/tpl_christmas_qr_tree_1797677307304.jpg';
+import imgCorvidCamera from '../assets/images/tpl_corvid_camera_1797677351692.jpg';
+import imgAdventCalendar from '../assets/images/tpl_advent_calendar_1797677350700.jpg';
+import imgEcommerceMall from '../assets/images/tpl_ecommerce_mall_1797677308967.jpg';
+import imgB2bQuoteCalc from '../assets/images/tpl_b2b_quote_calc_1797677310310.jpg';
+
+import imgEditorialSealDesk from '../assets/images/skill_editorial_seal_desk_1797580546325.jpg';
+import imgCrystalRefraction from '../assets/images/skill_crystal_refraction_1797580475065.jpg';
+import imgObsidianTitanium from '../assets/images/skill_obsidian_titanium_1797580546563.jpg';
+import imgMedStaticRdf from '../assets/images/med_01_static_rdf_1797558329154.jpg';
+import imgMedSynonym from '../assets/images/med_02_synonym_disambiguation_1797558328367.jpg';
+import imgMedRuntime from '../assets/images/med_03_runtime_ontology_1797558327869.jpg';
+import imgMedSafety from '../assets/images/med_04_agent_safety_loop_1797558333050.jpg';
+import imgHomeHybridRag from '../assets/images/home_hybrid_rag_1797573634519.jpg';
+import imgNeonRackMatrix from '../assets/images/skill_neon_rack_matrix_1797580547303.jpg';
+import imgHomeModelBench from '../assets/images/home_model_benchmark_1797573637058.jpg';
+import imgHomeGeminiShield from '../assets/images/home_gemini_shield_1797573637874.jpg';
+import imgHomeVpsGateway from '../assets/images/home_vps_gateway_1797573634820.jpg';
+import imgHomeOntologyBridge from '../assets/images/home_ontology_bridge_1797573635001.jpg';
+import imgHomeSkillMotion from '../assets/images/home_skill_motion_1797573636285.jpg';
+import imgCoverModelBench from '../assets/images/cover_model_bench_1797399017215.jpg';
+import imgCoverGeminiSeries from '../assets/images/cover_gemini_series_1797399016932.jpg';
+import imgCoverVpsGateway from '../assets/images/cover_vps_gateway_1797399023237.jpg';
+import imgCoverOntologyBridge from '../assets/images/cover_ontology_bridge_1797399018106.jpg';
+import imgCoverRagHybrid from '../assets/images/cover_rag_hybrid_1797399022912.jpg';
+import imgCoverSkillRipple from '../assets/images/cover_skill_ripple_1797399020754.jpg';
+import imgCyberStage from '../assets/images/skill_cyber_keynote_stage_1797580474194.jpg';
+import imgAlpineDock from '../assets/images/skill_alpine_twilight_dock_1797580584361.jpg';
+import imgBiolumLiquid from '../assets/images/skill_bioluminescent_liquid_1797580546035.jpg';
+import imgWinterFrost from '../assets/images/skill_winter_ice_frost_1797580582273.jpg';
+import imgLuminousAfter from '../assets/images/skill_luminous_after_1797580476047.jpg';
+import imgWireframeBefore from '../assets/images/skill_wireframe_before_1797580475211.jpg';
+
+export type SjAisleKey =
+  | 'all'
+  | 'family-k9'
+  | 'medical'
+  | 'dashboard'
+  | 'industrial'
+  | 'ecommerce'
+  | 'business'
+  | 'landing'
+  | 'design'
+  | '3d';
+
+export type LiveDemoKind =
+  | 'kids-desktop'
+  | 'english-reader'
+  | 'error-notebook'
+  | 'kids-quiz'
+  | 'study-planner'
+  | 'science-lab'
+  | 'drink-menu'
+  | 'qr-tree'
+  | 'clothing-rack'
+  | 'advent-calendar'
+  | 'quote-calc'
+  | 'smart-dashboard'
+  | 'ontology-monitor'
+  | 'device-inspect'
+  | 'pediatric-clinic'
+  | 'internet-hospital';
+
+export interface SjTemplate {
+  id: string;
+  recipeThemeId: string;
+  shortTitle: string;
+  title: string;
+  cat: string;
+  aisle: Exclude<SjAisleKey, 'all'>;
+  style: string;
+  img: string;
+  secondaryImgs: string[];
+  tags: string[];
+  featuredBadge?: '编辑精选' | '新';
+  gradeStage?: string;
+  liveDemoKind?: LiveDemoKind;
+  privacy: string;
+  deploy: string;
+  effectsCount: number;
+  sceneLabel: string;
+  featureLabel: string;
+  prompt: string;
+  recommendedSkills: string[];
+  defaultColors: {
+    bg: string;
+    surface: string;
+    accent: string;
+    label: string;
+  };
+}
+
+export const SJ_HERO_IMAGES = {
+  models: imgHomeModelBench,
+  tutorials: imgHomeGeminiShield,
+  deploy: imgHomeVpsGateway,
+  knowledge: imgHomeOntologyBridge,
+};
+
+export const SJ_TEMPLATES: SjTemplate[] = [
+  // === 1. 家庭与 K-9 亲子成长系列（幼儿园 → 小学 → 初中，12 套）===
+  {
+    id: 'kids-game-desktop',
+    recipeThemeId: 'kids-picture-story',
+    shortTitle: '儿童游戏桌面',
+    title: '儿童专属游戏桌面 OS',
+    cat: 'family',
+    aisle: 'family-k9',
+    gradeStage: '幼儿园 – 小学低年级',
+    liveDemoKind: 'kids-desktop',
+    style: '日系绘本',
+    img: imgKidsDesktop,
+    secondaryImgs: [imgKidsQuiz, imgKidsPictureBook],
+    tags: ['幼儿园', '益智桌面', '家长可控'],
+    featuredBadge: '编辑精选',
+    privacy: '家庭私密',
+    deploy: '家庭 NAS / 平板桌面',
+    effectsCount: 3,
+    sceneLabel: '家长给孩子搭建的无广告益智桌面',
+    featureLabel: '大图标桌面 + 护眼计时 + 星星奖励',
+    prompt: '给 5 岁孩子做一个干净无广告的平板游戏桌面，大图标圆角卡片，包含拼图、画板、钢琴、睡前故事和星星奖励，带家长时长锁',
+    recommendedSkills: ['interactive-confetti-burst', 'split-char-hover-wave'],
+    defaultColors: { bg: '#FFF7E8', surface: '#FFFFFF', accent: '#E07A3A', label: '奶油童趣' },
+  },
+  {
+    id: 'english-graded-reader',
+    recipeThemeId: 'kids-picture-story',
+    shortTitle: '英语分级读本',
+    title: '英语分级点读绘本馆',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '幼儿园 – 小学',
+    liveDemoKind: 'english-reader',
+    style: '日系绘本',
+    img: imgEnglishReader,
+    secondaryImgs: [imgKidsPictureBook, imgK9StudyPlanner],
+    tags: ['英语启蒙', '点读跟读', '自然拼读'],
+    featuredBadge: '新',
+    privacy: '家庭私密',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '家庭双语绘本共读与分级跟读',
+    featureLabel: '点词发音 + 自然拼读气泡 + 中文提示',
+    prompt: '给孩子做一套英语分级点读绘本网站，左侧水彩插画，右侧大号英文句子卡片，点单词就能看音标与中文翻译并朗读发音',
+    recommendedSkills: ['focus-blur-text-reveal', 'sticky-card-stack'],
+    defaultColors: { bg: '#FBF5EA', surface: '#FFFFFF', accent: '#3B6FD4', label: '绘本暖纸' },
+  },
+  {
+    id: 'smart-error-notebook',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: '智能错题集',
+    title: '智能错题集与举一反三本',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '小学 – 初中',
+    liveDemoKind: 'error-notebook',
+    style: '瑞士极简',
+    img: imgErrorNotebook,
+    secondaryImgs: [imgJuniorScienceLab, imgK9StudyPlanner],
+    tags: ['错题复盘', '举一反三', 'A4 打印'],
+    featuredBadge: '编辑精选',
+    privacy: '家庭私密',
+    deploy: '家庭 NAS / 本地直开',
+    effectsCount: 2,
+    sceneLabel: '家长帮孩子整理各科错题与考前打印',
+    featureLabel: '错因标签 + 掌握度追踪 + 导出打印卷',
+    prompt: '做一个支持小学到初中的智能错题集，按数学/英语/物理/语文分类，每道错题标记错因和掌握进度，支持一键生成干净的 A4 重练卷',
+    recommendedSkills: ['scroll-progress-hairline', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#F2F5FA', surface: '#FFFFFF', accent: '#0037B0', label: '方格纸蓝' },
+  },
+  {
+    id: 'kids-learning-quiz',
+    recipeThemeId: 'kids-picture-story',
+    shortTitle: '儿童学习题库',
+    title: '趣味闯关儿童学习题库',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '幼小衔接 – 小学',
+    liveDemoKind: 'kids-quiz',
+    style: '日系绘本',
+    img: imgKidsQuiz,
+    secondaryImgs: [imgKidsDesktop, imgK9StudyPlanner],
+    tags: ['数学拼音', '闯关题库', '即时奖励'],
+    featuredBadge: '新',
+    privacy: '家庭私密',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '每天 10 分钟游戏化口算与拼音练习',
+    featureLabel: '连胜打卡 + 大按钮答题 + 错题自动收录',
+    prompt: '做一个适合 6-9 岁的游戏化学习题库，包含图形、口算与拼音每日 10 题挑战，选对弹出星星动画，错题自动收进待复习栏',
+    recommendedSkills: ['interactive-confetti-burst', 'magnetic-cta-button'],
+    defaultColors: { bg: '#ECFBF6', surface: '#FFFFFF', accent: '#008A68', label: '薄荷闯关' },
+  },
+  {
+    id: 'k9-study-planner',
+    recipeThemeId: 'fam-polaroid-baby',
+    shortTitle: '学习计划打卡',
+    title: '家庭每日计划与星星奖励板',
+    cat: 'family',
+    aisle: 'family-k9',
+    gradeStage: '幼儿园 – 初中全学段',
+    liveDemoKind: 'study-planner',
+    style: '拍立得',
+    img: imgK9StudyPlanner,
+    secondaryImgs: [imgKidsDesktop, imgErrorNotebook],
+    tags: ['习惯打卡', '专注番茄钟', '星星银行'],
+    featuredBadge: '编辑精选',
+    privacy: '家庭私密',
+    deploy: '平板浏览器直开',
+    effectsCount: 2,
+    sceneLabel: '告别催作业的亲子自主时间管理板',
+    featureLabel: '周一至周五打卡格 + 番茄钟 + 奖励罐',
+    prompt: '做一张温暖可爱的家庭每周学习打卡板，孩子自主勾选阅读、数学、跳绳、早睡，右侧带 25 分钟专注番茄钟和可兑换周末心愿的星星罐',
+    recommendedSkills: ['interactive-confetti-burst', 'sticky-card-stack'],
+    defaultColors: { bg: '#F8EFE3', surface: '#FFFFFF', accent: '#4C7A63', label: '鼠尾草暖桃' },
+  },
+  {
+    id: 'junior-science-lab',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '初中数理化实验室',
+    title: '初中数理化公式与互动实验',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '初中 7–9 年级',
+    liveDemoKind: 'science-lab',
+    style: '瑞士极简',
+    img: imgJuniorScienceLab,
+    secondaryImgs: [imgErrorNotebook, imgHomeOntologyBridge],
+    tags: ['初中数理化', '互动实验', '公式卡片'],
+    featuredBadge: '新',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '帮初中生直观理解电路、几何与元素周期表',
+    featureLabel: '欧姆定律滑块 + 动态三角形 + 年级卡片',
+    prompt: '做一个面向初一到初三学生的数理化互动公式站，支持拖动滑块演示电路电压电阻与电流变化，左侧有可调节角度的几何三角形与公式速查',
+    recommendedSkills: ['magnetic-constellation', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#EEF6F7', surface: '#FFFFFF', accent: '#006A63', label: '研学青白' },
+  },
+  {
+    id: 'polaroid-baby',
+    recipeThemeId: 'fam-polaroid-baby',
+    shortTitle: '成长呼吸相册',
+    title: '宝宝成长呼吸相册',
+    cat: 'family',
+    aisle: 'family-k9',
+    gradeStage: '0–12 岁家庭纪念',
+    style: '拍立得',
+    img: imgPolaroidBaby,
+    secondaryImgs: [imgCoverSkillRipple, imgKidsPictureBook],
+    tags: ['家庭纪念', '拍立得感', '手机翻看'],
+    featuredBadge: '编辑精选',
+    privacy: '家庭私密',
+    deploy: '家庭 NAS / 密码页',
+    effectsCount: 2,
+    sceneLabel: '家庭纪念与生日祝福',
+    featureLabel: '照片翻看 + 亲友祝福弹幕',
+    prompt: '想给女儿做生日相册，手机好翻看，亲友能发弹幕祝福，整体像暖白拍立得一样温柔留白',
+    recommendedSkills: ['sticky-card-stack', 'focus-blur-text-reveal'],
+    defaultColors: { bg: '#FAF4EC', surface: '#FFFFFF', accent: '#C87D5A', label: '拍立得暖纸' },
+  },
+  {
+    id: 'kids-picture-book',
+    recipeThemeId: 'kids-picture-story',
+    shortTitle: '动物点读绘本',
+    title: '日系动物点读启蒙绘本',
+    cat: 'kids',
+    aisle: 'family-k9',
+    gradeStage: '幼儿园 3–6 岁',
+    style: '日系绘本',
+    img: imgKidsPictureBook,
+    secondaryImgs: [imgEnglishReader, imgKidsDesktop],
+    tags: ['早教启蒙', '语音点读', '护眼暖色'],
+    privacy: '家庭私密',
+    deploy: '本地浏览器直开',
+    effectsCount: 2,
+    sceneLabel: '低龄宝宝认知与睡前互动绘本',
+    featureLabel: '大卡片点读 + 语音发声',
+    prompt: '给 4 岁孩子做个日系水彩风绘本识字卡片页，点动物图片会翻牌读音并撒出星星鼓励',
+    recommendedSkills: ['interactive-confetti-burst', 'split-char-hover-wave'],
+    defaultColors: { bg: '#FAF4E7', surface: '#FFFFFF', accent: '#D67C4E', label: '水彩森林' },
+  },
+  {
+    id: 'primary-pinyin-hanzi',
+    recipeThemeId: 'cnt-song-knowledge',
+    shortTitle: '拼音描红板',
+    title: '幼小衔接拼音与笔顺描红板',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '幼小衔接',
+    style: '东方宋韵',
+    img: imgEditorialSealDesk,
+    secondaryImgs: [imgKidsQuiz, imgSongDynastyGarden],
+    tags: ['幼小衔接', '声韵拼读', '田字格'],
+    privacy: '家庭私密',
+    deploy: '本地浏览器直开',
+    effectsCount: 2,
+    sceneLabel: '大班到一年级汉语拼音与汉字笔顺启蒙',
+    featureLabel: '田字格示范 + 声母韵母拼合 + 跟读',
+    prompt: '做个幼小衔接拼音与生字田字格练习板，孩子可点选声母和韵母拼出音节听发音，并配有笔顺演示与描红画布',
+    recommendedSkills: ['focus-blur-text-reveal', 'sticky-card-stack'],
+    defaultColors: { bg: '#F6F3EC', surface: '#FFFFFF', accent: '#2C4A57', label: '宣纸墨青' },
+  },
+  {
+    id: 'primary-oral-math',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '口算速算挑战',
+    title: '小学口算速算与每日小测',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '小学 1–6 年级',
+    style: '瑞士极简',
+    img: imgHomeSkillMotion,
+    secondaryImgs: [imgKidsQuiz, imgErrorNotebook],
+    tags: ['口算训练', '打印题卡', '成绩曲线'],
+    privacy: '家庭私密',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '按年级自动出加减乘除与分数口算题',
+    featureLabel: '60 秒限时挑战 + 错题自动入库 + 打印PDF',
+    prompt: '帮我做一个小学 1-6 年级口算生成器与计时测验页，能按年级难度切换题目数量，交卷立刻批改并生成错题打印单',
+    recommendedSkills: ['interactive-confetti-burst', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#F2F6FC', surface: '#FFFFFF', accent: '#0037B0', label: '练习纸蓝' },
+  },
+  {
+    id: 'junior-english-vocab',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '初中英语词根',
+    title: '初中英语词根记忆与听力卡',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '初中 7–9 年级',
+    style: '暖调杂志',
+    img: imgCoverGeminiSeries,
+    secondaryImgs: [imgEnglishReader, imgErrorNotebook],
+    tags: ['中考词汇', '艾宾浩斯', '翻面闪卡'],
+    privacy: '家庭私密',
+    deploy: 'GitHub Pages 免费',
+    effectsCount: 2,
+    sceneLabel: '初中核心 1600 词碎片化记忆复习',
+    featureLabel: '正反翻面卡 + 词根联想 + 遗忘曲线提醒',
+    prompt: '做一个初中英语单词记忆卡片网站，按中考高频词分类，点击卡片翻面看词根拆解、例句与音频，并标记认识/模糊/不认识',
+    recommendedSkills: ['hologram-foil-card', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#F5F2EB', surface: '#FFFFFF', accent: '#355C7D', label: '牛皮纸蓝' },
+  },
+  {
+    id: 'zhongkao-countdown',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '中考冲刺看板',
+    title: '初中月考复盘与中考冲刺台',
+    cat: 'edu',
+    aisle: 'family-k9',
+    gradeStage: '初二 – 初三',
+    style: '苹果 Bento',
+    img: imgCoverModelBench,
+    secondaryImgs: [imgErrorNotebook, imgJuniorScienceLab],
+    tags: ['成绩曲线', '学科均衡', '冲刺倒计时'],
+    privacy: '家庭私密',
+    deploy: '本地 / 私有加密页',
+    effectsCount: 2,
+    sceneLabel: '初三家庭备考进度透明化与弱科诊断',
+    featureLabel: '倒计时日历 + 五科雷达图 + 薄弱清单',
+    prompt: '给初三孩子做个简洁不焦虑的备考复盘看板，包含中考倒计时、历次月考各科分数折线趋势图以及本周待攻克错题知识点',
+    recommendedSkills: ['scroll-progress-hairline', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#F3F6F9', surface: '#FFFFFF', accent: '#005A8D', label: '冷静研学' },
+  },
+
+  // === 2. 原型图精选 100% 收录（9 套）===
+  {
+    id: 'christmas-qr-tree',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '圣诞二维码树',
+    title: '圣诞二维码树互动节日页',
+    cat: '3d',
+    aisle: '3d',
+    liveDemoKind: 'qr-tree',
+    style: '暗夜电影',
+    img: imgChristmasQrTree,
+    secondaryImgs: [imgAdventCalendar, imgCyberStage],
+    tags: ['二维码', '节日促销', '3D'],
+    featuredBadge: '新',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '节日营销扫码互动与品牌祝福页',
+    featureLabel: '可换灯色树体 + 飘雪开关 + 专属二维码',
+    prompt: '做一个暗夜星空下的圣诞二维码树互动页面，点击右侧控制面板可切换霓虹/金暖/落雪灯光主题，扫码即可领祝福或优惠券',
+    recommendedSkills: ['interactive-confetti-burst', 'aurora-mesh-stage'],
+    defaultColors: { bg: '#090E18', surface: '#121A2A', accent: '#F2B84B', label: '星空暖金' },
+  },
+  {
+    id: '3d-drink-menu',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '3D 酒单',
+    title: '酒吧里的互动 3D 饮品酒单',
+    cat: '3d',
+    aisle: '3d',
+    liveDemoKind: 'drink-menu',
+    style: '暖调杂志',
+    img: img3dDrinkMenu,
+    secondaryImgs: [imgPourOverCafe, imgCrystalRefraction],
+    tags: ['小微商家', '餐厅', '3D 交互'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '精品酒吧与特调茶饮的沉浸式扫码酒单',
+    featureLabel: '转动酒杯 + 风味说明对照 + 无酒精筛选',
+    prompt: '为精品酒吧做一个奶油暖调的 3D 互动酒单（Merry & Mix），客人轻点酒杯进入分类，对比含酒精与 Mocktail 无酒精特调的风味与原料',
+    recommendedSkills: ['hologram-foil-card', 'focus-blur-text-reveal'],
+    defaultColors: { bg: '#F3ECE1', surface: '#FFFFFF', accent: '#9B6B43', label: '奶油酒廊' },
+  },
+  {
+    id: 'corvid-m1',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: 'Corvid M1',
+    title: 'Corvid M1 相机新品发布站',
+    cat: 'business',
+    aisle: 'landing',
+    style: '暗夜电影',
+    img: imgCorvidCamera,
+    secondaryImgs: [imgObsidianTitanium, imgDarkAiSaas],
+    tags: ['产品发布', '动画', '3D', '响应式'],
+    privacy: '公网公开',
+    deploy: 'Vercel 免费',
+    effectsCount: 3,
+    sceneLabel: '高端硬件与摄影器材发布会着陆页',
+    featureLabel: '暗棚光影主图 + 核心参数条 + 预约订购',
+    prompt: '做一个暗夜极简电影感相机发布站（Corvid M1），超大白色衬线口号 Built to disappear.，底部排列全画幅规格条与预购入口',
+    recommendedSkills: ['border-beam-spotlight', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#0A0B0E', surface: '#151820', accent: '#E07A3A', label: '曜石橙光' },
+  },
+  {
+    id: 'nori-shopify',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: 'Nori Shopify 独立站',
+    title: 'Nori 极简生活方式独立站',
+    cat: 'ecommerce',
+    aisle: 'ecommerce',
+    style: '瑞士极简',
+    img: imgEcommerceMall,
+    secondaryImgs: [img3dClothingRack, imgLuminousAfter],
+    tags: ['Shopify', '多门店', '本地自提'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '设计师服饰、器物与家居品牌的全球独立站',
+    featureLabel: '4 列画册商品墙 + 多门店库存 + 自提下单',
+    prompt: '做一个北欧极简风独立电商站（Nori），纯白留白画布，4 列高质感大衣/陶器/皮具商品图，支持按品类筛选与本地门店自提状态展示',
+    recommendedSkills: ['sticky-card-stack', 'ui-water-ripple'],
+    defaultColors: { bg: '#FAFAFA', surface: '#FFFFFF', accent: '#191C1E', label: '画册纯白' },
+  },
+  {
+    id: '3d-loose-thread',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '3D 店铺',
+    title: 'Loose Thread 3D 复古服饰店',
+    cat: '3d',
+    aisle: 'ecommerce',
+    liveDemoKind: 'clothing-rack',
+    style: '暖调杂志',
+    img: img3dClothingRack,
+    secondaryImgs: [imgEcommerceMall, imgPourOverCafe],
+    tags: ['复古服饰', '零售', '小微商家'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '买手店、中古服饰与原创衣橱的在线逛店体验',
+    featureLabel: '横向衣架滑选 + 悬停放大价签 + 一键加购',
+    prompt: '做一个模拟线下黄铜衣架的 3D 复古服饰独立店，客人像逛实体买手店一样横滑挑衣服，点击某一件放大看面料细节与价格并加入购物袋',
+    recommendedSkills: ['magnetic-cta-button', 'sticky-card-stack'],
+    defaultColors: { bg: '#F4EDE3', surface: '#FFFFFF', accent: '#6B5544', label: '暖沙买手' },
+  },
+  {
+    id: 'advent-calendar',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '圣诞日历活动站',
+    title: '圣诞日历拆盲盒营销活动站',
+    cat: 'ecommerce',
+    aisle: 'landing',
+    liveDemoKind: 'advent-calendar',
+    style: '日系绘本',
+    img: imgAdventCalendar,
+    secondaryImgs: [imgChristmasQrTree, imgWinterFrost],
+    tags: ['电商', '营销活动', '节日促销'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '电商节日倒计时签到与每日礼盒解锁页',
+    featureLabel: '24 格礼盒拆盲盒 + 每日专属折扣 + 商品推荐',
+    prompt: '做一个柔和粉蓝配色的节日倒计时活动页，页面中央排列 1 到 24 号礼盒门，点击今天的礼盒弹出惊喜折扣码与限量好物推荐',
+    recommendedSkills: ['interactive-confetti-burst', 'winter-frost-skaters-bar'],
+    defaultColors: { bg: '#DCEEF8', surface: '#FFFFFF', accent: '#C84B31', label: '冰蓝礼盒' },
+  },
+  {
+    id: 'b2b-quote-deal',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: 'Bramwell 交易室',
+    title: 'Bramwell 客户交易室与询价系统',
+    cat: 'business',
+    aisle: 'industrial',
+    liveDemoKind: 'quote-calc',
+    style: '瑞士极简',
+    img: imgB2bQuoteCalc,
+    secondaryImgs: [imgDeviceInspect, imgHomeVpsGateway],
+    tags: ['客户门户', '费用计算器', '合同生成'],
+    featuredBadge: '编辑精选',
+    privacy: '企业内网',
+    deploy: 'Cloudflare Access',
+    effectsCount: 2,
+    sceneLabel: '工业设备报价配置、B2B 客户提案与签约室',
+    featureLabel: '功率数量滑块 + 实时总价清单 + PDF 导出',
+    prompt: '做一个 B2B 工业设备询价与客户交易室门户，左侧拖动型号功率和附加组件滑块实时计算报价表，右侧显示项目沟通动态与 PDF 提案发送按钮',
+    recommendedSkills: ['bento-modular-telemetry', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#F2F4F8', surface: '#FFFFFF', accent: '#0037B0', label: '蓝图工程' },
+  },
+  {
+    id: 'halstead-advisory',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: 'Halstead 顾问',
+    title: 'Halstead 工业工程顾问与预约',
+    cat: 'engineering',
+    aisle: 'industrial',
+    style: '瑞士极简',
+    img: imgHomeVpsGateway,
+    secondaryImgs: [imgB2bQuoteCalc, imgCoverVpsGateway],
+    tags: ['线索获取', '报价估算', '在线预约'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '建筑机电、制造咨询与工程评估官网',
+    featureLabel: '案例指标墙 + 初步预算评估 + 预约勘察',
+    prompt: '做一个冷静克制的工业工程顾问官网（Halstead Advisory），黑白建筑结构摄影搭配清晰的咨询服务范围、过往项目数据和在线勘察预约表',
+    recommendedSkills: ['focus-blur-text-reveal', 'horizontal-marquee-infinite'],
+    defaultColors: { bg: '#F5F6F8', surface: '#FFFFFF', accent: '#1F2937', label: '钢构灰白' },
+  },
+  {
+    id: 'sable-assessment',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: 'Sable 评估受理',
+    title: 'Sable 客户需求评估与受理台',
+    cat: 'business',
+    aisle: 'industrial',
+    style: '瑞士极简',
+    img: imgWireframeBefore,
+    secondaryImgs: [imgB2bQuoteCalc, imgHomeModelBench],
+    tags: ['需求收集', '评估打分', '报告生成'],
+    featuredBadge: '编辑精选',
+    privacy: '企业内网',
+    deploy: 'Vercel 免费',
+    effectsCount: 1,
+    sceneLabel: '保险理赔评估、法务初筛与咨询需求受理',
+    featureLabel: '分步评估问卷 + 自动风险打分 + 结案报告',
+    prompt: '做一个分步式客户评估与案件受理工作台，支持上传附件、按条款逐项核查打分，右侧自动汇总风险等级并导出结构化评估报告',
+    recommendedSkills: ['bento-modular-telemetry', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#F7F8FA', surface: '#FFFFFF', accent: '#0037B0', label: '文档素白' },
+  },
+
+  // === 3. 智慧大屏 & 本体平台设备运行监控（5 套）===
+  {
+    id: 'smart-city-dashboard',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '智慧大屏',
+    title: '智慧城市与园区运营指挥大屏',
+    cat: 'engineering',
+    aisle: 'dashboard',
+    liveDemoKind: 'smart-dashboard',
+    style: '暗夜电影',
+    img: imgSmartDashboard,
+    secondaryImgs: [imgLogisticsFleet, imgOntologyMonitor],
+    tags: ['智慧大屏', '3D 地图', '实时 KPI'],
+    featuredBadge: '编辑精选',
+    privacy: '企业内网',
+    deploy: '内网 / 私有部署',
+    effectsCount: 3,
+    sceneLabel: '城市治理、产业园区、能耗与安防可视化大屏',
+    featureLabel: '动态 KPI 数字 + 脉冲地图 + 实时曲线图',
+    prompt: '设计一块 16:9 深海蓝智慧园区运营指挥大屏，中间是发光 3D 园区地图，两侧整齐排列人口、能耗、空气质量、工单响应趋势图表与告警列表',
+    recommendedSkills: ['magnetic-constellation', 'border-beam-spotlight'],
+    defaultColors: { bg: '#08111F', surface: '#0E1C33', accent: '#38BDF8', label: '指挥冰蓝' },
+  },
+  {
+    id: 'ontology-device-monitor',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '本体设备监控',
+    title: '本体平台 · 设备运行监控台',
+    cat: 'engineering',
+    aisle: 'dashboard',
+    liveDemoKind: 'ontology-monitor',
+    style: '暗夜电影',
+    img: imgOntologyMonitor,
+    secondaryImgs: [imgMedRuntime, imgSmartDashboard],
+    tags: ['本体平台', '设备监控', '知识图谱'],
+    featuredBadge: '编辑精选',
+    privacy: '企业内网',
+    deploy: '专有云 / K8s',
+    effectsCount: 3,
+    sceneLabel: '资产本体图谱联动工业传感器与数字孪生诊断',
+    featureLabel: '可点击本体关系网 + 振动温升曲线 + 预警溯源',
+    prompt: '做一个工业本体平台与设备运行监控界面，左侧展示工厂-机组-轴承-传感器知识图谱节点，点击节点右侧实时联动振动、轴承温度、电压与故障预警流',
+    recommendedSkills: ['magnetic-constellation', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#09101D', surface: '#111C30', accent: '#10B981', label: '孪生翠夜' },
+  },
+  {
+    id: 'logistics-cold-chain',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '智慧物流调度',
+    title: '智慧冷链物流车队调度大屏',
+    cat: 'engineering',
+    aisle: 'dashboard',
+    style: '暗夜电影',
+    img: imgLogisticsFleet,
+    secondaryImgs: [imgSmartDashboard, imgDeviceInspect],
+    tags: ['冷链监控', '路线调度', '异常预警'],
+    featuredBadge: '新',
+    privacy: '企业内网',
+    deploy: '云端 SaaS / 大屏',
+    effectsCount: 2,
+    sceneLabel: '干线货运、生鲜冷链与医药配送全局指挥',
+    featureLabel: '在途线路地图 + 车厢温控仪表 + 抵达 ETA',
+    prompt: '设计一套深色冷链物流车队调度平台，主视图展示全国干线运输路线与车队位置，右侧实时显示每台车的货厢温度表盘、预计到达时间与超温预警',
+    recommendedSkills: ['border-beam-spotlight', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#0B1624', surface: '#122236', accent: '#38BDF8', label: '冷链冰青' },
+  },
+  {
+    id: 'smart-farm-iot',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '智慧农业溯源',
+    title: '智慧农业温室监控与直供站',
+    cat: 'engineering',
+    aisle: 'dashboard',
+    style: '苹果 Bento',
+    img: imgSmartFarm,
+    secondaryImgs: [imgPourOverCafe, imgDeviceInspect],
+    tags: ['智慧农业', '环境传感', '产地直供'],
+    featuredBadge: '新',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '数字农场大棚温湿度监控与鲜果订阅电商',
+    featureLabel: '温湿度水分仪表 + 生长周期轴 + 认养直购',
+    prompt: '做一个融合大棚物联监控与产地直购的智慧农业站，清透米绿配色，展示番茄草莓温室实时温湿度曲线、生长阶段进度轴与按月订阅礼盒卡片',
+    recommendedSkills: ['scroll-progress-hairline', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#F4F7F2', surface: '#FFFFFF', accent: '#1F6E4A', label: '田园森绿' },
+  },
+  {
+    id: 'smart-factory-iot',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '机房运维看板',
+    title: '智慧机房与服务器集群看板',
+    cat: 'engineering',
+    aisle: 'dashboard',
+    style: '暗夜电影',
+    img: imgNeonRackMatrix,
+    secondaryImgs: [imgSmartDashboard, imgOntologyMonitor],
+    tags: ['监控看板', '实时告警', '暗夜电影'],
+    privacy: '企业内网',
+    deploy: '内网 / 私有部署',
+    effectsCount: 2,
+    sceneLabel: '数据中心机柜温控、流量水位与值班大屏',
+    featureLabel: '实时节点矩阵 + CPU/GPU 水位 + 故障追踪',
+    prompt: '做个工程设备与机房运行状态监控面板，深色大屏，清晰呈现负载趋势、在线率与异常告警',
+    recommendedSkills: ['bento-modular-telemetry', 'magnetic-constellation'],
+    defaultColors: { bg: '#0B111A', surface: '#121A26', accent: '#84D5CC', label: '工业暗幕' },
+  },
+
+  // === 4. 医疗健康 & 宠物服务（5 套）===
+  {
+    id: 'pediatric-clinic',
+    recipeThemeId: 'fam-polaroid-baby',
+    shortTitle: '儿科诊所预约',
+    title: '阳光儿科诊所预约主页',
+    cat: 'medical',
+    aisle: 'medical',
+    liveDemoKind: 'pediatric-clinic',
+    style: '日系绘本',
+    img: imgPediatricClinic,
+    secondaryImgs: [imgInternetHospital, imgMedSafety],
+    tags: ['儿科预约', '疫苗日历', '专家团队'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: '合规云托管',
+    effectsCount: 2,
+    sceneLabel: '民营儿科诊所、儿童保健与疫苗接种预约',
+    featureLabel: '医生卡片 + 日历分时号源 + 疫苗里程碑',
+    prompt: '设计一个温柔令人安心的儿科诊所预约网站，淡奶白与青雾绿配色，首页有儿科专家介绍、可视化的日期与时间段挂号器以及儿童疫苗接种时间轴',
+    recommendedSkills: ['focus-blur-text-reveal', 'sticky-card-stack'],
+    defaultColors: { bg: '#F1F7F5', surface: '#FFFFFF', accent: '#3F867D', label: '柔青医护' },
+  },
+  {
+    id: 'internet-hospital',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '互联网医院',
+    title: '互联网医院在线问诊门户',
+    cat: 'medical',
+    aisle: 'medical',
+    liveDemoKind: 'internet-hospital',
+    style: '瑞士极简',
+    img: imgInternetHospital,
+    secondaryImgs: [imgPediatricClinic, imgMedRuntime],
+    tags: ['视频问诊', '科室分诊', '电子处方'],
+    featuredBadge: '新',
+    privacy: '合规专网',
+    deploy: '合规云 / K8s',
+    effectsCount: 2,
+    sceneLabel: '线上复诊、多学科会诊与处方流转平台',
+    featureLabel: '视频问诊卡 + 8 大科室图标 + 随访时间线',
+    prompt: '做一个现代清晰的互联网医院门户界面，顶部支持搜索科室和医生，主体包含正在进行的视频问诊卡片、科室导航宫格、电子处方状态与复诊随访日程',
+    recommendedSkills: ['bento-modular-telemetry', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#F0F6FC', surface: '#FFFFFF', accent: '#1565C0', label: '晴空医蓝' },
+  },
+  {
+    id: 'pet-hospital',
+    recipeThemeId: 'fam-polaroid-baby',
+    shortTitle: '宠物医院寄养',
+    title: '宠物医院预约与寄养中心',
+    cat: 'family',
+    aisle: 'medical',
+    style: '拍立得',
+    img: imgPetHospital,
+    secondaryImgs: [imgPediatricClinic, imgKidsPictureBook],
+    tags: ['宠物医疗', '疫苗护照', '寄养套房'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '宠物门诊预约、洗护美容与安心寄养套房',
+    featureLabel: '宠物健康卡 + 主治兽医排班 + 房型计价',
+    prompt: '设计一个暖杏色调的宠物医院与寄养预订网站，包含猫狗医疗/洗护/寄养三大入口、疫苗接种记录卡、兽医时段选择和寄养房型自动算价面板',
+    recommendedSkills: ['sticky-card-stack', 'magnetic-cta-button'],
+    defaultColors: { bg: '#FBF4EA', surface: '#FFFFFF', accent: '#A66334', label: '暖杏萌宠' },
+  },
+  {
+    id: 'hospital-clinic',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '专科门诊预约',
+    title: '社区专科门诊与医疗语义门户',
+    cat: 'medical',
+    aisle: 'medical',
+    style: '瑞士极简',
+    img: imgMedSafety,
+    secondaryImgs: [imgMedStaticRdf, imgMedSynonym],
+    tags: ['医疗质控', '安全闭环', '科普宣教'],
+    privacy: '合规专网',
+    deploy: '合规云托管',
+    effectsCount: 1,
+    sceneLabel: '医疗知识库、临床术语核查与用药安全闭环',
+    featureLabel: '术语消歧图解 + 质控流程 + 排班查询',
+    prompt: '做个专业可信的专科门诊与医疗安全质控门户，清晰展示科室导航、同义词消歧与智能体安全拦截闭环',
+    recommendedSkills: ['scroll-progress-hairline', 'focus-blur-text-reveal'],
+    defaultColors: { bg: '#F4F8FB', surface: '#FFFFFF', accent: '#006A63', label: '青瓷临床' },
+  },
+  {
+    id: 'chronic-care-guide',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '家庭用药随访',
+    title: '长辈慢病用药与随访提醒助手',
+    cat: 'medical',
+    aisle: 'medical',
+    style: '日系绘本',
+    img: imgHomeHybridRag,
+    secondaryImgs: [imgMedSafety, imgInternetHospital],
+    tags: ['适老大字', '用药提醒', '体检记录'],
+    privacy: '家庭私密',
+    deploy: '本地浏览器直开',
+    effectsCount: 1,
+    sceneLabel: '帮父母记录血压血糖与每日服药打卡',
+    featureLabel: '大字号打卡 + 血压趋势 + 复诊日历',
+    prompt: '给家里长辈做个大字简洁的用药与复诊提醒卡片页，数据只存本地浏览器，打开就能勾选',
+    recommendedSkills: ['sticky-card-stack'],
+    defaultColors: { bg: '#F5F9F7', surface: '#FFFFFF', accent: '#006A63', label: '舒缓茶青' },
+  },
+
+  // === 5. 工业物联 · 巡检 · 工程（2 套）===
+  {
+    id: 'device-inspection',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: '设备巡检系统',
+    title: '现场设备巡检与工单闭环台',
+    cat: 'engineering',
+    aisle: 'industrial',
+    liveDemoKind: 'device-inspect',
+    style: '瑞士极简',
+    img: imgDeviceInspect,
+    secondaryImgs: [imgOntologyMonitor, imgB2bQuoteCalc],
+    tags: ['扫码巡检', '缺陷闭环', '现场拍照'],
+    featuredBadge: '新',
+    privacy: '企业内网',
+    deploy: '私有云 / SaaS',
+    effectsCount: 2,
+    sceneLabel: '工厂车间、物业机房与电力设施日常巡检',
+    featureLabel: '任务清单表 + 二维码核验 + 隐患照片回传',
+    prompt: '做一个简洁清爽的工业设备巡检 Web 工作台，支持按状态筛选今日巡检任务（已完成/有预警/进行中/待检），扫码打卡定位并查看现场核验照片与处理工单',
+    recommendedSkills: ['bento-modular-telemetry', 'scroll-progress-hairline'],
+    defaultColors: { bg: '#F2F5FA', surface: '#FFFFFF', accent: '#0B47B8', label: '钴蓝工单' },
+  },
+  {
+    id: 'engineering-firm',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: '工程施工官网',
+    title: '建筑工程与施工案例网',
+    cat: 'engineering',
+    aisle: 'industrial',
+    style: '瑞士极简',
+    img: imgCoverVpsGateway,
+    secondaryImgs: [imgHomeVpsGateway, imgB2bQuoteCalc],
+    tags: ['工程案例', '报价估算', '在线预约'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '工程施工案例与接单',
+    featureLabel: '完工案例 + 在线报价咨询',
+    prompt: '我是做建筑工程和工业装修的，想做个沉稳专业的官网展示完工案例与在线报价咨询',
+    recommendedSkills: ['horizontal-marquee-infinite'],
+    defaultColors: { bg: '#EEF1F4', surface: '#FFFFFF', accent: '#1F3A52', label: '建筑钢蓝' },
+  },
+
+  // === 6. 商业主业 · 电商零售 · 门店（7 套）===
+  {
+    id: 'home-renovation',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '全屋装修报价',
+    title: '全屋定制与装修实时报价器',
+    cat: 'business',
+    aisle: 'business',
+    style: '暖调杂志',
+    img: imgHomeRenovation,
+    secondaryImgs: [imgEcommerceMall, imgB2bQuoteCalc],
+    tags: ['装修报价', '材质试选', '户型预览'],
+    featuredBadge: '编辑精选',
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '室内设计工作室、全屋定制与家装获客工具',
+    featureLabel: '面积滑块 + 木纹岩板色卡 + 实时总价拆解',
+    prompt: '做一个温润原木风的全屋定制装修报价页，左侧展示立体户型效果图，右侧让业主拖动面积滑块、切换地板台面墙面材质并实时计算预算占比',
+    recommendedSkills: ['sticky-card-stack', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#F6F1EA', surface: '#FFFFFF', accent: '#5D4B3A', label: '亚麻原木' },
+  },
+  {
+    id: 'pour-over-cafe',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '手冲咖啡豆单',
+    title: '街角手冲咖啡馆豆单',
+    cat: 'business',
+    aisle: 'business',
+    style: '暖调杂志',
+    img: imgPourOverCafe,
+    secondaryImgs: [img3dDrinkMenu, imgEditorialSealDesk],
+    tags: ['小微商家', '咖啡餐饮', '扫码预约'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '实体门店展示与预约',
+    featureLabel: '今日豆单 + 手机扫码预约',
+    prompt: '做个社区手冲咖啡店主页，奶油暖调，能按风味筛选今日豆单并支持手机扫码预约座位',
+    recommendedSkills: ['focus-blur-text-reveal'],
+    defaultColors: { bg: '#F4EDE2', surface: '#FFFDF9', accent: '#7B4E2D', label: '烘焙暖调' },
+  },
+  {
+    id: 'ecommerce-boutique',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '家居好物小店',
+    title: '暖调杂志家居独立站',
+    cat: 'ecommerce',
+    aisle: 'ecommerce',
+    style: '暖调杂志',
+    img: imgLuminousAfter,
+    secondaryImgs: [imgEcommerceMall, imgHomeRenovation],
+    tags: ['独立站', '多门店', '侧滑购物袋'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '独立品牌商品展示',
+    featureLabel: '商品分类 + 侧滑购物袋',
+    prompt: '做个独立家居好物电商品牌页，带材质分类、规格切换与侧滑购物袋，像翻杂志一样舒服',
+    recommendedSkills: ['sticky-card-stack', 'ui-water-ripple'],
+    defaultColors: { bg: '#F6F0E8', surface: '#FFFFFF', accent: '#9B5A3C', label: '杂志陶暖' },
+  },
+  {
+    id: 'perfume-liquid-shop',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '光影香水电商',
+    title: '液态光影沙龙香水站',
+    cat: 'ecommerce',
+    aisle: 'ecommerce',
+    style: '暗夜电影',
+    img: imgBiolumLiquid,
+    secondaryImgs: [imgCrystalRefraction, img3dDrinkMenu],
+    tags: ['小众电商', '香调筛选', '液态光影'],
+    privacy: '公网公开',
+    deploy: 'Vercel 免费',
+    effectsCount: 2,
+    sceneLabel: '高端香氛与礼盒选购',
+    featureLabel: '前中后调卡片 + 礼盒定制',
+    prompt: '做个小众沙龙香水的电商独立站，深海蓝液态光影氛围，支持前中后调可视化对比与试香装选购',
+    recommendedSkills: ['liquid-blob-jelly-buttons', 'aurora-mesh-stage'],
+    defaultColors: { bg: '#0E1726', surface: '#162338', accent: '#6CE0D4', label: '深海香氛' },
+  },
+  {
+    id: 'skincare-minimal-shop',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '极简护肤官网',
+    title: '极简院线护肤品牌页',
+    cat: 'ecommerce',
+    aisle: 'ecommerce',
+    style: '苹果 Bento',
+    img: imgCrystalRefraction,
+    secondaryImgs: [imgEcommerceMall, imgWinterFrost],
+    tags: ['品牌消费', '成分对比', '订阅复购'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '美妆护肤与成分科普',
+    featureLabel: '肤质匹配测试 + 周期购',
+    prompt: '做个极简清透的护肤品牌官网，含前后对比滑块、核心成分图解卡片与简单肤质自测',
+    recommendedSkills: ['focus-blur-text-reveal', 'conic-glowing-border'],
+    defaultColors: { bg: '#F2F4F7', surface: '#FFFFFF', accent: '#1F4B6E', label: '院线清透' },
+  },
+  {
+    id: 'alpine-camp-booking',
+    recipeThemeId: 'biz-cafe-warm',
+    shortTitle: '山野民宿预约',
+    title: '山野营地与精品民宿页',
+    cat: 'life',
+    aisle: 'business',
+    style: '东方宋韵',
+    img: imgAlpineDock,
+    secondaryImgs: [imgSongDynastyGarden, imgWinterFrost],
+    tags: ['酒店民宿', '房型相册', '日期预约'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '精品民宿与露营预订',
+    featureLabel: '四季房型图鉴 + 入住咨询',
+    prompt: '做个山野湖畔精品民宿网站，黄昏氛围大图，支持房型对比、周边攻略与微信一键预约',
+    recommendedSkills: ['sticky-card-stack', 'aurora-mesh-stage'],
+    defaultColors: { bg: '#EAEFF2', surface: '#FFFFFF', accent: '#2E5468', label: '暮色湖蓝' },
+  },
+  {
+    id: 'dark-ai-saas',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '暗夜 AI 官网',
+    title: '暗夜电影感 AI 发布站',
+    cat: 'business',
+    aisle: 'landing',
+    style: '暗夜电影',
+    img: imgDarkAiSaas,
+    secondaryImgs: [imgCyberStage, imgHomeModelBench],
+    tags: ['产品发布', '暗夜电影', '演示终端'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '科技产品发布与演示',
+    featureLabel: '核心卖点 + 交互演示终端',
+    prompt: '做个 AI 产品介绍官网，深色电影高级感，中间放一个可点选切换的演示终端与定价对比',
+    recommendedSkills: ['border-beam-spotlight', 'aurora-mesh-stage'],
+    defaultColors: { bg: '#111622', surface: '#171E2E', accent: '#84D5CC', label: '暗夜钴蓝' },
+  },
+
+  // === 7. 设计创意 · 游戏 · 工具 · 落地页（9 套）===
+  {
+    id: 'winter-holiday-landing',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '冰雪礼遇活动',
+    title: '冰雪季限定倒计时页',
+    cat: 'landing',
+    aisle: 'landing',
+    style: '日系绘本',
+    img: imgWinterFrost,
+    secondaryImgs: [imgAdventCalendar, imgAlpineDock],
+    tags: ['节日促销', '倒计时', '礼盒抽奖'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '季节限定大促与日历打卡',
+    featureLabel: '翻牌日历 + 活动倒计时',
+    prompt: '做个冬季节日限定礼遇活动页，冷调冰雪氛围，放一个每日翻牌惊喜日历与领券入口',
+    recommendedSkills: ['winter-frost-skaters-bar', 'interactive-confetti-burst'],
+    defaultColors: { bg: '#EAF2F8', surface: '#FFFFFF', accent: '#1B5E9B', label: '霜蓝礼遇' },
+  },
+  {
+    id: 'keynote-event-page',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '新品发布会页',
+    title: '科技峰会与新品发布会',
+    cat: 'landing',
+    aisle: 'landing',
+    style: '暗夜电影',
+    img: imgCyberStage,
+    secondaryImgs: [imgDarkAiSaas, imgCorvidCamera],
+    tags: ['活动报名', '议程时间轴', '暗夜电影'],
+    privacy: '公网公开',
+    deploy: 'Vercel 免费',
+    effectsCount: 2,
+    sceneLabel: '线下沙龙与线上发布',
+    featureLabel: '嘉宾阵容 + 议程与报名',
+    prompt: '做个科技新品发布会着陆页，暗夜聚光灯舞台感，含倒计时、议程时间轴、嘉宾卡与免费报名',
+    recommendedSkills: ['border-beam-spotlight', 'conic-glowing-border'],
+    defaultColors: { bg: '#0E121B', surface: '#151B29', accent: '#60A5FA', label: '聚光蓝幕' },
+  },
+  {
+    id: 'security-quote-landing',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: '安全评估询价',
+    title: '安全合规评估与询价站',
+    cat: 'landing',
+    aisle: 'landing',
+    style: '瑞士极简',
+    img: imgHomeGeminiShield,
+    secondaryImgs: [imgB2bQuoteCalc, imgMedSafety],
+    tags: ['线索获取', '费用计算', '合规清单'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '咨询服务获客与测算',
+    featureLabel: '需求表单 + 费用区间测算',
+    prompt: '做个企业安全合规咨询服务落地页，带交互式需求自检表与自动估算项目周期和费用区间',
+    recommendedSkills: ['bento-modular-telemetry'],
+    defaultColors: { bg: '#EDF2F7', surface: '#FFFFFF', accent: '#0037B0', label: '稳重蓝盾' },
+  },
+  {
+    id: 'retro-pixel-arcade',
+    recipeThemeId: 'tool-pixel-arcade',
+    shortTitle: '像素小游戏厅',
+    title: '复古像素小游戏厅',
+    cat: 'game',
+    aisle: 'design',
+    style: '复古像素',
+    img: imgRetroPixelArcade,
+    secondaryImgs: [imgKidsDesktop, imgCyberStage],
+    tags: ['趣味互动', '复古像素', '即开即玩'],
+    privacy: '公网公开',
+    deploy: 'GitHub Pages 免费',
+    effectsCount: 3,
+    sceneLabel: '聚会娱乐与即时试玩',
+    featureLabel: '本地小游戏合集 + 计分板',
+    prompt: '做个聚会也能玩的复古像素小游戏合集，打开浏览器就能玩，带最高分记录与彩带庆祝',
+    recommendedSkills: ['interactive-confetti-burst', 'ui-water-ripple'],
+    defaultColors: { bg: '#1D2538', surface: '#28334D', accent: '#F2B84B', label: '复古像素' },
+  },
+  {
+    id: 'song-dynasty-garden',
+    recipeThemeId: 'cnt-song-knowledge',
+    shortTitle: '宋韵读书花园',
+    title: '宋韵留白读书笔记花园',
+    cat: 'blog',
+    aisle: 'design',
+    style: '东方宋韵',
+    img: imgSongDynastyGarden,
+    secondaryImgs: [imgCoverOntologyBridge, imgEditorialSealDesk],
+    tags: ['个人写作', '东方宋韵', '留白阅读'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '个人笔记与长文沉淀',
+    featureLabel: '文章目录 + 安静阅读排版',
+    prompt: '做个安静素雅的个人博客和读书笔记花园，青瓷留白，支持分类筛选与沉浸长文阅读',
+    recommendedSkills: ['scroll-progress-hairline'],
+    defaultColors: { bg: '#EEF2EE', surface: '#FCFDFB', accent: '#3F6058', label: '青瓷留白' },
+  },
+  {
+    id: 'swiss-minimal-folio',
+    recipeThemeId: 'ip-swiss-advisor',
+    shortTitle: '瑞士极简作品集',
+    title: '瑞士极简独立作品集',
+    cat: 'personal',
+    aisle: 'design',
+    style: '瑞士极简',
+    img: imgObsidianTitanium,
+    secondaryImgs: [imgCorvidCamera, imgWireframeBefore],
+    tags: ['作品集', '瑞士极简', '顾问主页'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 1,
+    sceneLabel: '个人履历与作品展示',
+    featureLabel: '代表项目网格 + 联系方式',
+    prompt: '做个干净利落的瑞士极简个人作品集主页，网格展示代表案例、点击展开详情与合作表单',
+    recommendedSkills: ['scroll-progress-hairline'],
+    defaultColors: { bg: '#F2F5F8', surface: '#FFFFFF', accent: '#0037B0', label: '瑞士克制' },
+  },
+  {
+    id: 'model-leaderboard-app',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '模型对比榜单',
+    title: '大模型跑分与成本对比器',
+    cat: 'tools',
+    aisle: 'design',
+    style: '苹果 Bento',
+    img: imgHomeModelBench,
+    secondaryImgs: [imgCoverModelBench, imgCoverRagHybrid],
+    tags: ['数据看板', '筛选对比', '费用计算'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: 'AI 选型与成本测算',
+    featureLabel: '多维排序 + 月度费用计算',
+    prompt: '做个简洁直观的大模型对比看板，支持按速度/上下文/是否免费筛选并估算每月调用成本',
+    recommendedSkills: ['bento-modular-telemetry', 'magnetic-cta-button'],
+    defaultColors: { bg: '#EEF2F7', surface: '#FFFFFF', accent: '#0037B0', label: '评测清爽' },
+  },
+  {
+    id: 'bento-3d-studio',
+    recipeThemeId: 'biz-apple-bento',
+    shortTitle: '3D 产品展厅',
+    title: '轻盈 3D Bento 产品展厅',
+    cat: '3d',
+    aisle: '3d',
+    style: '苹果 Bento',
+    img: imgHomeOntologyBridge,
+    secondaryImgs: [imgCrystalRefraction, imgCoverSkillRipple],
+    tags: ['3D 交互', '苹果 Bento', '产品发布'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '模块化产品亮点展示',
+    featureLabel: 'Bento 格子 + 轻盈 3D 悬停',
+    prompt: '做个模块化 Bento 格子风的产品展厅，带轻盈 3D 悬停折射卡片动效与参数展开抽屉',
+    recommendedSkills: ['bento-modular-telemetry', 'hologram-foil-card'],
+    defaultColors: { bg: '#ECEFF4', surface: '#FFFFFF', accent: '#006A63', label: '清透 Bento' },
+  },
+  {
+    id: 'global-route-3d',
+    recipeThemeId: 'biz-dark-ai-saas',
+    shortTitle: '全球节点展示',
+    title: '全球网络节点 3D 展示页',
+    cat: '3d',
+    aisle: '3d',
+    style: '暗夜电影',
+    img: imgCoverOntologyBridge,
+    secondaryImgs: [imgLogisticsFleet, imgNeonRackMatrix],
+    tags: ['3D 交互', '节点地图', '延迟对比'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '云服务与网络节点展示',
+    featureLabel: '全球连线动效 + 地区切换',
+    prompt: '做个全球加速节点 3D 展示着陆页，点击东京/新加坡/美西节点高亮连线并切换延迟参数',
+    recommendedSkills: ['magnetic-constellation'],
+    defaultColors: { bg: '#0D131F', surface: '#141D2E', accent: '#84D5CC', label: '星轨深蓝' },
+  },
+];
+
+export const SJ_STYLE_OPTIONS = [
+  '拍立得',
+  '暗夜电影',
+  '暖调杂志',
+  '复古像素',
+  '东方宋韵',
+  '日系绘本',
+  '瑞士极简',
+  '苹果 Bento',
+];
+
+export interface SjEffectItem {
+  id: string;
+  mappedSkillSlug: string;
+  title: string;
+  cat: 'liquid' | 'mask' | 'interact' | 'ambient';
+  badge: string;
+  spec: string;
+  desc: string;
+  stageClass: string;
+  lockedPrompt: string;
+}
+
+export const SJ_EFFECTS: SjEffectItem[] = [
+  {
+    id: 'eff-ripple',
+    mappedSkillSlug: 'ui-water-ripple',
+    title: '水滴波纹扩散',
+    cat: 'liquid',
+    badge: '可点击交互',
+    spec: '挂载位置：页面点击 / 按钮水波反馈 · CSS + JS',
+    desc: '点击任意位置即可荡开真实水波同心圆，适合封面背景、点击反馈与禅意/科技感着陆页。',
+    stageClass: 'bg-sj-primary-container/55',
+    lockedPrompt:
+      '[Skill: click-ripple-pond] 仅在指定容器内注入水滴下落与同心圆波纹扩散（仅动画 transform/opacity，pointer-events:none，不改动页面其余布局）。',
+  },
+  {
+    id: 'eff-clouds',
+    mappedSkillSlug: 'aurora-mesh-stage',
+    title: '云彩流动变换',
+    cat: 'ambient',
+    badge: '局部氛围层',
+    spec: '挂载位置：Hero 顶部 / 天空卡片 · 纯 SVG 60fps',
+    desc: '多层柔光云朵错速漂移与呼吸变形，为旅游、亲子、户外或天气类页面注入轻盈空气感。',
+    stageClass: 'bg-sj-secondary-container/45',
+    lockedPrompt:
+      '[Skill: layered-svg-clouds] 仅在指定区域背景层叠加两层柔光 SVG 云朵慢速漂移（支持 prefers-reduced-motion 静态降级）。',
+  },
+  {
+    id: 'eff-plane-cutout',
+    mappedSkillSlug: 'focus-blur-text-reveal',
+    title: '飞机飞过镂空',
+    cat: 'mask',
+    badge: '镂空遮罩',
+    spec: '挂载位置：主标题 / 品牌标语 · SVG + 遮罩路径',
+    desc: '纸飞机划破巨型镂空大字并留下一道虚线航迹，极适合个人主页、旅行日记与新品发布头图。',
+    stageClass: 'bg-sj-surface-low',
+    lockedPrompt:
+      '[Skill: plane-knockout-title] 仅在主标题层应用镂空描边文字 + 纸飞机虚线航迹飞过动画，不修改正文排版。',
+  },
+  {
+    id: 'eff-metaball',
+    mappedSkillSlug: 'liquid-blob-jelly-buttons',
+    title: '液态融球气泡',
+    cat: 'liquid',
+    badge: 'Gooey 滤镜',
+    spec: '挂载位置：加载态 / 悬浮气泡 · SVG 滤镜',
+    desc: '两个光球靠近时像水银一样自然融合、分离时拉出粘连丝，自带高级实验感。',
+    stageClass: 'bg-terminal-bg',
+    lockedPrompt:
+      '[Skill: gooey-metaball-orb] 仅在指定装饰位注入 SVG feGaussianBlur + feColorMatrix 液态融球动画。',
+  },
+  {
+    id: 'eff-spotlight',
+    mappedSkillSlug: 'border-beam-spotlight',
+    title: '聚光灯镂空探照',
+    cat: 'mask',
+    badge: '随鼠标探照',
+    spec: '挂载位置：暗色卡片 / 隐藏彩蛋 · CSS Mask',
+    desc: '鼠标移上去像手电筒一样照亮底层暗藏的网格与几何图案，适合暗黑极客风与交互彩蛋。',
+    stageClass: 'bg-terminal-bg',
+    lockedPrompt:
+      '[Skill: cursor-spotlight-mask] 仅在暗色卡片层启用随光标移动的聚光灯径向遮罩，默认居中照明。',
+  },
+  {
+    id: 'eff-laser-border',
+    mappedSkillSlug: 'conic-glowing-border',
+    title: '激光流光描边',
+    cat: 'ambient',
+    badge: '流光边框',
+    spec: '挂载位置：核心 CTA 按钮 / 会员卡片 · CSS Conic',
+    desc: '一道高光沿组件边缘 360 度匀速巡航，不抢正文风头，却能一眼锁住用户注意力。',
+    stageClass: 'bg-terminal-bg',
+    lockedPrompt:
+      '[Skill: conic-laser-border] 仅在指定按钮或卡片外框叠加 2px 旋转渐变流光描边，保持内部内容静止可读。',
+  },
+  {
+    id: 'eff-holo-tilt',
+    mappedSkillSlug: 'hologram-foil-card',
+    title: '3D 炫彩全息卡',
+    cat: 'interact',
+    badge: '悬停 3D 倾角',
+    spec: '挂载位置：作品集卡片 / 徽章 · 3D Perspective',
+    desc: '随指针角度实时倾斜卡片并折射斜向高光，让普通卡片瞬间拥有实体收藏卡的质感。',
+    stageClass: 'bg-sj-primary-container/40',
+    lockedPrompt:
+      '[Skill: 3d-holo-tilt-card] 仅在指定卡片启用 600px 透视悬停倾角反馈，离开后平滑回正。',
+  },
+  {
+    id: 'eff-magnetic',
+    mappedSkillSlug: 'magnetic-cta-button',
+    title: '磁吸弹性按钮',
+    cat: 'interact',
+    badge: '悬停磁吸',
+    spec: '挂载位置：主操作按钮 / 悬浮导航 · Transform',
+    desc: '指针靠近时按钮会轻微被“吸”向光标，离开后弹性回位，手感极佳。',
+    stageClass: 'bg-sj-surface-container',
+    lockedPrompt:
+      '[Skill: magnetic-pill-button] 仅对指定主操作按钮启用指针靠近磁吸微移与弹性回弹。',
+  },
+  {
+    id: 'eff-confetti',
+    mappedSkillSlug: 'interactive-confetti-burst',
+    title: '彩带粒子爆破',
+    cat: 'interact',
+    badge: '点击爆破',
+    spec: '挂载位置：提交成功 / 抽奖 / 打卡 · 轻量粒子',
+    desc: '点击按钮瞬间炸出彩色几何纸屑并自然飘散，给用户满满的正向情绪回馈。',
+    stageClass: 'bg-sj-secondary-container/40',
+    lockedPrompt:
+      '[Skill: click-confetti-burst] 仅在按钮点击瞬间在按钮中心触发 12 枚轻量几何彩带粒子散开并自动销毁。',
+  },
+  {
+    id: 'eff-wave-type',
+    mappedSkillSlug: 'split-char-hover-wave',
+    title: '波浪文字扭曲',
+    cat: 'mask',
+    badge: '动态字效',
+    spec: '挂载位置：品牌名 / 趣味标语 · Stagger CSS',
+    desc: '每个字母按正弦相位错峰起伏，不用任何视频或 GIF 就能做出活泼的动态排版。',
+    stageClass: 'bg-sj-primary-container/50',
+    lockedPrompt:
+      '[Skill: stagger-wave-text] 仅对指定短标题逐字施加错峰正弦上下波浪动画。',
+  },
+  {
+    id: 'eff-glitch',
+    mappedSkillSlug: 'cyber-glitch-rgb-text',
+    title: '霓虹故障脉冲',
+    cat: 'ambient',
+    badge: '赛博微震',
+    spec: '挂载位置：潮玩徽章 / AI 状态标 · Steps 动画',
+    desc: '间歇性轻度像素错位与色差抖动，瞬间点亮 AI 工具、游戏或潮牌页面的街头科技感。',
+    stageClass: 'bg-terminal-bg',
+    lockedPrompt:
+      '[Skill: subtle-rgb-glitch] 仅对指定徽章文字施加低频 2.8s 间歇性像素微震脉冲。',
+  },
+  {
+    id: 'eff-constellation',
+    mappedSkillSlug: 'magnetic-constellation',
+    title: '星轨粒子连线',
+    cat: 'liquid',
+    badge: '拓扑连线',
+    spec: '挂载位置：数据/知识库卡片背景 · SVG 节点',
+    desc: '轻盈浮动的星点与虚线轨道彼此呼应，适合 AI 知识库、模型实验室与开发者工具。',
+    stageClass: 'bg-sj-surface-low',
+    lockedPrompt:
+      '[Skill: svg-constellation-net] 仅在指定背景容器绘制轻盈浮动星点与虚线拓扑连线。',
+  },
+];
+
+export const SJ_EFFECT_SLOTS = [
+  'Hero 封面背景',
+  '主标题动效层',
+  '作品卡片悬停',
+  '底部核心按钮',
+  '数据看板装饰层',
+];
+
+export interface SjRadarModel {
+  id: string;
+  label: string;
+  shortLabel: string;
+  camp: 'flagship' | 'open' | 'free';
+  campLabel: string;
+  color: string;
+  values: [number, number, number, number, number];
+  arenaElo: string;
+  liveCodeBench: string;
+  sweBench: string;
+  speed: string;
+}
+
+export const SJ_RADAR_MODELS: SjRadarModel[] = [
+  {
+    id: 'gpt5',
+    label: 'OpenAI GPT-5 / o3',
+    shortLabel: 'ChatGPT (GPT-5 / o3)',
+    camp: 'flagship',
+    campLabel: '闭源旗舰',
+    color: '#0037B0',
+    values: [97, 98, 42, 48, 92],
+    arenaElo: '1412',
+    liveCodeBench: '78.6%',
+    sweBench: '68.4%',
+    speed: '96 tok/s',
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek-V3.2 / V4.1',
+    shortLabel: 'DeepSeek (开源)',
+    camp: 'open',
+    campLabel: '开源免费',
+    color: '#006A63',
+    values: [92, 91, 96, 94, 84],
+    arenaElo: '1368',
+    liveCodeBench: '71.4%',
+    sweBench: '54.2%',
+    speed: '62 tok/s',
+  },
+  {
+    id: 'gemini',
+    label: 'Gemini 2.5 / 3.8 Flash',
+    shortLabel: 'Gemini Flash',
+    camp: 'free',
+    campLabel: 'API 限额免费',
+    color: '#1D4ED8',
+    values: [89, 86, 90, 62, 99],
+    arenaElo: '1359',
+    liveCodeBench: '68.9%',
+    sweBench: '51.5%',
+    speed: '195 tok/s',
+  },
+  {
+    id: 'qwen',
+    label: 'Qwen3-Coder-Plus',
+    shortLabel: 'Qwen3-Coder (开源)',
+    camp: 'open',
+    campLabel: '开源多平台免费',
+    color: '#7F2500',
+    values: [94, 84, 92, 96, 86],
+    arenaElo: '1352',
+    liveCodeBench: '73.8%',
+    sweBench: '56.8%',
+    speed: '78 tok/s',
+  },
+  {
+    id: 'claude',
+    label: 'Claude Sonnet 4.5',
+    shortLabel: 'Claude Sonnet 4.5',
+    camp: 'flagship',
+    campLabel: '闭源旗舰',
+    color: '#434655',
+    values: [96, 95, 38, 44, 90],
+    arenaElo: '1395',
+    liveCodeBench: '76.5%',
+    sweBench: '64.0%',
+    speed: '82 tok/s',
+  },
+];
+
+export interface SjModelVoice {
+  id: string;
+  author: string;
+  handle: string;
+  topic: string;
+  quote: string;
+  cover: string;
+}
+
+export const SJ_MODEL_VOICES: SjModelVoice[] = [
+  {
+    id: 'v-gemini',
+    author: '前端实战观察',
+    handle: '长上下文与免费层',
+    topic: 'Gemini Flash 整仓重构',
+    quote: '1M 上下文免费层用来读完整个中小仓库再改样式非常省心，先用它出骨架，再微调细节效率翻倍。',
+    cover: imgCoverGeminiSeries,
+  },
+  {
+    id: 'v-deepseek',
+    author: '国内免梯实测',
+    handle: '开源与零绑卡',
+    topic: 'DeepSeek + 硅基流动 ¥0 池',
+    quote: '不想折腾信用卡和代理，国内直连端点配合 Qwen3-Coder 与 GLM-4.7-Flash 足够把静态站做得漂亮干净。',
+    cover: imgCoverModelBench,
+  },
+];
+
+export interface SjTutorialTool {
+  id: string;
+  category: 'ide' | 'cn' | 'global';
+  name: string;
+  badge: string;
+  badgeTone: 'primary' | 'secondary' | 'dark' | 'neutral';
+  img: string;
+  desc: string;
+  steps: string[];
+}
+
+export const SJ_TUTORIAL_TOOLS: SjTutorialTool[] = [
+  {
+    id: 'trae',
+    category: 'ide',
+    name: 'Trae 国际版 / 国内版',
+    badge: '国内免费 IDE',
+    badgeTone: 'secondary',
+    img: imgCyberStage,
+    desc: '拖入起飞包文件夹，内置免费模型自动改完并实时预览。',
+    steps: [
+      '新建空白文件夹，把从 FreeLLM 导出的 5 件套放进去。',
+      '用 Trae 打开该文件夹，呼出右侧 Builder 对话框。',
+      '粘贴固定接力首句指令，选择免费内置模型开始生成。',
+      '生成完毕后点击右上角 Webview 预览，满意即可进入上线部署。',
+    ],
+  },
+  {
+    id: 'deepseek',
+    category: 'cn',
+    name: 'DeepSeek / Kimi 网页版',
+    badge: '国内零安装',
+    badgeTone: 'primary',
+    img: imgCoverModelBench,
+    desc: '不用装任何软件，上传起飞包直接输出完整单文件 HTML。',
+    steps: [
+      '打开 DeepSeek 或 Kimi 网页版，开启“深度思考/代码模式”。',
+      '直接把 5 件套内容粘贴进去并附上固定首句指令。',
+      '点击代码块右上角复制，新建文本文件改名为 index.html。',
+      '双击 index.html 即可在浏览器直接看到成品效果。',
+    ],
+  },
+  {
+    id: 'chatgpt',
+    category: 'global',
+    name: 'ChatGPT (Canvas / 网页版)',
+    badge: '分屏实时改',
+    badgeTone: 'secondary',
+    img: imgLuminousAfter,
+    desc: '开启 Canvas 分屏预览，一边对话一边局部点选修改网页。',
+    steps: [
+      '打开 ChatGPT 网页版，勾选 Canvas 模式或直接粘贴 5 件套。',
+      '发送固定首句指令，让它在右侧画布直接渲染出可预览页面。',
+      '哪里不满意就框选右侧对应段落，输入“只改这一块”。',
+      '满意后点击右上角复制全部代码，保存为 index.html。',
+    ],
+  },
+  {
+    id: 'grok',
+    category: 'global',
+    name: 'Grok (xAI)',
+    badge: '极速出码',
+    badgeTone: 'dark',
+    img: imgNeonRackMatrix,
+    desc: '依托实时热点与超快推理，适合创意落地与快速出页。',
+    steps: [
+      '打开 Grok 网页端，粘贴材料超市导出的提示词。',
+      '附上固定接力指令，要求单文件输出。',
+      '如需接入最新讨论文案，先整理要点再填词。',
+      '复制生成代码保存为 index.html 即可预览。',
+    ],
+  },
+  {
+    id: 't3',
+    category: 'global',
+    name: 'T3 Chat',
+    badge: '多模型极速切',
+    badgeTone: 'primary',
+    img: imgCrystalRefraction,
+    desc: '极简高速多模型工作台，同一套提示词秒切不同模型对比。',
+    steps: [
+      '在 T3 Chat 新建对话，先选擅长前端的模型。',
+      '粘贴 FreeLLM 的 5 件套提示词与固定首句指令。',
+      '若第一版布局不够满意，一键切换模型重跑同一指令。',
+      '挑出最合眼缘的一版保存并上线。',
+    ],
+  },
+  {
+    id: 'orca',
+    category: 'ide',
+    name: 'Orca AI 桌面助手',
+    badge: '桌面流接力',
+    badgeTone: 'secondary',
+    img: imgAlpineDock,
+    desc: '轻量桌面端协作，直接读取本地素材目录并接力生成网页。',
+    steps: [
+      '在 Orca 中关联本地建站工作目录（含 images 与 5 件套）。',
+      '选中 PRD.md 与 DESIGN.md 作为上下文附件。',
+      '发送固定接力首句指令，让它在目录写入页面。',
+      '完成后本地检查图文路径是否正确。',
+    ],
+  },
+  {
+    id: 'cursor',
+    category: 'ide',
+    name: 'Cursor / Windsurf',
+    badge: '精细微调',
+    badgeTone: 'neutral',
+    img: imgWireframeBefore,
+    desc: '适合想把局部 Skill 特效和自定义接口接进项目里的开发者。',
+    steps: [
+      '在 Cursor 中打开项目目录，确保 DESIGN.md 在根目录。',
+      '按 Cmd/Ctrl + L 打开 Agent/Composer。',
+      '@DESIGN.md 与 @PRD.md，输入固定首句指令。',
+      '需要加局部特效时，仅粘贴“风格与特效”页的锁定 Skill 提示词。',
+    ],
+  },
+  {
+    id: 'claude',
+    category: 'ide',
+    name: 'Claude Code / Gemini CLI',
+    badge: '命令行直出',
+    badgeTone: 'dark',
+    img: imgCoverGeminiSeries,
+    desc: '一行命令读取 PRD.md 与 DESIGN.md，全自动生成并自检页面。',
+    steps: [
+      '在项目目录打开终端，启动 claude 或 gemini。',
+      '输入固定接力指令让它先读完 PRD.md 和 DESIGN.md。',
+      '自动生成完整页面并校验响应式断点。',
+      '完成后直接前往“上线部署”页免费发布。',
+    ],
+  },
+];
+
+export const SJ_RELAY_PROMPT = `请先完整阅读我附带的 PRD.md 与 DESIGN.md，严格遵循其中的色板、字体、留白与移动端响应式规范，帮我实现一个可直接双击打开或打包上线的网页应用。注意：先完成干净稳定的静态页面结构，不要擅自更改配色和主排版；后续我只会在指定部位追加局部 Skill 动效。`;
+
+export const SJ_TUTORIAL_ARTICLES = [
+  {
+    id: 'tut-art-relay',
+    badge: 'FreeLLM 原创 · 接力技巧',
+    title: '为什么同一套提示词，在 Trae、ChatGPT 和 T3 里效果差很多？',
+    desc: '拆解网页端、分屏 Canvas 与本地 IDE 三种工作流的差异，教你选对第一步。',
+    paragraphs: [
+      '网页端（DeepSeek / Kimi / Grok）：最适合单文件快速出原型，零安装门槛，注意单次输出长度限制。',
+      '分屏画布（ChatGPT Canvas / T3 Chat）：适合边看边改，微调文案和局部样式时不用重新生成整页。',
+      '本地 IDE（Trae / Cursor / Orca / Claude Code）：能直接读取本地 images 文件夹，做多页面网站和加局部 Skill 特效最稳。',
+    ],
+  },
+  {
+    id: 'tut-art-skill',
+    badge: 'FreeLLM 原创 · 局部精修',
+    title: '不翻车秘诀：如何让 AI 只改局部特效，不把整页配色改乱？',
+    desc: '掌握“先锁结构、再插 Skill”两段式提问法，告别越改越丑的死循环。',
+    paragraphs: [
+      '第一轮只用起飞包的 5 件套把静态骨架与配色跑通。',
+      '第二轮去“风格与特效”选好目标页面和具体插槽，只复制锁定的官方 Skill 提示词，明确要求其余代码原封不动。',
+    ],
+  },
+  {
+    id: 'tut-art-cn',
+    badge: 'FreeLLM 原创 · 国内生态',
+    title: '国内零门槛组合拳：语音/表格整理文案 + Trae/DeepSeek 出码',
+    desc: '不用折腾海外账号，全流程国内直连工具也能 5 分钟做出高颜值独立站。',
+    paragraphs: [
+      '先整理清晰的栏目文案和目标用户，再填入 FreeLLM 生成结构化需求。',
+      '交给国内版 Trae 或 DeepSeek 直接出码，最后传到 EdgeOne Pages 或 Cloudflare Pages 上线。',
+    ],
+  },
+];
+
+export interface SjDeployHost {
+  id: string;
+  name: string;
+  short: string;
+  region: 'global' | 'cn';
+  badge: string;
+  quota: string;
+  img: string;
+  steps: string[];
+  link: string;
+}
+
+export const SJ_DEPLOY_HOSTS: SjDeployHost[] = [
+  {
+    id: 'cf-pages',
+    name: 'Cloudflare Pages',
+    short: 'CF',
+    region: 'global',
+    badge: '境外出海首选 · 无限流量',
+    quota: '不限带宽 · 无需绑卡',
+    img: imgHomeVpsGateway,
+    steps: [
+      '注册 Cloudflare 免费账号（无需信用卡），进入 Workers & Pages。',
+      '拖拽包含 index.html 的文件夹上传，或绑定 GitHub 仓库自动部署。',
+      '绑定独立域名，免费开启自动 HTTPS、WAF 防刷与全球 Anycast 加速。',
+    ],
+    link: 'https://developers.cloudflare.com/pages/',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    short: 'VC',
+    region: 'global',
+    badge: '境外独立站 · 极速预览',
+    quota: '100GB/月 · 免费 Hobby',
+    img: imgCoverVpsGateway,
+    steps: [
+      '用 GitHub 账号登录 Vercel，一键导入前端仓库。',
+      '每次提交代码自动生成独立预览链接，方便团队或客户验收。',
+      '支持绑定独立域名，适合面向欧美与日韩的独立站与产品页。',
+    ],
+    link: 'https://vercel.com/docs',
+  },
+  {
+    id: 'netlify',
+    name: 'Netlify',
+    short: 'NL',
+    region: 'global',
+    badge: '境外独立站 · 自带表单',
+    quota: '100GB/月 · 含 100 条免费表单',
+    img: imgAlpineDock,
+    steps: [
+      '打开 Netlify Drop，把打包目录拖进浏览器即可上线。',
+      '在 form 标签加 data-netlify="true"，零后端代码收客户询盘。',
+      '绑定自定义域名并开启免费 SSL 证书。',
+    ],
+    link: 'https://docs.netlify.com/',
+  },
+  {
+    id: 'edgeone',
+    name: 'EdgeOne Pages',
+    short: 'EO',
+    region: 'cn',
+    badge: '中国大陆直连 · 极速',
+    quota: '免费个人版 · 0 元',
+    img: imgBiolumLiquid,
+    steps: [
+      '登录腾讯云 EdgeOne Pages 控制台，选择静态页面部署。',
+      '上传单文件 HTML 或静态目录，国内访问延迟极低。',
+      '正式商业独立站绑定已备案域名后，微信与国内浏览器打开极稳。',
+    ],
+    link: 'https://edgeone.ai/',
+  },
+  {
+    id: 'gh-pages',
+    name: 'GitHub Pages',
+    short: 'GH',
+    region: 'global',
+    badge: '永久免费 · 老牌稳定',
+    quota: '100GB/月 · 0 元',
+    img: imgWinterFrost,
+    steps: [
+      '在 GitHub 新建公开仓库，推送源码与构建产物。',
+      '进入 Settings → Pages，把 Source 切为 GitHub Actions。',
+      '支持绑定独立域名并勾选 Enforce HTTPS。',
+    ],
+    link: 'https://docs.github.com/en/pages',
+  },
+  {
+    id: 'nas-local',
+    name: '本地直开 / 家庭 NAS',
+    short: 'NAS',
+    region: 'cn',
+    badge: '100% 私密 · 零外泄',
+    quota: '无限制 · 纯本地',
+    img: imgObsidianTitanium,
+    steps: [
+      '家庭相册或私密账本直接把 dist 存进电脑或群晖/飞牛 NAS。',
+      '局域网内通过 Web Station 或浏览器直接打开，照片不上传第三方。',
+      '如需外出访问，搭配 WireGuard / Tailscale 私人组网。',
+    ],
+    link: '',
+  },
+];
+
+export interface SjDeployArticle {
+  id: string;
+  type: 'original' | 'external';
+  tag: string;
+  title: string;
+  summary: string;
+  content?: string[];
+  url?: string;
+}
+
+export const SJ_DEPLOY_ARTICLES: SjDeployArticle[] = [
+  {
+    id: 'art-overseas',
+    type: 'original',
+    tag: 'FreeLLM 原创 · 出海实战',
+    title: '境外独立站零成本出海：域名 + Cloudflare + 防刷全流程',
+    summary: '拆解如何买批发价域名、配置全球 Anycast 节点、开启 WAF 与 Turnstile 防机器人。',
+    content: [
+      '域名选址：在 Cloudflare Registrar 或 Porkbun 购买 .com / .top 域名，按成本价续费。',
+      '全球节点：将静态网页传到 Cloudflare Pages 或 Vercel，海外访客走最近边缘节点。',
+      '安全护栏：开启 Always Use HTTPS、基础 WAF，表单挂载 Turnstile 免费验证码。',
+      '收款方式：静态站直接外链 Stripe Payment Link 或 LemonSqueezy 结账页。',
+    ],
+  },
+  {
+    id: 'art-egress',
+    type: 'original',
+    tag: 'FreeLLM 原创 · 多国出口',
+    title: '不同国家访客怎么选出口？国内直连 vs 欧美亚太分流指南',
+    summary: '讲透中国大陆备案差异、东南亚新加坡节点选择，以及全球双线智能 DNS 解析。',
+    content: [
+      '只服务国内用户：优先 EdgeOne Pages，配合已备案域名保证微信与运营商秒开。',
+      '主打欧美与东南亚：使用 Cloudflare Pages / Vercel，开启 Brotli 压缩与 HTTP/3。',
+      '国内外兼顾：使用分区智能 DNS，境内走国内 CDN，境外走全球边缘节点。',
+    ],
+  },
+  {
+    id: 'art-security',
+    type: 'original',
+    tag: 'FreeLLM 原创 · 安全策略',
+    title: '纯静态网站安全红线：API Key 隔离、CSP 与零信任密码锁',
+    summary: '为什么不能把 Key 写进前端 HTML？如何用 Workers 中转和 Access 给家庭相册加锁。',
+    content: [
+      '前端源码全公开，任何写在页面里的密钥都会被查看源代码发现，务必放服务端环境变量中转。',
+      '在托管平台响应头配置 Content-Security-Policy，限制未授权外部脚本执行。',
+      '家庭纪念页或内部工具可用 Cloudflare Access 设置指定邮箱验证码登录。',
+    ],
+  },
+  {
+    id: 'ext-cf-pages',
+    type: 'external',
+    tag: '官方外链 · Cloudflare',
+    title: 'Cloudflare Pages 官方文档：自定义域名与 WAF 安全配置',
+    summary: '覆盖 Git 自动部署、拖拽上传、自定义域名绑定与 Turnstile 接入。',
+    url: 'https://developers.cloudflare.com/pages/',
+  },
+  {
+    id: 'ext-vercel',
+    type: 'external',
+    tag: '官方外链 · Vercel',
+    title: 'Vercel 部署手册：预览分支、环境变量与全球加速',
+    summary: '了解如何从 GitHub 一键部署前端与全栈应用并管理域名证书。',
+    url: 'https://vercel.com/docs',
+  },
+  {
+    id: 'ext-edgeone',
+    type: 'external',
+    tag: '官方外链 · EdgeOne',
+    title: '腾讯云 EdgeOne Pages 静态托管与国内加速指引',
+    summary: '适合国内访问场景的免费托管与域名解析接入指南。',
+    url: 'https://edgeone.ai/',
+  },
+];
+
+export interface SjKbTerm {
+  id: string;
+  category: 'ontology' | 'rag' | 'build';
+  tag: string;
+  title: string;
+  summary: string;
+  detail: string[];
+}
+
+export const SJ_KB_TERMS: SjKbTerm[] = [
+  {
+    id: 'ontology',
+    category: 'ontology',
+    tag: 'Ontology · 本体建模',
+    title: '本体 (Ontology)',
+    summary: '给知识库画一张“概念、属性与关系”的骨架图，让 AI 分清谁是谁、谁管谁。',
+    detail: [
+      '如果普通知识库是一堆散落的书页，本体就是整座图书馆的分类法与人物关系图，明确定义“产品—属于—系列”“合同—关联—客户”。',
+      '加上本体约束后，系统知道先按部门/实体过滤，再找对应条款，避免张冠李戴。',
+      '实战中先梳理 10~20 个核心业务实体和 5 种高频关系就足够好用。',
+    ],
+  },
+  {
+    id: 'graphrag',
+    category: 'ontology',
+    tag: 'Knowledge Graph / GraphRAG',
+    title: '知识图谱与 GraphRAG',
+    summary: '把文档里的实体和关系连成网，专治“跨多份文件总结”和“多跳推理”问题。',
+    detail: [
+      '普通 RAG 像按页码翻书；GraphRAG 像侦探用红线把人名、公司、时间线连起来，一眼看穿全局脉络。',
+      '适合法务合同审查、供应链影响分析、研发故障根因定位等跨文档串联场景。',
+      '建议普通问答走混合检索，复杂多跳推理才上 GraphRAG 以控制 Token 成本。',
+    ],
+  },
+  {
+    id: 'hybrid-rag',
+    category: 'rag',
+    tag: 'Hybrid Search + Rerank',
+    title: '混合检索与重排 (Rerank)',
+    summary: '关键词精确匹配 + 向量语义召回 + 精排模型打分，企业 RAG 提准的黄金组合。',
+    detail: [
+      '搜产品型号或错误码时单靠向量容易漂移，叠加 BM25 关键词检索才能精准命中。',
+      '双路召回捞出 30 条候选片段后，再用 Reranker 精读打分挑 Top-5 喂给大模型，准确率提升明显。',
+    ],
+  },
+  {
+    id: 'chunking',
+    category: 'rag',
+    tag: 'Parsing & Chunking',
+    title: '文档解析与语义切片',
+    summary: '把 PDF、Word 和复杂表格无损转成 Markdown 并按段落完整切分，决定 RAG 上限。',
+    detail: [
+      '优先用 MinerU 或 Docling 做版面还原，避免合并单元格表格列串行。',
+      '切片时采用父子索引（Parent-Child）：小块负责精准命中，大块提供完整上下文。',
+    ],
+  },
+  {
+    id: 'ragas',
+    category: 'rag',
+    tag: 'RAGAs · 质量评测',
+    title: '黄金测试集与 RAG 评测',
+    summary: '上线前用 50~100 条真实问题量化检查“找没找对”和“有没有瞎编”。',
+    detail: [
+      '重点关注三大指标：上下文召回率、答案忠实度、答案相关性。',
+      '每次调整切片大小、换 Embedding 模型或改提示词，都用黄金测试集回归。',
+    ],
+  },
+  {
+    id: 'prd-design',
+    category: 'build',
+    tag: 'PRD.md / DESIGN.md',
+    title: '需求说明书 & 装修设计图',
+    summary: 'PRD 写清“网站有什么功能”，DESIGN 写清“用什么颜色和字体”，AI 就不会写歪。',
+    detail: [
+      '在 FreeLLM 画廊选好模板与感觉调音台后，本质就是在自动生成结构化的产品与视觉规范。',
+      '把规范交给 Trae、Cursor 或 DeepSeek，AI 就能严格按色板、字体和排版生成。',
+    ],
+  },
+  {
+    id: 'skill-prompt',
+    category: 'build',
+    tag: 'Skill 局部提示词',
+    title: '可插拔的局部特效积木',
+    summary: '只负责页面指定部位的动效（如水滴波纹、飞机镂空），不破坏整体布局。',
+    detail: ['先用起飞包锁住页面结构，再套用锁定部位的 Skill 提示词，既精致又稳定。'],
+  },
+  {
+    id: 'context-token',
+    category: 'build',
+    tag: 'Token & 上下文窗口',
+    title: 'AI 一次能记住的字数',
+    summary: '上下文越大，AI 一次能读完的文件越长；精简清晰的指令比塞一整本书更稳。',
+    detail: ['文本过长时中间信息容易被忽略（Lost in the Middle），这正是需要 RAG 精准检索的原因。'],
+  },
+  {
+    id: 'api-security',
+    category: 'build',
+    tag: 'API Key & 静态托管',
+    title: '电子钥匙与零成本静态站',
+    summary: 'API Key 绝不能写进公开 HTML；纯静态网页传到 Cloudflare Pages 即可免费全球访问。',
+    detail: ['如需调用大模型 API，必须通过服务端路由或 Cloudflare Workers 环境变量中转。'],
+  },
+];
+
+export const SJ_KB_ARTICLES = [
+  {
+    id: 'art-ontology-kb',
+    badge: 'FreeLLM 原创 · 本体与图谱',
+    cover: imgCoverOntologyBridge,
+    title: '本体 (Ontology) 与知识图谱：为什么企业知识库不能只靠切块？',
+    desc: '拆解文档切片局限，教你用轻量级领域本体解决同名歧义、跨文档关联与权限口径混乱。',
+    paragraphs: [
+      '只把 PDF 扔进向量库切块，常把废止报价和最新条款混答。',
+      '用一张轻量表定义核心实体、标准属性（生效日期/密级/部门）与关系，把标签写进向量 Metadata 先过滤再召回，准确率立刻跃升。',
+    ],
+  },
+  {
+    id: 'art-rag-choice',
+    badge: 'FreeLLM 原创 · RAG 选型',
+    cover: imgCoverRagHybrid,
+    title: 'RAG 选型避坑指南：Dify、RAGFlow 还是自建 Qdrant + BGE-M3？',
+    desc: '对比开源开箱即用平台与自研技术栈的维护成本、表格解析能力与适用团队规模。',
+    paragraphs: [
+      '快速验证与工作流编排选 Dify；复杂 PDF 表格与扫描件选 RAGFlow；高并发强权限定制选 Qdrant + BGE-M3 自研服务。',
+    ],
+  },
+  {
+    id: 'art-enterprise-rollout',
+    badge: 'FreeLLM 原创 · 企业级落地',
+    cover: imgCoverSkillRipple,
+    title: '企业级知识库从 0 到 1 落地清单：数据治理、ACL 权限与 RAGAs 评测',
+    desc: '从高频单场景切入，覆盖清洗、权限隔离、强制原文溯源到上线后持续评测的 SOP。',
+    paragraphs: [
+      '先挑高频有标准答案的场景切入（如 IT 报修 / HR 制度 / 售后工单）。',
+      '强制每句带原文出处溯源，低于置信阈值直接拒答；用 50 条黄金测试集定期回归。',
+    ],
+  },
+];

@@ -1,12 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import freellmData from '../data/freellmSyncedData.json';
+import {
+  SJ_DEPLOY_ARTICLES,
+  SJ_DEPLOY_HOSTS,
+  SJ_HERO_IMAGES,
+  type SjDeployArticle,
+  type SjDeployHost,
+} from '../data/sjGalleryData';
 import { VpsRouteCanvas } from '../components/InteractiveCanvases';
 import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { GeoSummaryBand } from '../components/GeoSummaryBand';
-import { assignUniqueCovers } from '../utils/mediaRegistry';
+import {
+  assignUniqueCovers,
+  BESPOKE_IMAGES,
+  COVER_LEGACY_IMAGES,
+  SKILL_SHOWCASE_IMAGES,
+} from '../utils/mediaRegistry';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
 const ROUTE_TEXT: Record<'tokyo' | 'sg' | 'lax', string> = {
@@ -14,6 +26,20 @@ const ROUTE_TEXT: Record<'tokyo' | 'sg' | 'lax', string> = {
   sg: '当前选中：Singapore BGP · 晚高峰 RTT 52ms · 丢包 0.3%',
   lax: '当前选中：US-West AS9929 · 晚高峰 RTT 142ms · 直连北美 API',
 };
+
+const EGRESS_REGIONS = [
+  { region: '中国大陆访客', route: 'EdgeOne Pages / 备案域名', tip: '微信内与三网秒开，商业独立站建议完成 ICP 备案。' },
+  { region: '欧美主流市场', route: 'Cloudflare Pages / Vercel', tip: '全球 Anycast + HTTP/3，静态站零带宽费用。' },
+  { region: '东南亚与日韩', route: '新加坡 / 东京边缘节点', tip: '晚高峰 RTT 低，适合 SaaS 工具与多语言文档站。' },
+  { region: '私密家庭 / 内网', route: '本地直开 / 群晖飞牛 NAS', tip: '照片与账本不上传公网，外访用 Tailscale 组网。' },
+];
+
+const SECURITY_CHECKS = [
+  { id: 'sec-key', label: '前端源码与 HTML 中零明文 API Key（已走服务端代理 / Workers）' },
+  { id: 'sec-https', label: '已开启强制 HTTPS 与基础 WAF / Turnstile 表单防刷' },
+  { id: 'sec-csp', label: '已核验外链与图片域名安全，无未知第三方脚本注入' },
+  { id: 'sec-access', label: '私密家庭相册或内部看板已配置访问密码或 Zero Trust 登录' },
+];
 
 const VPS_CARDS = [
   {
@@ -46,51 +72,15 @@ const VPS_CARDS = [
 ];
 
 const VPS_ROWS = [
-  {
-    node: '东京轻量节点 A',
-    line: '三网 CN2 GIA',
-    lineColor: 'text-light-secondary',
-    spec: '2 vCPU · 4GB · 500Mbps',
-    rtt: '38ms (0.1% 丢包)',
-    rttColor: 'text-light-secondary',
-    price: '$29.9 / 年',
-  },
-  {
-    node: '新加坡 BGP 节点',
-    line: '直连 BGP 优化',
-    lineColor: 'text-light-primary',
-    spec: '2 vCPU · 4GB · 1Gbps',
-    rtt: '52ms (0.3% 丢包)',
-    rttColor: 'text-light-primary',
-    price: '$34.0 / 年',
-  },
-  {
-    node: '美西大内存节点',
-    line: '联通 AS9929',
-    lineColor: 'text-light-on-surface-variant',
-    spec: '4 vCPU · 8GB · 1Gbps',
-    rtt: '142ms (0.2% 丢包)',
-    rttColor: 'text-light-on-surface-variant',
-    price: '$39.0 / 年',
-  },
-  {
-    node: 'ARM64 边缘软路由',
-    line: 'RK3588 / 6TOPS NPU',
-    lineColor: 'text-light-secondary',
-    spec: '8 核 · 8GB · 双 2.5G 网口',
-    rtt: '< 1ms (局域网)',
-    rttColor: 'text-light-secondary',
-    price: '¥380 整机',
-  },
+  { node: '东京轻量节点 A', line: '三网 CN2 GIA', lineColor: 'text-light-secondary', spec: '2 vCPU · 4GB · 500Mbps', rtt: '38ms (0.1% 丢包)', rttColor: 'text-light-secondary', price: '$29.9 / 年' },
+  { node: '新加坡 BGP 节点', line: '直连 BGP 优化', lineColor: 'text-light-primary', spec: '2 vCPU · 4GB · 1Gbps', rtt: '52ms (0.3% 丢包)', rttColor: 'text-light-primary', price: '$34.0 / 年' },
+  { node: '美西大内存节点', line: '联通 AS9929', lineColor: 'text-light-on-surface-variant', spec: '4 vCPU · 8GB · 1Gbps', rtt: '142ms (0.2% 丢包)', rttColor: 'text-light-on-surface-variant', price: '$39.0 / 年' },
+  { node: 'ARM64 边缘软路由', line: 'RK3588 / 6TOPS NPU', lineColor: 'text-light-secondary', spec: '8 核 · 8GB · 双 2.5G 网口', rtt: '< 1ms (局域网)', rttColor: 'text-light-secondary', price: '¥380 整机' },
 ];
 
 function verdictLabel(verdict: string): { label: string; colorClass: string } {
-  if (verdict === 'reachable' || verdict === 'ok') {
-    return { label: '直连可用', colorClass: 'text-light-secondary' };
-  }
-  if (verdict === 'needs_key') {
-    return { label: '直连通畅 (需 Key)', colorClass: 'text-light-primary' };
-  }
+  if (verdict === 'reachable' || verdict === 'ok') return { label: '直连可用', colorClass: 'text-light-secondary' };
+  if (verdict === 'needs_key') return { label: '直连通畅 (需 Key)', colorClass: 'text-light-primary' };
   return { label: verdict || '待复测', colorClass: 'text-light-on-surface-variant' };
 }
 
@@ -107,11 +97,33 @@ export function VpsView({
   wechatLinks: WeChatLinkEntry[];
   onOpenPoolManager?: () => void;
 }) {
+  const [regionFilter, setRegionFilter] = useState<'all' | 'global' | 'cn'>('all');
+  const [activeHost, setActiveHost] = useState<SjDeployHost | null>(null);
+  const [artFilter, setArtFilter] = useState<'all' | 'original' | 'external'>('all');
+  const [activeArticle, setActiveArticle] = useState<SjDeployArticle | null>(null);
+  const [checkedIds, setCheckedIds] = useState<string[]>(['sec-key']);
+
   const [activeRoute, setActiveRoute] = useState<'tokyo' | 'sg' | 'lax'>('tokyo');
   const [latencyFilter, setLatencyFilter] = useState<'all' | 'fast' | 'medium'>('all');
 
   const q = searchQuery.trim().toLowerCase();
   const matches = (txt: string) => !q || txt.toLowerCase().includes(q);
+
+  const filteredHosts = SJ_DEPLOY_HOSTS.filter((h) => {
+    const regionOk = regionFilter === 'all' || h.region === regionFilter;
+    const searchOk = matches(`${h.name} ${h.badge} ${h.quota}`);
+    return regionOk && searchOk;
+  });
+
+  const filteredArticles = SJ_DEPLOY_ARTICLES.filter((a) => {
+    const typeOk = artFilter === 'all' || a.type === artFilter;
+    const searchOk = matches(`${a.title} ${a.summary} ${a.tag}`);
+    return typeOk && searchOk;
+  });
+
+  const toggleCheck = (id: string) => {
+    setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
 
   const sortedProviders = useMemo(() => {
     const list = [...(freellmData.latency?.providers || [])];
@@ -120,45 +132,277 @@ export function VpsView({
 
   const filteredProviders = sortedProviders.filter((p) => {
     const ms = typeof p.ms === 'number' ? p.ms : 99999;
-    const speedOk =
-      latencyFilter === 'all' ||
-      (latencyFilter === 'fast' && ms <= 250) ||
-      (latencyFilter === 'medium' && ms > 250);
+    const speedOk = latencyFilter === 'all' || (latencyFilter === 'fast' && ms <= 250) || (latencyFilter === 'medium' && ms > 250);
     const searchOk = matches(`${p.provider} ${p.endpoint} ${p.verdict} ${p.status}`);
     return speedOk && searchOk;
   });
 
-  const filteredCards = VPS_CARDS.filter((c) =>
-    matches(`${c.title} ${c.desc} ${c.badge} ${c.spec} ${c.price}`)
-  );
-  const filteredRows = VPS_ROWS.filter((r) =>
-    matches(`${r.node} ${r.line} ${r.spec} ${r.rtt} ${r.price}`)
-  );
+  const filteredCards = VPS_CARDS.filter((c) => matches(`${c.title} ${c.desc} ${c.badge} ${c.spec} ${c.price}`));
+  const filteredRows = VPS_ROWS.filter((r) => matches(`${r.node} ${r.line} ${r.spec} ${r.rtt} ${r.price}`));
 
-  // Guaranteed unique topic-matched schematics across all 3 VPS / Hardware cards
   const vpsCoverMap = useMemo(
     () =>
       assignUniqueCovers(
-        VPS_CARDS.map((c) => ({
-          id: c.id,
-          title: c.title,
-          categoryLabel: c.badge,
-        }))
+        VPS_CARDS.map((c) => ({ id: c.id, title: c.title, categoryLabel: c.badge })),
+        {
+          'vps-tokyo': BESPOKE_IMAGES.vpsGateway,
+          'vps-arm64': COVER_LEGACY_IMAGES.vpsArm64,
+          'vps-lax': SKILL_SHOWCASE_IMAGES.neonRackMatrix,
+        }
       ),
     []
   );
 
   const channelWechatLinks = wechatLinks.filter((l) => l.channel === 'vps');
 
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
-      {/* Interactive Dark-Tech Global Route & Latency Topology Hero */}
+      {/* SJ.HTML Deploy Dual-Column Hero */}
+      <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-light-secondary">
+              <span>上线部署 · 免费托管与全球出口</span>
+              <span aria-hidden="true">·</span>
+              <span>{sortedProviders.length} 家 API 端点实测</span>
+            </div>
+            <h1 className="font-headline text-3xl lg:text-[2.45rem] leading-tight text-light-on-surface tracking-tight text-balance">
+              把作品免费稳稳放上网
+            </h1>
+            <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xl">
+              先按国内或出海选一家零成本托管平台，做好上线前安全自检；需要自建网关或对比 20 家 API 大陆直连延迟，继续往下看实测表与 VPS 节点。
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => scrollTo('section-deploy-security')}
+                className="px-4 py-2 rounded-lg bg-light-primary text-white font-label text-xs whitespace-nowrap"
+              >
+                安全自检清单 ↓
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTo('section-endpoint-latency')}
+                className="px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+              >
+                20 家 API 延迟实测 ↓
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTo('section-vps-hardware')}
+                className="px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+              >
+                VPS 与边缘硬件 ↓
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-sj-outline-variant/70">
+            {(
+              [
+                { id: 'all', label: '全部平台 (6)' },
+                { id: 'global', label: '境外出海' },
+                { id: 'cn', label: '中国大陆 / 私密' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setRegionFilter(tab.id)}
+                className={`px-3 py-1 rounded-full text-xs font-label border whitespace-nowrap transition-colors ${
+                  regionFilter === tab.id
+                    ? 'bg-light-on-surface text-white border-light-on-surface'
+                    : 'bg-white text-light-on-surface-variant border-sj-outline-variant hover:border-light-primary'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 relative min-h-[220px] bg-sj-surface-low">
+          <img
+            src={SJ_HERO_IMAGES.deploy}
+            alt="全球边缘托管与免费上线部署"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </section>
+
+      {/* 6 Free Hosting Platform Cards */}
+      <section aria-label="6 大免费托管与本地部署方案" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        {filteredHosts.map((host) => (
+          <article
+            key={host.id}
+            onClick={() => setActiveHost(host)}
+            className="cursor-pointer group h-full rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant hover:border-light-primary overflow-hidden flex flex-col justify-between transition-all shadow-sm"
+          >
+            <div>
+              <div className="aspect-[16/9] bg-sj-surface-low overflow-hidden border-b border-sj-outline-variant/60">
+                <img
+                  src={host.img}
+                  alt={host.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-sj-primary-container text-sj-on-primary-container">
+                    {host.short}
+                  </span>
+                  <span className="font-mono text-[10px] text-light-secondary truncate">{host.quota}</span>
+                </div>
+                <h2 className="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors mt-0.5">
+                  {host.name}
+                </h2>
+                <p className="font-body text-xs text-light-on-surface-variant">{host.badge}</p>
+              </div>
+            </div>
+            <footer className="px-4 py-2.5 border-t border-sj-outline-variant/60 bg-sj-surface-low/50 flex items-center justify-between text-xs font-label text-light-primary">
+              <span>查看上线 3 步</span>
+              <span aria-hidden="true">→</span>
+            </footer>
+          </article>
+        ))}
+      </section>
+
+      {/* Egress Routing + Security Self-Check + Deploy Articles */}
+      <section
+        id="section-deploy-security"
+        aria-label="多国出口路由与上线安全清单"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24"
+      >
+        <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
+          <div className="border-b border-sj-outline-variant/70 pb-3">
+            <h2 className="font-headline text-xl text-light-on-surface">按访客地区选出口</h2>
+            <p className="font-body text-xs text-light-on-surface-variant mt-0.5">
+              不同区域网络差异显著，选对托管平台比盲目升级服务器更有效。
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {EGRESS_REGIONS.map((item) => (
+              <div key={item.region} className="p-3.5 rounded-lg bg-sj-surface-low border border-sj-outline-variant/70">
+                <div className="font-title text-sm text-light-on-surface">{item.region}</div>
+                <div className="font-mono text-[11px] text-light-primary mt-0.5">{item.route}</div>
+                <p className="font-body text-xs text-light-on-surface-variant mt-1.5 leading-relaxed">{item.tip}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-sj-outline-variant/70 pb-3">
+            <div>
+              <h2 className="font-headline text-xl text-light-on-surface">上线前安全自检</h2>
+              <p className="font-body text-xs text-light-on-surface-variant mt-0.5">勾完这 4 项再放心对外发链接。</p>
+            </div>
+            <span className="font-mono text-xs text-light-secondary tabular-nums">
+              {checkedIds.length}/{SECURITY_CHECKS.length}
+            </span>
+          </div>
+          <div className="flex flex-col gap-2.5">
+            {SECURITY_CHECKS.map((chk) => {
+              const checked = checkedIds.includes(chk.id);
+              return (
+                <label
+                  key={chk.id}
+                  className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
+                    checked
+                      ? 'bg-sj-secondary-container/35 border-light-secondary/60'
+                      : 'bg-white border-sj-outline-variant hover:border-light-primary/60'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleCheck(chk.id)}
+                    className="mt-0.5 rounded border-sj-outline-variant accent-light-secondary"
+                  />
+                  <span className="font-body text-xs text-light-on-surface leading-relaxed">{chk.label}</span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Deploy Articles (Original + Official External) */}
+      <section aria-label="出海部署实战与官方文档" className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sj-outline-variant/70 pb-3">
+          <h2 className="font-headline text-xl text-light-on-surface">部署攻略与官方手册</h2>
+          <div className="flex items-center gap-1.5">
+            {(
+              [
+                { id: 'all', label: '全部' },
+                { id: 'original', label: '本站原创' },
+                { id: 'external', label: '官方外链' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setArtFilter(tab.id)}
+                className={`px-3 py-1 rounded-full text-xs font-label border whitespace-nowrap ${
+                  artFilter === tab.id
+                    ? 'bg-light-on-surface text-white border-light-on-surface'
+                    : 'bg-white text-light-on-surface-variant border-sj-outline-variant'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          {filteredArticles.map((art) => (
+            <article
+              key={art.id}
+              onClick={() => {
+                if (art.type === 'original') setActiveArticle(art);
+              }}
+              className={`h-full p-4 rounded-xl bg-white border border-sj-outline-variant hover:border-light-primary transition-colors flex flex-col justify-between gap-3 ${
+                art.type === 'original' ? 'cursor-pointer' : ''
+              }`}
+            >
+              <div>
+                <span className="font-mono text-[10px] text-light-secondary">{art.tag}</span>
+                <h3 className="font-title text-sm text-light-on-surface mt-1 leading-snug">{art.title}</h3>
+                <p className="font-body text-xs text-light-on-surface-variant mt-1.5 leading-relaxed">{art.summary}</p>
+              </div>
+              {art.type === 'original' ? (
+                <span className="font-label text-xs text-light-primary">站内阅读 →</span>
+              ) : (
+                art.url &&
+                isSafeExternalUrl(art.url) && (
+                  <a
+                    href={art.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-label text-xs text-light-secondary hover:underline"
+                  >
+                    访问官方文档 ↗
+                  </a>
+                )
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Preserved Global Route & Latency Topology Lab */}
       <section
         id="section-route-lab"
         aria-label="全球 AI 网关路由与延迟拓扑"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24"
       >
-        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 overflow-hidden min-h-[380px] lg:min-h-[430px]">
+        <article className="lg:col-span-7 relative flex flex-col justify-between rounded-xl bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 overflow-hidden min-h-[380px]">
           <VpsRouteCanvas activeRoute={activeRoute} />
           <div className="relative z-10 p-5 lg:p-6 flex flex-col justify-between gap-5 flex-1 pointer-events-none">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -176,35 +420,30 @@ export function VpsView({
                     { id: 'sg', label: '新加坡' },
                     { id: 'lax', label: '美西 9929' },
                   ] as const
-                ).map((route) => {
-                  const active = activeRoute === route.id;
-                  return (
-                    <button
-                      key={route.id}
-                      type="button"
-                      onClick={() => setActiveRoute(route.id)}
-                      className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
-                        active
-                          ? 'bg-dark-primary text-dark-on-primary'
-                          : 'bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface'
-                      }`}
-                    >
-                      {route.label}
-                    </button>
-                  );
-                })}
+                ).map((route) => (
+                  <button
+                    key={route.id}
+                    type="button"
+                    onClick={() => setActiveRoute(route.id)}
+                    className={`px-2.5 py-1 rounded font-label text-xs transition-colors ${
+                      activeRoute === route.id
+                        ? 'bg-dark-primary text-dark-on-primary'
+                        : 'bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    {route.label}
+                  </button>
+                ))}
               </div>
             </div>
 
             <div className="flex flex-col gap-3 my-auto max-w-md">
-              <span className="font-mono text-mono-sm text-dark-secondary">
-                API RTT BENCHMARK · VPS · AI GATEWAY
-              </span>
-              <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                VPS 与 AI 网络：20 家模型 API 延迟实测与中转方案
-              </h1>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                稳定出口既决定 API 延迟，也直接影响 Gemini 等国际账号风控概率。下方提供 20 家端点大陆直连 RTT 实测与轻量网关方案。
+              <span className="font-mono text-mono-sm text-dark-secondary">API RTT BENCHMARK · VPS · AI GATEWAY</span>
+              <h2 className="font-headline text-headline-md text-dark-on-surface text-balance">
+                VPS 与 AI 网络：全球路由拓扑与中转方案
+              </h2>
+              <p className="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                稳定出口既决定 API 延迟，也直接影响国际账号风控概率。
               </p>
             </div>
 
@@ -217,21 +456,18 @@ export function VpsView({
                 label="复制一键网关脚本"
                 copiedLabel="已复制脚本"
                 icon="content_copy"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md hover:opacity-90"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-xs hover:opacity-90"
               />
             </div>
           </div>
         </article>
 
-        {/* Right Quick Deploy Panel */}
         <aside
           aria-label="AI 网关一键部署脚本"
-          className="lg:col-span-5 flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 gap-4"
+          className="lg:col-span-5 flex flex-col justify-between rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-6 gap-4 shadow-sm"
         >
           <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
-              自部署 AI 网关速查
-            </h2>
+            <h3 className="font-headline text-headline-sm text-light-on-surface">自部署 AI 网关速查</h3>
             <span className="font-mono text-mono-sm text-light-secondary">Docker · WireGuard</span>
           </div>
 
@@ -247,34 +483,32 @@ export function VpsView({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveRoute(item.id)}
-                className={`p-3 rounded border flex items-center justify-between text-left transition-colors ${
+                className={`p-3 rounded-lg border flex items-center justify-between text-left transition-colors ${
                   activeRoute === item.id
-                    ? 'bg-light-surface-container border-light-primary'
-                    : 'bg-light-surface-container-low border-light-outline-variant hover:border-light-primary/60'
+                    ? 'bg-sj-primary-container/40 border-light-primary'
+                    : 'bg-white border-light-outline-variant hover:border-light-primary/60'
                 }`}
               >
-                <span className="font-title text-title-sm text-light-on-surface">{item.label}</span>
-                <span className="font-mono text-mono-sm text-light-secondary tabular-nums">
-                  {item.ms}
-                </span>
+                <span className="font-title text-xs text-light-on-surface">{item.label}</span>
+                <span className="font-mono text-xs text-light-secondary tabular-nums">{item.ms}</span>
               </button>
             ))}
           </div>
 
-          <pre className="p-3.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
+          <pre className="p-3.5 rounded-lg bg-terminal-bg text-on-terminal font-mono text-mono-sm overflow-x-auto leading-relaxed">
 {`# 一键启动多模型聚合网关 + Tailscale 子网路由
 docker compose up -d vps-ai-gateway
 tailscale up --advertise-routes=10.10.0.0/24`}
           </pre>
 
           <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant">
-            <span className="font-body text-body-sm text-light-on-surface-variant">
+            <span className="font-body text-xs text-light-on-surface-variant">
               当前焦点：{activeSubMenu || 'endpoint-latency'}
             </span>
             <button
               type="button"
               onClick={() => onOpenBrief('gateway-guide')}
-              className="font-label text-label-md text-light-primary hover:underline"
+              className="font-label text-xs text-light-primary hover:underline"
             >
               查看组网要点 →
             </button>
@@ -282,11 +516,11 @@ tailscale up --advertise-routes=10.10.0.0/24`}
         </aside>
       </section>
 
-      {/* Section 1: 20 Official API Endpoint RTT Benchmarks */}
+      {/* Preserved Section 1: 20 Official API Endpoint RTT Benchmarks */}
       <section
         id="section-endpoint-latency"
         aria-label="20 家模型服务商 API 端点直连延迟实测"
-        className="flex flex-col gap-4 scroll-mt-24"
+        className="flex flex-col gap-4 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div className="flex flex-col gap-0.5">
@@ -304,29 +538,26 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                 { id: 'fast', label: '极速 ≤ 250ms' },
                 { id: 'medium', label: '> 250ms' },
               ] as const
-            ).map((tab) => {
-              const active = latencyFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setLatencyFilter(tab.id)}
-                  className={`px-3 py-1 rounded font-label text-label-md transition-colors ${
-                    active
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={latencyFilter === tab.id}
+                onClick={() => setLatencyFilter(tab.id)}
+                className={`px-3 py-1 rounded font-label text-xs transition-colors ${
+                  latencyFilter === tab.id
+                    ? 'bg-light-primary text-light-on-primary'
+                    : 'bg-white text-light-on-surface-variant border border-light-outline-variant'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-x-auto">
+        <div className="rounded-md bg-white border border-light-outline-variant overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
@@ -360,9 +591,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2 max-w-md">
-                        <code className="font-mono text-mono-sm text-light-on-surface-variant truncate">
-                          {item.endpoint}
-                        </code>
+                        <code className="font-mono text-mono-sm text-light-on-surface-variant truncate">{item.endpoint}</code>
                         {endpointOrigin && (
                           <CopyButton
                             text={endpointOrigin}
@@ -376,12 +605,8 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                     <td className="py-3 px-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
                       {item.modelCount} 款
                     </td>
-                    <td className={`py-3 px-4 font-label text-label-sm ${v.colorClass}`}>
-                      {v.label}
-                    </td>
-                    <td
-                      className={`py-3 px-4 text-right font-mono text-mono-md font-semibold tabular-nums ${msColor}`}
-                    >
+                    <td className={`py-3 px-4 font-label text-label-sm ${v.colorClass}`}>{v.label}</td>
+                    <td className={`py-3 px-4 text-right font-mono text-mono-md font-semibold tabular-nums ${msColor}`}>
                       {msVal !== null ? `${msVal} ms` : '超时/不可达'}
                     </td>
                   </tr>
@@ -394,11 +619,11 @@ tailscale up --advertise-routes=10.10.0.0/24`}
 
       <AdSenseSlot placement="feed" />
 
-      {/* Section 2: VPS & Edge Hardware Cards (Guaranteed Non-Repeating Covers) */}
+      {/* Preserved Section 2: VPS & Edge Hardware Cards */}
       <section
         id="section-vps-hardware"
         aria-label="精选 VPS 节点与边缘网络设备"
-        className="flex flex-col gap-5 scroll-mt-24"
+        className="flex flex-col gap-5 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
       >
         <div className="flex items-baseline justify-between border-b border-light-outline-variant pb-2">
           <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
@@ -409,35 +634,46 @@ tailscale up --advertise-routes=10.10.0.0/24`}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {filteredCards.map((card) => (
             <article
               key={card.id}
-              className="h-full flex flex-col justify-between gap-4 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+              className="h-full flex flex-col justify-between rounded-lg overflow-hidden bg-white border border-light-outline-variant/85 hover:border-light-primary/60 transition-colors"
             >
-              <div className="flex flex-col gap-3">
-                <div className="overflow-hidden rounded border border-light-outline-variant">
-                  <EditorialCover
-                    cover={vpsCoverMap.get(card.id)!}
-                    alt={card.title}
-                    className="w-full h-36 object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between font-mono text-label-sm">
-                  <span className="text-light-secondary font-semibold">{card.badge}</span>
-                  <span className="text-light-on-surface-variant tabular-nums">{card.spec}</span>
-                </div>
-                <h3 className="font-title text-title-lg text-light-on-surface">{card.title}</h3>
-                <p className="font-body text-body-md text-light-on-surface-variant">{card.desc}</p>
-              </div>
-              <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant">
-                <span className="font-mono text-mono-md text-light-primary tabular-nums">
-                  {card.price}
-                </span>
+              <div>
                 <button
                   type="button"
                   onClick={() => onOpenBrief(card.id)}
-                  className="font-label text-label-md text-light-primary hover:underline"
+                  className="block w-full text-left overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group"
+                >
+                  <EditorialCover
+                    cover={vpsCoverMap.get(card.id)!}
+                    alt={card.title}
+                    className="w-full h-48 object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </button>
+                <div className="p-4 flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onOpenBrief(card.id)}
+                      className="text-left font-title text-sm text-light-on-surface hover:text-light-primary line-clamp-1 min-w-0"
+                    >
+                      {card.title}
+                    </button>
+                    <span className="font-mono text-[11px] text-light-secondary shrink-0 whitespace-nowrap tabular-nums">
+                      {card.spec}
+                    </span>
+                  </div>
+                  <p className="font-body text-xs text-light-on-surface-variant line-clamp-2">{card.desc}</p>
+                </div>
+              </div>
+              <footer className="flex items-center justify-between px-4 py-2.5 bg-light-surface-container-low/45 border-t border-light-outline-variant/75">
+                <span className="font-mono text-sm text-light-primary tabular-nums">{card.price}</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenBrief(card.id)}
+                  className="font-label text-xs text-light-primary hover:underline whitespace-nowrap"
                 >
                   {card.btnText} →
                 </button>
@@ -446,7 +682,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
           ))}
         </div>
 
-        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-x-auto">
+        <div className="rounded-md bg-white border border-light-outline-variant overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
@@ -482,6 +718,105 @@ tailscale up --advertise-routes=10.10.0.0/24`}
       )}
 
       <GeoSummaryBand page="vps" />
+
+      {/* Host Steps Modal */}
+      {activeHost && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeHost.name}
+          onClick={() => setActiveHost(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-white border border-sj-outline-variant shadow-2xl overflow-hidden"
+          >
+            <div className="aspect-[16/9] bg-sj-surface-low overflow-hidden">
+              <img
+                src={activeHost.img}
+                alt={activeHost.name}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-5 flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="font-mono text-[10px] text-light-secondary">{activeHost.quota}</span>
+                  <h3 className="font-headline text-xl text-light-on-surface mt-0.5">{activeHost.name}</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveHost(null)}
+                  className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
+                  aria-label="关闭弹窗"
+                >
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <ol className="flex flex-col gap-2">
+                {activeHost.steps.map((s, idx) => (
+                  <li key={idx} className="flex gap-2.5 text-xs text-light-on-surface leading-relaxed">
+                    <span className="font-mono font-semibold text-light-primary shrink-0">0{idx + 1}</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ol>
+              {activeHost.link && isSafeExternalUrl(activeHost.link) && (
+                <div className="flex justify-end pt-2 border-t border-sj-outline-variant">
+                  <a
+                    href={activeHost.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-light-primary text-white text-xs font-label"
+                  >
+                    前往官方控制台 ↗
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Deploy Original Article Modal */}
+      {activeArticle && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeArticle.title}
+          onClick={() => setActiveArticle(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-white border border-sj-outline-variant shadow-2xl p-6 flex flex-col gap-3"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="font-mono text-[11px] text-light-secondary">{activeArticle.tag}</span>
+                <h3 className="font-headline text-xl text-light-on-surface mt-1">{activeArticle.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveArticle(null)}
+                className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
+                aria-label="关闭弹窗"
+              >
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {(activeArticle.content || []).map((p, i) => (
+                <p key={i} className="font-body text-sm text-light-on-surface leading-relaxed p-3 rounded-lg bg-sj-surface-low border border-sj-outline-variant/60">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

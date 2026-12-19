@@ -19,14 +19,21 @@ export interface NavItemConfig {
 export const NAV_TREE: NavItemConfig[] = [
   {
     id: 'home',
-    label: '首页精选',
+    label: '建站工坊',
     shortLabel: '首页',
     icon: 'home',
     subMenus: [
       {
+        id: 'site-builder',
+        label: '4 步零基础建站选配台',
+        desc: '选风格 · 挑特效 · 选模型 · 上线，一键生成 Prompt 与 PRD',
+        anchor: 'section-site-builder',
+        icon: 'tune',
+      },
+      {
         id: 'wechat-pool',
-        label: '我的公众号与原创专题',
-        desc: '优先自有公众号文章，辅以 FreeLLM 深度原创扩展',
+        label: '我的公众号与灵感专题',
+        desc: '做站顺便读：自有公众号与 FreeLLM 原创扩展文章',
         anchor: 'section-wechat-pool',
         icon: 'rss_feed',
       },
@@ -48,7 +55,7 @@ export const NAV_TREE: NavItemConfig[] = [
   },
   {
     id: 'models',
-    label: '模型与评测',
+    label: '免费模型',
     shortLabel: '模型',
     icon: 'neurology',
     subMenus: [
@@ -91,7 +98,7 @@ export const NAV_TREE: NavItemConfig[] = [
   },
   {
     id: 'agents',
-    label: 'Agent 系列',
+    label: 'AI 助手教程',
     shortLabel: 'Agent',
     icon: 'smart_toy',
     subMenus: [
@@ -120,8 +127,8 @@ export const NAV_TREE: NavItemConfig[] = [
   },
   {
     id: 'vps',
-    label: 'VPS 网络',
-    shortLabel: 'VPS',
+    label: '上线部署',
+    shortLabel: '部署',
     icon: 'dns',
     subMenus: [
       {
@@ -149,14 +156,14 @@ export const NAV_TREE: NavItemConfig[] = [
   },
   {
     id: 'skills',
-    label: 'Skill 实验室',
-    shortLabel: 'Skill',
+    label: '风格与特效',
+    shortLabel: '特效',
     icon: 'extension',
     subMenus: [
       {
         id: 'verified-skills',
-        label: '水波纹与可交互 Skill 展厅',
-        desc: '五大视觉/SVG/提效分类与按需懒加载动态效果（42 款）',
+        label: '交互动效与特效展厅',
+        desc: '六大视觉/滚动/SVG/提效分类，按需懒加载动态效果（64 款）',
         anchor: 'section-verified-skills',
         icon: 'auto_awesome',
       },

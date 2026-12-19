@@ -589,7 +589,7 @@ test('Self-authored FreeLLM Skill catalog provides valid SKILL.md files for ever
   }
 });
 
-test('TESTED_SKILL_SHOWCASES defines 41 unique categorized showcases + Hero (42 total) and valid 0-JS WeChat SVG / SKILL.md generation', async () => {
+test('TESTED_SKILL_SHOWCASES defines 63 unique categorized showcases + Hero (64 total) covering all 42 VFX specs and 0-JS WeChat SVG / SKILL.md', async () => {
   const {
     TESTED_SKILL_SHOWCASES,
     WATER_RIPPLE_SHOWCASE,
@@ -597,19 +597,47 @@ test('TESTED_SKILL_SHOWCASES defines 41 unique categorized showcases + Hero (42 
     buildWeChatSvgSnippet,
   } = await import('../data/skillShowcases');
 
-  assert.equal(TESTED_SKILL_SHOWCASES.length, 41);
+  assert.equal(TESTED_SKILL_SHOWCASES.length, 63);
   assert.equal(WATER_RIPPLE_SHOWCASE.slug, 'ui-water-ripple');
   assert.equal(TESTED_SKILL_SHOWCASES.some((s) => s.slug === 'winter-frost-skaters-bar'), true);
 
   const ids = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.id));
   const slugs = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.slug));
   const demoKinds = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.demoKind));
-  assert.equal(ids.size, 41);
-  assert.equal(slugs.size, 41);
-  assert.equal(demoKinds.size, 41);
+  assert.equal(ids.size, 63);
+  assert.equal(slugs.size, 63);
+  assert.equal(demoKinds.size, 63);
+
+  const requiredNewSlugs = [
+    'starfield-warp-scroll',
+    'magnetic-repulsion-dust',
+    'shine-button-sweep',
+    'animated-gradient-border',
+    'perspective-retro-grid',
+    'radial-dot-fade-bg',
+    'floating-grid-lines-pulse',
+    'subtle-film-grain-overlay',
+    'gradient-text-flow',
+    'typewriter-caret-stream',
+    'split-char-hover-wave',
+    'shared-layout-tab-pill',
+    'ripple-click-feedback',
+    'morphing-icon-toggle',
+    'floating-tooltip-spring',
+    'copy-success-morph',
+    'elastic-accordion-expand',
+    'scroll-progress-hairline',
+    'parallax-depth-layers',
+    'sticky-card-stack',
+    'velocity-skew-gallery',
+    'section-curtain-reveal',
+  ];
+  for (const s of requiredNewSlugs) {
+    assert.equal(slugs.has(s), true, `Missing required VFX skill slug: ${s}`);
+  }
 
   const cats = new Set(TESTED_SKILL_SHOWCASES.map((s) => s.category));
-  for (const expectedCat of ['shader', 'material', 'motion', 'wechat-svg', 'ops'] as const) {
+  for (const expectedCat of ['shader', 'material', 'motion', 'scroll', 'wechat-svg', 'ops'] as const) {
     assert.equal(cats.has(expectedCat), true, `Missing skill category: ${expectedCat}`);
   }
 
@@ -628,4 +656,73 @@ test('TESTED_SKILL_SHOWCASES defines 41 unique categorized showcases + Hero (42 
   }
 });
 
+test('7-step Launchpad theme universe, storage advisor, free VPS guide, conflict detector, and 5-piece bundle are complete and consistent', async () => {
+  const { CREATION_UNIVERSES, THEME_UNIVERSE } = await import('../data/themeUniverse');
+  const {
+    DEFAULT_SITE_RECIPE,
+    FREE_VPS_GUIDE,
+    GITHUB_UPLOAD_STEPS,
+    STORAGE_OPTIONS,
+    buildFullLaunchBundle,
+    detectRecipeWarnings,
+    getAllSkillMetas,
+  } = await import('./siteRecipe');
 
+  assert.equal(THEME_UNIVERSE.length, 28, 'Expected 28 distinct sample themes');
+  assert.equal(new Set(THEME_UNIVERSE.map((t) => t.id)).size, 28, 'Theme IDs must be unique');
+
+  const validSkillSlugs = new Set(getAllSkillMetas().map((s) => s.slug));
+  const seenUniverses = new Set<string>();
+  for (const theme of THEME_UNIVERSE) {
+    assert.equal(theme.palettes.length, 3, `Theme ${theme.id} must define exactly 3 palette variants`);
+    seenUniverses.add(theme.universe);
+    for (const slug of theme.recommendedSkills) {
+      assert.equal(validSkillSlugs.has(slug), true, `Theme ${theme.id} references unknown skill slug: ${slug}`);
+    }
+  }
+  assert.equal(CREATION_UNIVERSES.length, 6);
+  for (const u of CREATION_UNIVERSES) {
+    assert.equal(seenUniverses.has(u.id), true, `No theme covers universe: ${u.id}`);
+  }
+
+  assert.equal(STORAGE_OPTIONS.length, 4, 'Expected 4 storage advisor options');
+  assert.ok(GITHUB_UPLOAD_STEPS.length >= 4, 'Expected at least 4 GitHub upload steps');
+  assert.equal(
+    FREE_VPS_GUIDE.some((p) => p.tierType.includes('永久免费')),
+    true,
+    'Free VPS guide must clearly identify forever-free options'
+  );
+  assert.equal(
+    FREE_VPS_GUIDE.some((p) => p.tierType.includes('限时试用')),
+    true,
+    'Free VPS guide must honestly label limited-time trial options'
+  );
+
+  const shaderSlugs = getAllSkillMetas()
+    .filter((s) => s.category === 'shader')
+    .slice(0, 2)
+    .map((s) => s.slug);
+  const shaderWarn = detectRecipeWarnings({ ...DEFAULT_SITE_RECIPE, skillSlugs: shaderSlugs });
+  assert.equal(
+    shaderWarn.some((w) => w.level === 'warn' && w.message.includes('画布')),
+    true,
+    'Selecting 2+ shader skills should trigger a performance warning'
+  );
+
+  const fiveSkillWarn = detectRecipeWarnings({
+    ...DEFAULT_SITE_RECIPE,
+    skillSlugs: Array.from(validSkillSlugs).slice(0, 5),
+  });
+  assert.equal(
+    fiveSkillWarn.some((w) => w.level === 'warn' && w.message.includes('已选 5 款')),
+    true,
+    'Selecting >4 skills should trigger a restraint warning'
+  );
+
+  const bundle = buildFullLaunchBundle(DEFAULT_SITE_RECIPE);
+  assert.match(bundle, /PRD/);
+  assert.match(bundle, /Prompt/);
+  assert.match(bundle, /--/);
+  assert.match(bundle, /SKILL/i);
+  assert.match(bundle, /GitHub|上线清单/);
+});

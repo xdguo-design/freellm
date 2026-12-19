@@ -24,6 +24,15 @@ export const SKILL_SHOWCASE_IMAGES = {
   alpineTwilightDock: '/src/assets/images/skill_alpine_twilight_dock_1797580584361.jpg',
 } as const;
 
+export const COVER_LEGACY_IMAGES = {
+  geminiPrism: '/src/assets/images/cover_gemini_series_1797399016932.jpg',
+  modelMicrometer: '/src/assets/images/cover_model_bench_1797399017215.jpg',
+  ontologyStudio: '/src/assets/images/cover_ontology_bridge_1797399018106.jpg',
+  ragStudio: '/src/assets/images/cover_rag_hybrid_1797399022912.jpg',
+  skillRippleDesk: '/src/assets/images/cover_skill_ripple_1797399020754.jpg',
+  vpsArm64: '/src/assets/images/cover_vps_gateway_1797399023237.jpg',
+} as const;
+
 export type EditorialMotif =
   | 'prism'
   | 'ripple'
@@ -84,10 +93,10 @@ function inferPreferredMotif(text: string): EditorialMotif | null {
   if (/波纹|ripple|动效|shader|视觉|美化|aurora|极光|流光|beam|spotlight|玻璃|glass|dock|解码|scramble/.test(lower)) return 'ripple';
   if (/本体|ontology|owl|rdf|映射|桥接|图谱|三元组|同义词|消歧|护胃|罗氏芬|skos/.test(lower)) return 'graph';
   if (/rag|检索|向量|记忆|memory|知识|运行态/.test(lower)) return 'strata';
-  if (/安全|审计|guard|shacl|风控|短信|验证|titanium|闭环/.test(lower)) return 'compass';
+  if (/shacl|医疗|医嘱|处方|闭环|双签|guardrail/.test(lower)) return 'compass';
   if (/编排|dag|orca|dify|workflow|多代理|swarm|蜂群|粒子|constellation/.test(lower)) return 'lattice';
-  if (/gemini\s*4|hydrogen|carbon|neon|思考预算|多模态|对比|横评/.test(lower)) return 'prism';
-  if (/cli|终端|codex|claude|command|bash|gemini/.test(lower)) return 'terminal';
+  if (/gemini\s*4|hydrogen|carbon|neon|思考预算|多模态|对比|横评|风控|短信/.test(lower)) return 'prism';
+  if (/cli|终端|codex|claude|command|bash|gemini|api\s*key/.test(lower)) return 'terminal';
   if (/模型|评测|benchmark|token|api|延迟|ttft|deepseek|qwen|glm|llama|intern/.test(lower)) return 'waveform';
   if (/vps|路由|网络|cn2|as9929|网关|rk3588|硬件/.test(lower)) return 'circuit';
   if (/prompt|写作|文档|docx|pdf|context-mode|压缩/.test(lower)) return 'arch';

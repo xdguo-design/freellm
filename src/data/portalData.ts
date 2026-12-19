@@ -1,3 +1,9 @@
+import imgAgentHub from '../assets/images/home_gemini_shield_1797573637874.jpg';
+import imgHeroOntology from '../assets/images/home_ontology_bridge_1797573635001.jpg';
+import imgMcpGit from '../assets/images/skill_neon_rack_matrix_1797580547303.jpg';
+import imgOntologyRdf from '../assets/images/cover_ontology_bridge_1797399018106.jpg';
+import imgVpsNetwork from '../assets/images/home_vps_gateway_1797573634820.jpg';
+
 export type PageId = 'home' | 'models' | 'agents' | 'vps' | 'skills' | 'ontology';
 
 export interface BriefItem {
@@ -8,21 +14,20 @@ export interface BriefItem {
   title: string;
   summary: string;
   cmd?: string;
+  promptExample?: string;
+  skillMdText?: string;
+  skillMdUrl?: string;
+  wechatSvgCode?: string;
   url?: string;
   points: string[];
 }
 
 export const IMAGES = {
-  agentHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCy5Ivehmy-7zVcVGKjsmPRpXF0UF5XhHxZpWV9eDf6z3JBXQqS4zXpf8aUQ5b2fdckcFKap2VexBYPlP851SlG6DTbz7gSkb63fSlBXg0uTr0qTUs_sZcvaPndlopEh0bwQcpIBrDyJ2W2-P6mXuNl16ylXEKoZj8oz3PleMZCl1PzPN5wLH-ciOpM4JV5SBCyb2-ctdFk6NiagUhNdkFatUGSX1AVrJCuYp8NZljzicYO9iL4-MI6oA',
-  heroOntology:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAMsi1lBLb19Zzi8xQ8il83En21W45SxuvXWC7ygvnX02rWsdkNCEIETJivHPbKl9X0UyZn9Aw8HE_QZ9n6B8eL092IIG_HbaHdKoaSJGvNlGsWG0274NmuTO1IE6tg4rg1m0JfcFdZlqgLhkOGpie4hHA52-7UIDo2TuMyXBrdhB0MJ13KdMM0yU1K6P2xmy5XxLr5qWzS6SVIwGNWk5Em2WzH6WRKbl12LgjeJzhyyueF2PeWHd4qgRUxOzVMPzQa',
-  mcpGit:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDqlgjT6JqFceTBPvlEmU91B5V9he3RoEJCY_Fdkn85zw_TnMB1xtOd2bO2AGSiB9jynniOdcefhMaBa0ROHqXXSjaPt8SEd2DKgbCHQIkw79hMnS0My0WbgqfpCTywJdOFTs0jgoe6DUsu1rJGA7mSXUob4fhath7TFl_WZDFtTpeNlPun6qB-rvwP_qdg6zl4U9mbUj9xkcTHTGJw29x8QN2sfICkwz2cc_DoSS6z7yXuzUcMsT3s',
-  ontologyRdf:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmEao7vxTRgObK8TCZprrsPwVNzcyuyp-77yT24OEhBf4vCzbPw1sjDs3HKUXEvV4Xhyonpu9h7WkJ9kABpi8QkQhlay1RIle6vPW8y90Nt0zFJKdEYNzt7EkzbkVIPgGHcKDWCltDPCS-Ptcv9X0hxba6PJGeA4GWfzvkApkH1reAtmuxa6qrSJNu4d2DnlEftnQBaGuiWVIVF_r9HfEqEy9dOHe2mdqrsWGnRuBShHm-BebPy-QMThqO4R8',
-  vpsNetwork:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAUemh0BWgtreqQXJ_IF-dhOb_31QpD0mMI0-NwkDp8KvyadomroCbSsEwOxlU3oTHT3uILTTxOiny0T_cgSm42Ly_ch86CBEucVoMCNK70TT3D3svQmweyph-eCN5lygnbKYkA_xuv4uDtBTtLk957QlAqBrvXCBxAhdzyEXSeM-RAZyBMV-3VIbKziCVMD0rFyKTqvzHAlU6bHCyZTuk1t4oIH9sN-4RDzfVbKkeaEXCMVA2YWpkx3oPm',
+  agentHub: imgAgentHub,
+  heroOntology: imgHeroOntology,
+  mcpGit: imgMcpGit,
+  ontologyRdf: imgOntologyRdf,
+  vpsNetwork: imgVpsNetwork,
 };
 
 export const BRIEFS: Record<string, BriefItem> = {

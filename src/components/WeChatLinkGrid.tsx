@@ -173,19 +173,19 @@ export function WeChatLinkGrid({
             return (
               <article
                 key={item.id}
-                className="h-full flex flex-col justify-between gap-3.5 p-4 lg:p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors"
+                className="h-full flex flex-col justify-between rounded-lg overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/85 hover:border-light-primary/60 transition-colors"
               >
-                <div className="flex flex-col gap-3">
+                <div>
                   <a
                     href={validHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block relative overflow-hidden rounded border border-light-outline-variant group"
+                    className="block relative overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
                     <EditorialCover
                       cover={assignedCover}
                       alt={item.title}
-                      className="w-full h-36 object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                      className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
                     {item.mediaType === 'video' && (
                       <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-surface-container-lowest/85 text-dark-on-surface font-mono text-label-sm">
@@ -197,34 +197,28 @@ export function WeChatLinkGrid({
                     )}
                   </a>
 
-                  <div className="flex items-center justify-between gap-2 font-mono text-label-sm text-light-on-surface-variant">
-                    <span className="text-light-secondary font-semibold truncate">{meta.label}</span>
-                    <span className="truncate">{item.sourceAccount}</span>
-                  </div>
-
-                  <a
-                    href={validHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-title text-title-md text-light-on-surface hover:text-light-primary text-balance line-clamp-2"
-                  >
-                    {item.title}
-                  </a>
-
-                  {item.summary && (
-                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
-                      {item.summary}
-                    </p>
-                  )}
-
-                  {item.tags.length > 0 && (
-                    <div className="font-mono text-label-sm text-light-on-surface-variant truncate">
-                      {item.tags.slice(0, 4).map((t) => `#${t}`).join(' · ')}
+                  <div className="p-5 flex flex-col gap-1.5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <a
+                        href={validHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-title text-title-md text-light-on-surface hover:text-light-primary line-clamp-1 min-w-0"
+                      >
+                        {item.title}
+                      </a>
+                      <span className="font-mono text-[11px] text-light-secondary shrink-0 whitespace-nowrap">
+                        {item.sourceAccount}
+                      </span>
                     </div>
-                  )}
+
+                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
+                      {item.summary || meta.label}
+                    </p>
+                  </div>
                 </div>
 
-                <footer className="flex items-center justify-between pt-3 border-t border-light-outline-variant gap-2">
+                <footer className="flex items-center justify-between px-5 py-3 bg-light-surface-container-low/45 border-t border-light-outline-variant/75 gap-2">
                   <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                     {item.createdAtIso.slice(0, 10)}
                   </span>
@@ -232,7 +226,7 @@ export function WeChatLinkGrid({
                     href={validHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline"
+                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
                   >
                     <span>{meta.actionText}</span>
                     <span className="material-symbols-outlined text-title-sm" aria-hidden="true">

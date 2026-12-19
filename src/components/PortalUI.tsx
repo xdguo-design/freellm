@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { BriefItem, PageId } from '../data/portalData';
-import { getNavConfig, NAV_TREE } from '../data/navConfig';
+import { PoeticBackdrop } from './PoeticBackdrop';
 import {
   isSafeExternalUrl,
   resolveProxiedImageUrl,
@@ -100,7 +100,10 @@ export function BriefDrawer({
   onClose: () => void;
   onGenerateWeChat?: (brief: BriefItem) => void;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<'cmd' | 'prompt' | 'skill' | 'svg' | 'react' | 'html' | null>(null);
+  const [drawerCodeTab, setDrawerCodeTab] = useState<'react' | 'html' | 'skill'>('react');
+  const [tuneSpeed, setTuneSpeed] = useState(1.0);
+  const [tuneAccent, setTuneAccent] = useState('#38BDF8');
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -113,20 +116,32 @@ export function BriefDrawer({
   }, [brief, onClose]);
 
   useEffect(() => {
-    setCopied(false);
+    setCopiedKey(null);
+    setDrawerCodeTab('react');
+    setTuneSpeed(1.0);
   }, [brief?.id]);
 
   if (!brief) return null;
 
-  const handleCopyCmd = () => {
-    if (navigator.clipboard && brief.cmd) {
-      navigator.clipboard.writeText(brief.cmd).catch(() => {});
+  const copyValue = (key: 'cmd' | 'prompt' | 'skill' | 'svg' | 'react' | 'html', text?: string) => {
+    if (!text) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {});
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1500);
   };
 
+  const reactSnippet = brief.skillMdText
+    ? `// 可上线级组件骨架（自动响应 reduced-motion）\n// 调参：速率 ${tuneSpeed.toFixed(1)}x · 主色 ${tuneAccent}\nexport function ReadyMotionWrapper({ children }: { children: React.ReactNode }) {\n  return (\n    <div\n      style={{ ['--fx-speed' as string]: '${(1 / tuneSpeed).toFixed(2)}s', ['--fx-accent' as string]: '${tuneAccent}' }}\n      className="relative overflow-hidden rounded-md motion-reduce:animate-none"\n    >\n      {children}\n    </div>\n  );\n}`
+    : '';
+
+  const htmlSnippet = brief.skillMdText
+    ? `<!-- 纯 HTML / CSS 单文件即拷版（零框架依赖） -->\n<style>\n  :root { --fx-speed: ${(1 / tuneSpeed).toFixed(2)}s; --fx-accent: ${tuneAccent}; }\n  .fx-stage { position: relative; overflow: hidden; border: 1px solid var(--fx-accent); }\n  @media (prefers-reduced-motion: reduce) { .fx-stage * { animation: none !important; transition: none !important; } }\n</style>\n<section class="fx-stage" aria-label="${brief.title}">\n  <!-- 将 AI 按 SKILL.md 生成的装饰层放在 pointer-events: none 容器内 -->\n</section>`
+    : '';
+
   const hasValidUrl = Boolean(brief.url && isSafeExternalUrl(brief.url));
+  const hasSkillMdUrl = Boolean(brief.skillMdUrl && (brief.skillMdUrl.startsWith('/') || isSafeExternalUrl(brief.skillMdUrl)));
 
   return (
     <div
@@ -173,16 +188,146 @@ export function BriefDrawer({
             </p>
           </div>
 
-          {brief.cmd && (
-            <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-x-auto">
-              <code className="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">
-                {brief.cmd}
-              </code>
+          {(brief.cmd || brief.promptExample) && (
+            <div className="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant">
+              {brief.cmd && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <span className="font-label text-label-md text-light-on-surface">
+                      安装 / 接入命令
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue('cmd', brief.cmd)}
+                      className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
+                    >
+                      {copiedKey === 'cmd' ? '已复制命令' : '复制命令'}
+                    </button>
+                  </div>
+                  <pre className="p-3 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
+                    {brief.cmd}
+                  </pre>
+                </>
+              )}
+
+              {brief.promptExample && (
+                <>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="font-label text-label-md text-light-on-surface">
+                      AI 对话触发示例
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue('prompt', brief.promptExample)}
+                      className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+                    >
+                      {copiedKey === 'prompt' ? '已复制提示词' : '复制提示词'}
+                    </button>
+                  </div>
+                  <p className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                    {brief.promptExample}
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          {brief.skillMdText && (
+            <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-label text-label-md text-light-on-surface">
+                  可上线调参与多框架代码包
+                </span>
+                <span className="font-mono text-[11px] text-light-secondary">
+                  60fps · Reduced Motion · 移动端实测
+                </span>
+              </div>
+
+              <div className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <label className="flex items-center gap-2 font-label text-[12px] text-light-on-surface">
+                  <span>速率</span>
+                  <input
+                    type="range"
+                    min="0.5"
+                    max="2.0"
+                    step="0.1"
+                    value={tuneSpeed}
+                    onChange={(e) => setTuneSpeed(parseFloat(e.target.value))}
+                    className="w-24 accent-light-primary"
+                  />
+                  <span className="font-mono text-[11px] tabular-nums">{tuneSpeed.toFixed(1)}x</span>
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-label text-[12px] text-light-on-surface">主色</span>
+                  {['#38BDF8', '#1D4ED8', '#10B981', '#F59E0B', '#EC4899'].map((hex) => (
+                    <button
+                      key={hex}
+                      type="button"
+                      aria-label={`选择主色 ${hex}`}
+                      onClick={() => setTuneAccent(hex)}
+                      className={`w-4 h-4 rounded-sm border ${
+                        tuneAccent === hex ? 'border-light-on-surface scale-110' : 'border-black/15'
+                      }`}
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-md overflow-hidden border border-dark-outline-variant/60 bg-[#0B111A]">
+                <div className="px-2.5 pt-2 flex items-center justify-between border-b border-white/10">
+                  <div className="flex items-center gap-1">
+                    {(
+                      [
+                        { id: 'react', label: 'React 组件' },
+                        { id: 'html', label: '纯 HTML/CSS' },
+                        { id: 'skill', label: 'SKILL.md' },
+                      ] as const
+                    ).map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setDrawerCodeTab(t.id)}
+                        className={`px-2.5 py-1 text-[11px] font-label border-b-2 transition-colors ${
+                          drawerCodeTab === t.id
+                            ? 'text-white border-dark-secondary'
+                            : 'text-dark-on-surface-variant border-transparent hover:text-white'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copyValue(
+                        drawerCodeTab,
+                        drawerCodeTab === 'react'
+                          ? reactSnippet
+                          : drawerCodeTab === 'html'
+                            ? htmlSnippet
+                            : brief.skillMdText
+                      )
+                    }
+                    className="font-label text-[11px] text-dark-secondary hover:underline pb-1 whitespace-nowrap"
+                  >
+                    {copiedKey === drawerCodeTab ? '已复制' : '复制代码'}
+                  </button>
+                </div>
+                <pre className="p-3 max-h-44 overflow-auto font-mono text-[11px] leading-relaxed text-dark-on-surface/95 whitespace-pre-wrap">
+                  {drawerCodeTab === 'react'
+                    ? reactSnippet
+                    : drawerCodeTab === 'html'
+                      ? htmlSnippet
+                      : brief.skillMdText}
+                </pre>
+              </div>
             </div>
           )}
 
           <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
-            <span className="font-label text-label-md text-light-primary">编辑提炼要点</span>
+            <span className="font-label text-label-md text-light-primary">使用要点与优化</span>
             <ol className="flex flex-col gap-2.5">
               {brief.points.map((pt, idx) => (
                 <li
@@ -200,17 +345,54 @@ export function BriefDrawer({
         </div>
 
         <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            {brief.cmd && (
+          <div className="flex flex-wrap items-center gap-2">
+            {brief.skillMdText && (
               <button
                 type="button"
-                onClick={handleCopyCmd}
+                onClick={() => copyValue('skill', brief.skillMdText)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-secondary/45 bg-light-secondary/10 text-light-secondary hover:bg-light-secondary/20 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
+              >
+                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                  {copiedKey === 'skill' ? 'check' : 'description'}
+                </span>
+                <span>{copiedKey === 'skill' ? '已复制 SKILL.md' : '复制 SKILL.md'}</span>
+              </button>
+            )}
+            {brief.wechatSvgCode && (
+              <button
+                type="button"
+                onClick={() => copyValue('svg', brief.wechatSvgCode)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-primary/40 bg-light-primary/10 text-light-primary hover:bg-light-primary/15 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
+              >
+                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                  {copiedKey === 'svg' ? 'check' : 'code'}
+                </span>
+                <span>{copiedKey === 'svg' ? '已复制 SVG' : '复制公众号 SVG'}</span>
+              </button>
+            )}
+            {hasSkillMdUrl && (
+              <a
+                href={brief.skillMdUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+              >
+                <span>SKILL.md</span>
+                <span className="material-symbols-outlined text-label-md" aria-hidden="true">
+                  open_in_new
+                </span>
+              </a>
+            )}
+            {!brief.skillMdText && brief.cmd && (
+              <button
+                type="button"
+                onClick={() => copyValue('cmd', brief.cmd)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  {copied ? 'check' : 'content_copy'}
+                  {copiedKey === 'cmd' ? 'check' : 'content_copy'}
                 </span>
-                <span>{copied ? '已复制' : '复制命令'}</span>
+                <span>{copiedKey === 'cmd' ? '已复制' : '复制命令'}</span>
               </button>
             )}
             {hasValidUrl && (
@@ -242,7 +424,7 @@ export function BriefDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change"
+            className="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
           >
             完成阅读
           </button>
@@ -429,62 +611,27 @@ export function SubscribeModal({
   );
 }
 
-const TICKER_CONTENT: Record<
-  PageId,
-  Array<{ text: string; accent?: 'secondary' | 'primary' }>
-> = {
-  home: [
-    { text: '2026-12 核验 · 只留最新有效免费模型与原创深度实测' },
-    { text: 'Gemini 防电话短信验证系列 · FreeLLM 专题上线', accent: 'primary' },
-    { text: '前端美化水波纹 Skill 现场可点击互动演示', accent: 'secondary' },
-    { text: '自有公众号文章池优先展示 · 零第三方通稿搬运' },
-  ],
-  models: [
-    { text: '2026-12 模型自研五维评测室 · 已自动剔除过期促销' },
-    { text: 'Gemini 3.8 Flash · DeepSeek-V4.1-Flash · Qwen3-Coder-Plus · Intern-S2', accent: 'primary' },
-    { text: '支持自定义权重排行 + 双模型盲测对比 + 本地评测日志', accent: 'secondary' },
-  ],
-  agents: [
-    { text: 'Agent 多篇专题系列架构 · 自有公众号 + 原创扩展 + 整理借鉴' },
-    { text: 'Gemini 系列：避开电话短信验证、1M 上下文重构与免费限流降级', accent: 'primary' },
-    { text: 'Claude Code · Codex · OpenHands 沙箱与 DAG 编排实测', accent: 'secondary' },
-  ],
-  vps: [
-    { text: '20 家官方模型 API 端点大陆直连 RTT 实测' },
-    { text: 'Tokyo CN2 GIA · 38ms · 丢包 0.1%', accent: 'secondary' },
-    { text: 'Los Angeles AS9929 · 142ms · $39/年', accent: 'primary' },
-    { text: 'RK3588 / N100 边缘推理软路由 · 满载 11W' },
-  ],
-  skills: [
-    { text: '拒绝干瘪列表 · 每个精选 Skill 均经实测并附现场动态效果' },
-    { text: '主推聚焦：水波纹交互 Shader 美化 Skill（现场点击激起物理波纹）', accent: 'primary' },
-    { text: '涵盖 UI 美化 · 上下文压缩 · 安全审计 · 文档工作流 4 大分类', accent: 'secondary' },
-  ],
-  ontology: [
-    { text: '多栏目 AI 知识库 · 不止 RAG，更关注本体之间的映射与桥接' },
-    { text: 'owl:equivalentClass · skos:exactMatch · SHACL 跨本体约束实测', accent: 'primary' },
-    { text: '融合 RAG / GraphRAG、Agent 长期记忆、自有公众号档案与 Prompt 库', accent: 'secondary' },
-  ],
-};
-
 const SEARCH_PLACEHOLDERS: Record<PageId, string> = {
-  home: '搜我的公众号文章、原创专题、免费模型、Skill 动效...',
+  home: '搜作品模板、审美流派、公众号文章、免费模型...',
   models: '筛选最新免费模型、国内免梯、开源权重...',
-  agents: '搜 Gemini 避短信验证、Claude Code、Codex 系列...',
-  vps: '搜服务商延迟、CN2 GIA、AS9929、RK3588...',
-  skills: '搜水波纹动效、上下文压缩、安全审计 Skill...',
-  ontology: '搜跨本体映射、GraphRAG、Agent 记忆、Prompt...',
+  agents: '搜 AI 助手接力教程、Gemini、Claude Code、Codex...',
+  vps: '搜免费托管、多国出口、API 延迟、VPS...',
+  skills: '搜水波纹动效、局部 Skill 特效、编程工坊...',
+  ontology: '搜本体词典、RAG、GraphRAG、医嘱科普...',
 };
 
 export function PortalShell({
   activePage,
-  activeSubMenu,
+  activeSubMenu: _activeSubMenu,
   onNavigate,
   searchQuery,
   onSearchChange,
   onOpenSubscribe,
   onOpenWeChatPool,
   poolCount,
+  recipeCount = 0,
+  onOpenRecipeDrawer,
+  onOpenCommunity,
   children,
 }: {
   activePage: PageId;
@@ -495,22 +642,32 @@ export function PortalShell({
   onOpenSubscribe: () => void;
   onOpenWeChatPool?: () => void;
   poolCount: number;
+  recipeCount?: number;
+  onOpenRecipeDrawer?: () => void;
+  onOpenCommunity?: () => void;
   children: React.ReactNode;
 }) {
-  const [openDropdown, setOpenDropdown] = useState<PageId | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpenDropdown(null);
+        setMoreOpen(false);
         setMobileMenuOpen(false);
+        setSearchOpen(false);
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -521,438 +678,410 @@ export function PortalShell({
     };
   }, []);
 
-  const currentNav = getNavConfig(activePage);
-  const tickerItems = TICKER_CONTENT[activePage];
-  const repeatedTicker = [...tickerItems, ...tickerItems.slice(0, 3)];
+  useEffect(() => {
+    if (searchOpen) {
+      window.setTimeout(() => searchInputRef.current?.focus(), 40);
+    }
+  }, [searchOpen]);
+
+  const isMoreActive = activePage === 'skills' || activePage === 'vps' || activePage === 'ontology';
+
+  const navLinkClass = (active: boolean) =>
+    `whitespace-nowrap shrink-0 font-label text-label-lg py-5 border-b-2 transition-colors duration-state-change ${
+      active
+        ? 'text-light-primary border-light-primary'
+        : 'text-light-on-surface-variant border-transparent hover:text-light-on-surface'
+    }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
-      {/* Top Editorial Navigation Shell with Real Expandable 2nd-Level Menus */}
-      <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-        {/* Desktop Header */}
-        <div
-          ref={navRef}
-          className="hidden lg:flex max-w-7xl mx-auto px-4 xl:px-6 h-16 items-center justify-between gap-3"
-        >
-          <div className="flex items-center gap-3 xl:gap-5 min-w-0">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                setOpenDropdown(null);
-                onNavigate('home');
-              }}
-              className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded shrink-0"
+    <div className="min-h-screen flex flex-col bg-sj-surface text-light-on-surface relative overflow-x-hidden">
+      <PoeticBackdrop />
+
+      {/* 3-Tier Sticky Header matching sj.html */}
+      <header className="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-sj-outline-variant">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-6">
+          {/* Zone 1: Brand wordmark + 4-square building-blocks icon */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              setMoreOpen(false);
+              setMobileMenuOpen(false);
+              onNavigate('home');
+            }}
+            className="flex items-center gap-2.5 min-w-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
+          >
+            <span
+              className="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
             >
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary font-mono text-label-md font-bold">
-                FL
-              </span>
-              <div className="flex flex-col leading-none">
-                <span className="font-headline text-headline-sm text-light-on-surface tracking-tight whitespace-nowrap">
-                  FreeLLM
-                </span>
-                <span className="font-mono text-[10px] text-light-on-surface-variant">
-                  freellm.top
-                </span>
-              </div>
-            </a>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" />
+                <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.6" />
+                <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.6" />
+                <rect x="13" y="13" width="8" height="8" rx="2" fill="#A0F1E8" />
+              </svg>
+            </span>
+            <span className="font-headline text-[21px] leading-none font-semibold text-light-on-surface tracking-tight whitespace-nowrap shrink-0">
+              FreeLLM
+            </span>
+          </a>
 
-            <nav aria-label="主导航与二级菜单" className="flex items-center gap-0.5 xl:gap-1">
-              {NAV_TREE.map((item) => {
-                const isActive = activePage === item.id;
-                const isOpen = openDropdown === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.id)}
-                    onMouseLeave={() => setOpenDropdown(null)}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-haspopup="menu"
-                      onClick={() => {
-                        if (activePage === item.id) {
-                          setOpenDropdown(isOpen ? null : item.id);
-                        } else {
-                          onNavigate(item.id, item.subMenus[0]?.id);
-                          setOpenDropdown(null);
-                        }
-                      }}
-                      className={`inline-flex items-center gap-0.5 px-2 py-1.5 rounded font-label text-label-md xl:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
-                        isActive
-                          ? 'text-light-primary bg-light-surface-container-low'
-                          : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low/60'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <span
-                        className={`material-symbols-outlined text-body-sm transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      >
-                        expand_more
-                      </span>
-                    </button>
-
-                    {/* Real Working 2nd-Level Dropdown Menu */}
-                    {isOpen && (
-                      <div
-                        role="menu"
-                        aria-label={`${item.label}二级菜单`}
-                        className="absolute left-0 top-full pt-1.5 z-40 w-72"
-                      >
-                        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-2 flex flex-col gap-1">
-                          <div className="px-2.5 py-1.5 border-b border-light-outline-variant flex items-center justify-between">
-                            <span className="font-label text-label-sm text-light-on-surface-variant">
-                              {item.label} · 二级栏目
-                            </span>
-                            <span className="font-mono text-label-sm text-light-primary">
-                              {item.subMenus.length} 项
-                            </span>
-                          </div>
-                          {item.subMenus.map((sub) => {
-                            const subActive = activePage === item.id && activeSubMenu === sub.id;
-                            return (
-                              <button
-                                key={sub.id}
-                                type="button"
-                                role="menuitem"
-                                onClick={() => {
-                                  setOpenDropdown(null);
-                                  onNavigate(item.id, sub.id, sub.anchor);
-                                }}
-                                className={`w-full text-left px-2.5 py-2 rounded flex items-start gap-2.5 transition-colors ${
-                                  subActive
-                                    ? 'bg-light-primary/10 text-light-primary'
-                                    : 'hover:bg-light-surface-container-low text-light-on-surface'
-                                }`}
-                              >
-                                <span
-                                  className={`material-symbols-outlined text-title-md mt-0.5 shrink-0 ${
-                                    subActive ? 'text-light-primary' : 'text-light-secondary'
-                                  }`}
-                                  aria-hidden="true"
-                                >
-                                  {sub.icon}
-                                </span>
-                                <span className="flex flex-col min-w-0">
-                                  <span className="font-title text-title-sm leading-tight">
-                                    {sub.label}
-                                  </span>
-                                  <span className="font-body text-label-md text-light-on-surface-variant font-normal mt-0.5 line-clamp-1">
-                                    {sub.desc}
-                                  </span>
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <form
-              role="search"
-              onSubmit={(e) => e.preventDefault()}
-              className="flex items-center gap-1.5 w-40 xl:w-48 px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change"
+          {/* Zone 2: Simplified Primary Navigation (画廊 / 免费模型 / 教程与技巧 / 更多 ▾) */}
+          <nav aria-label="主导航" className="hidden md:flex items-center gap-7 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className={navLinkClass(activePage === 'home')}
             >
-              <span
-                className="material-symbols-outlined text-title-sm text-light-on-surface-variant shrink-0"
-                aria-hidden="true"
-              >
-                search
-              </span>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                aria-label="搜索全站资源与公众号链接"
-                placeholder={SEARCH_PLACEHOLDERS[activePage]}
-                className="w-full min-w-0 bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
-              />
-            </form>
+              画廊
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('models')}
+              className={navLinkClass(activePage === 'models')}
+            >
+              免费模型
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('agents')}
+              className={navLinkClass(activePage === 'agents')}
+            >
+              教程与技巧
+            </button>
 
-            {onOpenWeChatPool && (
+            <div
+              ref={moreRef}
+              className="relative"
+              onMouseEnter={() => setMoreOpen(true)}
+              onMouseLeave={() => setMoreOpen(false)}
+            >
               <button
                 type="button"
-                onClick={onOpenWeChatPool}
-                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                onClick={() => setMoreOpen((v) => !v)}
+                className={`inline-flex items-center gap-1 ${navLinkClass(isMoreActive)}`}
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  rss_feed
+                <span>更多</span>
+                <span
+                  className={`material-symbols-outlined text-[16px] transition-transform ${
+                    moreOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  expand_more
                 </span>
-                <span className="font-label text-label-md">公众号链接池</span>
-                {poolCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-light-secondary text-light-on-secondary font-mono text-[11px] tabular-nums">
-                    {poolCount}
-                  </span>
-                )}
+              </button>
+
+              {moreOpen && (
+                <div role="menu" aria-label="更多栏目" className="absolute left-0 top-full pt-1 w-48 z-40">
+                  <div className="rounded-lg bg-light-surface-container-lowest border border-sj-outline-variant shadow-xl py-1.5 flex flex-col">
+                    {(
+                      [
+                        { id: 'skills', icon: 'auto_awesome', label: '风格与特效' },
+                        { id: 'vps', icon: 'cloud_upload', label: '上线部署' },
+                        { id: 'ontology', icon: 'menu_book', label: 'AI 知识库' },
+                      ] as const
+                    ).map((item) => {
+                      const active = activePage === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setMoreOpen(false);
+                            onNavigate(item.id);
+                          }}
+                          className={`flex items-center gap-2.5 px-4 py-2.5 text-left font-label text-label-md transition-colors ${
+                            active
+                              ? 'bg-sj-primary-container/60 text-sj-on-primary-container'
+                              : 'text-light-on-surface hover:bg-sj-surface-low'
+                          }`}
+                        >
+                          <span
+                            className="material-symbols-outlined text-[18px] text-light-secondary"
+                            aria-hidden="true"
+                          >
+                            {item.icon}
+                          </span>
+                          <span className="whitespace-nowrap">{item.label}</span>
+                        </button>
+                      );
+                    })}
+                    {onOpenWeChatPool && (
+                      <>
+                        <div className="my-1 border-t border-sj-outline-variant" />
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setMoreOpen(false);
+                            onOpenWeChatPool();
+                          }}
+                          className="flex items-center justify-between gap-2 px-4 py-2.5 text-left font-label text-label-md text-light-secondary hover:bg-sj-surface-low"
+                        >
+                          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                              rss_feed
+                            </span>
+                            <span>公众号链接池</span>
+                          </span>
+                          <span className="font-mono text-mono-sm tabular-nums">{poolCount}</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Zone 3: Search icon + 我的起飞包 (N) + mobile menu toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              aria-label="打开站内搜索"
+              onClick={() => setSearchOpen(true)}
+              className="w-9 h-9 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-sj-surface-low transition-colors"
+            >
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                search
+              </span>
+            </button>
+
+            {onOpenRecipeDrawer && (
+              <button
+                type="button"
+                onClick={onOpenRecipeDrawer}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 transition-opacity font-label text-label-md whitespace-nowrap shrink-0"
+              >
+                <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
+                  inventory_2
+                </span>
+                <span>我的起飞包</span>
+                <span className="font-mono text-[12px] tabular-nums opacity-90">({recipeCount})</span>
               </button>
             )}
 
             <button
               type="button"
-              onClick={onOpenSubscribe}
-              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+              aria-expanded={mobileMenuOpen}
+              aria-label="展开导航菜单"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="md:hidden w-9 h-9 rounded border border-sj-outline-variant inline-flex items-center justify-center text-light-on-surface"
             >
-              <span className="font-label text-label-md">订阅周报</span>
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Header with Expandable Full 2nd-Level Menu Drawer */}
-        <div className="flex lg:hidden px-4 py-3 flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('home');
-              }}
-              className="flex items-center gap-2"
-            >
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary font-mono text-label-sm font-bold">
-                FL
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface">FreeLLM</span>
-            </a>
-
-            <div className="flex items-center gap-1.5">
-              {onOpenWeChatPool && (
-                <button
-                  type="button"
-                  onClick={onOpenWeChatPool}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-secondary bg-light-secondary-container/50 text-light-on-secondary-container font-label text-label-md"
-                >
-                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                    rss_feed
-                  </span>
-                  <span>链接池</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={onOpenSubscribe}
-                className="inline-flex items-center justify-center px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md"
-              >
-                订阅
-              </button>
-              <button
-                type="button"
-                aria-expanded={mobileMenuOpen}
-                aria-label="展开全部二级菜单"
-                onClick={() => setMobileMenuOpen((v) => !v)}
-                className="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  {mobileMenuOpen ? 'close' : 'menu'}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <form
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-            className="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary"
+        {/* Mobile Nav Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="移动端导航"
+            className="md:hidden px-4 pb-4 pt-2 border-t border-sj-outline-variant bg-light-surface-container-lowest flex flex-col gap-1.5"
           >
-            <span
-              className="material-symbols-outlined text-title-md text-light-on-surface-variant"
-              aria-hidden="true"
-            >
-              search
-            </span>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="搜索全站资源与公众号链接"
-              placeholder={SEARCH_PLACEHOLDERS[activePage]}
-              className="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
-            />
-          </form>
-
-          {mobileMenuOpen && (
-            <nav
-              aria-label="移动端完整二级菜单"
-              className="pt-2 border-t border-light-outline-variant flex flex-col gap-3 max-h-[60vh] overflow-y-auto"
-            >
-              {NAV_TREE.map((cat) => (
-                <div key={cat.id} className="flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onNavigate(cat.id, cat.subMenus[0]?.id);
-                    }}
-                    className={`flex items-center justify-between font-title text-title-sm ${
-                      activePage === cat.id ? 'text-light-primary' : 'text-light-on-surface'
-                    }`}
-                  >
-                    <span>{cat.label}</span>
-                    <span className="font-mono text-label-sm text-light-on-surface-variant">
-                      进入频道 →
-                    </span>
-                  </button>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {cat.subMenus.map((sub) => (
-                      <button
-                        key={sub.id}
-                        type="button"
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          onNavigate(cat.id, sub.id, sub.anchor);
-                        }}
-                        className={`px-2.5 py-1.5 rounded text-left font-label text-label-md border ${
-                          activePage === cat.id && activeSubMenu === sub.id
-                            ? 'bg-light-primary text-light-on-primary border-light-primary'
-                            : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant'
-                        }`}
-                      >
-                        {sub.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </nav>
-          )}
-        </div>
-      </header>
-
-      {/* Live Telemetry Ticker */}
-      <div
-        aria-label="FreeLLM 实时情报与更新流"
-        className="bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant overflow-hidden py-1.5 lg:py-2"
-      >
-        <div className="animate-ticker flex items-center gap-6 lg:gap-8 px-4 font-mono text-mono-sm tabular-nums">
-          {repeatedTicker.map((item, idx) => (
-            <React.Fragment key={idx}>
-              <span
-                className={`inline-flex items-center gap-2 shrink-0 ${
-                  item.accent === 'primary'
-                    ? 'text-dark-primary'
-                    : item.accent === 'secondary'
-                    ? 'text-dark-secondary'
-                    : ''
-                }`}
-              >
-                {item.text}
-              </span>
-              {idx < repeatedTicker.length - 1 && (
-                <span className="text-dark-outline-variant hidden lg:inline">|</span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-
-      {/* Contextual Second-Level Submenu Strip (Always-accessible active channel sub-navigation) */}
-      <div className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <span className="font-mono text-label-md text-light-on-surface-variant shrink-0 hidden sm:inline">
-              {currentNav.label} /
-            </span>
-            {currentNav.subMenus.map((sub) => {
-              const isSubActive = activeSubMenu === sub.id;
+            {(
+              [
+                { id: 'home', label: '画廊', icon: 'dashboard' },
+                { id: 'models', label: '免费模型', icon: 'neurology' },
+                { id: 'agents', label: '教程与技巧', icon: 'menu_book' },
+                { id: 'skills', label: '风格与特效', icon: 'auto_awesome' },
+                { id: 'vps', label: '上线部署', icon: 'cloud_upload' },
+                { id: 'ontology', label: 'AI 知识库', icon: 'account_tree' },
+              ] as const
+            ).map((item) => {
+              const active = activePage === item.id;
               return (
                 <button
-                  key={sub.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => onNavigate(activePage, sub.id, sub.anchor)}
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-label text-label-md whitespace-nowrap transition-colors ${
-                    isSubActive
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-on-surface'
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onNavigate(item.id);
+                  }}
+                  className={`flex items-center gap-2.5 px-3 py-2.5 rounded text-left font-label text-label-lg ${
+                    active
+                      ? 'bg-sj-primary-container text-sj-on-primary-container'
+                      : 'text-light-on-surface-variant hover:bg-sj-surface-low'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                    {sub.icon}
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    {item.icon}
                   </span>
-                  <span>{sub.label}</span>
+                  <span>{item.label}</span>
                 </button>
               );
             })}
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="https://github.com/xdguo-design/freellm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary shrink-0"
-            >
-              <span>GitHub: xdguo-design/freellm</span>
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                open_in_new
+            <div className="mt-1 pt-2 border-t border-sj-outline-variant flex flex-wrap gap-2">
+              {onOpenWeChatPool && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenWeChatPool();
+                  }}
+                  className="px-3 py-1.5 rounded border border-light-secondary text-light-secondary font-label text-label-md"
+                >
+                  公众号链接池 ({poolCount})
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenSubscribe();
+                }}
+                className="px-3 py-1.5 rounded border border-sj-outline-variant text-light-on-surface font-label text-label-md"
+              >
+                订阅周报
+              </button>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* Lightweight Search Dialog */}
+      {searchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="全站检索"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSearchOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-light-scrim/35 backdrop-blur-[2px]"
+        >
+          <div className="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-sj-outline-variant">
+              <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">
+                search
               </span>
-            </a>
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder={SEARCH_PLACEHOLDERS[activePage]}
+                className="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap"
+                >
+                  清空
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label="关闭搜索"
+                onClick={() => setSearchOpen(false)}
+                className="w-8 h-8 rounded hover:bg-sj-surface-low inline-flex items-center justify-center text-light-on-surface-variant"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </div>
+            <div className="p-4 flex flex-col gap-3">
+              <span className="font-label text-label-sm text-light-on-surface-variant">
+                快捷直达栏目
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'home', label: '画廊首页' },
+                    { id: 'models', label: '免费模型雷达' },
+                    { id: 'agents', label: 'AI 助手教程' },
+                    { id: 'skills', label: '风格与特效' },
+                    { id: 'vps', label: '零成本部署' },
+                    { id: 'ontology', label: 'AI 知识库' },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setSearchOpen(false);
+                      onNavigate(item.id);
+                    }}
+                    className="px-3 py-2 rounded-md border border-sj-outline-variant bg-sj-surface hover:border-light-primary text-left font-label text-label-md text-light-on-surface transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between pt-2 border-t border-sj-outline-variant">
+                <span className="font-body text-body-sm text-light-on-surface-variant">
+                  输入关键词将实时筛选当前页面内容
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(false)}
+                  className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap"
+                >
+                  查看结果
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Content */}
       <main
         id="top"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-6 py-5 lg:py-8 flex flex-col gap-6 lg:gap-10"
+        className={`relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-4 md:px-8 pt-7 md:pt-9 flex flex-col gap-10 ${
+          activePage === 'home' || activePage === 'skills' ? 'pb-48 md:pb-44' : 'pb-28 md:pb-24'
+        }`}
       >
         {children}
       </main>
 
-      {/* Desktop Editorial Footer */}
-      <footer className="hidden lg:block border-t border-light-outline-variant bg-light-surface-container-lowest mt-12">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* Clean Minimal Footer */}
+      <footer className="relative z-10 border-t border-sj-outline-variant bg-light-surface-container-lowest/90 backdrop-blur-sm">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="font-headline text-headline-sm text-light-on-surface">
               FreeLLM · freellm.top
             </span>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              自有公众号文章池 × 原创深度实测 · 支持 Schema.org / llms.txt GEO 与 Google AdSense。
+              不会写提示词，也能做出好看的东西 · 自有公众号文章池与原创实测持续更新。
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 font-label text-label-md text-light-on-surface-variant">
-            <button
-              type="button"
-              onClick={() => onNavigate('models', 'benchmark-lab')}
-              className={activePage === 'models' ? 'text-light-primary' : 'hover:text-light-primary'}
-            >
-              模型评测室
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-label text-label-md text-light-on-surface-variant">
+            <button type="button" onClick={() => onNavigate('home')} className="hover:text-light-primary">
+              画廊
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('agents', 'cli-agents')}
-              className={activePage === 'agents' ? 'text-light-primary' : 'hover:text-light-primary'}
-            >
-              Agent 系列
+            <button type="button" onClick={() => onNavigate('models')} className="hover:text-light-primary">
+              免费模型
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('vps', 'endpoint-latency')}
-              className={activePage === 'vps' ? 'text-light-primary' : 'hover:text-light-primary'}
-            >
-              API 延迟与 VPS
+            <button type="button" onClick={() => onNavigate('agents')} className="hover:text-light-primary">
+              教程与技巧
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('skills', 'verified-skills')}
-              className={activePage === 'skills' ? 'text-light-primary' : 'hover:text-light-primary'}
-            >
-              Skill 动效展厅
+            <button type="button" onClick={() => onNavigate('skills')} className="hover:text-light-primary">
+              风格与特效
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('ontology', 'dynamic-graph')}
-              className={activePage === 'ontology' ? 'text-light-primary' : 'hover:text-light-primary'}
-            >
-              多栏目知识库
+            <button type="button" onClick={() => onNavigate('vps')} className="hover:text-light-primary">
+              上线部署
+            </button>
+            <button type="button" onClick={() => onNavigate('ontology')} className="hover:text-light-primary">
+              AI 知识库
+            </button>
+            {onOpenCommunity && (
+              <button type="button" onClick={onOpenCommunity} className="hover:text-light-primary">
+                一起玩
+              </button>
+            )}
+            <button type="button" onClick={onOpenSubscribe} className="hover:text-light-primary">
+              订阅周报
             </button>
             <a
               href="/llms.txt"
@@ -960,52 +1089,12 @@ export function PortalShell({
               rel="noopener noreferrer"
               className="font-mono text-mono-sm hover:text-light-primary"
             >
-              llms.txt (GEO) ↗
-            </a>
-            <a
-              href="https://github.com/xdguo-design/freellm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-light-primary"
-            >
-              GitHub ↗
+              llms.txt
             </a>
           </div>
         </div>
       </footer>
-
-      {/* Mobile Bottom Navigation Bar */}
-      <nav
-        aria-label="底部导航"
-        className="lg:hidden sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-5 gap-1"
-      >
-        {(
-          [
-            { id: 'home', icon: 'home', label: '首页' },
-            { id: 'models', icon: 'neurology', label: '模型' },
-            { id: 'agents', icon: 'smart_toy', label: 'Agent' },
-            { id: 'skills', icon: 'extension', label: 'MCP' },
-            { id: 'ontology', icon: 'account_tree', label: '知识库' },
-          ] as const
-        ).map((tab) => {
-          const isAct = activePage === tab.id || (tab.id === 'skills' && activePage === 'vps');
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onNavigate(tab.id)}
-              className={`flex flex-col items-center gap-0.5 ${
-                isAct ? 'text-light-primary' : 'text-light-on-surface-variant'
-              }`}
-            >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                {tab.icon}
-              </span>
-              <span className="font-label text-label-md">{tab.label}</span>
-            </button>
-          );
-        })}
-      </nav>
     </div>
   );
 }
+

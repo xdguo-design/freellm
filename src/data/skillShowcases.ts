@@ -1,4 +1,4 @@
-export type SkillFuncCat = 'all' | 'shader' | 'material' | 'motion' | 'wechat-svg' | 'ops';
+export type SkillFuncCat = 'all' | 'shader' | 'material' | 'motion' | 'scroll' | 'wechat-svg' | 'ops';
 
 export type SkillDemoKind =
   | 'constellation'
@@ -8,6 +8,8 @@ export type SkillDemoKind =
   | 'sonar-radar'
   | 'wave-dots'
   | 'audio-eq-ring'
+  | 'starfield-warp'
+  | 'repulsion-dust'
   | 'hologram'
   | 'glass'
   | 'aurora'
@@ -16,6 +18,12 @@ export type SkillDemoKind =
   | 'lamp'
   | '3d-depth'
   | 'conic-border'
+  | 'shine-button'
+  | 'moving-border'
+  | 'retro-grid'
+  | 'radial-dot-fade'
+  | 'grid-pulse'
+  | 'film-grain'
   | 'dock'
   | 'scramble'
   | 'ticker'
@@ -23,11 +31,25 @@ export type SkillDemoKind =
   | 'flip-words'
   | 'blur-text'
   | 'shiny-text'
+  | 'gradient-text-flow'
+  | 'typewriter-stream'
+  | 'split-char-wave'
   | 'marquee'
   | 'split-compare'
   | 'magnetic-btn'
   | 'glitch-text'
   | 'liquid-button'
+  | 'shared-tab-pill'
+  | 'button-ripple'
+  | 'morph-icon'
+  | 'spring-tooltip'
+  | 'copy-morph'
+  | 'elastic-accordion'
+  | 'scroll-progress'
+  | 'parallax-layers'
+  | 'sticky-stack'
+  | 'velocity-skew'
+  | 'curtain-reveal'
   | 'winter-frost'
   | 'wx-accordion'
   | 'wx-carousel'
@@ -249,8 +271,48 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
       '支持一键切换 Mute 态与 prefers-reduced-motion 静态采样帧。',
     ],
   },
+  {
+    id: 'skill-starfield-warp',
+    slug: 'starfield-warp-scroll',
+    category: 'shader',
+    categoryLabel: '物理与粒子画布',
+    engineLabel: 'Z-Depth Canvas',
+    sourceRef: 'Aceternity · Starfield',
+    name: 'Starfield Warp Scroll Depth Skill',
+    tagline: '随滚动或跃迁速度产生纵深拉伸的星空穿梭背景，静止时自动降频省电',
+    testedScenario: '用于新版本发布会暗色 Hero 主题区、模型推理等待背景与视差穿屏过场。',
+    measuredOutcome: '64 星点单层 Canvas 2D 绘制，集显帧时间 < 0.4ms，切换跃迁档位无卡顿。',
+    pitfallTip: '严禁生成 > 120 颗高光星点遮挡前景标题；文字区域需加背景深色渐隐遮罩。',
+    installCmd: 'claude "按 64 节点单层 Canvas 2D Starfield Warp 规范生成带降频守卫的星空穿梭画布"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'starfield-warp',
+    briefPoints: [
+      '直接利用 z 轴投影步长差绘制尾迹线段，不用复杂径向模糊。',
+      '页面滚动停止或离屏时立即降低步长并休眠 RAF。',
+    ],
+  },
+  {
+    id: 'skill-repulsion-dust',
+    slug: 'magnetic-repulsion-dust',
+    category: 'shader',
+    categoryLabel: '物理与粒子画布',
+    engineLabel: 'Spring Repel Field',
+    sourceRef: 'React Bits · Particles',
+    name: 'Magnetic Repulsion Dust Particles Skill',
+    tagline: '鼠标靠近时被温和斥力推开、离开后按弹簧阻尼回弹归位的微尘粒子',
+    testedScenario: '用于个人技术作品集头图、AI 实验空间交互点阵背景。',
+    measuredOutcome: '48 个微尘节点采用简化弹簧阻尼 (vx *= 0.86)，高刷屏同样稳定不抖。',
+    pitfallTip: '斥力半径建议锁死 70px–90px，并确保粒子偏移后柔和归位而不跑出视窗。',
+    installCmd: 'claude "实现带 vx *= 0.86 弹簧阻尼回弹的 React Bits 鼠标斥力微尘粒子画布"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'repulsion-dust',
+    briefPoints: [
+      '与“粒子连线星图”互补：斥力微尘不画长连线，视觉更轻量通透。',
+      '触发位移时的节点高亮主色，静止态自动褪回低对比冷蓝。',
+    ],
+  },
 
-  // === 2. Surface Material & 3D Light (8) ===
+  // === 2. Surface Material & 3D Light ===
   {
     id: 'skill-hologram-foil',
     slug: 'hologram-foil-card',
@@ -419,8 +481,128 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
       '内部容器圆角遵守 r_inner = r_outer - padding 数学一致性。',
     ],
   },
+  {
+    id: 'skill-shine-button',
+    slug: 'shine-button-sweep',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: 'CSS Skew Sweep',
+    sourceRef: 'Magic UI · Shimmer Button',
+    name: 'Diagonal Shine Sweep CTA Button Skill',
+    tagline: '悬停或定时从按钮左下角斜向扫过的高光带，纯 CSS transform 零 JS 耗时',
+    testedScenario: '用于官网首屏核心转化按钮、免费 API 开通卡片 CTA 与购买入口。',
+    measuredOutcome: 'skewX(-20deg) 半透明光条仅通过 translateX 平移，完全走 GPU 合成层。',
+    pitfallTip: '低频扫光间隔 >= 2.5s，且整页只建议给 1 个最核心主按钮使用。',
+    installCmd: 'npx shadcn@latest add "https://magicui.design/r/shimmer-button"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'shine-button',
+    briefPoints: [
+      '绝不用 animation 修改 background-position 或 width 造成主线程重绘。',
+      '光带元素加 pointer-events-none 并设置 skewX(-20deg) 斜角切光感。',
+    ],
+  },
+  {
+    id: 'skill-moving-border',
+    slug: 'animated-gradient-border',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: 'GPU Spin Mask',
+    sourceRef: 'Aceternity · Moving Border',
+    name: 'Animated Rotating Gradient Breathing Border Skill',
+    tagline: '多色低饱和度渐变沿圆角边缘缓慢旋转的呼吸边框，纯 GPU 外框裁切合成',
+    testedScenario: '用于核心推荐版本卡片、订阅主推档位框与会员特权面板。',
+    measuredOutcome: '外层 p-[1.5px] + overflow-hidden 裁切内部旋转伪层，无任何 JS 计算。',
+    pitfallTip: '外框圆角减内框圆角严格等于 padding (1.5px)，保持四边包角绝对均匀。',
+    installCmd: 'claude "用放大旋转圆锥渐变 + overflow-hidden 1.5px 裁切实现 Aceternity Moving Border"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'moving-border',
+    briefPoints: [
+      '支持青蓝科技调与琥珀暖铜双色切换，旋转周长建议 3.5s–5s 慢呼吸。',
+      '内部容器背景设为高不透明度深色底，确保正文对比度不打折。',
+    ],
+  },
+  {
+    id: 'skill-retro-grid',
+    slug: 'perspective-retro-grid',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: '3D CSS Perspective',
+    sourceRef: 'Magic UI · Retro Grid',
+    name: '3D Perspective Flowing Horizon Retro Grid Skill',
+    tagline: '向地平线延伸并缓缓向前流动的 3D 透视赛博网格，远端 mask-image 自然消隐',
+    testedScenario: '用于开发者发布页、算力基础设施主题页或夜间极客 Hero 背景层。',
+    measuredOutcome: '纯 CSS linear-gradient 网格 + rotateX(56deg)，不引入 Three.js 体积即可出纵深感。',
+    pitfallTip: '远端必须用 linear-gradient mask 渐隐融入背景色，防止地平线锯齿截断。',
+    installCmd: 'npx shadcn@latest add "https://magicui.design/r/retro-grid"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'retro-grid',
+    briefPoints: [
+      '网格线条透明度压低在 0.20–0.32，保持科技纵深而不抢夺前景字迹。',
+      '支持一键暂停流动切换静态空间透视背景。',
+    ],
+  },
+  {
+    id: 'skill-radial-dot-fade',
+    slug: 'radial-dot-fade-bg',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: 'Static Radial Mask',
+    sourceRef: 'Magic UI · Dot Pattern',
+    name: 'Radial Dot Matrix Center Fade Backdrop Skill',
+    tagline: '从中心向四周自然渐隐的精致暗色/浅色点阵画布，零 JS 静态纹理解析度高',
+    testedScenario: '用于产品首屏背景纹理、技术架构图展示容器与极简卡片打底。',
+    measuredOutcome: '纯 CSS background-image radial-gradient + 径向 mask，CPU 占用恒为 0%。',
+    pitfallTip: '点直径严控 1.2px–1.5px、步距 16px–20px，过粗会导致正文阅读底噪过重。',
+    installCmd: 'npx shadcn@latest add "https://magicui.design/r/dot-pattern"',
+    compatibility: ['Claude Code', 'Cursor', 'Cline'],
+    demoKind: 'radial-dot-fade',
+    briefPoints: [
+      '内置暗黑画布与纸白主题一键切换，实测双色对比度俱佳。',
+      '通过 radial-gradient mask 自然褪出边缘，无硬框边界感。',
+    ],
+  },
+  {
+    id: 'skill-grid-pulse',
+    slug: 'floating-grid-lines-pulse',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: 'Opacity Grid Pulse',
+    sourceRef: 'Magic UI · Animated Grid Pattern',
+    name: 'Animated Grid Heartbeat Pulse Squares Skill',
+    tagline: '网格背景中随机方块低频呼吸高亮（模拟数据心跳），纯 opacity 过渡',
+    testedScenario: '用于集群算力监控装饰带、AI 模型路由实时节点氛围画布。',
+    measuredOutcome: '全画布仅同时点亮 <= 12 块方格，动画时长 700ms 柔缓淡入淡出。',
+    pitfallTip: '严禁高频率爆闪，脉冲更新间隔应保持在 850ms–1400ms 之间。',
+    installCmd: 'npx shadcn@latest add "https://magicui.design/r/animated-grid-pattern"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'grid-pulse',
+    briefPoints: [
+      '仅过渡 opacity 属性，不改变格子圆角或边框宽度避免引发浏览器重绘。',
+      '可作为侧边栏与技术 Hero 底纹传达系统存活质感。',
+    ],
+  },
+  {
+    id: 'skill-film-grain',
+    slug: 'subtle-film-grain-overlay',
+    category: 'material',
+    categoryLabel: '光影材质与玻璃',
+    engineLabel: 'SVG feTurbulence',
+    sourceRef: 'Linear / Raycast · Film Grain',
+    name: 'Subtle Film Grain Anti-Banding Overlay Skill',
+    tagline: '覆盖全屏 3%–6% 胶片微噪点纹理：彻底消除大面积暗色渐变色带断层',
+    testedScenario: '用于渐变 Hero、高端深色主题着陆页与玻璃卡片底色细腻度提升。',
+    measuredOutcome: '内联静态 SVG feTurbulence 数据图平铺，zero-network 零额外图床请求。',
+    pitfallTip: '噪点层务必加 pointer-events: none 且透明度压在 3%–8% 之间以免屏幕显脏。',
+    installCmd: 'claude "实现 pointer-events-none SVG feTurbulence 3%-6% 胶片微噪点防色带蒙层"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'film-grain',
+    briefPoints: [
+      '实测自带 2%–12% 实时透明度调节滑杆，方便按显示屏幕伽马值精细校准。',
+      '特别适合解决 Mac / Windows 大屏浏览暗蓝渐变时的条纹断层。',
+    ],
+  },
 
-  // === 3. Micro-Interactions & Typography (10) ===
+  // === 3. Micro-Interactions, Typography & Scroll ===
   {
     id: 'skill-magnetic-dock',
     slug: 'magnetic-cosine-dock',
@@ -571,13 +753,13 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
   },
   {
     id: 'skill-dual-marquee',
-    slug: 'infinite-dual-marquee',
-    category: 'motion',
-    categoryLabel: '微交互与文字动效',
+    slug: 'horizontal-marquee-infinite',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
     engineLabel: 'GPU Track Loop',
     sourceRef: 'Magic UI · Marquee',
     name: 'Infinite Dual-Track Ecosystem Marquee Skill',
-    tagline: '正反双轨无缝跑马灯：鼠标悬停立即暂停，优雅陈列十余个模型与客户标志',
+    tagline: '正反双轨无缝横向跑马灯：鼠标悬停立即暂停，优雅陈列十余个模型与生态标志',
     testedScenario: '用于模型支持矩阵墙、开源兼容客户端列表与评价滚动展示带。',
     measuredOutcome: '通过双倍克隆节点 + translateX(-50%) 实现物理无缝衔接，hover 即停。',
     pitfallTip: '必须实现悬停暂停（animation-play-state: paused），方便读者看清文字或点击链接。',
@@ -586,7 +768,7 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
     demoKind: 'marquee',
     briefPoints: [
       '双轨方向相反可降低整面墙同向高速滑动带来的视觉疲劳。',
-      '速度建议设为 18s–26s 慢速均匀漂移。',
+      '速度建议设为 18s–26s 慢速均匀漂移，边缘可叠加 mask-image 渐隐。',
     ],
   },
   {
@@ -615,7 +797,7 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
     category: 'motion',
     categoryLabel: '微交互与文字动效',
     engineLabel: 'Pointer Attract',
-    sourceRef: '公众号特效精选 · 磁吸按钮',
+    sourceRef: 'React Bits · Magnet',
     name: 'Magnetic Pointer Attract CTA Button Skill',
     tagline: '主要行动按钮随鼠标产生柔和磁吸牵引位移：赋予关键按钮触手可及的实体阻尼',
     testedScenario: '用于作品集预约按钮、关键下载 CTA 与交互展厅核心触发按钮。',
@@ -667,6 +849,288 @@ export const TESTED_SKILL_SHOWCASES: TestedSkillShowcase[] = [
     briefPoints: [
       '点按态 scale-x-110 + scale-y-90 仅持续 150ms，既有物理弹性又不显拖沓。',
       '悬停填充色务必保证浅深文字对比度均 >= 4.5:1。',
+    ],
+  },
+  {
+    id: 'skill-gradient-text-flow',
+    slug: 'gradient-text-flow',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'Gradient Text Clip',
+    sourceRef: 'Magic UI · Animated Gradient Text',
+    name: 'Animated Multi-Stop Gradient Flow Text Skill',
+    tagline: '核心关键词内慢速流动的双色/三色微光渐变：帧率极稳且避免低俗七彩跑马灯',
+    testedScenario: '用于开源工具发布宣言核心词、品牌 Slogan 高亮短语点缀。',
+    measuredOutcome: 'background-clip: text + background-size: 200% auto，纯 CSS 线性平移零脚本开销。',
+    pitfallTip: '仅高亮 2–4 个关键词，千万不要把整段介绍文全部渲染成流动渐变字。',
+    installCmd: 'npx shadcn@latest add "https://magicui.design/r/animated-gradient-text"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'gradient-text-flow',
+    briefPoints: [
+      '支持青瓷极光与琥珀暖铜双色系切换，克制而具有金属丝绸光泽。',
+      '无障碍模式降级为纯高对比度单色实字。',
+    ],
+  },
+  {
+    id: 'skill-typewriter-stream',
+    slug: 'typewriter-caret-stream',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'Streaming Caret',
+    sourceRef: 'Aceternity · Typewriter Effect',
+    name: 'Typewriter Caret Streaming Text Effect Skill',
+    tagline: '带柔和闪烁光标与自然节奏的打字机流式文本输出：专为 AI 对话与终端副标设计',
+    testedScenario: '用于模型推理流式反馈展示框、CLI 执行输出日志与着陆页终端引导。',
+    measuredOutcome: '光标仅做纯 opacity 脉冲闪烁，字符切片定时清理严格零内存泄漏。',
+    pitfallTip: '切勿阻塞主交互表单；重要指令需配合一键「跳过并立即显示全文」或直接渲染核心值。',
+    installCmd: 'claude "实现带柔和脉冲光标与无障碍直出降级的 AI 流式打字机组件"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'typewriter-stream',
+    briefPoints: [
+      '每字间隔 30ms–45ms 最接近真实 LLM 流式吐字观感。',
+      '搭配等宽字体 tabular-nums 时命令行对齐整洁度最高。',
+    ],
+  },
+  {
+    id: 'skill-split-char-wave',
+    slug: 'split-char-hover-wave',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'Per-Char Stagger',
+    sourceRef: 'React Bits · Split Text',
+    name: 'Split-Char Hover Wave Typography Skill',
+    tagline: '鼠标划过标题时单个字符按延迟级联做波浪式上浮回落：轻量极客字效',
+    testedScenario: '用于个人独立站展示标题、创意工坊模块页眉与卡片触发词强调。',
+    measuredOutcome: '绑定内联 --i * 22ms transition-delay 错峰偏移，无第三方 GSAP SplitText 重依赖。',
+    pitfallTip: '仅限 <= 24 字符短标题逐字拆分，严禁把百字段落拆成上百个 span 节点。',
+    installCmd: 'claude "用 inline-block span + 22ms 错峰延迟实现 React Bits 字符波浪上浮特效"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'split-char-wave',
+    briefPoints: [
+      '注意空格字符使用 \\u00A0 保留正常字距防止合并塌陷。',
+      '仅变换 transform translateY 与文本色，0 布局跳动。',
+    ],
+  },
+  {
+    id: 'skill-shared-tab-pill',
+    slug: 'shared-layout-tab-pill',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'FLIP Indicator',
+    sourceRef: 'Framer Motion · layoutId Tab',
+    name: 'FLIP Shared Layout Sliding Tab Indicator Skill',
+    tagline: '导航或分段控件切换时高亮背景丝滑滑向目标项：响应 <= 250ms 的空间连贯感',
+    testedScenario: '用于月度/年度切换栏、模型分类筛选器与工具栏模式开关。',
+    measuredOutcome: '固定列宽容器 + translateX(idx * 100%)，在零第三方动画库下照样达到 FLIP 手感。',
+    pitfallTip: '单页签文字务必加 whitespace-nowrap，确保滑块过渡期间文字不会两行换行。',
+    installCmd: 'claude "用纯 GPU translateX 滑块实现 <= 220ms 丝滑分段控制切换条"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'shared-tab-pill',
+    briefPoints: [
+      '相比硬生生切换 bg-color，滑动底框让用户一眼看出状态从何而来、去向何方。',
+      '移动端确保最小点击热区高度 >= 40px。',
+    ],
+  },
+  {
+    id: 'skill-button-ripple',
+    slug: 'ripple-click-feedback',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'DOM Auto-GC',
+    sourceRef: 'Material Design · Button Ripple',
+    name: 'Point-Origin Click Ripple Wave Button Skill',
+    tagline: '点击按钮或列表项时从指针落点向外扩散出的低透明度圆形水波纹',
+    testedScenario: '用于表单提交、长列表动作按钮与无延时点按触感强化。',
+    measuredOutcome: '基于指针相对坐标定位波纹圆心，620ms 动画结束立即从状态队列销毁节点。',
+    pitfallTip: '限制同时残留水波纹 <= 4 个，避免连续高速点击造成节点堆积。',
+    installCmd: 'claude "实现点击坐标扩散并自动清理 DOM 节点的水波纹按钮反馈组件"',
+    compatibility: ['Claude Code', 'Cursor', 'Cline'],
+    demoKind: 'button-ripple',
+    briefPoints: [
+      '与背景水面 Canvas 不同，此组件专门服务高密度功能按钮点击触觉。',
+      '按钮本体加 overflow-hidden，文字稳居 z-10 之上。',
+    ],
+  },
+  {
+    id: 'skill-morph-icon',
+    slug: 'morphing-icon-toggle',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'SVG Vector Morph',
+    sourceRef: 'Lucide / Motion Icons',
+    name: 'SVG Vector Morphing Icon State Toggle Skill',
+    tagline: '菜单/关闭、播放/暂停、日/夜等 SVG 图标线条平滑形变过渡（180ms–260ms）',
+    testedScenario: '用于抽屉开关按钮、媒体控制条与主题日夜切换触发钮。',
+    measuredOutcome: '统一 24×24 viewBox 与等量路径节点，状态切换无需生硬闪烁替换。',
+    pitfallTip: '图标按钮必须提供准确 aria-label 说明当前或目标语义，保障无障碍访问。',
+    installCmd: 'claude "按 24x24 viewBox 统一坐标制作 菜单/关闭 与 播放/暂停 形变切换图标"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'morph-icon',
+    briefPoints: [
+      '汉堡菜单三横线直接 rotate(±45deg) 交叉变形，线条连贯性极高。',
+      '支持深海蓝与暖琥珀状态色协同过渡。',
+    ],
+  },
+  {
+    id: 'skill-spring-tooltip',
+    slug: 'floating-tooltip-spring',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'Origin Scale Spring',
+    sourceRef: 'Radix UI / Motion Primitives',
+    name: 'Damped Spring Floating Tooltip Bubble Skill',
+    tagline: '悬停或聚焦时带微弱缩放与上浮阻尼弹性的信息提示气泡，对齐触发方向生长',
+    testedScenario: '用于表单字段说明、校验状态徽标详解与缩略按钮操作提醒。',
+    measuredOutcome: '锁定 transform-origin: bottom 并同时合成 opacity/scale/translateY，丝滑无闪现。',
+    pitfallTip: '重要警告不能只藏在悬停 Tooltip 里，关键指引必须保证键盘 Focus 可达。',
+    installCmd: 'claude "实现带 transform-origin 对齐与键盘可达性的阻尼弹性 Tooltip 组件"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'spring-tooltip',
+    briefPoints: [
+      '气泡带 200ms 轻柔阻尼浮起，移走后瞬间退场不滞留遮挡视线。',
+      '移动端支持点击直接切换展示。',
+    ],
+  },
+  {
+    id: 'skill-copy-morph',
+    slug: 'copy-success-morph',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: '1.5s State Lock',
+    sourceRef: 'Vercel / Shadcn UI · Copy Morph',
+    name: 'Clipboard-to-Checkmark Soft Glow Morph Skill',
+    tagline: '点击复制代码或命令后图标平滑变为对勾并短暂呈现柔光确认，1.5s 防连点锁定',
+    testedScenario: '用于命令行安装块、Prompt 模板卡片与代码段右上角复制操作。',
+    measuredOutcome: '内置 1.5s 状态锁定机制防止用户狂点导致闪烁，视觉反馈明确且克制。',
+    pitfallTip: '同时改图标与文字标签（「复制」→「已复制」），切勿只靠绿色颜色传递状态。',
+    installCmd: 'claude "编写带 1.5s 防抖锁定与图标文字协同形变的 Vercel 风格 Copy Button"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'copy-morph',
+    briefPoints: [
+      '高对比翠绿柔光边框仅持续 1.5s，随后温和回落到中性线框态。',
+      '内置 clipboard 异常兜底不抛未捕获错误。',
+    ],
+  },
+  {
+    id: 'skill-elastic-accordion',
+    slug: 'elastic-accordion-expand',
+    category: 'motion',
+    categoryLabel: '微交互与文字动效',
+    engineLabel: 'CSS Grid 0fr -> 1fr',
+    sourceRef: 'Radix UI · CSS Grid 折叠',
+    name: 'CSS Grid 0fr-to-1fr Elastic Accordion Skill',
+    tagline: '用 grid-template-rows: 0fr -> 1fr 彻底告别 max-height 估算黑魔法，收放零跳帧',
+    testedScenario: '用于网页端 FAQ 文档、API 参数折叠详情与多级说明手风琴。',
+    measuredOutcome: '自适应任意段落字数真实高度展开，收回瞬间紧贴内容无空白等待延迟。',
+    pitfallTip: '内部内容必须套一层 overflow-hidden 子 div；若要发公众号请转用 0-JS SVG 模板。',
+    installCmd: 'claude "用 CSS grid-template-rows: 0fr -> 1fr 实现零跳帧弹性 FAQ 手风琴组件"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'elastic-accordion',
+    briefPoints: [
+      '完整绑定 aria-expanded 无障碍属性，支持任意屏幕尺寸内容自动折行自适应。',
+      '动画时长 280ms ease-out，干脆不拖沓。',
+    ],
+  },
+
+  // === 4. Scroll Storytelling & Parallax ===
+  {
+    id: 'skill-scroll-progress',
+    slug: 'scroll-progress-hairline',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
+    engineLabel: 'scaleX Hairline',
+    sourceRef: 'Motion Primitives · Scroll Progress',
+    name: '2px Hairline Gradient Scroll Progress Bar Skill',
+    tagline: '顶部 2px 极细渐变滚动阅读进度条：scaleX(0→1) 硬件合成绝不触发重排',
+    testedScenario: '用于长篇深度评测文章、开发者文档阅读页与连载专栏顶部导览。',
+    measuredOutcome: 'transform-origin 锁定 left 仅变更 scaleX，滚动全过程主线程 0 重排开销。',
+    pitfallTip: '高度严格压在 2px–3px 极细线以内，禁止做成厚重彩条遮挡顶栏按钮。',
+    installCmd: 'claude "用 transform scaleX + origin-left 实现顶部 2px 极细滚动进度条"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'scroll-progress',
+    briefPoints: [
+      '支持在站内模拟长文滚动并直接同步百分比进度或拖动测试条查看。',
+      '可优先使用现代浏览器 CSS animation-timeline: scroll() 零 JS 方案。',
+    ],
+  },
+  {
+    id: 'skill-parallax-layers',
+    slug: 'parallax-depth-layers',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
+    engineLabel: '3-Plane TranslateY',
+    sourceRef: 'Aceternity · Parallax Scroll',
+    name: 'Multi-Plane Scroll Depth Parallax Layers Skill',
+    tagline: '前景、中景、背景按不同速率差垂直位移的轻量级视差叙事空间',
+    testedScenario: '用于硬件/架构剖析专题、年度报告视觉引子与产品功能分层介绍。',
+    measuredOutcome: '位移速率差严格控制在 20px–80px，绑定 passive 监听或 view() 时间线极轻快。',
+    pitfallTip: '幅度过大会引发前庭眩晕且遮挡文本，前景正文字块位移比应接近 1.0。',
+    installCmd: 'claude "实现前中背景三层速率差在 20px-80px 内的轻量视差滚动组件"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'parallax-layers',
+    briefPoints: [
+      '仅驱动 translateY 避免触发 layout，并随时兼容 prefers-reduced-motion 归零对齐。',
+      '实测提供滚动滑竿即刻体验三层景深速率差对比。',
+    ],
+  },
+  {
+    id: 'skill-sticky-stack',
+    slug: 'sticky-card-stack',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
+    engineLabel: 'Sticky Scale Dim',
+    sourceRef: 'Apple / Framer · 叙事堆叠卡片',
+    name: 'Apple-Style Sticky Card Stack Narrative Skill',
+    tagline: '向下推进时后一张卡片平滑覆盖前一张，前一张同步微缩并变暗的层级叙事卡',
+    testedScenario: '用于三步/四步核心工作流拆解、产品优势阶梯与病例防线闭环阐述。',
+    measuredOutcome: '利用 position: sticky 配合 scale(1→0.90) 与 opacity 衰减，零高度重排。',
+    pitfallTip: '堆叠张数建议 3–5 张为宜，且每张保留 16px–20px 顶部错落边距展示标题层次。',
+    installCmd: 'claude "按 Apple 叙事堆叠卡规范编写带 scale 微缩变暗插值的 Sticky Deck"',
+    compatibility: ['Claude Code', 'Cursor', 'Codex'],
+    demoKind: 'sticky-stack',
+    briefPoints: [
+      '点按层级标签即可实时观察各阶卡片如何错层压低、聚焦最新主步骤。',
+      '极其适合在长文中间替代单调的一二三无序列表。',
+    ],
+  },
+  {
+    id: 'skill-velocity-skew',
+    slug: 'velocity-skew-gallery',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
+    engineLabel: '±4deg Skew Clamp',
+    sourceRef: 'Hover.dev / Lenis · 速度倾斜',
+    name: 'Scroll-Velocity Skew & Spring Snap Gallery Skill',
+    tagline: '图片墙与展卡随滚动/滑动速度产生轻微倾斜（钳制 ±4deg）并在停滚后弹性回正',
+    testedScenario: '用于作品集画廊长列表、模型实战案例横滑陈列墙的动态阻尼感加强。',
+    measuredOutcome: '最大斜角死锁 ±4deg 内避免文字变形，停滑 150ms–220ms 内丝滑归零回正。',
+    pitfallTip: '千万别用 ±15deg 夸张倾斜，文字会难以辨认；保持在 ±4deg 最显高级克制。',
+    installCmd: 'claude "实现倾角钳制在 ±4deg 且停滑 200ms 自动归零的 Velocity Skew 画廊"',
+    compatibility: ['Claude Code', 'Cursor', 'Cline'],
+    demoKind: 'velocity-skew',
+    briefPoints: [
+      '支持直接点击模拟左划/右划速度冲量，观察卡片倾角生成与弹性回正全过程。',
+      '仅驱动 skewX/skewY GPU 矩阵变化，不改变卡片实际宽高布局。',
+    ],
+  },
+  {
+    id: 'skill-curtain-reveal',
+    slug: 'section-curtain-reveal',
+    category: 'scroll',
+    categoryLabel: '滚动叙事与视差',
+    engineLabel: 'GPU clip-path',
+    sourceRef: 'Motion Primitives · In View',
+    name: 'Hardware-Accelerated Clip-Path Curtain Reveal Skill',
+    tagline: '模块进入视口时遮罩层按 clip-path: inset(...) 干净利落向上揭开的极简入场',
+    testedScenario: '用于页面核心引言区、年度报告数据模块入场与专题画册揭示。',
+    measuredOutcome: '使用硬件加速 clip-path 裁切替代调整容器 height，过渡期间内部字体零重排。',
+    pitfallTip: '首次渲染在首屏内的组件应直接处于揭开状态，不要让首屏读者干等动画播放。',
+    installCmd: 'claude "用 clip-path: inset + IntersectionObserver 实现干净的模块遮罩揭开入场"',
+    compatibility: ['Claude Code', 'Cursor', 'Gemini CLI'],
+    demoKind: 'curtain-reveal',
+    briefPoints: [
+      '点击按钮可反复收起/揭开观察底部裁切线顺滑展开效果。',
+      '相比普通 opacity 淡入更具有“印刷品翻页揭幕”质感。',
     ],
   },
 

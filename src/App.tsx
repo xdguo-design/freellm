@@ -11,6 +11,8 @@ import {
   type WeChatLinkEntry,
 } from './lib/firebase';
 import { BriefDrawer, PortalShell, SubscribeModal } from './components/PortalUI';
+import { TakeoffPackDrawer } from './components/TakeoffPackDrawer';
+import { CommunityInviteModal } from './components/CommunityInviteModal';
 import { WeChatPoolModal } from './components/WeChatPoolModal';
 import { WeChatStudioModal } from './components/WeChatStudioModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -21,6 +23,11 @@ import { VpsView } from './views/VpsView';
 import { SkillsView } from './views/SkillsView';
 import { OntologyView } from './views/OntologyView';
 import { applyRouteSeoGeo } from './utils/seoGeo';
+import {
+  loadSavedRecipe,
+  saveRecipeToStorage,
+  type SiteRecipeState,
+} from './utils/siteRecipe';
 
 const VALID_PAGES: PageId[] = ['home', 'models', 'agents', 'vps', 'skills', 'ontology'];
 
@@ -62,6 +69,33 @@ function FreeLLMApp() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [wechatLinks, setWechatLinks] = useState<WeChatLinkEntry[]>([]);
+  const [recipe, setRecipe] = useState<SiteRecipeState>(() => loadSavedRecipe());
+  const [recipeDrawerOpen, setRecipeDrawerOpen] = useState(false);
+  const [communityOpen, setCommunityOpen] = useState(false);
+  const [recipeRestoredNotice, setRecipeRestoredNotice] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).has('recipe');
+  });
+
+  useEffect(() => {
+    saveRecipeToStorage(recipe);
+  }, [recipe]);
+
+  useEffect(() => {
+    if (!recipeRestoredNotice) return;
+    const t = window.setTimeout(() => setRecipeRestoredNotice(false), 3800);
+    return () => window.clearTimeout(t);
+  }, [recipeRestoredNotice]);
+
+  const toggleRecipeSkill = useCallback((slug: string) => {
+    setRecipe((prev) => {
+      const exists = prev.skillSlugs.includes(slug);
+      const nextSlugs = exists
+        ? prev.skillSlugs.filter((s) => s !== slug)
+        : [...prev.skillSlugs, slug].slice(0, 8);
+      return { ...prev, skillSlugs: nextSlugs };
+    });
+  }, []);
 
   const isAdmin = isUserAdmin(user);
 
@@ -196,7 +230,25 @@ function FreeLLMApp() {
       onOpenSubscribe={() => setSubscribeOpen(true)}
       onOpenWeChatPool={adminPoolHandler}
       poolCount={publishedLinks.length}
+      recipeCount={recipe.skillSlugs.length}
+      onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
+      onOpenCommunity={() => setCommunityOpen(true)}
     >
+      {recipeRestoredNotice && (
+        <div
+          role="status"
+          className="px-4 py-2.5 rounded-md bg-light-primary/10 border border-light-primary/35 text-light-primary font-label text-label-md flex items-center justify-between gap-2"
+        >
+          <span>已为你加载好友分享的 7 步建站方案，可直接修改或一键复制起飞包。</span>
+          <button
+            type="button"
+            onClick={() => setRecipeRestoredNotice(false)}
+            className="font-mono text-[11px] hover:underline whitespace-nowrap"
+          >
+            知道了
+          </button>
+        </div>
+      )}
       {activePage === 'home' && (
         <HomeView
           searchQuery={searchQuery}
@@ -206,6 +258,11 @@ function FreeLLMApp() {
           onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
           onOpenPoolManager={adminPoolHandler}
+          recipe={recipe}
+          onRecipeChange={setRecipe}
+          onToggleRecipeSkill={toggleRecipeSkill}
+          onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
+          onOpenCommunity={() => setCommunityOpen(true)}
         />
       )}
       {activePage === 'models' && (
@@ -245,6 +302,9 @@ function FreeLLMApp() {
           onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
           onOpenPoolManager={adminPoolHandler}
+          selectedSkillSlugs={recipe.skillSlugs}
+          onToggleRecipeSkill={toggleRecipeSkill}
+          onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
         />
       )}
       {activePage === 'ontology' && (
@@ -265,6 +325,22 @@ function FreeLLMApp() {
           setCustomBrief(null);
         }}
         onGenerateWeChat={isAdmin ? (b) => openWeChatStudio(b) : undefined}
+      />
+      <TakeoffPackDrawer
+        open={recipeDrawerOpen}
+        recipe={recipe}
+        onClose={() => setRecipeDrawerOpen(false)}
+        onNavigate={handleNavigate}
+        onRemoveSkill={toggleRecipeSkill}
+        onOpenCommunity={() => {
+          setRecipeDrawerOpen(false);
+          setCommunityOpen(true);
+        }}
+      />
+      <CommunityInviteModal
+        open={communityOpen}
+        recipe={recipe}
+        onClose={() => setCommunityOpen(false)}
       />
       <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
       <WeChatPoolModal
