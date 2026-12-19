@@ -234,7 +234,7 @@ export const BENCHMARK_MODELS: LabBenchmarkModel[] = [
     ttftMs: 145,
     tokensPerSec: 285,
     endpoint: 'https://api.groq.com/openai/v1/chat/completions',
-    registerUrl: 'https://console.groq.com/',
+    registerUrl: 'https://groq.com/',
     verdictZh: '硬件级 LPU 极速吞吐（285 tok/s），做多 Agent 路由分流、意图分类和实时摘要无敌。',
     scores: { coding: 80, longContext: 88, toolCall: 84, speed: 99, quota: 93 },
     cases: [

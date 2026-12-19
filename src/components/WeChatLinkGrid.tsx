@@ -168,7 +168,7 @@ export function WeChatLinkGrid({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {filtered.map((item) => {
             const meta = MEDIA_LABELS[item.mediaType] || MEDIA_LABELS.article;
-            const validHref = isSafeExternalUrl(item.url) ? item.url : '#';
+            const hasValidHref = isSafeExternalUrl(item.url);
             const assignedCover = coverMap.get(item.id)!;
             return (
               <article
@@ -176,37 +176,53 @@ export function WeChatLinkGrid({
                 className="h-full flex flex-col justify-between rounded-lg overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/85 hover:border-light-primary/60 transition-colors"
               >
                 <div>
-                  <a
-                    href={validHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block relative overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                  >
-                    <EditorialCover
-                      cover={assignedCover}
-                      alt={item.title}
-                      className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                    {item.mediaType === 'video' && (
-                      <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-surface-container-lowest/85 text-dark-on-surface font-mono text-label-sm">
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                          play_circle
+                  {hasValidHref ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block relative overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    >
+                      <EditorialCover
+                        cover={assignedCover}
+                        alt={item.title}
+                        className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                      {item.mediaType === 'video' && (
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-surface-container-lowest/85 text-dark-on-surface font-mono text-label-sm">
+                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                            play_circle
+                          </span>
+                          视频直达
                         </span>
-                        视频直达
-                      </span>
-                    )}
-                  </a>
+                      )}
+                    </a>
+                  ) : (
+                    <div className="block relative overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A]">
+                      <EditorialCover
+                        cover={assignedCover}
+                        alt={item.title}
+                        className="w-full aspect-video object-cover"
+                      />
+                    </div>
+                  )}
 
                   <div className="p-5 flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-3">
-                      <a
-                        href={validHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-title text-title-md text-light-on-surface hover:text-light-primary line-clamp-1 min-w-0"
-                      >
-                        {item.title}
-                      </a>
+                      {hasValidHref ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-title text-title-md text-light-on-surface hover:text-light-primary line-clamp-1 min-w-0"
+                        >
+                          {item.title}
+                        </a>
+                      ) : (
+                        <span className="font-title text-title-md text-light-on-surface line-clamp-1 min-w-0">
+                          {item.title}
+                        </span>
+                      )}
                       <span className="font-mono text-[11px] text-light-secondary shrink-0 whitespace-nowrap">
                         {item.sourceAccount}
                       </span>
@@ -222,17 +238,23 @@ export function WeChatLinkGrid({
                   <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                     {item.createdAtIso.slice(0, 10)}
                   </span>
-                  <a
-                    href={validHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
-                  >
-                    <span>{meta.actionText}</span>
-                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                      open_in_new
+                  {hasValidHref ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
+                    >
+                      <span>{meta.actionText}</span>
+                      <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                        open_in_new
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="font-label text-label-sm text-light-on-surface-variant">
+                      待补充有效链接
                     </span>
-                  </a>
+                  )}
                 </footer>
               </article>
             );

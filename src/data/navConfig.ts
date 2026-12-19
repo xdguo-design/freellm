@@ -68,8 +68,8 @@ export const NAV_TREE: NavItemConfig[] = [
       },
       {
         id: 'model-docs',
-        label: '评测深度文档库',
-        desc: '11 篇单模型深测、Gemini 4 与五维方法论文档',
+        label: '评测与实战文章',
+        desc: '单模型深测、横向对比与五维方法论文档库',
         anchor: 'section-model-docs',
         icon: 'menu_book',
       },

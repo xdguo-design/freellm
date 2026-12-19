@@ -1,9 +1,39 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Boxes,
+  CheckCircle2,
+  ClipboardCheck,
+  Code2,
+  Cpu,
+  ExternalLink,
+  FlaskConical,
+  Gauge,
+  Globe,
+  KeyRound,
+  Layers,
+  MapPin,
+  Radar,
+  RotateCcw,
+  Scale,
+  Search,
+  Sparkles,
+  Swords,
+  Timer,
+  Trash2,
+  Unlock,
+  XCircle,
+  Zap,
+} from 'lucide-react';
 import freellmData from '../data/freellmSyncedData.json';
 import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { EditorialCover } from '../components/EditorialCover';
+import { ModelProviderIcon } from '../components/ModelProviderIcon';
+import { ModelDocReaderModal } from '../components/ModelDocReaderModal';
 import {
   SJ_HERO_IMAGES,
   SJ_MODEL_VOICES,
@@ -27,12 +57,12 @@ import {
 import type { BriefItem } from '../data/portalData';
 import {
   MODEL_EVAL_DOCS,
-  modelEvalDocToBrief,
   type ModelDocCategory,
+  type ModelEvalDocument,
 } from '../data/modelDocs';
 import { findPublishedWeChatUrlForTitle } from '../utils/wechatBatch';
 import { ORIGINAL_HOME_POSTS, originalPostToBrief } from '../data/originalContent';
-import type { WeChatLinkEntry } from '../lib/firebase';
+import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 
 type OfferFilter = 'all' | 'api' | 'open' | 'coding' | 'china';
 type CampFilter = 'all' | SjRadarModel['camp'];
@@ -48,6 +78,55 @@ const DIMENSION_META: Array<{ key: keyof BenchmarkWeights; label: string }> = [
   { key: 'speed', label: 'TTFT 与吞吐速度' },
   { key: 'quota', label: '免费额度充裕度' },
 ];
+
+const HERO_PROVIDERS = [
+  { label: 'Gemini', query: 'gemini' },
+  { label: 'DeepSeek', query: 'deepseek' },
+  { label: 'Qwen3', query: 'qwen' },
+  { label: 'GLM', query: 'glm' },
+  { label: 'InternLM', query: 'intern' },
+  { label: '硅基流动', query: 'siliconflow' },
+  { label: 'Groq', query: 'groq' },
+  { label: 'OpenRouter', query: 'openrouter' },
+  { label: 'Cloudflare', query: 'cloudflare' },
+  { label: 'NVIDIA', query: 'nvidia' },
+];
+
+function getPresetIcon(id: string) {
+  switch (id) {
+    case 'coding-agent':
+      return <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'ontology-rag':
+      return <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'china-direct':
+      return <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'fast-router':
+      return <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    default:
+      return <Scale className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+  }
+}
+
+function getOfferTabIcon(id: OfferFilter) {
+  switch (id) {
+    case 'api':
+      return <KeyRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'china':
+      return <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'open':
+      return <Boxes className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    case 'coding':
+      return <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+    default:
+      return <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+  }
+}
+
+function matchVoiceToDocId(voiceId: string): string {
+  if (voiceId === 'v-gemini') return 'model-doc-gemini-38-flash';
+  if (voiceId === 'v-deepseek') return 'model-doc-deepseek-v41';
+  return MODEL_EVAL_DOCS[0].id;
+}
 
 function polarPoint(cx: number, cy: number, r: number, index: number, total: number) {
   const angle = -Math.PI / 2 + (index * Math.PI * 2) / total;
@@ -109,7 +188,6 @@ function FiveAxisRadarChart({ modelA, modelB }: { modelA: SjRadarModel; modelB: 
         );
       })}
 
-      {/* Model B Polygon */}
       <polygon
         points={buildRadarPolygon(modelB.values, cx, cy, maxR)}
         fill={modelB.color}
@@ -118,7 +196,6 @@ function FiveAxisRadarChart({ modelA, modelB }: { modelA: SjRadarModel; modelB: 
         strokeWidth="2"
         strokeDasharray="4 3"
       />
-      {/* Model A Polygon */}
       <polygon
         points={buildRadarPolygon(modelA.values, cx, cy, maxR)}
         fill={modelA.color}
@@ -152,7 +229,10 @@ export function ModelsView({
   const [campFilter, setCampFilter] = useState<CampFilter>('all');
 
   const [catFilter, setCatFilter] = useState<OfferFilter>('all');
+  const [offerKeyword, setOfferKeyword] = useState('');
   const [docCat, setDocCat] = useState<'all' | ModelDocCategory>('all');
+  const [docKeyword, setDocKeyword] = useState('');
+  const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [presetId, setPresetId] = useState<string>('balanced');
   const [chinaOnlyRank, setChinaOnlyRank] = useState(false);
   const [weights, setWeights] = useState<BenchmarkWeights>(SCENARIO_PRESETS[0].weights);
@@ -200,13 +280,34 @@ export function ModelsView({
   const modelA = BENCHMARK_MODELS.find((m) => m.id === modelAId) || BENCHMARK_MODELS[0];
   const modelB = BENCHMARK_MODELS.find((m) => m.id === modelBId) || BENCHMARK_MODELS[1];
 
+  const activeDoc = useMemo<ModelEvalDocument | null>(
+    () => MODEL_EVAL_DOCS.find((d) => d.id === activeDocId) || null,
+    [activeDocId]
+  );
+
+  const activeDocWeChatUrl = useMemo(() => {
+    if (!activeDoc) return null;
+    return findPublishedWeChatUrlForTitle(activeDoc.title, wechatLinks);
+  }, [activeDoc, wechatLinks]);
+
+  const relatedDocs = useMemo(() => {
+    if (!activeDoc) return [];
+    const sameCat = MODEL_EVAL_DOCS.filter(
+      (d) => d.id !== activeDoc.id && d.category === activeDoc.category
+    );
+    const others = MODEL_EVAL_DOCS.filter(
+      (d) => d.id !== activeDoc.id && d.category !== activeDoc.category
+    );
+    return [...sameCat, ...others].slice(0, 4);
+  }, [activeDoc]);
+
   const docCoverMap = useMemo(
     () =>
       assignUniqueCovers(
         MODEL_EVAL_DOCS.map((doc) => ({
           id: doc.id,
           title: doc.title,
-          categoryLabel: `${doc.code} · ${doc.categoryLabel}`,
+          categoryLabel: doc.categoryLabel,
         })),
         {
           'model-doc-deepseek-v41': BESPOKE_IMAGES.modelBench,
@@ -282,6 +383,8 @@ export function ModelsView({
   };
 
   const q = searchQuery.trim().toLowerCase();
+  const offerQ = (offerKeyword.trim() || q).toLowerCase();
+  const docQ = (docKeyword.trim() || q).toLowerCase();
 
   const filteredOffers = latestOffers.filter((o) => {
     const typeList = [...(o.types || []), o.productType].map((x) => x.toLowerCase());
@@ -300,104 +403,151 @@ export function ModelsView({
         (region.includes('china') || region.includes('cn') || region.includes('国内') || region.includes('中国')));
 
     const searchOk =
-      !q ||
+      !offerQ ||
       `${o.name} ${o.provider} ${o.model || ''} ${o.freeSummary || ''} ${o.why || ''} ${o.access || ''}`
         .toLowerCase()
-        .includes(q);
+        .includes(offerQ);
     return catOk && searchOk;
   });
 
   const filteredDocs = MODEL_EVAL_DOCS.filter((doc) => {
     const catOk = docCat === 'all' || doc.category === docCat;
     const searchOk =
-      !q ||
+      !docQ ||
       `${doc.title} ${doc.summary} ${doc.categoryLabel} ${doc.tags.join(' ')} ${doc.points.join(' ')}`
         .toLowerCase()
-        .includes(q);
+        .includes(docQ);
     return catOk && searchOk;
   });
 
   const docTabs: Array<{ id: 'all' | ModelDocCategory; label: string }> = [
-    { id: 'all', label: `全部文档 (${MODEL_EVAL_DOCS.length})` },
-    { id: 'deep-dive', label: `单模型深测 (${MODEL_EVAL_DOCS.filter((d) => d.category === 'deep-dive').length})` },
-    { id: 'comparison', label: `横向对比 (${MODEL_EVAL_DOCS.filter((d) => d.category === 'comparison').length})` },
-    { id: 'methodology', label: `评测方法论 (${MODEL_EVAL_DOCS.filter((d) => d.category === 'methodology').length})` },
+    { id: 'all', label: '全部' },
+    { id: 'deep-dive', label: '单模型深测' },
+    { id: 'comparison', label: '横向对比' },
+    { id: 'methodology', label: '评测方法论' },
   ];
 
   const channelLinks = wechatLinks.filter((l) => l.channel === 'models');
 
   const tabs: Array<{ id: OfferFilter; label: string }> = [
-    { id: 'all', label: `最新有效优惠 (${latestOffers.length})` },
-    { id: 'api', label: '免费 API 额度' },
+    { id: 'all', label: '全部有效渠道' },
+    { id: 'api', label: '免费 API' },
     { id: 'china', label: '国内免梯直连' },
-    { id: 'open', label: '开源权重模型' },
-    { id: 'coding', label: 'AI 编程与免费 IDE' },
+    { id: 'open', label: '开源权重' },
+    { id: 'coding', label: 'AI 编程与 IDE' },
   ];
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handleJumpToProvider = (query: string) => {
+    setCatFilter('all');
+    setOfferKeyword(query);
+    scrollTo('section-offers-table');
+  };
+
   return (
     <>
-      {/* SJ.HTML Dual-Column Hero */}
+      {/* Dual-Column Hero with Provider Logo Wall */}
       <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-light-secondary">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>2026-12 最新核验</span>
               <span aria-hidden="true">·</span>
-              <span>已剔除 {filteredOutCount} 条过期项</span>
+              <span>已自动过滤 {filteredOutCount} 条过期项</span>
             </div>
-            <h1 className="font-headline text-3xl lg:text-[2.45rem] leading-tight text-light-on-surface tracking-tight text-balance">
+            <h1 className="font-headline text-3xl lg:text-[2.4rem] leading-tight text-light-on-surface tracking-tight text-balance">
               哪家模型好用又免费？一张图看清
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xl">
-              用五维能力雷达直观对比闭源旗舰、开源主力与免费通道，下方保留完整的自研五维调权评测室、双模型竞技场、最新免费额度清单和 {MODEL_EVAL_DOCS.length} 篇深度横评文档。
+              汇聚主流闭源旗舰、开源权重与国内免梯直连渠道，用五维雷达图、场景调权评测室与直达官方入口帮你快速选型。
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => scrollTo('section-benchmark-lab')}
-                className="px-4 py-2 rounded-lg bg-light-primary text-white font-label text-xs whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-white hover:bg-light-primary-container font-label text-xs whitespace-nowrap transition-colors"
               >
-                去五维调权实验室 ↓
+                <Radar className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>五维调权评测室</span>
               </button>
               <button
                 type="button"
                 onClick={() => scrollTo('section-offers-table')}
-                className="px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap transition-colors"
               >
-                查免费 API 通道 ({latestOffers.length})
+                <Globe className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
+                <span>查免费 API 通道</span>
               </button>
               <button
                 type="button"
                 onClick={() => scrollTo('section-model-docs')}
-                className="px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap transition-colors"
               >
-                读评测文档 ({MODEL_EVAL_DOCS.length})
+                <BookOpen className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
+                <span>看评测与实战文章</span>
               </button>
             </div>
           </div>
 
-          <dl className="grid grid-cols-3 gap-3 pt-4 border-t border-sj-outline-variant/70">
-            <div className="p-3 rounded-lg bg-sj-surface-low border border-sj-outline-variant/60">
-              <dt className="font-label text-[11px] text-light-on-surface-variant">主力深测模型</dt>
-              <dd className="font-mono text-lg text-light-primary font-semibold tabular-nums mt-0.5">
-                {BENCHMARK_MODELS.length} 款
-              </dd>
+          {/* Interactive Provider Icon Strip */}
+          <div className="flex flex-col gap-2 pt-3 border-t border-sj-outline-variant/70">
+            <span className="text-[11px] font-label text-light-on-surface-variant">
+              点击厂商图标直达对应免费通道
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {HERO_PROVIDERS.map((p) => (
+                <button
+                  key={p.query}
+                  type="button"
+                  onClick={() => handleJumpToProvider(p.query)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sj-surface-low/65 border border-sj-outline-variant/80 hover:border-light-primary hover:bg-white transition-colors"
+                >
+                  <ModelProviderIcon name={p.label} size="xs" />
+                  <span className="font-label text-[11px] text-light-on-surface whitespace-nowrap">
+                    {p.label}
+                  </span>
+                </button>
+              ))}
             </div>
-            <div className="p-3 rounded-lg bg-sj-surface-low border border-sj-outline-variant/60">
-              <dt className="font-label text-[11px] text-light-on-surface-variant">有效免费渠道</dt>
-              <dd className="font-mono text-lg text-light-secondary font-semibold tabular-nums mt-0.5">
-                {latestOffers.length} 条
-              </dd>
+          </div>
+
+          <dl className="grid grid-cols-3 gap-3 pt-1">
+            <div className="p-3 rounded-lg bg-sj-surface-low/70 border border-sj-outline-variant/60 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-white border border-sj-outline-variant/70 flex items-center justify-center text-light-primary shrink-0">
+                <Cpu className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <dt className="font-label text-[11px] text-light-on-surface-variant truncate">深测主力模型</dt>
+                <dd className="font-mono text-base text-light-primary font-semibold tabular-nums leading-tight">
+                  {BENCHMARK_MODELS.length} 款
+                </dd>
+              </div>
             </div>
-            <div className="p-3 rounded-lg bg-sj-surface-low border border-sj-outline-variant/60">
-              <dt className="font-label text-[11px] text-light-on-surface-variant">个人实测账本</dt>
-              <dd className="font-mono text-lg text-light-on-surface font-semibold tabular-nums mt-0.5">
-                {customEvals.length} 条
-              </dd>
+            <div className="p-3 rounded-lg bg-sj-surface-low/70 border border-sj-outline-variant/60 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-white border border-sj-outline-variant/70 flex items-center justify-center text-light-secondary shrink-0">
+                <Globe className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <dt className="font-label text-[11px] text-light-on-surface-variant truncate">核验免费渠道</dt>
+                <dd className="font-mono text-base text-light-secondary font-semibold tabular-nums leading-tight">
+                  {latestOffers.length} 条
+                </dd>
+              </div>
+            </div>
+            <div className="p-3 rounded-lg bg-sj-surface-low/70 border border-sj-outline-variant/60 flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-white border border-sj-outline-variant/70 flex items-center justify-center text-light-on-surface shrink-0">
+                <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <dt className="font-label text-[11px] text-light-on-surface-variant truncate">个人实测账本</dt>
+                <dd className="font-mono text-base text-light-on-surface font-semibold tabular-nums leading-tight">
+                  {customEvals.length} 条
+                </dd>
+              </div>
             </div>
           </dl>
         </div>
@@ -417,8 +567,11 @@ export function ModelsView({
         <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-headline text-xl text-light-on-surface">五维能力雷达</h2>
-              <span className="font-mono text-[11px] text-light-secondary">点击切换对比</span>
+              <h2 className="inline-flex items-center gap-2 font-headline text-xl text-light-on-surface">
+                <Radar className="w-5 h-5 text-light-primary" aria-hidden="true" />
+                <span>五维能力雷达</span>
+              </h2>
+              <span className="font-mono text-[11px] text-light-secondary">点击右侧行快速切换</span>
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-3">
               <select
@@ -452,12 +605,14 @@ export function ModelsView({
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 border-t border-sj-outline-variant/60 text-xs">
             <span className="inline-flex items-center gap-1.5 font-label text-light-on-surface">
-              <span className="w-3 h-1 rounded-full" style={{ backgroundColor: radarA.color }} />
-              {radarA.label}
+              <ModelProviderIcon name={radarA.label} size="xs" />
+              <span className="w-3 h-0.5 rounded-full" style={{ backgroundColor: radarA.color }} />
+              {radarA.shortLabel}
             </span>
             <span className="inline-flex items-center gap-1.5 font-label text-light-on-surface-variant">
+              <ModelProviderIcon name={radarB.label} size="xs" />
               <span className="w-3 h-0.5 border-t-2 border-dashed" style={{ borderColor: radarB.color }} />
-              {radarB.label}
+              {radarB.shortLabel}
             </span>
           </div>
         </div>
@@ -465,9 +620,12 @@ export function ModelsView({
         <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sj-outline-variant/70 pb-3">
             <div>
-              <h2 className="font-headline text-xl text-light-on-surface">主流模型矩阵与公开榜单</h2>
+              <h2 className="inline-flex items-center gap-2 font-headline text-xl text-light-on-surface">
+                <Award className="w-5 h-5 text-light-secondary" aria-hidden="true" />
+                <span>主流模型矩阵与公开榜单</span>
+              </h2>
               <p className="font-body text-xs text-light-on-surface-variant mt-0.5">
-                汇总 Arena Elo、LiveCodeBench、SWE-bench 与输出吞吐，点行可快速切到左侧雷达。
+                汇总 Arena Elo、LiveCodeBench、SWE-bench 与输出吞吐，点行可切到左侧雷达。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -483,7 +641,7 @@ export function ModelsView({
                   key={item.id}
                   type="button"
                   onClick={() => setCampFilter(item.id)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-label whitespace-nowrap border transition-colors ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-label whitespace-nowrap border transition-colors ${
                     campFilter === item.id
                       ? 'bg-light-on-surface text-white border-light-on-surface'
                       : 'bg-white text-light-on-surface-variant border-sj-outline-variant hover:border-light-primary'
@@ -518,23 +676,25 @@ export function ModelsView({
                         isActive ? 'bg-sj-primary-container/35' : 'hover:bg-sj-surface-low/60'
                       }`}
                     >
-                      <td className="py-3 px-3 font-title text-light-on-surface whitespace-nowrap">
-                        <span className="inline-block w-2 h-2 rounded-full mr-2" style={{ backgroundColor: m.color }} />
-                        {m.label}
+                      <td className="py-2.5 px-3 font-title text-light-on-surface whitespace-nowrap">
+                        <span className="inline-flex items-center gap-2">
+                          <ModelProviderIcon name={m.label} size="xs" />
+                          <span>{m.label}</span>
+                        </span>
                       </td>
-                      <td className="py-3 px-3 font-label text-light-secondary whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-label text-light-secondary whitespace-nowrap">
                         {m.campLabel}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-light-on-surface">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-light-on-surface">
                         {m.arenaElo}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-light-on-surface-variant">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-light-on-surface-variant">
                         {m.liveCodeBench}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-light-on-surface-variant">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-light-on-surface-variant">
                         {m.sweBench}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-light-primary">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-light-primary">
                         {m.speed}
                       </td>
                     </tr>
@@ -544,36 +704,46 @@ export function ModelsView({
             </table>
           </div>
 
+          {/* Clickable Quick Highlight Voices (formerly Image 1) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            {SJ_MODEL_VOICES.map((voice) => (
-              <div
-                key={voice.id}
-                className="flex gap-3 p-3 rounded-lg bg-sj-surface-low border border-sj-outline-variant/70 items-start"
-              >
-                <img
-                  src={voice.cover}
-                  alt={voice.topic}
-                  referrerPolicy="no-referrer"
-                  className="w-16 h-16 rounded-md object-cover shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="font-mono text-[10px] text-light-secondary">
-                    {voice.author} · {voice.handle}
+            {SJ_MODEL_VOICES.map((voice) => {
+              const targetDocId = matchVoiceToDocId(voice.id);
+              return (
+                <button
+                  key={voice.id}
+                  type="button"
+                  onClick={() => setActiveDocId(targetDocId)}
+                  className="text-left flex gap-3 p-3 rounded-lg bg-sj-surface-low/80 border border-sj-outline-variant/80 items-start hover:border-light-primary hover:bg-white transition-colors group"
+                >
+                  <img
+                    src={voice.cover}
+                    alt={voice.topic}
+                    referrerPolicy="no-referrer"
+                    className="w-14 h-14 rounded-md object-cover shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-light-secondary truncate">
+                        <ModelProviderIcon name={voice.topic} size="xs" className="w-4 h-4 rounded" />
+                        <span className="truncate">{voice.author}</span>
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-light-primary opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                    </div>
+                    <div className="font-title text-xs text-light-on-surface group-hover:text-light-primary mt-0.5 truncate transition-colors">
+                      {voice.topic}
+                    </div>
+                    <p className="font-body text-[11px] text-light-on-surface-variant mt-0.5 line-clamp-2 leading-relaxed">
+                      {voice.quote}
+                    </p>
                   </div>
-                  <div className="font-title text-xs text-light-on-surface mt-0.5">
-                    {voice.topic}
-                  </div>
-                  <p className="font-body text-[11px] text-light-on-surface-variant mt-1 line-clamp-2 leading-relaxed">
-                    {voice.quote}
-                  </p>
-                </div>
-              </div>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Preserved Section 1: Deep Interactive 5-Dimension Weighted Evaluation Lab */}
+      {/* Section 1: Deep Interactive 5-Dimension Weighted Evaluation Lab */}
       <section
         id="section-benchmark-lab"
         aria-label="FreeLLM 五维加权场景评测室"
@@ -581,8 +751,9 @@ export function ModelsView({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div>
-            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              01. FreeLLM 自研五维场景评测与动态排名
+            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+              <Scale className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
+              <span>01. FreeLLM 自研五维场景评测与动态排名</span>
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
               切换业务场景或手动拖动右侧权重滑块，系统将按真实工程需求实时重算免费模型综合得分。
@@ -598,13 +769,14 @@ export function ModelsView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => applyPreset(preset.id)}
-                  className={`px-3 py-1.5 rounded font-label text-label-md whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-md whitespace-nowrap transition-colors ${
                     active
                       ? 'bg-light-primary text-light-on-primary'
                       : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
                   }`}
                 >
-                  {preset.label}
+                  {getPresetIcon(preset.id)}
+                  <span>{preset.label}</span>
                 </button>
               );
             })}
@@ -616,23 +788,43 @@ export function ModelsView({
             {rankedBenchmarks.map((model, idx) => (
               <article
                 key={model.id}
-                className="p-5 rounded-md bg-white border border-light-outline-variant flex flex-col gap-3.5"
+                className="p-5 rounded-lg bg-white border border-light-outline-variant hover:border-light-primary/50 transition-colors flex flex-col gap-3.5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2 text-label-sm font-mono text-light-on-surface-variant">
-                      <span className="text-light-primary font-semibold tabular-nums">#{idx + 1}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{model.accessRegion === 'china' ? '国内免梯直连' : '国际网络'}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{model.contextLabel} 上下文</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">核验 {model.verifiedAt}</span>
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <ModelProviderIcon name={`${model.name} ${model.provider}`} size="lg" />
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-label-sm font-mono text-light-on-surface-variant">
+                        <span className="text-light-primary font-semibold tabular-nums">#{idx + 1}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1">
+                          {model.accessRegion === 'china' ? (
+                            <MapPin className="w-3 h-3 text-light-secondary" aria-hidden="true" />
+                          ) : (
+                            <Globe className="w-3 h-3 text-light-primary" aria-hidden="true" />
+                          )}
+                          {model.accessRegion === 'china' ? '国内免梯直连' : '国际网络'}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Layers className="w-3 h-3" aria-hidden="true" />
+                          {model.contextLabel}
+                        </span>
+                        {model.openWeight && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 text-light-secondary">
+                              <Unlock className="w-3 h-3" aria-hidden="true" />
+                              开源权重
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="font-title text-title-lg text-light-on-surface">{model.name}</h3>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">
+                        {model.provider} · {model.freeQuota}
+                      </span>
                     </div>
-                    <h3 className="font-title text-title-lg text-light-on-surface">{model.name}</h3>
-                    <span className="font-body text-body-sm text-light-on-surface-variant">
-                      {model.provider} · {model.freeQuota}
-                    </span>
                   </div>
 
                   <div className="flex items-center gap-4 shrink-0">
@@ -640,13 +832,17 @@ export function ModelsView({
                       <div className="font-mono text-headline-md text-light-primary tabular-nums leading-none">
                         {model.weightedScore.toFixed(1)}
                       </div>
-                      <span className="font-label text-label-sm text-light-on-surface-variant">当前加权分</span>
+                      <span className="font-label text-label-sm text-light-on-surface-variant">加权分</span>
                     </div>
-                    <div className="text-right border-l border-light-outline-variant pl-4">
-                      <div className="font-mono text-title-sm text-light-secondary tabular-nums">
-                        {model.ttftMs}ms / {model.tokensPerSec} t/s
+                    <div className="text-right border-l border-light-outline-variant pl-4 flex flex-col gap-0.5">
+                      <div className="inline-flex items-center justify-end gap-1 font-mono text-title-sm text-light-secondary tabular-nums">
+                        <Timer className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{model.ttftMs}ms</span>
                       </div>
-                      <span className="font-label text-label-sm text-light-on-surface-variant">TTFT · 输出速度</span>
+                      <div className="inline-flex items-center justify-end gap-1 font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                        <Gauge className="w-3 h-3" aria-hidden="true" />
+                        <span>{model.tokensPerSec} t/s</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -671,25 +867,29 @@ export function ModelsView({
                 </div>
 
                 <footer className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-4">
                     <button
                       type="button"
                       onClick={() => {
                         setModelAId(model.id);
                         scrollTo('section-model-arena');
                       }}
-                      className="font-label text-label-md text-light-primary hover:underline"
+                      className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline"
                     >
-                      设为对比基准 A
+                      <Swords className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>设为对比基准 A</span>
                     </button>
-                    <a
-                      href={model.registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-label text-label-md text-light-secondary hover:underline"
-                    >
-                      官方免费入口 ↗
-                    </a>
+                    {isSafeExternalUrl(model.registerUrl) && (
+                      <a
+                        href={model.registerUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-label text-label-md text-light-secondary hover:underline"
+                      >
+                        <span>官方免费入口</span>
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                   <CopyButton
                     text={model.endpoint}
@@ -702,15 +902,16 @@ export function ModelsView({
             ))}
           </div>
 
-          <aside className="lg:col-span-4 rounded-md bg-white border border-light-outline-variant p-5 flex flex-col gap-4 lg:sticky lg:top-24">
+          <aside className="lg:col-span-4 rounded-lg bg-white border border-light-outline-variant p-5 flex flex-col gap-4 lg:sticky lg:top-24">
             <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
               <h3 className="font-headline text-headline-sm text-light-on-surface">自定义评测权重</h3>
               <button
                 type="button"
                 onClick={() => applyPreset('balanced')}
-                className="font-label text-label-sm text-light-primary hover:underline"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline"
               >
-                重置默认
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                <span>重置默认</span>
               </button>
             </div>
 
@@ -746,6 +947,7 @@ export function ModelsView({
                 onChange={(e) => setChinaOnlyRank(e.target.checked)}
                 className="rounded border-light-outline-variant text-light-primary"
               />
+              <MapPin className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
               <span className="font-label text-label-md text-light-on-surface">仅看国内免梯直连模型</span>
             </label>
 
@@ -756,7 +958,7 @@ export function ModelsView({
         </div>
       </section>
 
-      {/* Preserved Section 2: Head-to-Head Model Arena + Custom Lab Logger */}
+      {/* Section 2: Head-to-Head Model Arena + Custom Lab Logger */}
       <section
         id="section-model-arena"
         aria-label="双模型真题竞技场与个人评测记录"
@@ -765,8 +967,9 @@ export function ModelsView({
         <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
             <div>
-              <h2 className="font-headline text-headline-sm text-light-on-surface">
-                02. 双模型同题实测对比（Arena）
+              <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm text-light-on-surface">
+                <Swords className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
+                <span>02. 双模型同题实测对比（Arena）</span>
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 任选两款免费主力模型，逐项对比 4 道真实工程基准题通过表现。
@@ -801,19 +1004,25 @@ export function ModelsView({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
-            <div>
-              <span className="font-mono text-label-sm text-light-primary">MODEL A</span>
-              <div className="font-title text-title-md text-light-on-surface">{modelA.name}</div>
-              <div className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                {modelA.contextLabel} · TTFT {modelA.ttftMs}ms · {modelA.tokensPerSec} tok/s
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div className="flex items-center gap-2.5">
+              <ModelProviderIcon name={modelA.name} size="md" />
+              <div className="min-w-0">
+                <span className="font-mono text-[10px] text-light-primary">MODEL A</span>
+                <div className="font-title text-title-sm text-light-on-surface truncate">{modelA.name}</div>
+                <div className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
+                  {modelA.contextLabel} · {modelA.ttftMs}ms · {modelA.tokensPerSec} t/s
+                </div>
               </div>
             </div>
-            <div className="border-l border-light-outline-variant pl-3">
-              <span className="font-mono text-label-sm text-light-secondary">MODEL B</span>
-              <div className="font-title text-title-md text-light-on-surface">{modelB.name}</div>
-              <div className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                {modelB.contextLabel} · TTFT {modelB.ttftMs}ms · {modelB.tokensPerSec} tok/s
+            <div className="sm:border-l sm:border-light-outline-variant sm:pl-3 flex items-center gap-2.5">
+              <ModelProviderIcon name={modelB.name} size="md" />
+              <div className="min-w-0">
+                <span className="font-mono text-[10px] text-light-secondary">MODEL B</span>
+                <div className="font-title text-title-sm text-light-on-surface truncate">{modelB.name}</div>
+                <div className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
+                  {modelB.contextLabel} · {modelB.ttftMs}ms · {modelB.tokensPerSec} t/s
+                </div>
               </div>
             </div>
           </div>
@@ -828,21 +1037,31 @@ export function ModelsView({
                     <span className="font-mono text-label-sm text-light-on-surface-variant">{caseA.category}</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-2.5 rounded bg-white border border-light-outline-variant">
-                      <div className="flex items-center justify-between font-mono text-label-sm">
-                        <span className="text-light-primary">{modelA.name}</span>
-                        <span className="tabular-nums font-semibold">
-                          {caseA.passed ? '通过' : '未通过'} · {caseA.score} 分
+                    <div className="p-2.5 rounded-lg bg-white border border-light-outline-variant">
+                      <div className="flex items-center justify-between font-mono text-label-sm gap-2">
+                        <span className="text-light-primary truncate">{modelA.name}</span>
+                        <span className="inline-flex items-center gap-1 tabular-nums font-semibold shrink-0">
+                          {caseA.passed ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
+                          ) : (
+                            <XCircle className="w-3.5 h-3.5 text-light-error" aria-hidden="true" />
+                          )}
+                          {caseA.score} 分
                         </span>
                       </div>
                       <p className="font-body text-body-sm text-light-on-surface-variant mt-1">{caseA.notes}</p>
                     </div>
                     {caseB && (
-                      <div className="p-2.5 rounded bg-white border border-light-outline-variant">
-                        <div className="flex items-center justify-between font-mono text-label-sm">
-                          <span className="text-light-secondary">{modelB.name}</span>
-                          <span className="tabular-nums font-semibold">
-                            {caseB.passed ? '通过' : '未通过'} · {caseB.score} 分
+                      <div className="p-2.5 rounded-lg bg-white border border-light-outline-variant">
+                        <div className="flex items-center justify-between font-mono text-label-sm gap-2">
+                          <span className="text-light-secondary truncate">{modelB.name}</span>
+                          <span className="inline-flex items-center gap-1 tabular-nums font-semibold shrink-0">
+                            {caseB.passed ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
+                            ) : (
+                              <XCircle className="w-3.5 h-3.5 text-light-error" aria-hidden="true" />
+                            )}
+                            {caseB.score} 分
                           </span>
                         </div>
                         <p className="font-body text-body-sm text-light-on-surface-variant mt-1">{caseB.notes}</p>
@@ -857,8 +1076,9 @@ export function ModelsView({
 
         <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
           <div className="border-b border-light-outline-variant pb-3">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
-              03. 记录我的模型实测笔记
+            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm text-light-on-surface">
+              <FlaskConical className="w-5 h-5 text-light-secondary shrink-0" aria-hidden="true" />
+              <span>03. 记录我的模型实测笔记</span>
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               把你在自己业务 Prompt 上的真实延迟与打分沉淀到本地评测账本中。
@@ -934,13 +1154,18 @@ export function ModelsView({
                 <button
                   type="button"
                   onClick={() => setEvalPassed((v) => !v)}
-                  className={`py-1.5 px-2.5 rounded border font-label text-label-md ${
+                  className={`py-1.5 px-2.5 rounded border font-label text-label-md inline-flex items-center justify-center gap-1 ${
                     evalPassed
                       ? 'bg-light-secondary-container/60 border-light-secondary text-light-on-secondary-container'
                       : 'bg-light-error-container/60 border-light-error text-light-on-error-container'
                   }`}
                 >
-                  {evalPassed ? '通过' : '未通过'}
+                  {evalPassed ? (
+                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  <span>{evalPassed ? '通过' : '未通过'}</span>
                 </button>
               </div>
             </div>
@@ -963,14 +1188,14 @@ export function ModelsView({
 
             <button
               type="submit"
-              className="w-full py-2 px-4 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors"
+              className="w-full py-2 px-4 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors"
             >
               保存评测记录
             </button>
           </form>
 
           <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
-            <span className="font-label text-label-md text-light-on-surface">
+            <span className="font-label text-label-md text-light-on-surface tabular-nums">
               我的实测账本 ({customEvals.length})
             </span>
             {customEvals.length === 0 ? (
@@ -982,26 +1207,29 @@ export function ModelsView({
                 {customEvals.map((rec) => (
                   <div
                     key={rec.id}
-                    className="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-2"
+                    className="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <div className="font-title text-title-sm text-light-on-surface truncate">
-                        {rec.taskTitle} · {rec.modelName}
+                    <div className="flex items-start gap-2 min-w-0">
+                      <ModelProviderIcon name={rec.modelName} size="xs" className="mt-0.5" />
+                      <div className="min-w-0">
+                        <div className="font-title text-title-sm text-light-on-surface truncate">
+                          {rec.taskTitle} · {rec.modelName}
+                        </div>
+                        <div className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                          {rec.passed ? '通过' : '未通过'} · {rec.score}/10 · {rec.latencyMs}ms · {rec.createdAt}
+                        </div>
+                        <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                          {rec.notes}
+                        </p>
                       </div>
-                      <div className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                        {rec.passed ? '通过' : '未通过'} · {rec.score}/10 · {rec.latencyMs}ms · {rec.createdAt}
-                      </div>
-                      <p className="font-body text-body-sm text-light-on-surface-variant truncate">
-                        {rec.notes}
-                      </p>
                     </div>
                     <button
                       type="button"
                       aria-label={`删除评测记录 ${rec.taskTitle}`}
                       onClick={() => handleDeleteCustomEval(rec.id)}
-                      className="text-light-on-surface-variant hover:text-light-error text-label-sm shrink-0"
+                      className="text-light-on-surface-variant hover:text-light-error p-1 rounded shrink-0"
                     >
-                      删除
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 ))}
@@ -1013,41 +1241,61 @@ export function ModelsView({
 
       <AdSenseSlot placement="feed" />
 
-      {/* Preserved Section 3: Active Latest Verified Offers Table */}
-      <section id="section-offers-table" aria-label="最新核验免费模型与 API 列表" className="flex flex-col gap-4 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm">
+      {/* Section 4: Active Latest Verified Offers Table with Provider Icons & Verified Public URLs */}
+      <section
+        id="section-offers-table"
+        aria-label="最新核验免费模型与 API 列表"
+        className="flex flex-col gap-4 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div>
-            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              04. 最新核验免费额度目录（已排除过期项）
+            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+              <Globe className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
+              <span>04. 最新核验免费额度目录</span>
             </h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              当前展示 {filteredOffers.length} 条核验可用的免费 API / IDE 渠道，每条均附核验日期与官方直达入口。
+            <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+              已剔除过期促销与登录墙深链，所有入口均直达服务商公开官网或文档页。
             </p>
           </div>
-          <div role="tablist" aria-label="免费优惠分类筛选" className="flex flex-wrap items-center gap-1.5">
-            {tabs.map((tab) => {
-              const active = catFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCatFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded font-label text-label-md whitespace-nowrap transition-colors ${
-                    active
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="relative">
+              <Search className="w-3.5 h-3.5 text-light-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={offerKeyword}
+                onChange={(e) => setOfferKeyword(e.target.value)}
+                placeholder="筛厂商或模型..."
+                aria-label="筛选免费渠道"
+                className="pl-8 pr-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface w-44 focus:outline-none focus:border-light-primary"
+              />
+            </label>
+            <div role="tablist" aria-label="免费优惠分类筛选" className="flex flex-wrap items-center gap-1.5">
+              {tabs.map((tab) => {
+                const active = catFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setCatFilter(tab.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-label text-label-md whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-light-primary text-light-on-primary'
+                        : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
+                    }`}
+                  >
+                    {getOfferTabIcon(tab.id)}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <div className="rounded-md bg-white border border-light-outline-variant overflow-x-auto">
+        <div className="rounded-lg bg-white border border-light-outline-variant overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
@@ -1061,181 +1309,191 @@ export function ModelsView({
               {filteredOffers.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="py-8 px-4 text-center font-body text-body-md text-light-on-surface-variant">
-                    未找到匹配「{searchQuery}」的最新免费模型优惠，请切换分类或清空搜索词。
+                    未找到匹配的免费模型优惠，请切换分类或清空筛选词。
                   </td>
                 </tr>
               ) : (
-                filteredOffers.map((offer) => (
-                  <tr key={offer.id} className="hover:bg-light-surface-container-low/60 transition-colors">
-                    <td className="py-3.5 px-4 max-w-xs">
-                      <div className="font-title text-title-sm text-light-on-surface">{offer.name}</div>
-                      <div className="font-mono text-label-sm text-light-on-surface-variant truncate mt-0.5">
-                        {offer.provider} · {offer.productType}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4 max-w-md">
-                      <div className="font-body text-body-sm text-light-on-surface">{offer.freeSummary || offer.why}</div>
-                      {offer.validity && (
-                        <div className="font-mono text-label-sm text-light-secondary mt-0.5">{offer.validity}</div>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="font-body text-body-sm text-light-on-surface-variant">
-                        {offer.access || offer.availability || '官方注册可用'}
-                      </div>
-                      <div className="font-mono text-label-sm text-light-on-surface-variant tabular-nums mt-0.5">
-                        核验：{offer.lastVerifiedAt || '2026-12'}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
-                        {(offer.endpoint || offer.curlExample) && (
-                          <CopyButton
-                            text={offer.endpoint || offer.curlExample || ''}
-                            label="复制端点"
-                            icon="content_copy"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-sm"
+                filteredOffers.map((offer) => {
+                  const hasValidUrl = Boolean(offer.registerUrl && isSafeExternalUrl(offer.registerUrl));
+                  const regionText = `${offer.originCountry || ''} ${offer.availability || ''} ${offer.access || ''}`.toLowerCase();
+                  const isChina =
+                    regionText.includes('china') ||
+                    regionText.includes('cn') ||
+                    regionText.includes('国内') ||
+                    regionText.includes('中国');
+                  return (
+                    <tr key={offer.id} className="hover:bg-light-surface-container-low/60 transition-colors">
+                      <td className="py-3.5 px-4 max-w-xs">
+                        <div className="flex items-start gap-2.5">
+                          <ModelProviderIcon
+                            name={`${offer.name} ${offer.provider} ${offer.model || ''}`}
+                            size="sm"
+                            className="mt-0.5"
                           />
+                          <div className="min-w-0">
+                            {hasValidUrl ? (
+                              <a
+                                href={offer.registerUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline inline-flex items-center gap-1"
+                              >
+                                <span className="line-clamp-1">{offer.name}</span>
+                              </a>
+                            ) : (
+                              <div className="font-title text-title-sm text-light-on-surface">{offer.name}</div>
+                            )}
+                            <div className="font-mono text-label-sm text-light-on-surface-variant truncate mt-0.5">
+                              {offer.provider} · {offer.productType}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 max-w-md">
+                        <div className="font-body text-body-sm text-light-on-surface">{offer.freeSummary || offer.why}</div>
+                        {offer.validity && (
+                          <div className="font-mono text-label-sm text-light-secondary mt-0.5">{offer.validity}</div>
                         )}
-                        {offer.registerUrl && (
-                          <a
-                            href={offer.registerUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm"
-                          >
-                            直达 ↗
-                          </a>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
+                          {isChina ? (
+                            <MapPin className="w-3.5 h-3.5 text-light-secondary shrink-0" aria-hidden="true" />
+                          ) : (
+                            <Globe className="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true" />
+                          )}
+                          <span>{offer.access || offer.availability || '官方注册可用'}</span>
+                        </div>
+                        <div className="font-mono text-label-sm text-light-on-surface-variant tabular-nums mt-0.5">
+                          核验：{offer.lastVerifiedAt || '2026-12'}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
+                          {(offer.endpoint || offer.curlExample) && (
+                            <CopyButton
+                              text={offer.endpoint || offer.curlExample || ''}
+                              label="复制端点"
+                              icon="content_copy"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-sm"
+                            />
+                          )}
+                          {hasValidUrl && (
+                            <a
+                              href={offer.registerUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors"
+                            >
+                              <span>直达</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
         </div>
       </section>
 
-      {/* Preserved Section 5: Deep Models & Benchmarks Documentation Library */}
+      {/* Section 5: Compact, Scalable, Direct-Click Evaluation & Practical Articles */}
       <section
         id="section-model-docs"
-        aria-label="模型与评测深度实战文档库"
-        className="flex flex-col gap-5 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
+        aria-label="评测与实战文章"
+        className="flex flex-col gap-4 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div>
-            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              05. 模型与评测深度实战文档库 ({filteredDocs.length}/{MODEL_EVAL_DOCS.length} 篇)
+            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
+              <BookOpen className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
+              <span>05. 评测与实战文章</span>
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-              覆盖主力免费模型单测报告、国内免梯双雄横评、容灾降级路由方案与 FreeLLM 五维评测方法论。
+              持续连接单模型实测、横向对比、方法论与扩展专题，点击任意卡片直接阅读全文。
             </p>
           </div>
-          <div role="tablist" aria-label="模型评测文档分类筛选" className="flex flex-wrap items-center gap-1.5">
-            {docTabs.map((tab) => {
-              const active = docCat === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setDocCat(tab.id)}
-                  className={`px-3 py-1.5 rounded font-label text-label-md whitespace-nowrap transition-colors ${
-                    active
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="relative">
+              <Search className="w-3.5 h-3.5 text-light-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={docKeyword}
+                onChange={(e) => setDocKeyword(e.target.value)}
+                placeholder="搜文章主题..."
+                aria-label="搜索评测与实战文章"
+                className="pl-8 pr-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface w-40 focus:outline-none focus:border-light-primary"
+              />
+            </label>
+            <div role="tablist" aria-label="文章分类筛选" className="flex flex-wrap items-center gap-1.5">
+              {docTabs.map((tab) => {
+                const active = docCat === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setDocCat(tab.id)}
+                    className={`px-3 py-1.5 rounded-md font-label text-label-md whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-light-primary text-light-on-primary'
+                        : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {filteredDocs.length === 0 ? (
-          <div className="p-8 rounded-md bg-white border border-light-outline-variant text-center font-body text-body-md text-light-on-surface-variant">
-            未找到匹配「{searchQuery}」的模型评测文档，请切换分类或清空搜索词。
+          <div className="p-8 rounded-lg bg-white border border-light-outline-variant text-center font-body text-body-md text-light-on-surface-variant">
+            未找到匹配「{docKeyword || searchQuery}」的文章，请切换分类或清空关键词。
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-testid="model-docs-grid">
-            {filteredDocs.map((doc) => {
-              const matchedWeChatUrl = findPublishedWeChatUrlForTitle(doc.title, wechatLinks);
-              const openDocBrief = () => {
-                const brief = modelEvalDocToBrief(doc);
-                onOpenCustomBrief?.(matchedWeChatUrl ? { ...brief, url: matchedWeChatUrl } : brief);
-              };
-              return (
-                <article
-                  key={doc.id}
-                  className="rounded-lg bg-white border border-light-outline-variant/85 overflow-hidden flex flex-col justify-between hover:border-light-primary/60 transition-colors"
-                >
-                  <div className="flex flex-col">
-                    <button
-                      type="button"
-                      onClick={openDocBrief}
-                      className="block w-full text-left overflow-hidden border-b border-light-outline-variant/75 bg-[#0B111A] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                    >
-                      <EditorialCover
-                        cover={docCoverMap.get(doc.id)!}
-                        alt={doc.title}
-                        className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    </button>
-                    <div className="p-5 flex flex-col gap-1.5">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <button
-                          type="button"
-                          onClick={openDocBrief}
-                          className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary line-clamp-1 min-w-0"
-                        >
-                          {doc.title}
-                        </button>
-                        <span className="font-mono text-[11px] text-light-secondary shrink-0 whitespace-nowrap tabular-nums">
-                          {doc.code} · {doc.readMinutes} 分钟
-                        </span>
-                      </div>
-                      <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
-                        {doc.summary}
-                      </p>
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5" data-testid="model-docs-grid">
+            {filteredDocs.map((doc) => (
+              <button
+                key={doc.id}
+                type="button"
+                onClick={() => setActiveDocId(doc.id)}
+                className="text-left rounded-lg bg-white border border-light-outline-variant/90 p-3 flex items-start gap-3 hover:border-light-primary hover:bg-sj-surface-low/30 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              >
+                <div className="w-24 h-20 rounded-md overflow-hidden bg-[#0B111A] shrink-0">
+                  <EditorialCover
+                    cover={docCoverMap.get(doc.id)!}
+                    alt={doc.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-200"
+                  />
+                </div>
+                <div className="min-w-0 flex-1 flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-[11px] text-light-secondary">
+                    <ModelProviderIcon
+                      name={`${doc.title} ${doc.tags.join(' ')}`}
+                      size="xs"
+                      className="w-4 h-4 rounded"
+                    />
+                    <span className="truncate font-label">{doc.categoryLabel}</span>
+                    <span aria-hidden="true" className="text-light-outline-variant">·</span>
+                    <span className="font-mono text-light-on-surface-variant shrink-0 tabular-nums">
+                      {doc.readMinutes} 分钟
+                    </span>
                   </div>
-
-                  <footer className="px-5 py-3 border-t border-light-outline-variant/75 bg-light-surface-container-low/45 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={openDocBrief}
-                        aria-label={`阅读完整文档：${doc.title}`}
-                        className="font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
-                      >
-                        阅读完整文档 →
-                      </button>
-                      {matchedWeChatUrl && (
-                        <a
-                          href={matchedWeChatUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
-                        >
-                          公众号原文 ↗
-                        </a>
-                      )}
-                    </div>
-                    {doc.cmd && (
-                      <CopyButton
-                        text={doc.cmd}
-                        label="复制实测命令"
-                        icon="content_copy"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-white hover:border-light-primary font-label text-label-sm text-light-on-surface"
-                      />
-                    )}
-                  </footer>
-                </article>
-              );
-            })}
+                  <h3 className="font-title text-[13.5px] leading-snug text-light-on-surface group-hover:text-light-primary line-clamp-2 transition-colors">
+                    {doc.title}
+                  </h3>
+                  <p className="font-body text-[11.5px] leading-relaxed text-light-on-surface-variant line-clamp-1">
+                    {doc.summary}
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
         )}
       </section>
@@ -1244,35 +1502,32 @@ export function ModelsView({
         const modelOriginalPosts = ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'models');
         if (modelOriginalPosts.length === 0) return null;
         return (
-          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
-              LLM 免费评测专题文章
+          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-3.5 shadow-sm">
+            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm text-light-on-surface">
+              <Sparkles className="w-4.5 h-4.5 text-light-secondary shrink-0" aria-hidden="true" />
+              <span>LLM 免费评测专题文章</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
               {modelOriginalPosts.map((post, idx) => (
-                <article
+                <button
                   key={post.id}
-                  className="rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col justify-between gap-2.5 hover:border-light-primary transition-colors"
+                  type="button"
+                  onClick={() => onOpenCustomBrief?.(originalPostToBrief(post, idx))}
+                  className="text-left rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col gap-1.5 hover:border-light-primary hover:bg-sj-surface-low/30 transition-colors group"
                 >
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-secondary">
-                      {post.originLabel} · {post.readMinutes} 分钟阅读
-                    </span>
-                    <h3 className="font-title text-title-md text-light-on-surface leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
-                      {post.summary}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenCustomBrief?.(originalPostToBrief(post, idx))}
-                    className="self-start font-label text-label-sm text-light-primary hover:underline"
-                  >
-                    展开全文摘要 →
-                  </button>
-                </article>
+                  <span className="inline-flex items-center gap-1.5 font-label text-[11px] text-light-secondary">
+                    <ModelProviderIcon name={post.title} size="xs" className="w-4 h-4 rounded" />
+                    <span>{post.originLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{post.readMinutes} 分钟阅读</span>
+                  </span>
+                  <h3 className="font-title text-sm text-light-on-surface group-hover:text-light-primary leading-snug line-clamp-2 transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="font-body text-xs text-light-on-surface-variant line-clamp-2">
+                    {post.summary}
+                  </p>
+                </button>
               ))}
             </div>
           </section>
@@ -1289,6 +1544,13 @@ export function ModelsView({
         />
       )}
 
+      <ModelDocReaderModal
+        doc={activeDoc}
+        matchedWeChatUrl={activeDocWeChatUrl}
+        relatedDocs={relatedDocs}
+        onClose={() => setActiveDocId(null)}
+        onSelectDoc={(next) => setActiveDocId(next.id)}
+      />
     </>
   );
 }
