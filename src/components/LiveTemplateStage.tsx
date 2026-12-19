@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
 import { SARAH_MEDIA, WEDDING_MEDIA } from './DynamicCardCover';
-import imgCorvidCamera from '../assets/images/tpl_corvid_camera_1797677351692.jpg';
+import imgCorvidCamera from '../assets/images/tpl_corvid_camera_uniq.jpg';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal

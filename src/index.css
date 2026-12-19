@@ -816,7 +816,347 @@
   will-change: transform;
 }
 
+@keyframes poeticKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.7%, 0.4%, 0);
+  }
+}
+
+@keyframes poeticMistSweepA {
+  0%, 100% {
+    transform: translate3d(-10%, 0, 0) scaleX(1.05);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(12%, -3%, 0) scaleX(1.16);
+    opacity: 0.6;
+  }
+}
+
+@keyframes poeticMistSweepB {
+  0%, 100% {
+    transform: translate3d(14%, 2%, 0) scaleX(1.1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-12%, -2%, 0) scaleX(1.04);
+    opacity: 0.5;
+  }
+}
+
+@keyframes poeticWaterShimmer {
+  0%, 100% {
+    transform: translate3d(-8%, 0, 0) scaleX(0.95);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(10%, 0, 0) scaleX(1.1);
+    opacity: 0.32;
+  }
+}
+
+@keyframes cardAmbientDrift {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0.6%, 0.3%, 0);
+  }
+}
+
+@keyframes terminalCodeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.anim-terminal-scroll {
+  animation: terminalCodeScroll 14s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .anim-terminal-scroll {
+  animation-duration: 9s;
+}
+
+.anim-poetic-kenburns {
+  animation: poeticKenBurns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anim-poetic-mist-a {
+  animation: poeticMistSweepA 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-poetic-mist-b {
+  animation: poeticMistSweepB 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-poetic-shimmer {
+  animation: poeticWaterShimmer 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-card-ambient {
+  animation: cardAmbientDrift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes auroraBreatheInPlace {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scaleY(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -3%, 0) scaleY(1.08);
+  }
+}
+
+.anim-aurora-breathe {
+  animation: auroraBreatheInPlace 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-aurora-breathe-slow {
+  animation: auroraBreatheInPlace 8.5s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+@keyframes pendulumSwing22 {
+  0% {
+    transform: rotate(-22deg);
+  }
+  100% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes sineWaveScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes opticDashFlow {
+  0% {
+    stroke-dashoffset: 18;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-pendulum-22 {
+  transform-origin: 50% 0%;
+  animation: pendulumSwing22 1.1s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anim-sine-scroll {
+  animation: sineWaveScroll 2.2s linear infinite;
+  will-change: transform;
+}
+
+.anim-optic-dash {
+  animation: opticDashFlow 1.4s linear infinite;
+}
+
+@keyframes coffeeDripFall {
+  0% {
+    transform: translate3d(-50%, 0, 0) scaleY(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  78% {
+    transform: translate3d(-50%, 22px, 0) scaleY(1.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-50%, 26px, 0) scaleY(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes latteArtDraw {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0.35;
+  }
+  45%, 78% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes latteFoamSwirl {
+  0% {
+    transform: rotate(-18deg) scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(6deg) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-18deg) scale(0.92);
+    opacity: 0.7;
+  }
+}
+
+.anim-coffee-drip {
+  animation: coffeeDripFall 1.9s cubic-bezier(0.5, 0, 0.75, 0) infinite;
+}
+
+.anim-latte-draw {
+  stroke-dasharray: 160;
+  animation: latteArtDraw 4.2s ease-in-out infinite;
+}
+
+.anim-latte-swirl {
+  transform-origin: center;
+  animation: latteFoamSwirl 6s ease-in-out infinite;
+}
+
+@keyframes rubberStampHit {
+  0% {
+    transform: translate(-50%, -50%) scale(2.0) rotate(-24deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(-11deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(-50%, -50%) scale(1.03) rotate(-12deg);
+    opacity: 0.96;
+  }
+  36%, 76% {
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+    opacity: 0.94;
+  }
+  92%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+.anim-stamp-hit {
+  animation: rubberStampHit 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes waveHandHello {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(18deg);
+  }
+  24% {
+    transform: rotate(-10deg);
+  }
+  36% {
+    transform: rotate(16deg);
+  }
+  48% {
+    transform: rotate(-6deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+}
+
+.anim-wave-hand {
+  transform-origin: 70% 75%;
+  animation: waveHandHello 2.6s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes evLightBarGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes evAeroFlow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-ev-lightbar {
+  animation: evLightBarGlow 3.2s ease-in-out infinite;
+}
+
+.anim-ev-aero {
+  stroke-dasharray: 26 38;
+  animation: evAeroFlow 2.6s linear infinite;
+}
+
+@keyframes pcFanSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-pc-fan {
+  transform-origin: center;
+  animation: pcFanSpin 4.2s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .anim-pc-fan,
+  .anim-ev-lightbar,
+  .anim-ev-aero,
+  .anim-wave-hand,
+  .anim-stamp-hit,
+  .anim-coffee-drip,
+  .anim-latte-draw,
+  .anim-latte-swirl,
+  .anim-pendulum-22,
+  .anim-sine-scroll,
+  .anim-optic-dash,
+  .anim-aurora-breathe,
+  .anim-aurora-breathe-slow,
+  .anim-poetic-kenburns,
+  .anim-poetic-mist-a,
+  .anim-poetic-mist-b,
+  .anim-poetic-shimmer,
+  .anim-card-ambient,
+  .anim-terminal-scroll,
   .anim-fairy-chase,
   .anim-fairy-star,
   .anim-camera-flash,

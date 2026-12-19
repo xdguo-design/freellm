@@ -113,9 +113,28 @@ export function HomeView({
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
+// Strict quality gate: hide templates whose real bespoke covers are still pending regeneration
+// so every visible homepage card strictly matches its image, title, and motion effect.
+const PENDING_ARTWORK_IDS = new Set<string>([
+  'internet-hospital',
+  'pet-hospital',
+  'ontology-device-monitor',
+  'logistics-cold-chain',
+  'smart-farm-iot',
+  '3d-drink-menu',
+  'home-renovation',
+  'nori-shopify',
+  '3d-loose-thread',
+  'b2b-quote-deal',
+  'christmas-qr-tree',
+  'advent-calendar',
+]);
+
+const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.id));
+
   const styleCounts = useMemo(() => {
     const map: Record<string, number> = {};
-    for (const t of SJ_TEMPLATES) {
+    for (const t of VETTED_TEMPLATES) {
       map[t.style] = (map[t.style] || 0) + 1;
     }
     return map;
@@ -123,7 +142,7 @@ export function HomeView({
 
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = SJ_TEMPLATES.filter((t) => {
+    const list = VETTED_TEMPLATES.filter((t) => {
       // On default Featured tab, show ALL templates ordered with curated featured items first so infinite scroll loads the entire gallery seamlessly
       if (!q && activeAisle !== 'featured') {
         if (t.aisle !== activeAisle) return false;
@@ -161,22 +180,52 @@ export function HomeView({
   );
   const hasMore = visibleCount < filteredTemplates.length;
 
-  // Smooth infinite-scroll dynamic loading via IntersectionObserver
+  // Smooth, bulletproof infinite-scroll dynamic loading (re-observes after each batch + scroll fallback)
   useEffect(() => {
     if (!hasMore) return;
     const node = loadMoreRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisibleCount((prev) => Math.min(prev + 8, filteredTemplates.length));
-        }
-      },
-      { rootMargin: '280px 0px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hasMore, filteredTemplates.length]);
+    if (!node) return;
+
+    const loadNextBatch = () => {
+      setVisibleCount((prev) =>
+        prev < filteredTemplates.length ? Math.min(prev + 12, filteredTemplates.length) : prev
+      );
+    };
+
+    const checkAndLoad = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 360) {
+        loadNextBatch();
+      }
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            loadNextBatch();
+          }
+        },
+        { rootMargin: '360px 0px' }
+      );
+      observer.observe(node);
+    }
+
+    const onScroll = () => checkAndLoad();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    // Re-check immediately in case the sentinel is already in view after the previous batch rendered
+    const rafId = window.requestAnimationFrame(checkAndLoad);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      observer?.disconnect();
+    };
+  }, [hasMore, visibleCount, filteredTemplates.length]);
 
   const homeWeChatLinks = useMemo(
     () => filterUserOwnWeChatLinks(wechatLinks).filter((l) => l.channel === 'home'),
@@ -234,7 +283,7 @@ export function HomeView({
   };
 
   const handleRandomPick = () => {
-    const pool = filteredTemplates.length > 0 ? filteredTemplates : SJ_TEMPLATES;
+    const pool = filteredTemplates.length > 0 ? filteredTemplates : VETTED_TEMPLATES;
     const next = pool[Math.floor(Math.random() * pool.length)];
     setPreviewTpl(next);
   };
@@ -343,7 +392,7 @@ export function HomeView({
             onChange={(e) => setActiveStyle(e.target.value)}
             className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0 tabular-nums"
           >
-            <option value="all">全部风格 ({SJ_TEMPLATES.length})</option>
+            <option value="all">全部风格 ({VETTED_TEMPLATES.length})</option>
             {SJ_STYLE_OPTIONS.map((style) => (
               <option key={style} value={style}>
                 {style} ({styleCounts[style] || 0})
@@ -393,10 +442,12 @@ export function HomeView({
         )}
       </section>
 
-      {/* Clean 4-Column Infinite-Scroll Gallery Grid */}
-      <section aria-label="场景模板作品画廊" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
+      {/* Clean 4-Column Infinite-Scroll Gallery Grid (Manus-grade hairline borders + ruler-aligned tags) */}
+      <section aria-label="场景模板作品画廊" className="-mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
         {visibleTemplates.map((tpl) => {
           const isPicked = selectedTemplate?.id === tpl.id;
+          const isNew = tpl.featuredBadge === '新' || tpl.featuredBadge?.toLowerCase() === 'new';
+          const isFeaturedStar = Boolean(tpl.featuredBadge) && !isNew;
           return (
             <article
               key={tpl.id}
@@ -412,47 +463,54 @@ export function HomeView({
               tabIndex={0}
               role="button"
               aria-label={`查看 ${tpl.title} 详情`}
-              className="group flex flex-col gap-2.5 cursor-pointer focus:outline-none"
+              className="group flex flex-col gap-2 cursor-pointer focus:outline-none"
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border bg-slate-100 transition-all duration-200 ${
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-slate-100 transition-all duration-300 ease-out ${
                   isPicked
-                    ? 'border-light-primary ring-2 ring-light-primary/35 shadow-md'
-                    : 'border-black/6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] group-hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] group-hover:-translate-y-0.5'
+                    ? 'ring-2 ring-light-primary shadow-md'
+                    : 'shadow-[0_0_0_0.5px_rgba(15,23,42,0.10)] group-hover:shadow-[0_8px_24px_rgba(15,23,42,0.10)] group-focus-visible:ring-2 group-focus-visible:ring-light-primary'
                 }`}
               >
                 <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
 
-                {tpl.liveDemoKind && (
-                  <span className="pointer-events-none absolute top-2 left-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-950/60 text-white text-[9.5px] font-semibold backdrop-blur-sm opacity-90 group-hover:opacity-100 transition-opacity">
-                    <span className="material-symbols-outlined text-[11px]" aria-hidden="true">
-                      play_arrow
+                {isNew && (
+                  <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm">
+                    NEW
+                  </span>
+                )}
+
+                {isFeaturedStar && (
+                  <span
+                    title={tpl.featuredBadge || '精选'}
+                    aria-label={tpl.featuredBadge || '精选'}
+                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
+                  >
+                    <span
+                      className="material-symbols-outlined text-[15px] text-amber-400"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                      aria-hidden="true"
+                    >
+                      star
                     </span>
-                    <span>可体验</span>
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-col gap-0.5 px-0.5">
-                <div className="flex items-center justify-between gap-2 min-w-0">
-                  <h2 className="font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary transition-colors truncate">
-                    {tpl.shortTitle}
-                  </h2>
-                  {tpl.featuredBadge && (
+              <div className="flex flex-col gap-1 px-0.5">
+                <h2 className="font-title text-[14px] font-semibold leading-[20px] text-slate-900 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-2 transition-colors truncate">
+                  {tpl.shortTitle}
+                </h2>
+                <div className="flex h-6 flex-wrap items-start gap-x-1 gap-y-2 overflow-hidden">
+                  {tpl.tags.slice(0, 3).map((tag) => (
                     <span
-                      className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                        tpl.featuredBadge === '新'
-                          ? 'bg-light-primary/12 text-light-primary'
-                          : 'bg-slate-200/80 text-slate-700'
-                      }`}
+                      key={tag}
+                      className="inline-flex h-5 shrink-0 items-center rounded-[6px] border border-black/10 px-1.5 text-[11px] text-slate-500 leading-none"
                     >
-                      {tpl.featuredBadge}
+                      {tag}
                     </span>
-                  )}
+                  ))}
                 </div>
-                <p className="text-xs text-slate-500 truncate">
-                  {tpl.tags.slice(0, 3).join(' · ')}
-                </p>
               </div>
             </article>
           );
@@ -507,7 +565,7 @@ export function HomeView({
               </div>
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => Math.min(prev + 8, filteredTemplates.length))}
+                onClick={() => setVisibleCount((prev) => Math.min(prev + 12, filteredTemplates.length))}
                 className="px-5 py-2 rounded-full border border-sj-outline-variant bg-white text-xs font-semibold text-slate-700 hover:border-light-primary hover:text-light-primary transition-colors shadow-sm"
               >
                 立即加载更多（剩余 {filteredTemplates.length - visibleTemplates.length} 套）

@@ -142,10 +142,16 @@ export function TemplateDetailModal({
             )}
           </div>
 
-          {/* Center Preview Viewport (Desktop vs Mobile) */}
-          <div className="flex-1 flex items-center justify-center py-4 min-h-0">
+          {/* Center Preview Viewport (Desktop vs Mobile with smooth Manus-style morph + blurred cover backdrop) */}
+          <div className="relative flex-1 flex items-center justify-center py-4 min-h-0">
+            <img
+              src={coverSrc}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-125 blur-[20px] opacity-25 transition-opacity duration-500 ease-out"
+            />
             <div
-              className={`transition-all duration-300 ease-out overflow-hidden shadow-xl border ${
+              className={`relative z-10 transition-[width,height,padding,border-radius,background-color,box-shadow] duration-350 ease-out overflow-hidden shadow-xl border ${
                 isDarkStage ? 'border-white/15' : 'border-black/10'
               } ${
                 deviceMode === 'mobile'
