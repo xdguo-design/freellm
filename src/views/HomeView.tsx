@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { BriefItem, PageId } from '../data/portalData';
 import { filterUserOwnWeChatLinks } from '../data/originalContent';
 import {
@@ -21,6 +21,7 @@ import { SiteRecipeBuilder } from '../components/SiteRecipeBuilder';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { CopyButton } from '../components/PortalUI';
 import { TemplateDetailModal } from '../components/TemplateDetailModal';
+import { DynamicCardCover } from '../components/DynamicCardCover';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
 const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
@@ -108,17 +109,24 @@ export function HomeView({
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizStep, setQuizStep] = useState(0);
   const [showBuilder, setShowBuilder] = useState(false);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(12);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  const styleCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const t of SJ_TEMPLATES) {
+      map[t.style] = (map[t.style] || 0) + 1;
+    }
+    return map;
+  }, []);
 
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return SJ_TEMPLATES.filter((t) => {
-      // Search globally across all templates when user types a query
-      if (!q) {
-        if (activeAisle === 'featured') {
-          if (!t.featured) return false;
-        } else if (t.aisle !== activeAisle) {
-          return false;
-        }
+    const list = SJ_TEMPLATES.filter((t) => {
+      // On default Featured tab, show ALL templates ordered with curated featured items first so infinite scroll loads the entire gallery seamlessly
+      if (!q && activeAisle !== 'featured') {
+        if (t.aisle !== activeAisle) return false;
       }
       if (!q && activeAisle === 'family-k9' && activeStage !== 'all') {
         const hay = `${t.gradeStage || ''} ${t.tags.join(' ')} ${t.title}`;
@@ -136,7 +144,39 @@ export function HomeView({
         t.tags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
+    if (!q && activeAisle === 'featured') {
+      return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    }
+    return list;
   }, [activeAisle, activeStage, activeStyle, searchQuery]);
+
+  // Reset visible window whenever filters or search change
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [activeAisle, activeStage, activeStyle, searchQuery]);
+
+  const visibleTemplates = useMemo(
+    () => filteredTemplates.slice(0, visibleCount),
+    [filteredTemplates, visibleCount]
+  );
+  const hasMore = visibleCount < filteredTemplates.length;
+
+  // Smooth infinite-scroll dynamic loading via IntersectionObserver
+  useEffect(() => {
+    if (!hasMore) return;
+    const node = loadMoreRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleCount((prev) => Math.min(prev + 8, filteredTemplates.length));
+        }
+      },
+      { rootMargin: '280px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, filteredTemplates.length]);
 
   const homeWeChatLinks = useMemo(
     () => filterUserOwnWeChatLinks(wechatLinks).filter((l) => l.channel === 'home'),
@@ -146,13 +186,49 @@ export function HomeView({
   const applyTemplateToRecipe = (tpl: SjTemplate, paletteIdx?: number) => {
     setSelectedTemplate(tpl);
     if (onRecipeChange) {
+      const nextUniverse: 'family-fun' | 'personal-ip' | 'business' | 'tool-game' =
+        tpl.aisle === 'family-k9'
+          ? 'family-fun'
+          : tpl.aisle === 'life-personal'
+          ? 'personal-ip'
+          : tpl.aisle === '3d-event'
+          ? 'tool-game'
+          : 'business';
+      const nextFont: FontPersonalityId =
+        tpl.style === '暗夜电影'
+          ? 'mono'
+          : tpl.style === '暖调杂志' || tpl.style === '东方宋韵'
+          ? 'serif'
+          : tpl.style === '日系绘本'
+          ? 'rounded'
+          : 'modern';
+      const nextDeploy: RecipeDeployId = tpl.deploy.includes('Vercel')
+        ? 'vercel'
+        : tpl.deploy.includes('GitHub')
+        ? 'github-pages'
+        : 'cloudflare-pages';
+      const nextPublish: PublishModeId = tpl.privacy.includes('私密')
+        ? 'private-home'
+        : 'public-web';
+      const nextStorage: RecipeStorageId = tpl.privacy.includes('私密')
+        ? 'self-hosted-nas'
+        : 'github-json';
       onRecipeChange({
         ...recipe,
+        creationType: nextUniverse,
         themeId: tpl.recipeThemeId,
-        paletteIndex: typeof paletteIdx === 'number' ? paletteIdx : recipe.paletteIndex,
+        paletteIndex: typeof paletteIdx === 'number' ? paletteIdx : 0,
+        fontStyle: nextFont,
+        density: tpl.aisle === 'dashboard' || tpl.aisle === 'industrial' ? 'compact' : 'airy',
+        motionLevel: tpl.effectsCount >= 3 ? 'lively' : 'smooth',
         siteName: tpl.shortTitle.slice(0, 16),
         siteGoal: tpl.prompt,
         skillSlugs: tpl.recommendedSkills.slice(0, 4),
+        storageId: nextStorage,
+        publishMode: nextPublish,
+        deployId: nextDeploy,
+        selectedTemplateId: tpl.id,
+        selectedTemplateTitle: tpl.shortTitle,
       });
     }
   };
@@ -265,16 +341,33 @@ export function HomeView({
             aria-label="按审美流派筛选"
             value={activeStyle}
             onChange={(e) => setActiveStyle(e.target.value)}
-            className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0"
+            className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0 tabular-nums"
           >
-            <option value="all">全部风格</option>
+            <option value="all">全部风格 ({SJ_TEMPLATES.length})</option>
             {SJ_STYLE_OPTIONS.map((style) => (
               <option key={style} value={style}>
-                {style}
+                {style} ({styleCounts[style] || 0})
               </option>
             ))}
           </select>
         </div>
+
+        {activeStyle !== 'all' && !searchQuery.trim() && (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
+            <span className="tabular-nums">
+              {activeAisle === 'featured'
+                ? `已跨全部分类筛选「${activeStyle}」风格 · 共 ${filteredTemplates.length} 套`
+                : `当前分类下「${activeStyle}」风格 · 共 ${filteredTemplates.length} 套（全部共 ${styleCounts[activeStyle] || 0} 套）`}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveStyle('all')}
+              className="text-slate-700 underline underline-offset-4 hover:text-slate-950 font-medium whitespace-nowrap"
+            >
+              清除风格筛选
+            </button>
+          </div>
+        )}
 
         {/* Sub-filter shown only inside Family K-9 tab */}
         {activeAisle === 'family-k9' && (
@@ -300,14 +393,16 @@ export function HomeView({
         )}
       </section>
 
-      {/* Clean 4-Column Gallery Grid matching image_8199af68.png */}
+      {/* Clean 4-Column Infinite-Scroll Gallery Grid */}
       <section aria-label="场景模板作品画廊" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
-        {filteredTemplates.map((tpl) => {
+        {visibleTemplates.map((tpl) => {
           const isPicked = selectedTemplate?.id === tpl.id;
           return (
             <article
               key={tpl.id}
               onClick={() => setPreviewTpl(tpl)}
+              onMouseEnter={() => setHoveredCardId(tpl.id)}
+              onMouseLeave={() => setHoveredCardId((prev) => (prev === tpl.id ? null : prev))}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -326,40 +421,35 @@ export function HomeView({
                     : 'border-black/6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] group-hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] group-hover:-translate-y-0.5'
                 }`}
               >
-                <img
-                  src={tpl.img}
-                  alt={tpl.title}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
+                <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
 
                 {tpl.liveDemoKind && (
-                  <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-slate-950/65 text-white text-[10px] font-semibold backdrop-blur-sm">
-                    <span className="material-symbols-outlined text-[12px]" aria-hidden="true">
+                  <span className="pointer-events-none absolute top-2 left-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-950/60 text-white text-[9.5px] font-semibold backdrop-blur-sm opacity-90 group-hover:opacity-100 transition-opacity">
+                    <span className="material-symbols-outlined text-[11px]" aria-hidden="true">
                       play_arrow
                     </span>
                     <span>可体验</span>
                   </span>
                 )}
-
-                {tpl.featuredBadge && (
-                  <span
-                    className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10.5px] font-semibold backdrop-blur-sm ${
-                      tpl.featuredBadge === '新'
-                        ? 'bg-light-primary text-white'
-                        : 'bg-slate-900/75 text-white'
-                    }`}
-                  >
-                    {tpl.featuredBadge}
-                  </span>
-                )}
               </div>
 
-              <div className="flex flex-col gap-1 px-0.5">
-                <h2 className="font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary transition-colors truncate">
-                  {tpl.shortTitle}
-                </h2>
+              <div className="flex flex-col gap-0.5 px-0.5">
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <h2 className="font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary transition-colors truncate">
+                    {tpl.shortTitle}
+                  </h2>
+                  {tpl.featuredBadge && (
+                    <span
+                      className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                        tpl.featuredBadge === '新'
+                          ? 'bg-light-primary/12 text-light-primary'
+                          : 'bg-slate-200/80 text-slate-700'
+                      }`}
+                    >
+                      {tpl.featuredBadge}
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs text-slate-500 truncate">
                   {tpl.tags.slice(0, 3).join(' · ')}
                 </p>
@@ -370,71 +460,66 @@ export function HomeView({
 
         {filteredTemplates.length === 0 && (
           <div className="col-span-full py-12 rounded-xl border border-dashed border-slate-300 text-center flex flex-col items-center gap-3">
-            <p className="text-sm text-slate-500">没有找到匹配当前筛选条件的模板。</p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveAisle('featured');
-                setActiveStage('all');
-                setActiveStyle('all');
-              }}
-              className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold"
-            >
-              重置筛选
-            </button>
+            <p className="text-sm text-slate-500">
+              {activeStyle !== 'all' && (styleCounts[activeStyle] || 0) > 0
+                ? `当前分类下暂无「${activeStyle}」风格模板，其他分类中共有 ${styleCounts[activeStyle]} 套。`
+                : '没有找到匹配当前筛选条件的模板。'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {activeStyle !== 'all' && (styleCounts[activeStyle] || 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setActiveAisle('featured')}
+                  className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+                >
+                  查看全部 {styleCounts[activeStyle]} 套「{activeStyle}」模板
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveAisle('featured');
+                  setActiveStage('all');
+                  setActiveStyle('all');
+                }}
+                className="px-4 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:border-slate-500 transition-colors"
+              >
+                重置筛选
+              </button>
+            </div>
           </div>
         )}
       </section>
 
-      {/* Secondary Quick Portal Strip (links directly to the other 5 redesigned pages) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            page: 'skills' as PageId,
-            icon: 'auto_awesome',
-            kicker: '局部特效展厅',
-            title: '12 款实时舞台 + 64 款交互动效',
-            desc: '选好挂载位置，复制锁定提示词不改乱整站。',
-          },
-          {
-            page: 'models' as PageId,
-            icon: 'neurology',
-            kicker: '免费模型雷达',
-            title: '五维能力对比与国内免梯通道',
-            desc: '客观比对 GPT-5 / Claude / DeepSeek / Gemini / Qwen3。',
-          },
-          {
-            page: 'agents' as PageId,
-            icon: 'smart_toy',
-            kicker: 'AI 助手教程',
-            title: 'Trae / Cursor / DeepSeek 接力流',
-            desc: '4 步把起飞包变成能打开的成品网页。',
-          },
-          {
-            page: 'vps' as PageId,
-            icon: 'cloud_upload',
-            kicker: '零成本部署',
-            title: 'Cloudflare Pages / EdgeOne 上线',
-            desc: '境内外托管、多国出口路由与 30 秒安全自检。',
-          },
-        ].map((card) => (
-          <button
-            key={card.page}
-            type="button"
-            onClick={() => onNavigate(card.page)}
-            className="text-left p-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant hover:border-light-primary transition-colors flex flex-col gap-2"
-          >
-            <div className="flex items-center justify-between text-light-secondary">
-              <span className="font-label text-label-sm">{card.kicker}</span>
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                {card.icon}
-              </span>
-            </div>
-            <h3 className="font-title text-title-md text-light-on-surface">{card.title}</h3>
-            <p className="font-body text-body-sm text-light-on-surface-variant">{card.desc}</p>
-          </button>
-        ))}
-      </section>
+      {/* Infinite-Scroll Sentinel / Load More Status */}
+      {filteredTemplates.length > 0 && (
+        <div
+          ref={loadMoreRef}
+          className="flex flex-col items-center justify-center gap-3 py-4 text-center"
+        >
+          {hasMore ? (
+            <>
+              <div className="inline-flex items-center gap-2 text-xs text-slate-500">
+                <span className="w-2 h-2 rounded-full bg-light-primary/70 animate-pulse" aria-hidden="true" />
+                <span>
+                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 继续下拉自动加载
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => Math.min(prev + 8, filteredTemplates.length))}
+                className="px-5 py-2 rounded-full border border-sj-outline-variant bg-white text-xs font-semibold text-slate-700 hover:border-light-primary hover:text-light-primary transition-colors shadow-sm"
+              >
+                立即加载更多（剩余 {filteredTemplates.length - visibleTemplates.length} 套）
+              </button>
+            </>
+          ) : (
+            <p className="text-xs text-slate-500">
+              已加载全部 {filteredTemplates.length} 套创意网页模板 · 点击任意卡片即可实时互动体验
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Preserved Existing Section 1: 进阶 7 步选配台（可展开完整版 SiteRecipeBuilder） */}
       <section
@@ -447,7 +532,7 @@ export function HomeView({
               想精细定制？展开完整 7 步建站选配台
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-              包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与底部造物栏和起飞包实时同步。
+              包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与右上角「我的起飞包」实时同步。
             </p>
           </div>
           <button
@@ -513,7 +598,7 @@ export function HomeView({
           onClick={(e) => {
             if (e.target === e.currentTarget) setAssemblyOpen(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
         >
           <div className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl">
             <header className="px-6 py-4 border-b border-sj-outline-variant flex items-center justify-between gap-4">

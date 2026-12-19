@@ -68,6 +68,8 @@ export function AdSenseSlot({
       ? '侧栏矩形广告位 (300×250)'
       : '文末推荐广告位 (In-Article)';
 
+  if (!liveReady) return null;
+
   return (
     <aside
       aria-label={`Google AdSense ${placementLabel}`}

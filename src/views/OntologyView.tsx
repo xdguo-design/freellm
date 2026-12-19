@@ -1135,7 +1135,7 @@ export function OntologyView({
       {/* Dictionary Term Detail Modal */}
       {activeTerm && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={activeTerm.title}
@@ -1174,7 +1174,7 @@ export function OntologyView({
       {/* KB Editorial Article Modal */}
       {activeKbArticle && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={activeKbArticle.title}

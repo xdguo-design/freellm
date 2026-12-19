@@ -54,6 +54,8 @@ export interface SiteRecipeState {
   publishMode: PublishModeId;
   deployId: RecipeDeployId;
   completedWizardSteps: string[];
+  selectedTemplateId?: string;
+  selectedTemplateTitle?: string;
 }
 
 export interface RecipeAgentOption {
@@ -484,7 +486,7 @@ export const DEFAULT_SITE_RECIPE: SiteRecipeState = {
   fontStyle: 'rounded',
   density: 'airy',
   motionLevel: 'smooth',
-  skillSlugs: ['sticky-card-stack', 'focus-blur-text-reveal'],
+  skillSlugs: [],
   blockIds: ['photo-timeline', 'danmaku-wall', 'vinyl-music'],
   agentId: 'gemini-cli',
   storageId: 'self-hosted-nas',
@@ -649,6 +651,14 @@ export function normalizeRecipe(input: Partial<SiteRecipeState>): SiteRecipeStat
     publishMode: validPublishMode,
     deployId: validDeploy,
     completedWizardSteps: cleanWizardSteps,
+    selectedTemplateId:
+      typeof input.selectedTemplateId === 'string' && input.selectedTemplateId.trim()
+        ? input.selectedTemplateId.slice(0, 64)
+        : undefined,
+    selectedTemplateTitle:
+      typeof input.selectedTemplateTitle === 'string' && input.selectedTemplateTitle.trim()
+        ? input.selectedTemplateTitle.slice(0, 48)
+        : undefined,
   };
 }
 

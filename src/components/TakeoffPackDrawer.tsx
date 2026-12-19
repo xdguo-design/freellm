@@ -111,6 +111,21 @@ export function TakeoffPackDrawer({
     window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1600);
   };
 
+  const downloadBundle = () => {
+    const safeName = (recipe.siteName || 'freellm-site').replace(/[\\/:*?"<>|\s]+/g, '-');
+    const blob = new Blob([fullBundle], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${safeName}-5件套起飞包.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setCopiedKey('download');
+    window.setTimeout(() => setCopiedKey((prev) => (prev === 'download' ? null : prev)), 1800);
+  };
+
   const toggleNote = (note: string) => {
     setRewriteNotes((prev) =>
       prev.includes(note) ? prev.filter((n) => n !== note) : [...prev, note]
@@ -127,7 +142,7 @@ export function TakeoffPackDrawer({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[60] flex justify-end bg-light-scrim/40 backdrop-blur-[2px]"
     >
       <div className="w-full max-w-[780px] h-full bg-light-surface-container-lowest border-l border-sj-outline-variant shadow-2xl flex flex-col">
         {/* Drawer Header */}
@@ -160,7 +175,7 @@ export function TakeoffPackDrawer({
           {/* 5-Piece Overview Card */}
           <div className="rounded-xl bg-sj-surface border border-sj-outline-variant p-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
             {[
-              { k: '01 模板骨架', v: theme.name },
+              { k: '01 模板骨架', v: recipe.selectedTemplateTitle || theme.name },
               { k: '02 配色板', v: palette.label },
               { k: '03 动效积木', v: `${skills.length} 款` },
               { k: '04 数据存储', v: storage.name.split('（')[0] },
@@ -342,16 +357,28 @@ export function TakeoffPackDrawer({
               一起玩
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => copyText('full', fullBundle)}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 font-label text-label-md whitespace-nowrap"
-          >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              {copiedKey === 'full' ? 'check' : 'content_copy'}
-            </span>
-            <span>{copiedKey === 'full' ? '已复制完整 5 件套' : '一键复制全部 5 件套'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={downloadBundle}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-primary text-light-primary bg-white hover:bg-sj-primary-container/30 font-label text-label-md whitespace-nowrap"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                {copiedKey === 'download' ? 'check' : 'download'}
+              </span>
+              <span>{copiedKey === 'download' ? '已下载 .md 文件' : '导出 5 件套文件'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => copyText('full', fullBundle)}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 font-label text-label-md whitespace-nowrap"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                {copiedKey === 'full' ? 'check' : 'content_copy'}
+              </span>
+              <span>{copiedKey === 'full' ? '已复制完整 5 件套' : '一键复制全部 5 件套'}</span>
+            </button>
+          </div>
         </footer>
       </div>
     </div>

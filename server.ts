@@ -1861,6 +1861,16 @@ async function startServer() {
     res.json({ ok: true, port: PORT, prod: IS_PROD });
   });
 
+  // Ensure static text/markdown docs (e.g. /llms.txt, /skills/README.md) always serve with UTF-8 charset
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path.endsWith('.md')) {
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    } else if (req.path.endsWith('.txt')) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    }
+    next();
+  });
+
   // Frontend mounting: lazy-ready Vite middleware in dev so port 3000 binds immediately without cold-start timeouts
   if (!IS_PROD) {
     const vitePromise = import('vite').then(({ createServer: createViteServer }) =>

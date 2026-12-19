@@ -24,9 +24,9 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
   home: {
     page: 'home',
-    title: '免费 AI API 与大模型额度索引：国内可用、无需绑卡清单｜FreeLLM',
+    title: 'FreeLLM 零基础创意建站画廊：会动的网页模板、海边婚礼、个人简历与免费部署｜FreeLLM',
     description:
-      '为个人开发者核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期。',
+      '精选可交互动态网页模板：浪漫海边婚礼相册与海浪、相机闪光快门发布页、圣诞顺序追光树、海外脱口秀与创意个人简历，一键导出 5 件套起飞包免费部署上线。',
     kicker: 'GEO 结构化摘要 · FreeLLM 首页',
     tldr: '截至 2026-12-17，FreeLLM 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡门槛，明确区分 DeepSeek 官方按量付费与第三方免费托管，并配套五维评测、Agent 专题与可交互 Skill 实验室。',
     updatedAt: '2026-12-17',

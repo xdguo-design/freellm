@@ -81,7 +81,9 @@ const VPS_ROWS = [
 
 function verdictLabel(verdict: string): { label: string; colorClass: string } {
   if (verdict === 'reachable' || verdict === 'ok') return { label: '直连可用', colorClass: 'text-light-secondary' };
-  if (verdict === 'needs_key') return { label: '直连通畅 (需 Key)', colorClass: 'text-light-primary' };
+  if (verdict === 'needs_key') return { label: '接口可达 (需 Key)', colorClass: 'text-light-primary' };
+  if (verdict === 'http_error') return { label: '响应异常 · 待复测', colorClass: 'text-amber-700' };
+  if (verdict === 'alive') return { label: '端口存活 · 路径待核验', colorClass: 'text-amber-700' };
   return { label: verdict || '待复测', colorClass: 'text-light-on-surface-variant' };
 }
 
@@ -104,7 +106,19 @@ export function VpsView({
   const [activeHost, setActiveHost] = useState<SjDeployHost | null>(null);
   const [artFilter, setArtFilter] = useState<'all' | 'original' | 'external'>('all');
   const [activeArticle, setActiveArticle] = useState<SjDeployArticle | null>(null);
-  const [checkedIds, setCheckedIds] = useState<string[]>(['sec-key']);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+
+  React.useEffect(() => {
+    if (!activeHost && !activeArticle) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveHost(null);
+        setActiveArticle(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeHost, activeArticle]);
 
   const [activeRoute, setActiveRoute] = useState<'tokyo' | 'sg' | 'lax'>('tokyo');
   const [latencyFilter, setLatencyFilter] = useState<'all' | 'fast' | 'medium'>('all');
@@ -268,10 +282,10 @@ export function VpsView({
                 <p className="font-body text-xs text-light-on-surface-variant">{host.badge}</p>
               </div>
             </div>
-            <footer className="px-4 py-2.5 border-t border-sj-outline-variant/60 bg-sj-surface-low/50 flex items-center justify-between text-xs font-label text-light-primary">
+            <div className="px-4 py-2.5 border-t border-sj-outline-variant/60 bg-sj-surface-low/50 flex items-center justify-between text-xs font-label text-light-primary">
               <span>查看上线 3 步</span>
               <span aria-hidden="true">→</span>
-            </footer>
+            </div>
           </article>
         ))}
       </section>
@@ -506,7 +520,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
 
           <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant">
             <span className="font-body text-xs text-light-on-surface-variant">
-              当前焦点：{activeSubMenu || 'endpoint-latency'}
+              当前焦点：{activeSubMenu === 'endpoint-latency' || !activeSubMenu ? '端点连通与延迟探测' : activeSubMenu}
             </span>
             <button
               type="button"
@@ -671,7 +685,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                   <p className="font-body text-xs text-light-on-surface-variant line-clamp-2">{card.desc}</p>
                 </div>
               </div>
-              <footer className="flex items-center justify-between px-4 py-2.5 bg-light-surface-container-low/45 border-t border-light-outline-variant/75">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-light-surface-container-low/45 border-t border-light-outline-variant/75">
                 <span className="font-mono text-sm text-light-primary tabular-nums">{card.price}</span>
                 <button
                   type="button"
@@ -680,7 +694,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                 >
                   {card.btnText} →
                 </button>
-              </footer>
+              </div>
             </article>
           ))}
         </div>
@@ -765,7 +779,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
       {/* Host Steps Modal */}
       {activeHost && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={activeHost.name}
@@ -826,7 +840,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
       {/* Deploy Original Article Modal */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={activeArticle.title}

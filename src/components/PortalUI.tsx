@@ -840,7 +840,7 @@ export function PortalShell({
           </nav>
 
           {/* Zone 3: Search icon + 我的起飞包 (N) + mobile menu toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               aria-label="打开站内搜索"
@@ -856,13 +856,14 @@ export function PortalShell({
               <button
                 type="button"
                 onClick={onOpenRecipeDrawer}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 transition-opacity font-label text-label-md whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 transition-opacity font-label text-label-sm sm:text-label-md whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
+                <span className="material-symbols-outlined text-[16px] sm:text-[17px]" aria-hidden="true">
                   inventory_2
                 </span>
-                <span>我的起飞包</span>
-                <span className="font-mono text-[12px] tabular-nums opacity-90">({recipeCount})</span>
+                <span className="hidden sm:inline">我的起飞包</span>
+                <span className="sm:hidden">起飞包</span>
+                <span className="font-mono text-[11px] sm:text-[12px] tabular-nums opacity-90">({recipeCount})</span>
               </button>
             )}
 
@@ -871,7 +872,7 @@ export function PortalShell({
               aria-expanded={mobileMenuOpen}
               aria-label="展开导航菜单"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden w-9 h-9 rounded border border-sj-outline-variant inline-flex items-center justify-center text-light-on-surface"
+              className="md:hidden w-9 h-9 rounded border border-sj-outline-variant inline-flex items-center justify-center text-light-on-surface shrink-0"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 {mobileMenuOpen ? 'close' : 'menu'}
@@ -955,7 +956,7 @@ export function PortalShell({
           onClick={(e) => {
             if (e.target === e.currentTarget) setSearchOpen(false);
           }}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-light-scrim/35 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[60] flex items-start justify-center pt-16 sm:pt-20 px-4 bg-light-scrim/35 backdrop-blur-[2px]"
         >
           <div className="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
             <div className="flex items-center gap-3 px-4 py-3 border-b border-sj-outline-variant">
@@ -991,6 +992,23 @@ export function PortalShell({
               </button>
             </div>
             <div className="p-4 flex flex-col gap-3">
+              {searchQuery.trim() && (
+                <div className="rounded-lg bg-sj-surface border border-sj-outline-variant p-3 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-light-on-surface-variant truncate">
+                    当前筛选关键词：<strong className="text-light-on-surface">{searchQuery.trim()}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSearchChange('');
+                      setSearchOpen(false);
+                    }}
+                    className="text-light-primary font-semibold whitespace-nowrap hover:underline"
+                  >
+                    清除并关闭
+                  </button>
+                </div>
+              )}
               <span className="font-label text-label-sm text-light-on-surface-variant">
                 快捷直达栏目
               </span>
@@ -1020,7 +1038,7 @@ export function PortalShell({
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-sj-outline-variant">
                 <span className="font-body text-body-sm text-light-on-surface-variant">
-                  输入关键词将实时筛选当前页面内容
+                  输入关键词实时筛选，点「清除并关闭」恢复全部
                 </span>
                 <button
                   type="button"
@@ -1035,10 +1053,10 @@ export function PortalShell({
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Content (no z-index here so modals/drawers inside views stack properly above sticky header) */}
       <main
         id="top"
-        className={`relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-4 md:px-8 pt-7 md:pt-9 flex flex-col gap-10 ${
+        className={`relative flex-1 max-w-[1400px] w-full mx-auto px-4 md:px-8 pt-7 md:pt-9 flex flex-col gap-10 ${
           activePage === 'home' || activePage === 'skills' ? 'pb-48 md:pb-44' : 'pb-28 md:pb-24'
         }`}
       >

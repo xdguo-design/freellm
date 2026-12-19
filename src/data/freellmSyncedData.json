@@ -2659,7 +2659,7 @@
         "providerId": "kilo",
         "provider": "Kilo Gateway",
         "modelCount": 44,
-        "endpoint": "https://openrouter.ai/api/v1/models",
+        "endpoint": "https://api.kilo.ai/api/gateway/models",
         "status": 200,
         "verdict": "ok",
         "ms": 250,
@@ -2721,7 +2721,7 @@
         "modelCount": 1,
         "endpoint": "https://api.puter.com/puterai/openai/v1/chat/completions/models",
         "status": 404,
-        "verdict": "alive",
+        "verdict": "http_error",
         "ms": 219,
         "checkedAt": "2026-12-10"
       },

@@ -63,7 +63,7 @@ export function TemplateDetailModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/50 backdrop-blur-[3px]"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/50 backdrop-blur-[3px]"
     >
       <div className="w-full max-w-[1180px] h-[92vh] max-h-[840px] rounded-2xl bg-white border border-black/10 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Stage: Live interactive demo / static artwork + Desktop/Mobile toggle */}

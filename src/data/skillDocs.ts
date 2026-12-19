@@ -234,7 +234,7 @@ export const SKILL_EVAL_DOCS: SkillEvalDocument[] = [
     ],
     points: [
       '把晦涩的 AI 编程概念做成免登录直接点开玩的 8 道闯关卡：Token 记忆水杯、Temperature 温度计、Vibe Coding 点选建站、MCP 插座、0 元免费模型配比、Git 版本后悔药、.env 密钥保险箱与上线 GEO 曝光。',
-      '42 款互不重复的前端动效与提效 Skill 全部拆开实装验证：覆盖 React Bits / Magic UI / Aceternity 经典样式、8 款公众号零 JS SVG 交互（附直接可复制源码）与 10 套独立 SKILL.md。',
+      '64 款互不重复的前端动效与提效 Skill 全部拆开实装验证：覆盖 React Bits / Magic UI / Aceternity 经典样式、8 款公众号零 JS SVG 交互（附直接可复制源码）与 10 套独立 SKILL.md。',
       '杜绝空壳命令：核心 10 款自研动效提供独立 `/skills/<slug>/SKILL.md` 下载地址，其余全量支持站内一键生成并复制完整 `SKILL.md` 规范带回 Cursor / Claude Code / Gemini CLI 仓库。',
       '零门槛配合国内免费池（阿里云百炼 Qwen3-Coder-Plus / 硅基流动 ¥0 池 / Gemini 3.8 Flash），普通人一分钱不花也能从零搭出有高级交互质感的网站。',
     ],

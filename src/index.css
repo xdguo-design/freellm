@@ -549,3 +549,289 @@
   }
 }
 
+/* === Sequential Christmas fairy lights chase === */
+@keyframes fairyChase {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.78);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.38);
+  }
+  28% {
+    opacity: 0.55;
+    transform: scale(1.0);
+  }
+  42% {
+    opacity: 0.18;
+    transform: scale(0.72);
+  }
+}
+
+.anim-fairy-chase {
+  animation: fairyChase 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fairyStarPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.95) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(14deg);
+  }
+}
+
+.anim-fairy-star {
+  animation: fairyStarPulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* === Camera shutter flash burst, shutter blink & AF brackets === */
+@keyframes cameraFlashBurst {
+  0%, 72%, 100% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.96;
+  }
+  76.5% {
+    opacity: 0.25;
+  }
+  79% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0;
+  }
+}
+
+@keyframes cameraLensBloom {
+  0%, 72%, 100% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  74.5% {
+    opacity: 0.92;
+    transform: scale(1.28);
+  }
+  86% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes cameraShutterBlink {
+  0%, 71.5%, 75.5%, 100% {
+    transform: scaleY(0);
+  }
+  73% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cameraAfLock {
+  0%, 52%, 86%, 100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  60%, 71% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes cameraFlashInstant {
+  0% { opacity: 0.98; }
+  18% { opacity: 0.35; }
+  35% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+.anim-camera-flash {
+  animation: cameraFlashBurst 4.8s ease-out infinite;
+  will-change: opacity;
+}
+
+.anim-camera-bloom {
+  animation: cameraLensBloom 4.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-camera-shutter-top {
+  transform-origin: top center;
+  animation: cameraShutterBlink 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-camera-shutter-bottom {
+  transform-origin: bottom center;
+  animation: cameraShutterBlink 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-camera-af {
+  animation: cameraAfLock 4.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-camera-flash-instant {
+  animation: cameraFlashInstant 0.55s ease-out forwards;
+}
+
+/* === Romantic seaside wedding rolling waves & floating bokeh === */
+@keyframes waveGlideA {
+  0%, 100% {
+    transform: translate3d(0%, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-12%, 2px, 0);
+  }
+}
+
+@keyframes waveGlideB {
+  0%, 100% {
+    transform: translate3d(-10%, 1px, 0);
+  }
+  50% {
+    transform: translate3d(2%, -2px, 0);
+  }
+}
+
+@keyframes weddingFloatSparkle {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(14px, -28px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes weddingKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.anim-wave-a {
+  animation: waveGlideA 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-wave-b {
+  animation: waveGlideB 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-wedding-sparkle {
+  animation: weddingFloatSparkle 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-wedding-ken {
+  animation: weddingKenBurns 8s ease-out forwards;
+  will-change: transform;
+}
+
+/* === Sarah Chen live portrait gentle breathing & coffee steam === */
+@keyframes sarahBreathe {
+  0%, 100% {
+    transform: scale(1.0) translateY(0px);
+  }
+  50% {
+    transform: scale(1.035) translateY(-1.5px);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(2px) scaleX(0.9);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-12px) scaleX(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes stageSpotlight {
+  0%, 100% {
+    transform: rotate(-10deg) translateX(-10%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: rotate(10deg) translateX(10%);
+    opacity: 0.48;
+  }
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.anim-sarah-breathe {
+  animation: sarahBreathe 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-steam {
+  animation: steamRise 2.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-stage-spotlight {
+  animation: stageSpotlight 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-eq-bar {
+  transform-origin: bottom center;
+  animation: eqBounce 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fairy-chase,
+  .anim-fairy-star,
+  .anim-camera-flash,
+  .anim-camera-bloom,
+  .anim-camera-shutter-top,
+  .anim-camera-shutter-bottom,
+  .anim-camera-af,
+  .anim-wave-a,
+  .anim-wave-b,
+  .anim-wedding-sparkle,
+  .anim-wedding-ken,
+  .anim-sarah-breathe,
+  .anim-steam,
+  .anim-stage-spotlight,
+  .anim-eq-bar {
+    animation: none !important;
+  }
+}

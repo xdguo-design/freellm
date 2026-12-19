@@ -10,6 +10,7 @@ import {
   SJ_TEMPLATES,
   type SjEffectItem,
 } from '../data/sjGalleryData';
+import { PremiumEffectStage } from '../components/PremiumEffectStages';
 import {
   AuroraMeshDemo,
   BorderBeamSpotlightDemo,
@@ -24,7 +25,6 @@ import {
   SecurityScannerDemo,
   TextScrambleDemo,
 } from '../components/SkillLiveDemos';
-import { SkillVfxHeroLab } from '../components/SkillVfxHeroLab';
 import {
   AudioSpectrumCanvasDemo,
   BentoTelemetryGridDemo,
@@ -84,7 +84,6 @@ import {
   buildSkillMdDocument,
   buildWeChatSvgSnippet,
   TESTED_SKILL_SHOWCASES,
-  WATER_RIPPLE_SHOWCASE,
   WECHAT_TECH_GUIDE,
   type SkillFuncCat,
   type TestedSkillShowcase,
@@ -100,7 +99,7 @@ export type { SkillFuncCat };
 const INITIAL_BATCH_SIZE = 9;
 
 const SJ_EFFECT_TABS: Array<{ id: 'all' | SjEffectItem['cat']; label: string }> = [
-  { id: 'all', label: '全部特效 (12)' },
+  { id: 'all', label: '全部精选 (12)' },
   { id: 'liquid', label: '液态与水波' },
   { id: 'mask', label: '遮罩与字效' },
   { id: 'interact', label: '交互反馈' },
@@ -108,13 +107,13 @@ const SJ_EFFECT_TABS: Array<{ id: 'all' | SjEffectItem['cat']; label: string }> 
 ];
 
 const FUNC_TABS: Array<{ id: SkillFuncCat; label: string; desc: string }> = [
-  { id: 'all', label: `全部样式 (${TESTED_SKILL_SHOWCASES.length})`, desc: '首屏按需加载 9 款，扩展至 64 款特效依然轻快' },
-  { id: 'shader', label: '物理与粒子画布', desc: '星图连线 / 流星 / 星空穿梭 / 斥力微尘 / 纸屑 / 字符雨 / 雷达 / 频谱' },
-  { id: 'material', label: '光影边框与氛围', desc: '全息箔 / 玻璃 / 极光 / 流光按钮 / 旋转渐变框 / 3D 透视网格 / 胶片噪点' },
+  { id: 'all', label: `全部积木 (${TESTED_SKILL_SHOWCASES.length})`, desc: '首屏按需加载 9 款，扩展至 64 款依然流畅' },
+  { id: 'shader', label: '物理与粒子', desc: '星图连线 / 流星 / 星空穿梭 / 斥力微尘 / 纸屑 / 字符雨 / 雷达 / 频谱' },
+  { id: 'material', label: '光影与边框', desc: '全息箔 / 玻璃 / 极光 / 流光按钮 / 旋转渐变框 / 3D 透视网格 / 胶片噪点' },
   { id: 'motion', label: '文字与微交互', desc: 'Dock / 解码 / 渐变字 / 打字机 / 逐字波浪 / 滑动指示器 / 水波按钮 / 折叠' },
-  { id: 'scroll', label: '滚动叙事与视差', desc: '顶部进度线 / 三层视差 / 堆叠卡片 / 双轨跑马灯 / 速度倾斜 / 遮罩揭开' },
-  { id: 'wechat-svg', label: '公众号 SVG 交互', desc: '零 JS 展开 / 滑动 / 热区标注 / 长按显影 / 翻牌抽签 / 信封 / 百叶窗 / 弹幕签章' },
-  { id: 'ops', label: '提效网格与安全', desc: 'Bento 网格 / 骨架屏 Blur-Up / Token 压缩 / 安全审计 / 文档自动化' },
+  { id: 'scroll', label: '滚动与视差', desc: '顶部进度线 / 三层视差 / 堆叠卡片 / 双轨跑马灯 / 速度倾斜 / 遮罩揭开' },
+  { id: 'wechat-svg', label: '公众号 SVG', desc: '零 JS 展开 / 滑动 / 热区标注 / 长按显影 / 翻牌抽签 / 信封 / 百叶窗 / 弹幕签章' },
+  { id: 'ops', label: '布局与安全', desc: 'Bento 网格 / 骨架屏 Blur-Up / Token 压缩 / 安全审计 / 文档自动化' },
 ];
 
 const CLIENT_FILTERS = ['全部客户端', 'Claude Code', 'Cursor', 'Gemini CLI', '微信公众号'] as const;
@@ -131,349 +130,14 @@ const MCP_CONFIG_JSON = `{
   }
 }`;
 
-function SjEffectStage({ effect }: { effect: SjEffectItem }) {
-  const [ripples, setRipples] = useState<Array<{ id: number; x: number; y: number }>>([]);
-  const [spot, setSpot] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
-  const [mag, setMag] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [burstKey, setBurstKey] = useState(0);
-
-  const handleRippleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    const rect = e.currentTarget.getBoundingClientRect();
-    const id = Date.now() + Math.random();
-    setRipples((prev) => [
-      ...prev.slice(-3),
-      { id, x: e.clientX - rect.left, y: e.clientY - rect.top },
-    ]);
-    window.setTimeout(() => {
-      setRipples((prev) => prev.filter((r) => r.id !== id));
-    }, 1100);
-  };
-
-  if (effect.id === 'eff-ripple') {
-    return (
-      <div
-        onClick={handleRippleClick}
-        className={`relative w-full h-44 overflow-hidden select-none flex items-center justify-center cursor-crosshair ${effect.stageClass}`}
-      >
-        <div className="relative w-28 h-28 flex items-center justify-center pointer-events-none">
-          <span className="absolute inset-0 rounded-full border-2 border-light-primary/60 anim-sj-ripple-1 motion-reduce:animate-none" />
-          <span className="absolute inset-0 rounded-full border border-light-secondary/70 anim-sj-ripple-2 motion-reduce:animate-none" />
-          <span className="absolute inset-0 rounded-full border border-light-primary/40 anim-sj-ripple-3 motion-reduce:animate-none" />
-          <span className="w-3.5 h-3.5 rounded-full bg-light-primary shadow-sm anim-sj-droplet motion-reduce:animate-none" />
-        </div>
-        {ripples.map((r) => (
-          <span
-            key={r.id}
-            style={{ left: r.x, top: r.y }}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border-2 border-light-primary/80 anim-sj-ripple-1 motion-reduce:animate-none"
-          />
-        ))}
-        <span className="absolute bottom-2.5 right-3 font-mono text-[10px] text-light-primary/80 bg-white/80 px-2 py-0.5 rounded">
-          点击任意处荡开波纹
-        </span>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-clouds') {
-    return (
-      <div className={`relative w-full h-44 overflow-hidden ${effect.stageClass}`}>
-        <svg viewBox="0 0 320 176" className="w-full h-full" aria-hidden="true">
-          <g className="anim-sj-cloud-a motion-reduce:animate-none" fill="#FFFFFF" fillOpacity="0.9">
-            <ellipse cx="90" cy="68" rx="46" ry="20" />
-            <ellipse cx="122" cy="56" rx="34" ry="22" />
-            <ellipse cx="64" cy="70" rx="26" ry="14" />
-          </g>
-          <g className="anim-sj-cloud-b motion-reduce:animate-none" fill="#FFFFFF" fillOpacity="0.72">
-            <ellipse cx="218" cy="118" rx="54" ry="20" />
-            <ellipse cx="246" cy="105" rx="34" ry="19" />
-            <ellipse cx="188" cy="122" rx="28" ry="14" />
-          </g>
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <span className="font-headline text-xl text-light-on-surface/85 tracking-wide">
-            轻盈云层 · 60fps
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-plane-cutout') {
-    return (
-      <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-        <svg viewBox="0 0 320 176" className="w-full h-full" aria-hidden="true">
-          <text
-            x="160"
-            y="108"
-            textAnchor="middle"
-            className="font-headline"
-            fontSize="60"
-            fontWeight="700"
-            fill="none"
-            stroke="#0037B0"
-            strokeWidth="2"
-            strokeDasharray="4 2"
-          >
-            VOYAGE
-          </text>
-          <path
-            d="M 10 132 Q 120 40 310 62"
-            fill="none"
-            stroke="#006A63"
-            strokeWidth="1.5"
-            strokeDasharray="5 5"
-          />
-          <g className="anim-sj-plane motion-reduce:animate-none">
-            <polygon points="14,0 -10,-7 -4,0 -10,7" fill="#0037B0" />
-          </g>
-        </svg>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-metaball') {
-    const filterId = `goo-${effect.id}`;
-    return (
-      <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-        <svg viewBox="0 0 320 176" className="w-full h-full" aria-hidden="true">
-          <defs>
-            <filter id={filterId}>
-              <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-              <feColorMatrix
-                in="blur"
-                mode="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
-                result="goo"
-              />
-            </filter>
-          </defs>
-          <g filter={`url(#${filterId})`}>
-            <circle cx="160" cy="88" r="28" fill="#84D5CC" className="anim-sj-blob-a motion-reduce:animate-none" />
-            <circle cx="160" cy="88" r="22" fill="#3B82F6" className="anim-sj-blob-b motion-reduce:animate-none" />
-          </g>
-        </svg>
-        <span className="absolute bottom-2.5 right-3 font-mono text-[10px] text-terminal-accent">
-          SVG GOOEY FILTER
-        </span>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-spotlight') {
-    return (
-      <div
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          setSpot({
-            x: ((e.clientX - rect.left) / rect.width) * 100,
-            y: ((e.clientY - rect.top) / rect.height) * 100,
-          });
-        }}
-        onMouseLeave={() => setSpot({ x: 50, y: 50 })}
-        className={`relative w-full h-44 overflow-hidden flex items-center justify-center cursor-none ${effect.stageClass}`}
-      >
-        <div
-          className="absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(132,213,204,0.3) 1px, transparent 1px), linear-gradient(to bottom, rgba(132,213,204,0.3) 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-            maskImage: `radial-gradient(circle 72px at ${spot.x}% ${spot.y}%, black 0%, transparent 100%)`,
-            WebkitMaskImage: `radial-gradient(circle 72px at ${spot.x}% ${spot.y}%, black 0%, transparent 100%)`,
-          }}
-        />
-        <span className="relative z-10 font-mono text-sm tracking-widest text-on-terminal">
-          MOVE TO REVEAL
-        </span>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-laser-border') {
-    return (
-      <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-        <div className="relative p-[2px] rounded-xl overflow-hidden">
-          <div
-            className="absolute -inset-8 anim-sj-laser motion-reduce:animate-none"
-            style={{
-              background:
-                'conic-gradient(from 0deg, transparent 0deg, #84D5CC 80deg, #3B82F6 140deg, transparent 200deg)',
-            }}
-          />
-          <div className="relative px-7 py-3.5 rounded-[10px] bg-terminal-bg text-on-terminal font-label text-sm flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-terminal-accent" />
-            <span>立即开启免费构建</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-holo-tilt') {
-    return (
-      <div
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          setTilt({ rx: -py * 18, ry: px * 22 });
-        }}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        className={`relative w-full h-44 overflow-hidden flex items-center justify-center [perspective:600px] ${effect.stageClass}`}
-      >
-        <div
-          style={{
-            transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          }}
-          className="w-40 h-28 rounded-xl bg-gradient-to-br from-white via-sj-primary-container to-sj-secondary-container border border-light-outline-variant shadow-md transition-transform duration-150 flex flex-col justify-between p-3.5"
-        >
-          <span className="font-mono text-[10px] text-light-primary">HOLO · 3D CARD</span>
-          <div className="flex items-end justify-between">
-            <span className="font-headline text-base text-light-on-surface">FreeLLM</span>
-            <span className="w-5 h-5 rounded-full bg-light-primary/20 border border-light-primary/40" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-magnetic') {
-    return (
-      <div
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
-          setMag({ x: dx, y: dy });
-        }}
-        onMouseLeave={() => setMag({ x: 0, y: 0 })}
-        className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}
-      >
-        <div
-          style={{ transform: `translate(${mag.x}px, ${mag.y}px)` }}
-          className="px-6 py-2.5 rounded-full bg-light-primary text-white font-label text-sm shadow-sm transition-transform duration-150 pointer-events-none"
-        >
-          靠近磁吸 · 弹性回弹
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-confetti') {
-    const pieces = Array.from({ length: 12 }, (_, i) => {
-      const angle = (i / 12) * Math.PI * 2;
-      const dist = 46 + (i % 3) * 18;
-      const colors = ['#0037B0', '#006A63', '#F2B84B', '#C87D5A', '#3B82F6', '#84D5CC'];
-      return {
-        tx: Math.cos(angle) * dist,
-        ty: Math.sin(angle) * dist - 12,
-        rot: (i * 53) % 360,
-        color: colors[i % colors.length],
-      };
-    });
-    return (
-      <div
-        onClick={(e) => {
-          e.stopPropagation();
-          setBurstKey((k) => k + 1);
-        }}
-        className={`relative w-full h-44 overflow-hidden flex items-center justify-center cursor-pointer ${effect.stageClass}`}
-      >
-        <div className="relative">
-          <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-light-secondary text-white font-label text-sm shadow-sm">
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">celebration</span>
-            <span>点击爆破彩带</span>
-          </span>
-          {burstKey > 0 && (
-            <div key={burstKey} className="pointer-events-none absolute left-1/2 top-1/2">
-              {pieces.map((p, idx) => (
-                <span
-                  key={idx}
-                  style={
-                    {
-                      backgroundColor: p.color,
-                      '--tx': `${p.tx}px`,
-                      '--ty': `${p.ty}px`,
-                      '--rot': `${p.rot}deg`,
-                    } as React.CSSProperties
-                  }
-                  className="absolute w-2.5 h-2.5 rounded-[2px] -ml-1 -mt-1 anim-sj-confetti motion-reduce:animate-none"
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-wave-type') {
-    const chars = 'FreeLLM'.split('');
-    return (
-      <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-        <div className="flex items-center gap-1 font-headline text-3xl text-light-primary">
-          {chars.map((ch, idx) => (
-            <span
-              key={idx}
-              style={{ animationDelay: `${idx * 0.12}s` }}
-              className="inline-block anim-sj-wave motion-reduce:animate-none"
-            >
-              {ch}
-            </span>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (effect.id === 'eff-glitch') {
-    return (
-      <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-        <div className="px-5 py-2 rounded-lg border border-terminal-accent/50 bg-terminal-bg text-on-terminal font-mono text-lg tracking-widest anim-sj-glitch motion-reduce:animate-none">
-          AI · READY
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className={`relative w-full h-44 overflow-hidden flex items-center justify-center ${effect.stageClass}`}>
-      <svg viewBox="0 0 320 176" className="w-full h-full" aria-hidden="true">
-        <g stroke="#0037B0" strokeOpacity="0.35" strokeDasharray="3 4" strokeWidth="1.2">
-          <line x1="60" y1="60" x2="140" y2="42" />
-          <line x1="140" y1="42" x2="210" y2="96" />
-          <line x1="210" y1="96" x2="270" y2="56" />
-          <line x1="60" y1="60" x2="112" y2="128" />
-          <line x1="112" y1="128" x2="210" y2="96" />
-          <line x1="210" y1="96" x2="256" y2="140" />
-        </g>
-        {[
-          [60, 60, '#0037B0'],
-          [140, 42, '#006A63'],
-          [210, 96, '#0037B0'],
-          [270, 56, '#006A63'],
-          [112, 128, '#006A63'],
-          [256, 140, '#0037B0'],
-        ].map(([cx, cy, fill], i) => (
-          <circle
-            key={i}
-            cx={Number(cx)}
-            cy={Number(cy)}
-            r="5"
-            fill={String(fill)}
-            className="anim-sj-float motion-reduce:animate-none"
-            style={{ animationDelay: `${i * 0.35}s` }}
-          />
-        ))}
-      </svg>
-    </div>
-  );
+interface FocusedPromptTarget {
+  id: string;
+  title: string;
+  slug: string;
+  prompt: string;
 }
 
-function ViewportLazyStage({
+function SoftLazyStage({
   eager,
   label,
   children,
@@ -499,26 +163,30 @@ function ViewportLazyStage({
           observer.disconnect();
         }
       },
-      { rootMargin: '220px' }
+      { rootMargin: '240px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, [hydrated]);
 
   return (
-    <div ref={hostRef} className="w-full h-72 bg-[#0B111A] rounded overflow-hidden border border-dark-outline-variant/60">
+    <div ref={hostRef} className="w-full h-56 bg-[#0B111A] overflow-hidden relative">
       {hydrated ? (
-        children
+        <div className="w-full h-full [&>*]:!h-full [&>*]:!rounded-none [&>*]:!border-0">
+          {children}
+        </div>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center bg-[#0B111A]">
-          <span className="font-mono text-[11px] text-dark-secondary">LAZY STAGE · STANDBY</span>
-          <span className="font-body text-label-md text-dark-on-surface-variant">{label}</span>
+        <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-6 text-center bg-gradient-to-br from-[#0F172A] via-[#131F35] to-[#0D1A2B]">
+          <span className="text-sm font-medium text-white/75">{label}</span>
           <button
             type="button"
-            onClick={() => setHydrated(true)}
-            className="mt-1 px-3 py-1 rounded border border-white/20 text-white font-label text-label-sm hover:bg-white/10"
+            onClick={(e) => {
+              e.stopPropagation();
+              setHydrated(true);
+            }}
+            className="px-4 py-1.5 rounded-full bg-white/12 border border-white/20 text-white text-xs hover:bg-white/20 transition-colors"
           >
-            立即唤醒动效画布
+            点击预览动效
           </button>
         </div>
       )}
@@ -596,7 +264,7 @@ function renderLiveDemo(kind: TestedSkillShowcase['demoKind']) {
 
 export function SkillsView({
   searchQuery,
-  activeSubMenu,
+  activeSubMenu: _activeSubMenu,
   onOpenBrief,
   onOpenCustomBrief,
   wechatLinks,
@@ -615,12 +283,27 @@ export function SkillsView({
   onToggleRecipeSkill?: (slug: string) => void;
   onOpenRecipeDrawer?: () => void;
 }) {
-  // Top sj.html Effects Gallery state
+  // Unified Target Page + Slot state governing BOTH the 12 featured artworks & the 64 interactive blocks
   const [sjCat, setSjCat] = useState<'all' | SjEffectItem['cat']>('all');
   const [targetPageId, setTargetPageId] = useState<string>(SJ_TEMPLATES[0].id);
   const [targetSlot, setTargetSlot] = useState<string>(SJ_EFFECT_SLOTS[0]);
-  const [focusedEffect, setFocusedEffect] = useState<SjEffectItem>(SJ_EFFECTS[0]);
+  const [focusedItem, setFocusedItem] = useState<FocusedPromptTarget>({
+    id: SJ_EFFECTS[0].id,
+    title: SJ_EFFECTS[0].title,
+    slug: SJ_EFFECTS[0].mappedSkillSlug,
+    prompt: SJ_EFFECTS[0].lockedPrompt,
+  });
   const [previewEffect, setPreviewEffect] = useState<SjEffectItem | null>(null);
+  const [dockExpanded, setDockExpanded] = useState(false);
+
+  React.useEffect(() => {
+    if (!previewEffect) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewEffect(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewEffect]);
 
   // Full 64-demo catalog state
   const [funcCat, setFuncCat] = useState<SkillFuncCat>('all');
@@ -639,7 +322,7 @@ export function SkillsView({
   }, [sjCat, q]);
 
   const targetPage = SJ_TEMPLATES.find((t) => t.id === targetPageId) || SJ_TEMPLATES[0];
-  const boundPrompt = `请仅在「${targetPage.title}」的「${targetSlot}」部位注入以下官方 Skill 特效，其余布局与配色保持原样：\n${focusedEffect.lockedPrompt}`;
+  const boundPrompt = `请仅在「${targetPage.title}」的「${targetSlot}」部位注入以下官方 Skill 特效，其余布局与配色保持原样：\n${focusedItem.prompt}`;
 
   const categoryCounts = useMemo(() => {
     const counts: Record<SkillFuncCat, number> = {
@@ -681,17 +364,21 @@ export function SkillsView({
   }, [q]);
 
   const channelWechatLinks = wechatLinks.filter((l) => l.channel === 'skills');
+  const skillOriginalPosts = useMemo(
+    () => ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'skills'),
+    []
+  );
 
   const openSkillBrief = (skill: Omit<TestedSkillShowcase, 'demoKind'>, index: number) => {
     onOpenCustomBrief({
       id: skill.id,
       code: String(index + 1).padStart(2, '0'),
-      cat: `亲测 Skill · ${skill.categoryLabel}`,
+      cat: `交互特效 · ${skill.categoryLabel}`,
       meta: `${skill.engineLabel} · 兼容 ${skill.compatibility.join(' / ')}`,
       title: skill.name,
       summary: `${skill.tagline}。实测结论：${skill.measuredOutcome}`,
       cmd: skill.installCmd,
-      promptExample: `请参考 ${skill.slug} 规范（${skill.tagline}），在当前页面实现该效果，并确保遵循：${skill.pitfallTip}`,
+      promptExample: `请仅在「${targetPage.title}」的「${targetSlot}」部位参考 ${skill.slug} 实现该效果（${skill.tagline}），并遵循：${skill.pitfallTip}`,
       skillMdText: buildSkillMdDocument(skill),
       skillMdUrl: skill.skillMdUrl,
       wechatSvgCode: skill.category === 'wechat-svg' ? buildWeChatSvgSnippet(skill) : undefined,
@@ -709,58 +396,57 @@ export function SkillsView({
   };
 
   return (
-    <>
-      {/* SJ.HTML Style Effects Hero + Category Filter */}
-      <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-6 lg:p-8 flex flex-col gap-5 shadow-sm">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div className="flex flex-col gap-10 pb-24">
+      {/* Unified Header + Target Page & Slot Control Deck */}
+      <section className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 lg:p-8 flex flex-col gap-6 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="flex flex-col gap-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-light-secondary">
-              <span className="w-2 h-2 rounded-full bg-light-secondary" />
-              <span>风格与特效 · 先选页面再插局部积木</span>
-            </div>
-            <h1 className="font-headline text-3xl lg:text-[2.45rem] leading-tight text-light-on-surface tracking-tight text-balance">
+            <p className="text-xs font-medium text-light-secondary tracking-wide">
+              风格与特效 · 先选页面再插局部积木
+            </p>
+            <h1 className="font-headline text-3xl lg:text-[2.4rem] leading-tight text-slate-900 tracking-tight text-balance">
               把网页点活的 12 款轻盈交互特效
             </h1>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              每一张卡片都能现场点击或悬停体验。选中目标页面和挂载部位后，下方会自动锁定官方 Skill 提示词，只改局部不动整页配色。
+            <p className="text-sm text-slate-600 leading-relaxed text-pretty">
+              全页 {12 + TESTED_SKILL_SHOWCASES.length} 款特效共用同一套选配栏与视觉风格。每一张卡片都能现场点击或悬停体验，选中目标页面与部位后自动锁定局部提示词。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => scrollToSection('section-mcp-radar')}
-              className="px-3.5 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+              onClick={() => scrollToSection('section-all-effects')}
+              className="px-4 py-2 rounded-xl border border-sj-outline-variant bg-white text-slate-700 hover:border-light-primary hover:text-light-primary text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              全部 {TESTED_SKILL_SHOWCASES.length} 款实验室 ↓
+              全部 {TESTED_SKILL_SHOWCASES.length} 款积木 ↓
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('section-vibe-playground')}
-              className="px-3.5 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+              className="px-4 py-2 rounded-xl border border-sj-outline-variant bg-white text-slate-700 hover:border-light-primary hover:text-light-primary text-xs font-semibold transition-colors whitespace-nowrap"
             >
               8 关编程工坊 ↓
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection('section-mcp-config')}
-              className="px-3.5 py-2 rounded-lg border border-sj-outline-variant bg-white text-light-on-surface hover:border-light-primary font-label text-xs whitespace-nowrap"
+              onClick={() => scrollToSection('section-skill-articles')}
+              className="px-4 py-2 rounded-xl border border-sj-outline-variant bg-white text-slate-700 hover:border-light-primary hover:text-light-primary text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              MCP 模板 ↓
+              实测与工具 ↓
             </button>
           </div>
         </div>
 
-        {/* Target Page + Slot Selector Bar */}
-        <div className="p-4 rounded-xl bg-sj-surface-low border border-sj-outline-variant/80 flex flex-col lg:flex-row lg:items-center gap-3">
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-xs text-light-primary font-semibold whitespace-nowrap">
+        {/* Unified Target Page + Slot Selector Bar */}
+        <div className="p-4 rounded-xl bg-sj-surface-low/75 border border-sj-outline-variant/80 flex flex-col lg:flex-row lg:items-center gap-4">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="text-xs font-semibold text-light-primary whitespace-nowrap">
               01 目标页面
             </span>
             <select
               aria-label="选择要加特效的页面"
               value={targetPageId}
               onChange={(e) => setTargetPageId(e.target.value)}
-              className="min-w-0 max-w-[260px] px-3 py-1.5 rounded-lg bg-white border border-sj-outline-variant font-body text-xs text-light-on-surface"
+              className="min-w-0 max-w-[260px] px-3 py-1.5 rounded-lg bg-white border border-sj-outline-variant text-xs font-medium text-slate-800 focus:border-light-primary focus:ring-0"
             >
               {SJ_TEMPLATES.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -770,7 +456,7 @@ export function SkillsView({
             </select>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 flex-1">
-            <span className="font-mono text-xs text-light-secondary font-semibold mr-1 whitespace-nowrap">
+            <span className="text-xs font-semibold text-light-secondary mr-1 whitespace-nowrap">
               02 挂载部位
             </span>
             {SJ_EFFECT_SLOTS.map((slot) => {
@@ -780,10 +466,10 @@ export function SkillsView({
                   key={slot}
                   type="button"
                   onClick={() => setTargetSlot(slot)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-label whitespace-nowrap transition-colors ${
+                  className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     active
                       ? 'bg-light-primary text-white'
-                      : 'bg-white border border-sj-outline-variant text-light-on-surface-variant hover:text-light-on-surface'
+                      : 'bg-white border border-sj-outline-variant text-slate-600 hover:text-slate-900 hover:border-slate-300'
                   }`}
                 >
                   {slot}
@@ -793,7 +479,7 @@ export function SkillsView({
           </div>
         </div>
 
-        {/* Effect Category Filter */}
+        {/* Featured 12 Filter Tabs */}
         <div role="tablist" aria-label="精选特效分类" className="flex flex-wrap items-center gap-2">
           {SJ_EFFECT_TABS.map((tab) => {
             const active = sjCat === tab.id;
@@ -804,10 +490,10 @@ export function SkillsView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSjCat(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-label whitespace-nowrap transition-colors border ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
                   active
-                    ? 'bg-light-on-surface text-white border-light-on-surface'
-                    : 'bg-white text-light-on-surface-variant border-sj-outline-variant hover:border-light-primary'
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-600 border-sj-outline-variant hover:border-slate-400 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
@@ -817,106 +503,109 @@ export function SkillsView({
         </div>
       </section>
 
-      {/* 12 Live Interactive Effect Cards */}
-      <section aria-label="12 款精选可交互网页特效" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {/* Section 1: 12 Premium Optical & Canvas Interactive Effect Artworks */}
+      <section aria-label="12 款精选可交互网页特效" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredSjEffects.map((eff) => {
-          const isFocused = focusedEffect.id === eff.id;
+          const isFocused = focusedItem.id === eff.id;
           const inPack = selectedSkillSlugs.includes(eff.mappedSkillSlug);
           return (
             <article
               key={eff.id}
-              onClick={() => setFocusedEffect(eff)}
-              className={`rounded-xl bg-light-surface-container-lowest/95 border overflow-hidden flex flex-col justify-between transition-all cursor-pointer shadow-sm ${
+              onClick={() =>
+                setFocusedItem({
+                  id: eff.id,
+                  title: eff.title,
+                  slug: eff.mappedSkillSlug,
+                  prompt: eff.lockedPrompt,
+                })
+              }
+              className={`rounded-2xl bg-white/95 border overflow-hidden flex flex-col justify-between transition-all cursor-pointer shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] ${
                 isFocused
                   ? 'border-light-primary ring-2 ring-light-primary/20'
                   : 'border-sj-outline-variant hover:border-light-primary/60'
               }`}
             >
               <div>
-                <div className="border-b border-sj-outline-variant/70">
-                  <SjEffectStage effect={eff} />
+                <div className="border-b border-sj-outline-variant/60 overflow-hidden">
+                  <PremiumEffectStage effect={eff} />
                 </div>
                 <div className="p-4 flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-title text-title-sm text-light-on-surface truncate">
+                    <h2 className="font-title text-[15px] font-semibold text-slate-900 truncate">
                       {eff.title}
                     </h2>
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-sj-surface-low text-light-secondary shrink-0 whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-light-secondary shrink-0 whitespace-nowrap">
                       {eff.badge}
                     </span>
                   </div>
-                  <p className="font-body text-xs text-light-on-surface-variant leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {eff.desc}
                   </p>
                 </div>
               </div>
 
-              <footer className="px-4 py-3 border-t border-sj-outline-variant/70 bg-sj-surface-low/60 flex items-center justify-between gap-2">
+              <div className="px-4 py-3 border-t border-sj-outline-variant/60 bg-slate-50/60 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setFocusedEffect(eff);
+                    setFocusedItem({
+                      id: eff.id,
+                      title: eff.title,
+                      slug: eff.mappedSkillSlug,
+                      prompt: eff.lockedPrompt,
+                    });
                     setPreviewEffect(eff);
                   }}
-                  className="font-label text-xs text-light-primary hover:underline whitespace-nowrap"
+                  className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
                 >
                   看提示词
                 </button>
-                <div className="flex items-center gap-2">
-                  {onToggleRecipeSkill && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleRecipeSkill(eff.mappedSkillSlug);
-                      }}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-label whitespace-nowrap border transition-colors ${
-                        inPack
-                          ? 'bg-light-primary/10 border-light-primary text-light-primary'
-                          : 'bg-white border-sj-outline-variant text-light-on-surface hover:border-light-primary'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                        {inPack ? 'check' : 'add'}
-                      </span>
-                      <span>{inPack ? '已入起飞包' : '加起飞包'}</span>
-                    </button>
-                  )}
-                </div>
-              </footer>
+                {onToggleRecipeSkill && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleRecipeSkill(eff.mappedSkillSlug);
+                    }}
+                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors ${
+                      inPack
+                        ? 'bg-light-primary/10 border-light-primary text-light-primary'
+                        : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+                      {inPack ? 'check' : 'add'}
+                    </span>
+                    <span>{inPack ? '已入起飞包' : '加起飞包'}</span>
+                  </button>
+                )}
+              </div>
             </article>
           );
         })}
       </section>
 
-      {/* Preserved Full VFX Spotlight Lab */}
-      <SkillVfxHeroLab
-        totalCount={TESTED_SKILL_SHOWCASES.length + 1}
-        onScrollToDirectory={() => scrollToSection('section-mcp-radar')}
-        onInspectRipple={() => openSkillBrief(WATER_RIPPLE_SHOWCASE, 0)}
-      />
-
-      {/* Preserved Section 2: Full 64-Demo Categorized Exhibition */}
+      {/* Section 2: Unified Full 64-Block Interactive Effects Catalog (same card anatomy & prompt binding!) */}
       <section
-        id="section-mcp-radar"
-        aria-label="按学科分类的亲测 Skill 动态展厅"
-        className="flex flex-col gap-5 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
+        id="section-all-effects"
+        aria-label="完整交互积木与特效库"
+        className="flex flex-col gap-6 scroll-mt-24"
       >
-        <header className="flex flex-col gap-4 border-b border-light-outline-variant pb-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <div className="font-mono text-[11px] text-light-secondary">
-                STYLE DIRECTORY · {TESTED_SKILL_SHOWCASES.length} 款完整分类动效与交互规范
-              </div>
-              <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface mt-0.5">
-                完整亲测动效与 Skill 样式展厅
+        <div className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-medium text-light-secondary">
+                扩展特效积木 · {TESTED_SKILL_SHOWCASES.length} 款可交互演示
+              </p>
+              <h2 className="font-headline text-2xl lg:text-[1.9rem] text-slate-900 tracking-tight">
+                更多风格与公众号 SVG 交互积木
               </h2>
-              <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-                保留全部 64 款可交互画布与公众号零 JS SVG 特效，点卡片查看用法与 Prompt，或一键加入起飞包。
+              <p className="text-sm text-slate-600">
+                与上方 12 款共用同一套目标页面与挂载部位锁。点任意卡片即可同步到底部提示词栏，或展开查看完整参数与源码。
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-label-sm">
+            <div className="flex flex-wrap items-center gap-1.5">
               {CLIENT_FILTERS.map((client) => {
                 const active = clientFilter === client;
                 return (
@@ -924,10 +613,10 @@ export function SkillsView({
                     key={client}
                     type="button"
                     onClick={() => setClientFilter(client)}
-                    className={`px-2.5 py-1 rounded-md font-mono text-[11px] whitespace-nowrap shrink-0 transition-colors ${
+                    className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-light-on-surface text-light-surface'
-                        : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
                     {client}
@@ -939,8 +628,8 @@ export function SkillsView({
 
           <div
             role="tablist"
-            aria-label="Skill 视觉与工程分类"
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant/70"
+            aria-label="交互积木分类"
+            className="flex flex-wrap items-center gap-2"
           >
             {FUNC_TABS.map((tab) => {
               const active = funcCat === tab.id;
@@ -957,10 +646,10 @@ export function SkillsView({
                     if (tab.id === 'all') setVisibleLimit(INITIAL_BATCH_SIZE);
                   }}
                   title={tab.desc}
-                  className={`px-3.5 py-1.5 rounded-md font-label text-label-md whitespace-nowrap transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
                     active
-                      ? 'bg-light-surface-container-lowest text-light-primary shadow-sm border border-light-outline-variant/60'
-                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                      ? 'bg-light-primary text-white border-light-primary'
+                      : 'bg-white text-slate-600 border-sj-outline-variant hover:border-light-primary/60 hover:text-slate-900'
                   }`}
                 >
                   {labelText}
@@ -970,29 +659,27 @@ export function SkillsView({
           </div>
 
           {(funcCat === 'wechat-svg' || clientFilter === '微信公众号') && (
-            <div className="p-4 rounded-lg bg-sj-surface-low border border-light-secondary/45 flex flex-col gap-2">
+            <div className="p-4 rounded-xl bg-sj-surface-low/80 border border-sj-outline-variant flex flex-col gap-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-light-secondary">
+                <span className="text-xs font-semibold text-light-secondary">
                   {WECHAT_TECH_GUIDE.ruleTitle}
                 </span>
-                <span className="font-mono text-[11px] text-light-on-surface-variant">
-                  下方 8 款均提供一键「复制公众号 SVG」零 JS 源码
+                <span className="text-xs text-slate-500">
+                  下方 8 款均提供一键复制公众号零 JS SVG 源码
                 </span>
               </div>
-              <p className="font-body text-body-sm text-light-on-surface">
-                {WECHAT_TECH_GUIDE.wechatRule} 技术长文最实用 4 款：{WECHAT_TECH_GUIDE.recommendedFour.join(' · ')}。
+              <p className="text-xs text-slate-700 leading-relaxed">
+                {WECHAT_TECH_GUIDE.wechatRule} 技术长文推荐：{WECHAT_TECH_GUIDE.recommendedFour.join(' · ')}。
               </p>
-              <p className="font-body text-[12px] text-light-on-surface-variant">
-                {WECHAT_TECH_GUIDE.cautionNote}
-              </p>
+              <p className="text-xs text-slate-500">{WECHAT_TECH_GUIDE.cautionNote}</p>
             </div>
           )}
-        </header>
+        </div>
 
         {visibleShowcases.length === 0 ? (
-          <div className="p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-center flex flex-col items-center gap-2">
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              当前分类或客户端筛选下暂无匹配「{searchQuery || clientFilter}」的 Skill。
+          <div className="p-10 rounded-2xl bg-white/95 border border-dashed border-slate-300 text-center flex flex-col items-center gap-3">
+            <p className="text-sm text-slate-500">
+              当前筛选下暂无匹配「{searchQuery || clientFilter}」的特效积木。
             </p>
             <button
               type="button"
@@ -1000,16 +687,18 @@ export function SkillsView({
                 setFuncCat('all');
                 setClientFilter('全部客户端');
               }}
-              className="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm"
+              className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold"
             >
-              重置查看全部样式
+              重置查看全部
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {visibleShowcases.map((skill, idx) => {
                 const inRecipe = selectedSkillSlugs.includes(skill.slug);
+                const isFocused = focusedItem.id === skill.id;
+                const lockedSkillPrompt = `[Skill: ${skill.slug}] 仅在指定部位注入「${skill.name}」（${skill.tagline}），遵守：${skill.pitfallTip}`;
                 return (
                   <article
                     key={skill.id}
@@ -1017,47 +706,73 @@ export function SkillsView({
                       if ((e.target as HTMLElement).closest('button, input, a, canvas, select')) {
                         return;
                       }
-                      openSkillBrief(skill, idx);
+                      setFocusedItem({
+                        id: skill.id,
+                        title: skill.name,
+                        slug: skill.slug,
+                        prompt: lockedSkillPrompt,
+                      });
                     }}
-                    className="cursor-pointer group h-full flex flex-col gap-2.5 p-2.5 rounded-md bg-white border border-light-outline-variant hover:border-light-primary transition-colors"
+                    className={`rounded-2xl bg-white/95 border overflow-hidden flex flex-col justify-between transition-all cursor-pointer shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] ${
+                      isFocused
+                        ? 'border-light-primary ring-2 ring-light-primary/20'
+                        : 'border-sj-outline-variant hover:border-light-primary/60'
+                    }`}
                   >
-                    <ViewportLazyStage eager={idx < 6} label={skill.name}>
-                      {renderLiveDemo(skill.demoKind)}
-                    </ViewportLazyStage>
+                    <div>
+                      <div className="border-b border-sj-outline-variant/60">
+                        <SoftLazyStage eager={idx < 6} label={skill.name}>
+                          {renderLiveDemo(skill.demoKind)}
+                        </SoftLazyStage>
+                      </div>
+                      <div className="p-4 flex flex-col gap-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-title text-[15px] font-semibold text-slate-900 truncate min-w-0 flex-1">
+                            {skill.name}
+                          </h3>
+                          <span className="text-[11px] font-medium text-light-secondary shrink-0 whitespace-nowrap">
+                            {skill.categoryLabel}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          {skill.tagline}
+                        </p>
+                      </div>
+                    </div>
 
-                    <div className="px-1 pb-0.5 flex items-center justify-between gap-2 min-w-0">
-                      <h3 className="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors truncate min-w-0 flex-1">
-                        {skill.name}
-                      </h3>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {onToggleRecipeSkill && (
-                          <button
-                            type="button"
-                            onClick={() => onToggleRecipeSkill(skill.slug)}
-                            aria-pressed={inRecipe}
-                            className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded font-label text-label-sm whitespace-nowrap shrink-0 transition-colors border ${
-                              inRecipe
-                                ? 'bg-light-primary/10 border-light-primary/40 text-light-primary'
-                                : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'
-                            }`}
-                          >
-                            <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                              {inRecipe ? 'check' : 'add'}
-                            </span>
-                            <span>{inRecipe ? '已选' : '配方'}</span>
-                          </button>
-                        )}
+                    <div className="px-4 py-3 border-t border-sj-outline-variant/60 bg-slate-50/60 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFocusedItem({
+                            id: skill.id,
+                            title: skill.name,
+                            slug: skill.slug,
+                            prompt: lockedSkillPrompt,
+                          });
+                          openSkillBrief(skill, idx);
+                        }}
+                        className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
+                      >
+                        看提示词
+                      </button>
+                      {onToggleRecipeSkill && (
                         <button
                           type="button"
-                          onClick={() => openSkillBrief(skill, idx)}
-                          className="font-label text-label-sm text-light-primary inline-flex items-center gap-0.5 shrink-0 whitespace-nowrap hover:underline"
+                          onClick={() => onToggleRecipeSkill(skill.slug)}
+                          aria-pressed={inRecipe}
+                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors ${
+                            inRecipe
+                              ? 'bg-light-primary/10 border-light-primary text-light-primary'
+                              : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
+                          }`}
                         >
-                          <span>用法</span>
-                          <span className="material-symbols-outlined text-label-md" aria-hidden="true">
-                            arrow_forward
+                          <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+                            {inRecipe ? 'check' : 'add'}
                           </span>
+                          <span>{inRecipe ? '已入起飞包' : '加起飞包'}</span>
                         </button>
-                      </div>
+                      )}
                     </div>
                   </article>
                 );
@@ -1065,9 +780,9 @@ export function SkillsView({
             </div>
 
             {shouldPaginate && (
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/75">
-                <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                  当前已加载 {visibleShowcases.length} / {filteredShowcases.length} 款样式展卡（{activeSubMenu || 'verified-skills'}）
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white/95 border border-sj-outline-variant shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+                <span className="text-xs text-slate-600 tabular-nums">
+                  已展开 {visibleShowcases.length} / {filteredShowcases.length} 款交互积木
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   {remainingCount > 0 ? (
@@ -1075,16 +790,16 @@ export function SkillsView({
                       <button
                         type="button"
                         onClick={() => setVisibleLimit((n) => n + 9)}
-                        className="px-4 py-1.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-md whitespace-nowrap"
+                        className="px-4 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold whitespace-nowrap transition-colors"
                       >
-                        按需加载下 {Math.min(9, remainingCount)} 款 →
+                        加载下 {Math.min(9, remainingCount)} 款 →
                       </button>
                       <button
                         type="button"
                         onClick={() => setVisibleLimit(filteredShowcases.length)}
-                        className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-white hover:border-light-primary font-label text-label-sm text-light-on-surface whitespace-nowrap"
+                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
                       >
-                        展开当前全部 ({filteredShowcases.length})
+                        展开全部 ({filteredShowcases.length})
                       </button>
                     </>
                   ) : (
@@ -1092,9 +807,9 @@ export function SkillsView({
                       <button
                         type="button"
                         onClick={() => setVisibleLimit(INITIAL_BATCH_SIZE)}
-                        className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-white hover:border-light-primary font-label text-label-sm text-light-on-surface whitespace-nowrap"
+                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
                       >
-                        收起至首屏精选 {INITIAL_BATCH_SIZE} 款
+                        收起至精选 {INITIAL_BATCH_SIZE} 款
                       </button>
                     )
                   )}
@@ -1105,29 +820,31 @@ export function SkillsView({
         )}
       </section>
 
-      {/* Playable 8-Level Zero-Login AI Coding Self-Study Playground */}
-      <AiCodingPlayground />
+      {/* Section 3: Zero-Login 8-Level AI Coding Workshop */}
+      <div id="section-vibe-playground" className="scroll-mt-24">
+        <AiCodingPlayground />
+      </div>
 
       <AdSenseSlot placement="feed" />
 
-      {/* Section 3: MCP Quick Config + Optional Collapsible Extended Skill Index */}
+      {/* Section 4: Unified MCP Config + Extended Skill Index */}
       <section
         id="section-mcp-config"
         aria-label="MCP 客户端配置与备选技能索引"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-24"
       >
-        <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-light-outline-variant/75 pb-2.5">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
+        <div className="lg:col-span-5 rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-4 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+          <div className="flex items-center justify-between border-b border-sj-outline-variant/70 pb-3">
+            <h2 className="font-headline text-xl text-slate-900">
               MCP 通用配置模板
             </h2>
-            <span className="font-mono text-mono-sm text-light-secondary">JSON-RPC 2.0</span>
+            <span className="text-xs text-light-secondary">JSON-RPC 2.0</span>
           </div>
-          <pre className="p-3.5 rounded-lg bg-[#0B111A] text-dark-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
+          <pre className="p-4 rounded-xl bg-terminal-bg text-on-terminal font-mono text-xs overflow-x-auto leading-relaxed">
             {MCP_CONFIG_JSON}
           </pre>
-          <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant/75">
-            <span className="font-body text-body-sm text-light-on-surface-variant">
+          <div className="flex items-center justify-between pt-2 border-t border-sj-outline-variant/70">
+            <span className="text-xs text-slate-500">
               适用于 Claude Code / Cursor / Cline
             </span>
             <CopyButton
@@ -1135,40 +852,40 @@ export function SkillsView({
               label="复制配置"
               copiedLabel="已复制"
               icon="content_copy"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-light-primary text-white text-xs font-medium whitespace-nowrap"
             />
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/75 pb-2.5">
+        <div className="lg:col-span-7 rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-4 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sj-outline-variant/70 pb-3">
             <div>
-              <h2 className="font-headline text-headline-sm text-light-on-surface">
-                备选开源 Skill 速查索引（按需展开）
+              <h2 className="font-headline text-xl text-slate-900">
+                开源 Skill 速查索引
               </h2>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                收起长列表避免首屏渲染负担，仅当你需要按关键词查找冷门工具时再展开查阅。
+              <p className="text-xs text-slate-500 mt-0.5">
+                按需展开查阅更多社区工具与规范仓库。
               </p>
             </div>
             <button
               type="button"
               aria-expanded={showIndexAppendix}
               onClick={() => setShowIndexAppendix((v) => !v)}
-              className="px-3.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-label text-label-md text-light-on-surface whitespace-nowrap"
+              className="px-4 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-light-primary text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
             >
               {showIndexAppendix ? '收起索引表' : `展开速查 (${appendixSkills.length})`}
             </button>
           </div>
 
           {showIndexAppendix ? (
-            <div className="divide-y divide-light-outline-variant max-h-80 overflow-y-auto">
+            <div className="divide-y divide-sj-outline-variant/70 max-h-80 overflow-y-auto">
               {appendixSkills.map((s) => (
-                <div key={s.id} className="py-2.5 flex items-center justify-between gap-3">
+                <div key={s.id} className="py-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-title text-title-sm text-light-on-surface truncate">
+                    <div className="text-sm font-semibold text-slate-900 truncate">
                       {s.name}
                     </div>
-                    <div className="font-body text-label-md text-light-on-surface-variant truncate">
+                    <div className="text-xs text-slate-500 truncate mt-0.5">
                       {s.description}
                     </div>
                   </div>
@@ -1178,7 +895,7 @@ export function SkillsView({
                         href={s.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
+                        className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
                       >
                         GitHub ↗
                       </a>
@@ -1187,71 +904,69 @@ export function SkillsView({
                       text={s.cloneCommand}
                       label="复制"
                       icon="content_copy"
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-sj-outline-variant bg-slate-50 text-xs whitespace-nowrap"
                     />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
-              当前默认聚焦上方 {TESTED_SKILL_SHOWCASES.length + 1} 款互不重复、带实时交互动效的核心 Skill（所有自研动效均已生成标准{' '}
+            <p className="text-sm text-slate-600 leading-relaxed">
+              页面默认聚焦上方 {12 + TESTED_SKILL_SHOWCASES.length} 款互不重复、可直接互动的特效积木，均已配备标准{' '}
               <a
                 href="/skills/README.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-light-primary hover:underline font-mono"
+                className="text-light-primary hover:underline font-mono text-xs"
               >
                 skills/*/SKILL.md
               </a>{' '}
-              可直接复制带走）；如需检索更多 GitHub 社区仓库，点击右上角「展开速查」即可。
+              规范文档。需要查找更多 GitHub 社区仓库时，点击右上角「展开速查」即可。
             </p>
           )}
         </div>
       </section>
 
-      {/* Moved from HomeView: 高潜开源雷达 (GitHub Radar) */}
+      {/* Section 5: GitHub Radar (unified light card grid) */}
       {(freellmData.radar || []).length > 0 && (
         <section
           id="section-github-radar"
           aria-label="高潜开源雷达"
-          className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm scroll-mt-24"
+          className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] scroll-mt-24"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/75 pb-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sj-outline-variant/70 pb-3">
             <div>
-              <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-                高潜开源雷达
-              </h2>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                经手实测的开源 Skill、MCP 与效率工具追踪。
+              <h2 className="font-headline text-xl text-slate-900">高潜开源雷达</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                持续追踪的开源 Skill、MCP 与效率工具。
               </p>
             </div>
             <button
               type="button"
               onClick={() => onOpenBrief('mcp-ctx')}
-              className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
             >
               查看精选摘要 →
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {(freellmData.radar || []).slice(0, 6).map((repo, idx) => (
               <a
                 key={`${repo.id}-${idx}`}
                 href={repo.repo || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 rounded-lg bg-white border border-sj-outline-variant hover:border-light-primary transition-colors flex items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-slate-50/75 border border-sj-outline-variant/80 hover:border-light-primary hover:bg-white transition-all flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="font-mono text-mono-sm text-light-on-surface truncate">
+                  <div className="font-mono text-xs font-medium text-slate-900 truncate">
                     {repo.name}
                   </div>
-                  <div className="font-body text-body-sm text-light-on-surface-variant line-clamp-1">
+                  <div className="text-xs text-slate-500 line-clamp-1 mt-1">
                     {repo.summary}
                   </div>
                 </div>
-                <span className="font-mono text-mono-sm text-light-primary shrink-0">
+                <span className="text-[11px] font-medium text-light-primary shrink-0">
                   {repo.license}
                 </span>
               </a>
@@ -1260,23 +975,25 @@ export function SkillsView({
         </section>
       )}
 
-      {/* Section 4: Skill Deep Evaluation & Animated GIF Articles */}
-      <section aria-label="Skill 动效与提效实测长文" className="flex flex-col gap-4 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-light-outline-variant pb-2">
+      {/* Section 6: Unified Editorial Articles & Original Breakdowns (zero copy-command clutter on articles!) */}
+      <section
+        id="section-skill-articles"
+        aria-label="Skill 动效与提效实测长文"
+        className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-sj-outline-variant/70 pb-3">
           <div>
-            <h2 className="font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
-              Skill 深度动效实测长文与 GIF 图解 ({SKILL_EVAL_DOCS.length} 篇)
+            <h2 className="font-headline text-xl text-slate-900">
+              动效实测长文与原创拆解 ({SKILL_EVAL_DOCS.length + skillOriginalPosts.length} 篇)
             </h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              配套公众号动图 + 原生 SMIL 架构图推送稿件，拆解每款特效的性能红线与可复用 SKILL.md 写法。
+            <p className="text-xs text-slate-500 mt-0.5">
+              拆解每款特效的性能边界、设计美感要点与可复用提示词写法。
             </p>
           </div>
-          <span className="font-mono text-label-sm text-light-secondary">
-            GIF + SMIL SVG · 2026-12 实测
-          </span>
+          <span className="text-xs text-light-secondary">图文拆解 · 2026-12</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
           {SKILL_EVAL_DOCS.map((doc) => {
             const matchedWeChatUrl = findPublishedWeChatUrlForTitle(doc.title, wechatLinks);
             const openDocBrief = () => {
@@ -1286,110 +1003,101 @@ export function SkillsView({
             return (
               <article
                 key={doc.id}
-                className="h-full flex flex-col justify-between gap-3.5 p-5 rounded-lg bg-white border border-light-outline-variant/85 hover:border-light-primary/60 transition-colors"
+                onClick={openDocBrief}
+                className="h-full flex flex-col justify-between gap-3 p-5 rounded-xl bg-slate-50/60 border border-sj-outline-variant/80 hover:border-light-primary hover:bg-white transition-all cursor-pointer"
               >
-                <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
-                    <span className="text-light-primary font-semibold">{doc.code}</span>
-                    <span className="tabular-nums">{doc.date}</span>
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums">
+                    <span className="text-light-primary font-medium">{doc.code}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{doc.date}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">{doc.tags.slice(0, 2).join(' / ')}</span>
                   </div>
-                  <h3 className="font-title text-title-md text-light-on-surface leading-snug">
+                  <h3 className="font-title text-[15px] font-semibold text-slate-900 leading-snug">
                     {doc.title}
                   </h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
                     {doc.summary}
                   </p>
-                  <div className="font-mono text-label-sm text-light-secondary truncate">
-                    {doc.tags.map((t) => `#${t}`).join(' ')}
-                  </div>
                 </div>
 
-                <footer className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/75">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={openDocBrief}
-                      className="font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-sj-outline-variant/60">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openDocBrief();
+                    }}
+                    className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
+                  >
+                    阅读全文 →
+                  </button>
+                  {matchedWeChatUrl && (
+                    <a
+                      href={matchedWeChatUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs text-light-secondary hover:underline whitespace-nowrap"
                     >
-                      阅读全文要点 →
-                    </button>
-                    {matchedWeChatUrl && (
-                      <a
-                        href={matchedWeChatUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
-                      >
-                        公众号原文 ↗
-                      </a>
-                    )}
-                  </div>
-                  <CopyButton
-                    text={doc.cmd}
-                    label="复制命令"
-                    icon="content_copy"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm whitespace-nowrap"
-                  />
-                </footer>
+                      公众号原文 ↗
+                    </a>
+                  )}
+                </div>
               </article>
             );
           })}
+
+          {skillOriginalPosts.map((post, idx) => (
+            <article
+              key={post.id}
+              onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
+              className="h-full flex flex-col justify-between gap-3 p-5 rounded-xl bg-slate-50/60 border border-sj-outline-variant/80 hover:border-light-primary hover:bg-white transition-all cursor-pointer"
+            >
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <span className="text-light-secondary font-medium">{post.originLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readMinutes} 分钟阅读</span>
+                </div>
+                <h3 className="font-title text-[15px] font-semibold text-slate-900 leading-snug">
+                  {post.title}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                  {post.summary}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-sj-outline-variant/60">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenCustomBrief(originalPostToBrief(post, idx));
+                  }}
+                  className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
+                >
+                  阅读全文 →
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {(() => {
-        const skillOriginalPosts = ORIGINAL_HOME_POSTS.filter((p) => p.channel === 'skills');
-        if (skillOriginalPosts.length === 0) return null;
-        return (
-          <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-4 shadow-sm">
-            <h2 className="font-headline text-headline-sm text-light-on-surface">
-              Skill 动效原创拆解
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {skillOriginalPosts.map((post, idx) => (
-                <article
-                  key={post.id}
-                  className="rounded-lg bg-white border border-sj-outline-variant p-4 flex flex-col justify-between gap-2.5 hover:border-light-primary transition-colors"
-                >
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-secondary">
-                      {post.originLabel} · {post.readMinutes} 分钟阅读
-                    </span>
-                    <h3 className="font-title text-title-md text-light-on-surface leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
-                      {post.summary}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenCustomBrief(originalPostToBrief(post, idx))}
-                    className="self-start font-label text-label-sm text-light-primary hover:underline"
-                  >
-                    展开全文摘要 →
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
-        );
-      })()}
-
       {channelWechatLinks.length > 0 && (
         <WeChatLinkGrid
-          title="我的公众号 · Skill 动效实测与拆解"
+          title="我的公众号 · 风格与动效参考"
           links={channelWechatLinks}
           searchQuery={searchQuery}
           onOpenPoolManager={onOpenPoolManager}
         />
       )}
 
-
       {/* Preview Locked Prompt Modal */}
       {previewEffect && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={previewEffect.title}
@@ -1400,24 +1108,24 @@ export function SkillsView({
             className="w-full max-w-xl rounded-2xl bg-white border border-sj-outline-variant shadow-2xl overflow-hidden"
           >
             <div className="border-b border-sj-outline-variant">
-              <SjEffectStage effect={previewEffect} />
+              <PremiumEffectStage effect={previewEffect} />
             </div>
-            <div className="p-5 flex flex-col gap-3">
+            <div className="p-6 flex flex-col gap-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-headline text-xl text-light-on-surface">{previewEffect.title}</h3>
-                  <p className="font-mono text-xs text-light-secondary mt-0.5">{previewEffect.spec}</p>
+                  <h3 className="font-headline text-xl text-slate-900">{previewEffect.title}</h3>
+                  <p className="text-xs text-light-secondary mt-0.5">{previewEffect.spec}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPreviewEffect(null)}
-                  className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
                   aria-label="关闭弹窗"
                 >
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
                 </button>
               </div>
-              <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {previewEffect.desc}
               </p>
               <div className="rounded-xl bg-terminal-bg text-on-terminal p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap">
@@ -1428,7 +1136,7 @@ export function SkillsView({
                   <button
                     type="button"
                     onClick={() => onToggleRecipeSkill(previewEffect.mappedSkillSlug)}
-                    className="px-4 py-2 rounded-lg border border-sj-outline-variant text-xs font-label text-light-on-surface hover:border-light-primary"
+                    className="px-4 py-2 rounded-xl border border-sj-outline-variant text-xs font-medium text-slate-700 hover:border-light-primary"
                   >
                     {selectedSkillSlugs.includes(previewEffect.mappedSkillSlug) ? '已加入起飞包' : '+ 加入我的起飞包'}
                   </button>
@@ -1438,7 +1146,7 @@ export function SkillsView({
                   label="复制锁定提示词"
                   copiedLabel="已复制"
                   icon="content_copy"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-white text-xs font-label"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-light-primary text-white text-xs font-medium"
                 />
               </div>
             </div>
@@ -1446,41 +1154,63 @@ export function SkillsView({
         </div>
       )}
 
-      {/* Fixed Bottom Floating Locked Skill Prompt Dock */}
+      {/* Collapsible Bottom Floating Locked Skill Prompt Dock */}
       <div className="fixed inset-x-0 bottom-0 z-30 pointer-events-none px-4 pb-3">
-        <div className="pointer-events-auto max-w-5xl mx-auto rounded-2xl bg-terminal-bg/95 backdrop-blur-md text-on-terminal border border-white/15 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-terminal-accent">
-              <span>官方 Skill 固定提示词</span>
-              <span aria-hidden="true">·</span>
-              <span className="truncate">{focusedEffect.title}</span>
-              <span aria-hidden="true">→</span>
-              <span className="text-on-terminal/80 truncate">{targetSlot}</span>
+        {dockExpanded ? (
+          <div className="pointer-events-auto max-w-5xl mx-auto rounded-2xl bg-terminal-bg/95 backdrop-blur-md text-on-terminal border border-white/15 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-terminal-accent">
+                <span>已锁定特效提示词</span>
+                <span aria-hidden="true">·</span>
+                <span className="truncate font-medium text-white">{focusedItem.title}</span>
+                <span aria-hidden="true">→</span>
+                <span className="text-on-terminal/80 truncate">{targetSlot}</span>
+              </div>
+              <p className="font-mono text-[11px] text-on-terminal/70 truncate mt-0.5">
+                {focusedItem.prompt}
+              </p>
             </div>
-            <p className="font-mono text-[11px] text-on-terminal/75 truncate mt-0.5">
-              {focusedEffect.lockedPrompt}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <CopyButton
-              text={boundPrompt}
-              label="复制锁定提示词"
-              copiedLabel="已复制"
-              icon="content_copy"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-terminal-accent text-terminal-bg font-label text-xs whitespace-nowrap"
-            />
-            {onOpenRecipeDrawer && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <CopyButton
+                text={boundPrompt}
+                label="复制锁定提示词"
+                copiedLabel="已复制"
+                icon="content_copy"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terminal-accent text-terminal-bg font-medium text-xs whitespace-nowrap"
+              />
+              {onOpenRecipeDrawer && (
+                <button
+                  type="button"
+                  onClick={onOpenRecipeDrawer}
+                  className="px-3.5 py-2 rounded-xl border border-white/25 text-white hover:bg-white/10 font-medium text-xs whitespace-nowrap"
+                >
+                  起飞包 ({selectedSkillSlugs.length})
+                </button>
+              )}
               <button
                 type="button"
-                onClick={onOpenRecipeDrawer}
-                className="px-3.5 py-2 rounded-lg border border-white/25 text-white hover:bg-white/10 font-label text-xs whitespace-nowrap"
+                onClick={() => setDockExpanded(false)}
+                aria-label="收起提示词栏"
+                className="px-2.5 py-2 rounded-xl border border-white/20 text-white/80 hover:bg-white/10 text-xs whitespace-nowrap"
               >
-                起飞包 ({selectedSkillSlugs.length})
+                收起
               </button>
-            )}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="max-w-[1400px] mx-auto flex justify-end">
+            <button
+              type="button"
+              onClick={() => setDockExpanded(true)}
+              className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terminal-bg/95 text-on-terminal border border-white/15 shadow-xl text-xs font-medium hover:bg-terminal-bg transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-terminal-accent" aria-hidden="true" />
+              <span className="truncate max-w-[160px] sm:max-w-[240px]">已锁定：{focusedItem.title}</span>
+              <span className="text-terminal-accent">展开</span>
+            </button>
+          </div>
+        )}
       </div>
-    </>
+    </div>
   );
 }

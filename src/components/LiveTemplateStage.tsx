@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
+import { SARAH_MEDIA, WEDDING_MEDIA } from './DynamicCardCover';
+import imgCorvidCamera from '../assets/images/tpl_corvid_camera_1797677351692.jpg';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal
@@ -80,98 +82,173 @@ export function LiveTemplateStage({
       return <PediatricClinicDemo deviceMode={deviceMode} />;
     case 'internet-hospital':
       return <InternetHospitalDemo deviceMode={deviceMode} />;
+    case 'corvid-camera':
+      return <CorvidCameraDemo deviceMode={deviceMode} />;
+    case 'standup-comedian':
+      return <StandupComedianDemo deviceMode={deviceMode} />;
+    case 'podcast-talkshow':
+      return <PodcastTalkshowDemo deviceMode={deviceMode} />;
+    case 'terminal-resume':
+      return <TerminalResumeDemo deviceMode={deviceMode} />;
+    case 'editorial-bio':
+      return <EditorialBioDemo deviceMode={deviceMode} />;
+    case 'zine-cv':
+      return <ZineCvDemo deviceMode={deviceMode} />;
+    case 'creator-presskit':
+      return <CreatorPresskitDemo deviceMode={deviceMode} />;
     default:
       return null;
   }
 }
 
-/* ---------------- NEW 1. 婚礼请柬 ---------------- */
+/* ---------------- NEW 1. 海边婚礼请柬（多图轮播 + 动态海浪） ---------------- */
 function WeddingInviteDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
   const [name, setName] = useState('周安琪');
   const [guests, setGuests] = useState(2);
   const [rsvp, setRsvp] = useState<'idle' | 'yes' | 'no'>('idle');
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % WEDDING_MEDIA.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
-    <div className="w-full h-full bg-[#F7F3EC] text-[#3A312C] p-4 sm:p-5 flex flex-col justify-between gap-3 overflow-y-auto">
-      <div className="text-center border-b border-[#E4DBCE] pb-2.5">
-        <p className="font-serif text-xl sm:text-2xl tracking-wider text-[#2C2521]">林夕 &amp; 顾言</p>
-        <p className="text-[11px] tracking-widest text-[#8B7566] mt-0.5 tabular-nums">2027.05.20 · WEDDING INVITATION</p>
+    <div className="w-full h-full bg-[#FBF6F0] text-[#3A312C] flex flex-col overflow-y-auto">
+      {/* Seaside Hero Slideshow with rolling ocean waves */}
+      <div className="relative h-44 sm:h-52 w-full overflow-hidden shrink-0 bg-[#E8DFD4]">
+        {WEDDING_MEDIA.map((m, idx) => (
+          <img
+            key={m.caption}
+            src={m.src}
+            alt={m.caption}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              idx === slideIdx ? 'opacity-100 anim-wedding-ken' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-amber-900/10 to-transparent" />
+
+        {/* Rolling waves */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-11 overflow-hidden">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-[140%] h-full anim-wave-a">
+            <path d="M0,58 C200,10 380,108 560,55 C760,0 940,98 1120,50 C1160,40 1185,46 1200,48 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.34)" />
+          </svg>
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-0 w-[140%] h-full anim-wave-b">
+            <path d="M0,76 C220,118 400,26 620,76 C840,120 990,34 1200,72 L1200,120 L0,120 Z" fill="rgba(251,246,240,0.92)" />
+          </svg>
+        </div>
+
+        <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2 text-white">
+          <div className="drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+            <p className="font-serif text-xl sm:text-2xl tracking-wider">林夕 &amp; 顾言</p>
+            <p className="text-[11px] text-white/90 tracking-wide">
+              2027.05.20 · {WEDDING_MEDIA[slideIdx].caption}
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5">
+            {WEDDING_MEDIA.map((m, idx) => (
+              <button
+                key={m.caption}
+                type="button"
+                aria-label={`切换到 ${m.caption}`}
+                onClick={() => setSlideIdx(idx)}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === slideIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className={`grid gap-3 my-auto ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-12'}`}>
-        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-5'} rounded-xl bg-white/80 border border-[#E6DDD0] p-3 flex flex-col gap-2.5`}>
-          <p className="text-xs font-bold text-[#2C2521]">婚礼日程</p>
-          {[
-            { time: '14:30', label: '户外草坪仪式' },
-            { time: '18:00', label: '玻璃花房晚宴' },
-            { time: '21:30', label: '露台微醺派对' },
-          ].map((it) => (
-            <div key={it.time} className="flex items-center gap-2 text-xs">
-              <span className="font-mono text-[11px] text-[#A67C6D] tabular-nums">{it.time}</span>
-              <span className="text-[#4E433D]">{it.label}</span>
-            </div>
+      {/* Photo thumbnail strip + schedule + RSVP */}
+      <div className="p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
+        <div className="grid grid-cols-3 gap-2">
+          {WEDDING_MEDIA.map((m, idx) => (
+            <button
+              key={m.caption}
+              type="button"
+              onClick={() => setSlideIdx(idx)}
+              className={`relative aspect-[16/9] rounded-lg overflow-hidden border transition-all ${
+                idx === slideIdx
+                  ? 'border-[#B87B64] ring-2 ring-[#B87B64]/35'
+                  : 'border-[#E6DDD0] opacity-75 hover:opacity-100'
+              }`}
+            >
+              <img src={m.src} alt={m.caption} className="w-full h-full object-cover" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-1.5 py-0.5 text-[9.5px] text-white truncate text-left">
+                {m.caption}
+              </span>
+            </button>
           ))}
         </div>
 
-        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-7'} rounded-xl bg-white border border-[#E6DDD0] p-3 flex flex-col gap-2.5`}>
-          <p className="text-xs font-bold text-[#2C2521]">宾客回执 RSVP</p>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="请输入宾客姓名"
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E3D9CB] text-xs text-[#2C2521] focus:outline-none focus:border-[#A67C6D]"
-          />
-          <div className="flex items-center justify-between text-xs text-[#5E524B]">
-            <span>出席人数</span>
-            <div className="flex items-center gap-2">
+        <div className={`grid gap-2.5 ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-12'}`}>
+          <div className={`${deviceMode === 'mobile' ? '' : 'col-span-5'} rounded-xl bg-white border border-[#E6DDD0] p-3 flex flex-col gap-2`}>
+            <p className="text-xs font-bold text-[#2C2521]">海边婚礼日程</p>
+            {[
+              { time: '16:30', label: '悬崖白纱海景仪式' },
+              { time: '18:00', label: '日落香槟晚宴' },
+              { time: '20:30', label: '沙滩星光篝火派对' },
+            ].map((it) => (
+              <div key={it.time} className="flex items-center gap-2 text-xs">
+                <span className="font-mono text-[11px] text-[#B87B64] tabular-nums">{it.time}</span>
+                <span className="text-[#4E433D]">{it.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className={`${deviceMode === 'mobile' ? '' : 'col-span-7'} rounded-xl bg-white border border-[#E6DDD0] p-3 flex flex-col gap-2`}>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-bold text-[#2C2521]">宾客回执 RSVP</p>
+              <div className="flex items-center gap-1.5 text-xs">
+                <button type="button" onClick={() => setGuests((g) => Math.max(1, g - 1))} className="w-5 h-5 rounded bg-[#F2ECE3] font-bold">-</button>
+                <span className="font-mono w-3 text-center tabular-nums">{guests}</span>
+                <button type="button" onClick={() => setGuests((g) => Math.min(6, g + 1))} className="w-5 h-5 rounded bg-[#F2ECE3] font-bold">+</button>
+                <span className="text-[10px] text-[#7D6B5D]">位</span>
+              </div>
+            </div>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="请输入宾客姓名"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E3D9CB] text-xs text-[#2C2521] focus:outline-none focus:border-[#B87B64]"
+            />
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                className="w-6 h-6 rounded bg-[#F2ECE3] text-[#2C2521] font-bold"
+                onClick={() => setRsvp('yes')}
+                className={`py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
+                  rsvp === 'yes' ? 'bg-[#B87B64] text-white' : 'bg-[#F3ECE6] text-[#6B4E42] hover:bg-[#EAE0D7]'
+                }`}
               >
-                -
+                准时赴约
               </button>
-              <span className="font-mono w-4 text-center tabular-nums">{guests}</span>
               <button
                 type="button"
-                onClick={() => setGuests((g) => Math.min(6, g + 1))}
-                className="w-6 h-6 rounded bg-[#F2ECE3] text-[#2C2521] font-bold"
+                onClick={() => setRsvp('no')}
+                className={`py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
+                  rsvp === 'no' ? 'bg-[#6F8275] text-white' : 'bg-[#EEF2EF] text-[#4C6153] hover:bg-[#E1E8E3]'
+                }`}
               >
-                +
+                遗憾缺席
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => setRsvp('yes')}
-              className={`py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
-                rsvp === 'yes' ? 'bg-[#A67C6D] text-white' : 'bg-[#F3ECE6] text-[#6B4E42] hover:bg-[#EAE0D7]'
-              }`}
-            >
-              准时赴约
-            </button>
-            <button
-              type="button"
-              onClick={() => setRsvp('no')}
-              className={`py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
-                rsvp === 'no' ? 'bg-[#6F8275] text-white' : 'bg-[#EEF2EF] text-[#4C6153] hover:bg-[#E1E8E3]'
-              }`}
-            >
-              遗憾缺席
-            </button>
-          </div>
         </div>
-      </div>
 
-      <p className="text-center text-[11px] text-[#7D6B5D]">
-        {rsvp === 'yes'
-          ? `已收到 ${name || '宾客'} 的回执：共 ${guests} 位准时出席，期待相见。`
-          : rsvp === 'no'
-          ? `已收到 ${name || '宾客'} 的祝福，我们改日再聚。`
-          : '点击「准时赴约」体验宾客实时 RSVP 回执交互'}
-      </p>
+        <p className="text-center text-[11px] text-[#7D6B5D]">
+          {rsvp === 'yes'
+            ? `已收到 ${name || '宾客'} 的回执：共 ${guests} 位准时赴约，海边见。`
+            : rsvp === 'no'
+            ? `已收到 ${name || '宾客'} 的祝福，感谢心意。`
+            : '点击缩略图切换婚照，填写姓名后点「准时赴约」体验回执'}
+        </p>
+      </div>
     </div>
   );
 }
@@ -430,21 +507,68 @@ function PersonalReadingDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' 
   );
 }
 
-/* ---------------- NEW 5. 个人主页 ---------------- */
+/* ---------------- NEW 5. 个人主页（Sarah Chen 连贯动作肖像） ---------------- */
 function PersonalHomepageDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
   const [copied, setCopied] = useState(false);
+  const [poseIdx, setPoseIdx] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const id = window.setInterval(() => {
+      setPoseIdx((p) => (p + 1) % SARAH_MEDIA.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [autoPlay]);
+
   return (
     <div className="w-full h-full bg-[#F4F5F7] text-slate-900 p-4 flex flex-col gap-3 overflow-y-auto">
       <div className={`grid gap-3 flex-1 min-h-0 ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-12'}`}>
-        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-5'} rounded-xl bg-white border border-slate-200 p-3.5 flex flex-col justify-between gap-2`}>
+        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-5'} rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2.5`}>
           <div>
-            <div className="w-10 h-10 rounded-full bg-slate-900 text-white font-serif text-base flex items-center justify-center mb-2">
-              SC
+            <div className="relative aspect-[4/4.2] w-full rounded-lg overflow-hidden bg-slate-100 mb-2.5">
+              {SARAH_MEDIA.map((pose, idx) => (
+                <img
+                  key={pose.label}
+                  src={pose.src}
+                  alt={`Sarah Chen - ${pose.label}`}
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 anim-sarah-breathe ${
+                    idx === poseIdx ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
+              <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-slate-950/65 text-white text-[10px] font-medium backdrop-blur-sm">
+                {SARAH_MEDIA[poseIdx].label}
+              </span>
             </div>
             <p className="font-serif font-bold text-base">Sarah Chen</p>
             <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-              独立产品设计师 · 专注极简工具与排版美学
+              独立产品设计师 · 伦敦 · 实时连贯动作展示
             </p>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {SARAH_MEDIA.map((pose, idx) => (
+              <button
+                key={pose.label}
+                type="button"
+                onClick={() => {
+                  setAutoPlay(false);
+                  setPoseIdx(idx);
+                }}
+                className={`px-2 py-1 rounded text-[10px] font-semibold transition-colors ${
+                  idx === poseIdx ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {pose.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setAutoPlay((v) => !v)}
+              className="px-2 py-1 rounded text-[10px] font-semibold border border-slate-300 text-slate-700 ml-auto"
+            >
+              {autoPlay ? '暂停连播' : '自动连播'}
+            </button>
           </div>
           <button
             type="button"
@@ -462,12 +586,26 @@ function PersonalHomepageDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile'
           <div className="rounded-xl bg-white border border-slate-200 p-3">
             <p className="text-[11px] font-semibold text-slate-400">代表作品</p>
             <p className="text-sm font-bold text-slate-900 mt-0.5">The Minimalist Journals</p>
-            <p className="text-[11px] text-slate-500">一套帮助深度思考与每日写作的安静数字工具集</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">一套帮助深度思考与每日写作的安静数字工具集</p>
           </div>
           <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-1.5">
             <p className="text-[11px] font-semibold text-slate-400">近期日志</p>
             <p className="text-xs text-slate-700">12.10 · 极简界面的留白比例经验</p>
             <p className="text-xs text-slate-700">11.28 · 信息过载时代如何做减法</p>
+            <p className="text-xs text-slate-700">10.15 · 用微动效给个人网站一点体温</p>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-800">
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                <span>London, UK</span>
+              </div>
+              <p className="text-[10px] text-slate-500">可预约远程品牌设计合作</p>
+            </div>
+            <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-800">☕ 正在喝手冲</span>
+              <p className="text-[10px] text-slate-500">在读 E.B. White 随笔集</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1226,9 +1364,13 @@ function DrinkMenuDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
   );
 }
 
-/* ---------------- 8. 圣诞二维码树 ---------------- */
+/* ---------------- 8. 圣诞二维码树（顺序追光 / 波浪呼吸 / 星闪） ---------------- */
 function QrTreeDemo() {
   const [theme, setTheme] = useState<'gold' | 'neon' | 'snow'>('gold');
+  const [mode, setMode] = useState<'chase' | 'wave' | 'sparkle' | 'steady'>('chase');
+  const [speed, setSpeed] = useState<'slow' | 'fast'>('fast');
+  const [tick, setTick] = useState(0);
+
   const palette = {
     gold: ['#F59E0B', '#FDE68A', '#FB923C', '#FEF3C7'],
     neon: ['#38BDF8', '#A78BFA', '#34D399', '#F472B6'],
@@ -1236,30 +1378,87 @@ function QrTreeDemo() {
   }[theme];
 
   const rows = [1, 3, 5, 7, 9];
+  const totalNodes = rows.reduce((a, b) => a + b, 0);
+
+  useEffect(() => {
+    if (mode === 'steady') return;
+    const ms = speed === 'fast' ? 120 : 280;
+    const id = window.setInterval(() => setTick((t) => t + 1), ms);
+    return () => window.clearInterval(id);
+  }, [mode, speed]);
+
+  let runningIndex = 0;
+
   return (
     <div className="w-full h-full bg-[#090E18] text-white p-4 sm:p-5 flex items-center justify-between gap-4 overflow-hidden">
       <div className="flex-1 flex flex-col items-center justify-center gap-1.5">
-        <span className="material-symbols-outlined text-amber-300 text-[22px] animate-pulse">star</span>
+        <span
+          className="material-symbols-outlined text-amber-300 text-[24px] anim-fairy-star"
+          style={{ filter: 'drop-shadow(0 0 10px rgba(251,191,36,0.9))' }}
+        >
+          star
+        </span>
         {rows.map((count, rIdx) => (
           <div key={rIdx} className="flex gap-1.5">
-            {Array.from({ length: count }).map((_, cIdx) => (
-              <span
-                key={cIdx}
-                className="w-4 h-4 sm:w-5 sm:h-5 rounded-[3px] transition-colors duration-300 animate-pulse"
-                style={{
-                  backgroundColor: palette[(rIdx + cIdx) % palette.length],
-                  animationDelay: `${(rIdx * 110 + cIdx * 90) % 700}ms`,
-                  boxShadow: `0 0 8px ${palette[(rIdx + cIdx) % palette.length]}88`,
-                }}
-              />
-            ))}
+            {Array.from({ length: count }).map((_, cIdx) => {
+              const idx = runningIndex++;
+              const color = palette[(rIdx + cIdx) % palette.length];
+              let intensity = 0.72;
+              if (mode === 'chase') {
+                const head = tick % totalNodes;
+                const dist = (head - idx + totalNodes) % totalNodes;
+                intensity = dist === 0 ? 1 : dist <= 3 ? 0.85 - dist * 0.16 : dist <= 6 ? 0.35 : 0.16;
+              } else if (mode === 'wave') {
+                const activeRow = tick % rows.length;
+                const rowDist = Math.abs(activeRow - rIdx);
+                intensity = rowDist === 0 ? 1 : rowDist === 1 ? 0.52 : 0.18;
+              } else if (mode === 'sparkle') {
+                const lit = (idx * 7 + tick * 5) % 4 === 0;
+                intensity = lit ? 1 : 0.22;
+              }
+              return (
+                <span
+                  key={cIdx}
+                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-[3px] transition-all duration-150"
+                  style={{
+                    backgroundColor: color,
+                    opacity: intensity,
+                    transform: `scale(${intensity > 0.8 ? 1.15 : 0.92})`,
+                    boxShadow: intensity > 0.65 ? `0 0 ${intensity * 12}px ${color}` : 'none',
+                  }}
+                />
+              );
+            })}
           </div>
         ))}
         <div className="w-6 h-5 bg-amber-900 rounded-sm mt-1" />
       </div>
 
-      <div className="w-36 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3 flex flex-col gap-2.5 text-xs">
-        <span className="font-bold text-[11px] text-white/90">灯光主题控制</span>
+      <div className="w-40 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3 flex flex-col gap-2 text-xs shrink-0">
+        <span className="font-bold text-[11px] text-white/90">闪烁模式</span>
+        <div className="grid grid-cols-2 gap-1">
+          {(
+            [
+              { id: 'chase', label: '顺序追光' },
+              { id: 'wave', label: '波浪呼吸' },
+              { id: 'sparkle', label: '星闪' },
+              { id: 'steady', label: '常亮' },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMode(m.id)}
+              className={`px-1.5 py-1 rounded text-[10px] font-semibold transition-colors ${
+                mode === m.id ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-white/75 hover:bg-white/20'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        <span className="font-bold text-[11px] text-white/90 mt-1">灯光主题</span>
         {(
           [
             { id: 'gold', label: '圣诞暖金' },
@@ -1271,13 +1470,21 @@ function QrTreeDemo() {
             key={opt.id}
             type="button"
             onClick={() => setTheme(opt.id)}
-            className={`px-2.5 py-1.5 rounded-lg text-left text-[11px] transition-colors ${
+            className={`px-2.5 py-1 rounded-lg text-left text-[10.5px] transition-colors ${
               theme === opt.id ? 'bg-white text-slate-900 font-bold' : 'bg-white/5 text-white/75 hover:bg-white/15'
             }`}
           >
             {opt.label}
           </button>
         ))}
+
+        <button
+          type="button"
+          onClick={() => setSpeed((s) => (s === 'fast' ? 'slow' : 'fast'))}
+          className="mt-1 px-2 py-1 rounded border border-white/20 text-[10px] text-white/85 hover:bg-white/10"
+        >
+          速度：{speed === 'fast' ? '灵动快闪' : '舒缓慢闪'}
+        </button>
       </div>
     </div>
   );
@@ -1743,6 +1950,447 @@ function InternetHospitalDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile'
           </p>
           <span className="text-[10px] text-sky-700 font-semibold">下次复诊提醒：7 天后</span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: Corvid M1 相机快门闪光灯交互演示 ---------------- */
+function CorvidCameraDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [flashCount, setFlashCount] = useState(0);
+  const [flashKey, setFlashKey] = useState(0);
+  const [autoStrobe, setAutoStrobe] = useState(true);
+  const [iso, setIso] = useState('ISO 400');
+
+  const triggerShutter = () => {
+    setFlashKey((k) => k + 1);
+    setFlashCount((c) => c + 1);
+  };
+
+  useEffect(() => {
+    if (!autoStrobe) return;
+    const id = window.setInterval(() => {
+      setFlashKey((k) => k + 1);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [autoStrobe]);
+
+  return (
+    <div className="w-full h-full bg-[#090B0E] text-white p-4 flex flex-col gap-3 overflow-hidden">
+      <div className="relative flex-1 min-h-0 rounded-xl overflow-hidden border border-white/15 bg-black">
+        <img
+          src={imgCorvidCamera}
+          alt="Corvid M1"
+          className="w-full h-full object-cover"
+        />
+
+        {/* Viewfinder AF brackets */}
+        <div
+          key={`af-${flashKey}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[52%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 anim-camera-af"
+        >
+          <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-amber-400" />
+          <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-amber-400" />
+          <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-amber-400" />
+          <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-amber-400" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-amber-400" />
+        </div>
+
+        {/* Lens radial flash bloom */}
+        {flashKey > 0 && (
+          <div
+            key={`bloom-${flashKey}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[52%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.98)_0%,rgba(255,215,150,0.6)_34%,transparent_72%)] anim-camera-flash-instant"
+          />
+        )}
+
+        {/* Instant full-screen strobe flash */}
+        {flashKey > 0 && (
+          <div
+            key={`flash-${flashKey}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-white mix-blend-screen anim-camera-flash-instant"
+          />
+        )}
+
+        {/* HUD overlay */}
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/90">
+          <span className="px-2 py-0.5 rounded bg-black/60 border border-white/15 backdrop-blur-sm">
+            M · 1/250s · f/1.4 · {iso}
+          </span>
+          <span className="px-2 py-0.5 rounded bg-black/60 border border-amber-400/50 text-amber-300 backdrop-blur-sm">
+            已拍摄 {flashCount} 张
+          </span>
+        </div>
+      </div>
+
+      <div className={`flex ${deviceMode === 'mobile' ? 'flex-col' : 'flex-row items-center'} justify-between gap-2`}>
+        <div className="flex items-center gap-1.5">
+          {['ISO 100', 'ISO 400', 'ISO 1600'].map((val) => (
+            <button
+              key={val}
+              type="button"
+              onClick={() => setIso(val)}
+              className={`px-2 py-1 rounded text-[10px] font-mono transition-colors ${
+                iso === val ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 text-white/75 hover:bg-white/20'
+              }`}
+            >
+              {val}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setAutoStrobe((v) => !v)}
+            className="px-2 py-1 rounded border border-white/20 text-[10px] text-white/80 hover:bg-white/10"
+          >
+            自动闪光：{autoStrobe ? '开' : '关'}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={triggerShutter}
+          className="px-4 py-1.5 rounded-full bg-white text-slate-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 hover:bg-amber-300 transition-colors"
+        >
+          <span className="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>
+          <span>咔嚓拍摄（闪光）</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 海外脱口秀巡演站 ---------------- */
+function StandupComedianDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [jokeIdx, setJokeIdx] = useState(0);
+  const [booked, setBooked] = useState<string | null>(null);
+  const jokes = [
+    '「在伦敦打车就像找前任复合——起步价很高，而且永远绕路。」',
+    '「AI 抢不走脱口秀演员的工作，因为机器人还没学会在冷场时强颜欢笑。」',
+    '「我爸问我什么时候找份正经工作，我说我现在每天逗笑 800 个人，比他公司年会管用。」',
+  ];
+  const shows = [
+    { city: 'New York · Beacon Theatre', date: '10/18', status: '余票紧张' },
+    { city: 'London · Hammersmith Apollo', date: '10/25', status: '可购票' },
+    { city: 'Chicago · Chicago Theatre', date: '11/01', status: '可购票' },
+  ];
+
+  return (
+    <div className="w-full h-full bg-[#110D0A] text-[#F7F1E8] p-4 flex flex-col justify-between gap-3 overflow-y-auto relative">
+      <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+        <div>
+          <p className="font-serif text-lg tracking-wide text-amber-200">ALEXEI VOLKOV</p>
+          <p className="text-[10px] text-amber-100/60">Stand-Up Comedy · World Tour 2027</p>
+        </div>
+        <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+          ● LIVE 巡演中
+        </span>
+      </div>
+
+      <div className="rounded-xl bg-[#1C1611] border border-amber-400/20 p-3.5 flex flex-col gap-2">
+        <p className="text-[10px] font-mono text-amber-400">热门 Crowd Work 现场摘录</p>
+        <p className="text-xs sm:text-sm leading-relaxed text-amber-50">{jokes[jokeIdx]}</p>
+        <button
+          type="button"
+          onClick={() => setJokeIdx((i) => (i + 1) % jokes.length)}
+          className="self-start px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-bold hover:bg-amber-300"
+        >
+          换个段子哈哈一下
+        </button>
+      </div>
+
+      <div className={`grid gap-2 ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-3'}`}>
+        {shows.map((s) => (
+          <div key={s.city} className="rounded-lg bg-white/5 border border-white/10 p-2.5 flex flex-col gap-1.5">
+            <span className="font-mono text-[10px] text-amber-300">{s.date} · {s.status}</span>
+            <span className="text-[11px] font-semibold truncate">{s.city}</span>
+            <button
+              type="button"
+              onClick={() => setBooked(s.city)}
+              className={`py-1 rounded text-[10px] font-bold transition-colors ${
+                booked === s.city ? 'bg-emerald-400 text-slate-950' : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+              }`}
+            >
+              {booked === s.city ? '已锁座占位' : '抢购门票'}
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 深夜播客脱口秀 ---------------- */
+function PodcastTalkshowDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [ep, setEp] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const episodes = [
+    { num: 'EP 247', title: '建筑与未来城市漫谈', guest: 'Aisha Khan', dur: '52:10' },
+    { num: 'EP 246', title: '凌晨三点还在写代码的人', guest: 'Kenji Tanaka', dur: '44:28' },
+    { num: 'EP 245', title: '喜剧演员如何克服冷场', guest: 'Marcus Cole', dur: '61:05' },
+  ];
+
+  return (
+    <div className="w-full h-full bg-[#0C1A1D] text-white p-4 flex flex-col justify-between gap-3 overflow-y-auto">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="font-serif text-lg text-amber-200">The Late Night Conversation</p>
+          <p className="text-[10px] text-teal-200/70">Elias Thorne 深夜对谈播客</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-bold"
+        >
+          {playing ? '⏸ 暂停' : '▶ 播放'}
+        </button>
+      </div>
+
+      <div className="rounded-xl bg-[#13292D] border border-teal-400/20 p-3.5 flex flex-col gap-3">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-bold text-amber-200">{episodes[ep].num} · {episodes[ep].title}</span>
+          <span className="font-mono text-[10px] text-teal-200/70">{episodes[ep].dur}</span>
+        </div>
+        <div className="h-12 flex items-end gap-1 px-1">
+          {Array.from({ length: 28 }).map((_, i) => (
+            <span
+              key={i}
+              className={`flex-1 rounded-full bg-gradient-to-t from-teal-400 to-amber-300 ${playing ? 'anim-eq-bar' : ''}`}
+              style={{
+                height: `${28 + ((i * 23) % 72)}%`,
+                animationDelay: `${(i * 90) % 900}ms`,
+              }}
+            />
+          ))}
+        </div>
+        <p className="text-[10.5px] text-teal-100/75">本期嘉宾：{episodes[ep].guest}</p>
+      </div>
+
+      <div className={`grid gap-2 ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-3'}`}>
+        {episodes.map((item, idx) => (
+          <button
+            key={item.num}
+            type="button"
+            onClick={() => {
+              setEp(idx);
+              setPlaying(true);
+            }}
+            className={`p-2.5 rounded-lg text-left border transition-colors ${
+              idx === ep ? 'bg-amber-400/15 border-amber-300/60' : 'bg-white/5 border-white/10 hover:bg-white/10'
+            }`}
+          >
+            <p className="font-mono text-[10px] text-amber-300">{item.num}</p>
+            <p className="text-[11px] font-semibold truncate">{item.title}</p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 命令行交互简历 ---------------- */
+function TerminalResumeDemo({ deviceMode: _deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const cmds: Record<string, string[]> = {
+    whoami: ['Lex · 全栈开发者 & 创意前端工程师', '擅长把冰冷的功能做成有体温、有动效的网页。'],
+    experience: ['├─ 2021-至今 · Studio Form · 高级前端负责人', '├─ 2019-2021 · InnoLabs · 全栈工程师', '└─ 2017-2019 · PixelCore · UI 动效开发'],
+    skills: ['React / TypeScript / Tailwind / WebGL / Node.js', '审美在线 · 性能洁癖 · 乐于写好玩的小工具'],
+    contact: ['Email: lex@terminal.dev', 'GitHub: github.com/lex-creative'],
+    fun: ['☕ 每天 3 杯手冲 | 🎸 周末弹木吉他 | 🐱 一只叫 Pixel 的橘猫'],
+  };
+  const [active, setActive] = useState<string>('whoami');
+
+  return (
+    <div className="w-full h-full bg-[#0B0F14] text-emerald-300 font-mono p-4 flex flex-col gap-3 overflow-y-auto text-xs">
+      <div className="flex items-center gap-1.5 border-b border-white/10 pb-2">
+        <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+        <span className="ml-2 text-[10.5px] text-slate-400">lex@portfolio:~</span>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {Object.keys(cmds).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setActive(k)}
+            className={`px-2.5 py-1 rounded text-[10.5px] transition-colors ${
+              active === k
+                ? 'bg-emerald-400 text-slate-950 font-bold'
+                : 'bg-white/10 text-emerald-200 hover:bg-white/15'
+            }`}
+          >
+            $ {k}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex-1 rounded-xl bg-[#111822] border border-emerald-500/20 p-3.5 flex flex-col gap-1.5 leading-relaxed">
+        <p className="text-amber-300">lex@portfolio:~$ {active}</p>
+        {cmds[active].map((line) => (
+          <p key={line} className="text-slate-100">{line}</p>
+        ))}
+        <p className="text-emerald-400/70 mt-auto pt-2 text-[10px]">点击上方任意命令切换输出内容 _</p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 杂志风故事简历 ---------------- */
+function EditorialBioDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [ch, setCh] = useState(0);
+  const chapters = [
+    { key: '01 起源', title: '从纸媒排版到数字叙事', quote: '「好设计像一篇耐读的散文，不喧哗却让人久久记得。」', body: '毕业于伦敦皇家艺术学院，早年为独立杂志做版式设计，后来把纸张留白带入网页世界。' },
+    { key: '02 理念', title: '用真实的故事连接人与品牌', quote: '「冰冷的参数会被遗忘，但打动人心的节奏永远有效。」', body: '坚持少即是多的视觉克制，拒绝模板化的廉价弹窗与套路排版。' },
+    { key: '03 作品', title: '跨越伦敦、巴黎与纽约的合作', quote: '「每一个项目，都是一次共同编写新章节的旅程。」', body: '服务过独立书店、精品咖啡、艺术画廊与科技初创品牌。' },
+    { key: '04 愿景', title: '做有生命力的安静网页', quote: '「希望十年后再打开你的网站，依然觉得体面、温柔。」', body: '目前开放远程品牌官网与个人数字花园定制预约。' },
+  ];
+
+  return (
+    <div className="w-full h-full bg-[#F7F3EA] text-[#2B2622] p-4 sm:p-5 flex flex-col justify-between gap-3 overflow-y-auto">
+      <div className="flex items-baseline justify-between border-b border-[#D8CEC0] pb-2">
+        <span className="font-serif text-lg font-bold">ELIZA CARTER</span>
+        <span className="text-[10px] text-[#8A7360]">叙事型「关于我」简历</span>
+      </div>
+
+      <div className={`grid gap-3 my-auto ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-12'}`}>
+        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-4'} flex flex-col gap-1.5`}>
+          {chapters.map((c, idx) => (
+            <button
+              key={c.key}
+              type="button"
+              onClick={() => setCh(idx)}
+              className={`px-3 py-2 rounded-lg text-left text-xs font-serif transition-colors ${
+                idx === ch ? 'bg-[#A85537] text-white font-semibold' : 'bg-white/70 text-[#5C4E44] hover:bg-white'
+              }`}
+            >
+              {c.key}
+            </button>
+          ))}
+        </div>
+        <div className={`${deviceMode === 'mobile' ? '' : 'col-span-8'} rounded-xl bg-white border border-[#E5DCCF] p-4 flex flex-col gap-2`}>
+          <p className="font-serif text-base font-bold text-[#2B2622]">{chapters[ch].title}</p>
+          <p className="text-xs italic text-[#A85537] border-l-2 border-[#A85537] pl-2.5">
+            {chapters[ch].quote}
+          </p>
+          <p className="text-xs text-[#544A42] leading-relaxed">{chapters[ch].body}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 复古拼贴创意简历 ---------------- */
+function ZineCvDemo({ deviceMode: _deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [flipped, setFlipped] = useState(false);
+
+  return (
+    <div className="w-full h-full bg-[#F6F2E8] text-slate-900 p-4 flex flex-col justify-between gap-3 overflow-y-auto">
+      <div className="flex items-center justify-between">
+        <span className="font-black text-base tracking-tight text-blue-700">MAYA CHEN // ZINE CV</span>
+        <button
+          type="button"
+          onClick={() => setFlipped((f) => !f)}
+          className="px-3 py-1 rounded-full bg-rose-600 text-white text-[10.5px] font-bold hover:bg-rose-700"
+        >
+          {flipped ? '切回正经履历' : '翻面看真实趣闻'}
+        </button>
+      </div>
+
+      <div className="rounded-xl bg-white border-2 border-blue-700 shadow-[4px_4px_0_#1D4ED8] p-4 flex flex-col gap-2.5 my-auto">
+        {!flipped ? (
+          <>
+            <span className="inline-block self-start px-2 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold">
+              正经履历面
+            </span>
+            <p className="text-sm font-bold">独立视觉总监 · 7 年品牌与印刷经验</p>
+            <div className="space-y-1.5 text-xs">
+              {[
+                { name: '品牌识别', pct: 92, color: 'bg-blue-700' },
+                { name: '插画拼贴', pct: 86, color: 'bg-rose-600' },
+                { name: '交互网页', pct: 78, color: 'bg-blue-700' },
+              ].map((sk) => (
+                <div key={sk.name} className="flex items-center gap-2">
+                  <span className="w-16 text-[11px] font-semibold">{sk.name}</span>
+                  <div className="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div className={`h-full ${sk.color}`} style={{ width: `${sk.pct}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <span className="inline-block self-start px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">
+              有趣彩蛋面
+            </span>
+            <p className="text-xs leading-relaxed">• 收集了 140 多本各国旧地铁图和独立小刊物。</p>
+            <p className="text-xs leading-relaxed">• 写方案前必须把桌上的彩色荧光笔按色相排齐。</p>
+            <p className="text-xs leading-relaxed">• 坚信「不好玩的简历是对读简历人时间的浪费」。</p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW: 演讲者媒体简介包 ---------------- */
+function CreatorPresskitDemo({ deviceMode: _deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [len, setLen] = useState<'short' | 'med' | 'long'>('short');
+  const [copied, setCopied] = useState(false);
+
+  const bios = {
+    short: 'Elara Vance，独立设计总监与峰会讲者，专注以人为本的极简数字产品体验。',
+    med: 'Elara Vance 拥有 12 年跨国设计团队管理经验，长期探索设计伦理、排版美学与极简软件工具，曾受邀在 Cobalt、DesignThink 等国际峰会发表主题演讲。',
+    long: '过去十二年间，Elara 曾主导多家知名科技与文化机构的品牌与界面升级。她相信优秀的设计不应制造焦虑，而是帮助人们更专注地思考与创作。目前常驻阿姆斯特丹，定期出版设计周报并举办线下极简工作坊。',
+  };
+
+  return (
+    <div className="w-full h-full bg-[#DCE3EC] text-slate-900 p-4 flex flex-col justify-between gap-3 overflow-y-auto">
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-sm text-slate-900">ELARA VANCE · Press Kit &amp; Bio</span>
+        <div className="flex gap-1">
+          {(
+            [
+              { id: 'short', label: '50 字简介' },
+              { id: 'med', label: '主持词版' },
+              { id: 'long', label: '完整故事' },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setLen(t.id)}
+              className={`px-2 py-1 rounded text-[10px] font-semibold ${
+                len === t.id ? 'bg-blue-700 text-white' : 'bg-white text-slate-600'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-white border border-slate-200 p-4 flex flex-col gap-3 my-auto">
+        <p className="text-xs sm:text-sm leading-relaxed text-slate-700">{bios[len]}</p>
+        <button
+          type="button"
+          onClick={() => {
+            if (navigator.clipboard) navigator.clipboard.writeText(bios[len]).catch(() => {});
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1600);
+          }}
+          className="self-start px-3.5 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800"
+        >
+          {copied ? '已复制当前简介' : '一键复制此版本 Bio'}
+        </button>
+      </div>
+
+      <div className="rounded-lg bg-white/80 px-3 py-2 text-[11px] text-slate-600 flex items-center justify-between">
+        <span>NOW 此刻近况：筹备 2027 极简工作坊</span>
+        <span className="font-mono text-[10px] text-blue-700">高清头像包可下载</span>
       </div>
     </div>
   );
