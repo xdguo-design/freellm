@@ -88,19 +88,24 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
   },
   agents: {
     page: 'agents',
-    title: 'Agent 专题系列：Gemini 避坑、Orca 蜂群与 Claude 替代｜FreeLLM',
+    title: 'Agent 专题系列：Muse、Codex、Gemini 避坑与 Orca 蜂群｜FreeLLM',
     description:
-      '系统梳理 Gemini 防短信风控、Orca 多代理 DAG 路由、Claude Code 免费模型桥接及 Antigravity 使用限制（22 篇实操）。',
+      '22 个工具开荒专栏（Muse、Trae、Cursor、Claude Code、Codex、Gemini CLI、Antigravity、Copilot、国产 CodeBuddy 等）+ 10 个系列 37 篇实操：安装、插件、选模型、免费接力与选型速览。',
     kicker: 'GEO 结构化摘要 · Agent 专题系列',
-    tldr: '截至 2026-12-17，FreeLLM Agent 专题覆盖 5 大系列 22 篇实战文档：解决 Gemini 账号风控短信验证、Antigravity 个人免费额度与地区限制、Claude Code 第三方免费接口桥接、以及 Orca 异构 DAG 多模型并发降本方案。',
-    updatedAt: '2026-12-17',
+    tldr: '截至 2026-12-20，FreeLLM Agent 专题覆盖 22 个工具开荒专栏与 10 大系列 37 篇实战文档：从 Meta Muse 个人 Agent、Codex、Antigravity、Copilot，到国产 CodeBuddy、Kimi 与开源 Cline/OpenCode/Aider 的 BYOK 免费接力，每款标注适合谁、强项、短板、免费机制与国内可用性。',
+    updatedAt: '2026-12-20',
     facts: [
-      { label: '专题系列数', value: '5 大完整系列 · 22 篇结构化实操长文' },
-      { label: '重点实战系列', value: 'Gemini 4/3.8 避坑与 CLI (8篇) · Orca 多代理舰队 (5篇)' },
+      { label: '工具与系列数', value: '22 个工具开荒专栏 · 10 大系列 · 37 篇结构化实操长文' },
+      { label: '重点实战系列', value: 'Muse 个人 Agent (4篇) · Gemini 避坑与 CLI (8篇) · Orca 多代理舰队 (5篇)' },
       { label: '工具实测边界', value: '诚实区分“能接第三方接口”与“Tool Call 稳定可用”' },
-      { label: '可执行资产', value: '每篇均附验证命令、避坑清单与 YAML 模板' },
+      { label: '可执行资产', value: '每款工具附安装命令、配置模板、免费接力路线与避坑清单' },
     ],
     faqs: [
+      {
+        question: 'Meta Muse 和 ChatGPT、Manus 有什么不一样？',
+        answer:
+          'ChatGPT 是对话型助手，Manus 是云端任务型 Agent，Muse 是 Meta 的个人 Agent：有自己的电脑、浏览器与长期记忆，能连接邮箱日历、跑定时任务、后台并行子代理并交付文档/网页等成品，关键操作先经用户确认。FreeLLM 已收录 Muse 开荒专栏与 4 篇实战系列。',
+      },
       {
         question: 'Claude Code、Cursor 和 Google Antigravity 免费版额度怎么区分？',
         answer:
