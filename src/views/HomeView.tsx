@@ -525,7 +525,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           const isPicked = selectedTemplate?.id === tpl.id;
           const isNew = idx < 6 && isTemplateNew(tpl);
           const isSaved = savedSet.has(tpl.id);
-          const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew;
+          const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew && !tpl.ownProductIcon;
           return (
             <article
               key={tpl.id}
@@ -585,7 +585,17 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   </svg>
                 </button>
 
-                {isNew && (
+                {tpl.ownProductIcon && (
+                  <span
+                    title="站长自研在线产品，点开详情可直达演示站"
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-950/70 text-white text-[10px] font-bold tracking-wide leading-none shadow-sm backdrop-blur-md"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                    自研产品
+                  </span>
+                )}
+
+                {isNew && !tpl.ownProductIcon && (
                   <span
                     title={tpl.publishedAt ? `上线日期：${tpl.publishedAt}（7 天内自动标记）` : '本周新上线'}
                     className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
