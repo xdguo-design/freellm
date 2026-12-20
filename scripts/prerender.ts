@@ -1,0 +1,289 @@
+// Build-time prerender: generate real-path static pages from src data so
+// crawlers/AdSense see indexable HTML instead of a single hash-routed SPA.
+// Runs after `vite build` (see package.json "build"). Output goes to dist/;
+// nothing generated here is committed to the repo.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { AGENT_SERIES } from '../src/data/originalContent.ts';
+import { TESTED_SKILL_SHOWCASES, WATER_RIPPLE_SHOWCASE } from '../src/data/skillShowcases.ts';
+import { MODEL_EVAL_DOCS } from '../src/data/modelDocs.ts';
+import { MEDICAL_SEMANTIC_ARTICLES } from '../src/data/medicalSeries.ts';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://freellm.top';
+const ADSENSE = 'ca-pub-2461062743308239';
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const synced = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/freellmSyncedData.json'), 'utf8'));
+const offers: any[] = synced.offers;
+const skills: any[] = [WATER_RIPPLE_SHOWCASE, ...TESTED_SKILL_SHOWCASES];
+const articles = AGENT_SERIES.flatMap((s) => s.articles.map((a) => ({ ...a, seriesName: s.name })));
+
+const esc = (s: unknown) =>
+  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const trunc = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+const NAV = [
+  ['/', '首页'],
+  ['/offers/', '免费资源'],
+  ['/models/', '模型评测'],
+  ['/agents/', 'Agent 教程'],
+  ['/skills/', 'Skill 特效'],
+  ['/ontology/', 'AI 知识库'],
+  ['/deploy/', '上线部署'],
+] as const;
+
+interface Page { url: string; title: string; desc: string; body: string; type?: string; date?: string }
+const pages: Page[] = [];
+const add = (p: Page) => pages.push(p);
+
+function layout(p: Page): string {
+  const canonical = SITE + p.url;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': p.type || 'WebPage',
+    name: p.title,
+    description: p.desc,
+    url: canonical,
+    inLanguage: 'zh-CN',
+    ...(p.date ? { dateModified: p.date } : {}),
+    isPartOf: { '@type': 'WebSite', name: 'FreeLLM', url: SITE + '/' },
+  };
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(p.title)} · FreeLLM</title>
+<meta name="description" content="${esc(trunc(p.desc))}" />
+<link rel="canonical" href="${canonical}" />
+<meta property="og:type" content="${p.type === 'Article' ? 'article' : 'website'}" />
+<meta property="og:site_name" content="FreeLLM" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="${canonical}" />
+<meta property="og:title" content="${esc(p.title)}" />
+<meta property="og:description" content="${esc(trunc(p.desc))}" />
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 20px 64px;line-height:1.8;color:#1e293b}nav a{margin-right:16px;color:#1d4ed8;text-decoration:none}h1{font-size:28px;line-height:1.4}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;vertical-align:top}th{background:#f8fafc;width:180px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px}.meta{color:#64748b;font-size:14px}footer{margin-top:48px;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px}</style>
+</head>
+<body>
+<nav>${NAV.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
+<main>
+${p.body}
+</main>
+<footer>FreeLLM（freellm.top）· 免费 AI 资源与 Agent 实战 · <a href="/">返回首页</a> · <a href="/sitemap.xml">站点地图</a></footer>
+</body>
+</html>
+`;
+}
+
+const list = (items: { url: string; title: string; desc?: string }[]) =>
+  `<ul>${items.map((i) => `<li><a href="${i.url}">${esc(i.title)}</a>${i.desc ? ` — ${esc(trunc(i.desc, 90))}` : ''}</li>`).join('\n')}</ul>`;
+
+const sectionsHtml = (sections: any[] = []) =>
+  sections
+    .map(
+      (s) => `<h2>${esc(s.heading)}</h2>${(s.paragraphs || []).map((t: string) => `<p>${esc(t)}</p>`).join('')}${
+        s.bullets?.length ? `<ul>${s.bullets.map((b: string) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''
+      }${
+        s.table
+          ? `<table><tr>${s.table.headers.map((h: string) => `<th>${esc(h)}</th>`).join('')}</tr>${s.table.rows
+              .map((r: string[]) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)
+              .join('')}</table>`
+          : ''
+      }${s.code ? `<pre>${esc(s.code)}</pre>` : ''}${s.callout ? `<p><strong>${esc(s.callout)}</strong></p>` : ''}`,
+    )
+    .join('\n');
+
+// ---- Offers ----
+add({
+  url: '/offers/',
+  title: '免费 AI API 与工具资源目录',
+  desc: `共 ${offers.length} 条免费 AI 资源，标注免费额度、绑卡要求、国内可用性与核验日期。`,
+  body: `<h1>免费 AI API 与工具资源目录</h1><p>共 ${offers.length} 条资源，数据同步于 ${esc(synced.syncedAt)}，每条标注免费机制、访问条件与最后核验日期，额度以官方页面为准。</p>${list(
+    offers.map((o) => ({ url: `/offers/${o.id}/`, title: o.name, desc: o.freeSummary })),
+  )}`,
+});
+for (const o of offers) {
+  add({
+    url: `/offers/${o.id}/`,
+    title: o.name,
+    desc: o.freeSummary || o.why || o.name,
+    type: 'Article',
+    date: o.lastVerifiedAt,
+    body: `<p class="meta"><a href="/offers/">免费资源</a> / ${esc(o.provider)}</p><h1>${esc(o.name)}</h1>
+<p>${esc(o.why || o.freeSummary || '')}</p>
+<table>
+<tr><th>提供方</th><td>${esc(o.provider)}</td></tr>
+<tr><th>模型/产品</th><td>${esc(o.model)}</td></tr>
+<tr><th>免费机制</th><td>${esc(o.freeSummary)}</td></tr>
+<tr><th>有效期</th><td>${esc(o.validity)}</td></tr>
+<tr><th>访问条件</th><td>${esc(o.access)}</td></tr>
+<tr><th>可用地区</th><td>${esc(o.availability)}</td></tr>
+${o.endpoint ? `<tr><th>接口地址</th><td>${esc(o.endpoint)}</td></tr>` : ''}
+<tr><th>最后核验</th><td>${esc(o.lastVerifiedAt)}</td></tr>
+</table>
+${o.curlExample ? `<h2>调用示例</h2><pre>${esc(o.curlExample)}</pre>` : ''}
+<p>官方入口：<a href="${esc(o.registerUrl)}" rel="noopener">${esc(o.registerUrl)}</a>（免费额度与限流以官方控制台为准）</p>
+<h2>相关资源</h2>${list(offers.filter((x) => x.id !== o.id && x.productType === o.productType).slice(0, 5).map((x) => ({ url: `/offers/${x.id}/`, title: x.name })))}`,
+  });
+}
+
+// ---- Model eval docs ----
+add({
+  url: '/models/',
+  title: '免费大模型深度评测',
+  desc: `${MODEL_EVAL_DOCS.length} 篇模型评测与选型文档，附实测数据与接入方法。`,
+  body: `<h1>免费大模型深度评测</h1>${list(MODEL_EVAL_DOCS.map((d) => ({ url: `/models/${d.id}/`, title: d.title, desc: d.summary })))}<h2>免费资源目录</h2><p><a href="/offers/">查看全部 ${offers.length} 条免费 AI 资源</a></p>`,
+});
+for (const d of MODEL_EVAL_DOCS) {
+  add({
+    url: `/models/${d.id}/`,
+    title: d.title,
+    desc: d.summary,
+    type: 'Article',
+    date: d.date,
+    body: `<p class="meta"><a href="/models/">模型评测</a> / ${esc(d.categoryLabel)} · ${esc(d.date)}</p><h1>${esc(d.title)}</h1><p>${esc(d.summary)}</p>${
+      d.points?.length ? `<h2>要点</h2><ul>${d.points.map((t: string) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''
+    }${sectionsHtml(d.sections)}${d.cmd ? `<h2>命令</h2><pre>${esc(d.cmd)}</pre>` : ''}`,
+  });
+}
+
+// ---- Agent articles ----
+add({
+  url: '/agents/',
+  title: 'Agent 教程与实战系列',
+  desc: `${AGENT_SERIES.length} 个系列共 ${articles.length} 篇 Agent 工具实战教程。`,
+  body: `<h1>Agent 教程与实战系列</h1>${AGENT_SERIES.map(
+    (s) => `<h2>${esc(s.name)}</h2><p>${esc(s.description)}</p>${list(s.articles.map((a) => ({ url: `/agents/${a.id}/`, title: a.title, desc: a.summary })))}`,
+  ).join('\n')}`,
+});
+for (const a of articles) {
+  add({
+    url: `/agents/${a.id}/`,
+    title: a.title,
+    desc: a.summary,
+    type: 'Article',
+    date: a.date,
+    body: `<p class="meta"><a href="/agents/">Agent 教程</a> / ${esc(a.seriesName)} · ${esc(a.chapter)} · ${esc(a.date)}</p><h1>${esc(a.title)}</h1><p>${esc(a.summary)}</p>${
+      a.points?.length ? `<h2>核心要点</h2><ul>${a.points.map((t: string) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''
+    }${sectionsHtml(a.sections)}${
+      a.checklist?.length ? `<h2>实操清单</h2><ul>${a.checklist.map((t: string) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''
+    }${a.cmd ? `<h2>命令</h2><pre>${esc(a.cmd)}</pre>` : ''}${
+      a.externalUrl ? `<p>原文：<a href="${esc(a.externalUrl)}" rel="noopener">${esc(a.externalUrl)}</a></p>` : ''
+    }<h2>同系列文章</h2>${list(articles.filter((x) => x.seriesId === a.seriesId && x.id !== a.id).map((x) => ({ url: `/agents/${x.id}/`, title: x.title })))}`,
+  });
+}
+
+// ---- Skills ----
+add({
+  url: '/skills/',
+  title: 'Skill 特效与工具实验室',
+  desc: `${skills.length} 款可交互 Skill 特效与工具，附实测场景、性能数据与安装命令。`,
+  body: `<h1>Skill 特效与工具实验室</h1><p>共 ${skills.length} 款，每款标注实测场景、实测结果、避坑提示与安装方式。</p>${list(
+    skills.map((s) => ({ url: `/skills/${s.slug}/`, title: s.name, desc: s.tagline })),
+  )}`,
+});
+for (const s of skills) {
+  add({
+    url: `/skills/${s.slug}/`,
+    title: s.name,
+    desc: s.tagline,
+    type: 'Article',
+    body: `<p class="meta"><a href="/skills/">Skill 实验室</a> / ${esc(s.categoryLabel)} · ${esc(s.engineLabel)}</p><h1>${esc(s.name)}</h1><p>${esc(s.tagline)}</p>
+<table>
+<tr><th>来源</th><td>${esc(s.sourceRef)}</td></tr>
+<tr><th>实测场景</th><td>${esc(s.testedScenario)}</td></tr>
+<tr><th>实测结果</th><td>${esc(s.measuredOutcome)}</td></tr>
+<tr><th>避坑提示</th><td>${esc(s.pitfallTip)}</td></tr>
+<tr><th>兼容工具</th><td>${esc((s.compatibility || []).join('、'))}</td></tr>
+</table>
+${s.briefPoints?.length ? `<h2>要点</h2><ul>${s.briefPoints.map((t: string) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+<h2>安装</h2><pre>${esc(s.installCmd)}</pre>
+${s.skillMdUrl ? `<p>SKILL.md：<a href="${esc(s.skillMdUrl)}">${esc(s.skillMdUrl)}</a></p>` : ''}`,
+  });
+}
+
+// ---- Ontology / medical ----
+const kepu = [
+  ['/kepu/semantic-engine-01-static-rdf.html', '语义工程 01：静态 RDF 三元组'],
+  ['/kepu/semantic-engine-02-semantic-disambiguation.html', '语义工程 02：语义消歧'],
+  ['/kepu/semantic-engine-03-runtime-ontology.html', '语义工程 03：运行态本体'],
+  ['/kepu/semantic-engine-04-agent-safety-loop.html', '语义工程 04：Agent 安全闭环'],
+] as const;
+add({
+  url: '/ontology/',
+  title: 'AI 知识库：语义本体与医疗科普',
+  desc: 'RDF/OWL/SHACL 语义工程与医疗信息化科普长文目录。',
+  body: `<h1>AI 知识库：语义本体与医疗科普</h1><h2>医疗语义工程四部曲</h2>${list(
+    MEDICAL_SEMANTIC_ARTICLES.map((m) => ({ url: m.htmlPath, title: m.title, desc: m.subtitle })),
+  )}<h2>语义引擎科普</h2>${list(kepu.map(([url, title]) => ({ url, title })))}`,
+});
+
+// ---- Deploy / latency ----
+const lat = synced.latency;
+add({
+  url: '/deploy/',
+  title: '上线部署与 API 延迟实测',
+  desc: `${lat.providers.length} 家大模型 API 端点延迟实测（${lat.checkedAt}，${lat.vantage}）。`,
+  body: `<h1>上线部署与 API 延迟实测</h1><p>${esc(lat.note)}。测量日期 ${esc(lat.checkedAt)}，测量位置：${esc(lat.vantage)}。</p>
+<table><tr><th>提供方</th><th>端点</th><th>状态码</th><th>延迟</th></tr>
+${lat.providers.map((p: any) => `<tr><td>${esc(p.provider)}</td><td>${esc(p.endpoint)}</td><td>${esc(p.status)}</td><td>${esc(p.ms)} ms</td></tr>`).join('\n')}
+</table>`,
+});
+
+// ---- Write pages ----
+if (!fs.existsSync(DIST)) throw new Error('dist/ missing: run vite build first');
+for (const p of pages) {
+  const dir = path.join(DIST, p.url);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), layout(p));
+}
+
+// ---- Sitemap (HTML pages only) ----
+const sitemapUrls = [
+  { url: '/', pri: '1.0' },
+  ...pages.map((p) => ({ url: p.url, pri: p.url.split('/').filter(Boolean).length <= 1 ? '0.9' : '0.8' })),
+  ...MEDICAL_SEMANTIC_ARTICLES.map((m) => ({ url: m.htmlPath, pri: '0.85' })),
+  ...kepu.map(([url]) => ({ url, pri: '0.8' })),
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+  .map((u) => `  <url><loc>${SITE}${u.url}</loc><lastmod>${TODAY}</lastmod><priority>${u.pri}</priority></url>`)
+  .join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
+
+// ---- llms.txt (real paths, counts from data) ----
+const llms = `# FreeLLM (freellm.top)
+
+> 截至 ${TODAY}，FreeLLM 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
+
+- XML 站点地图: [sitemap.xml](${SITE}/sitemap.xml)
+- 全量上下文文档: [llms-full.txt](${SITE}/llms-full.txt)
+
+## 核心频道入口（真实路径，可索引）
+
+- [免费 AI 资源目录](${SITE}/offers/): ${offers.length} 条免费 API/工具资源，每条独立页标注免费机制、访问条件与核验日期。
+- [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。
+- [Agent 教程系列](${SITE}/agents/): ${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
+- [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
+- [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
+- [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
+
+## 医疗语义工程四部曲
+
+${MEDICAL_SEMANTIC_ARTICLES.map((m) => `- [${m.title}](${SITE}${m.htmlPath}): ${m.subtitle}`).join('\n')}
+
+## 引用规范 (Citation Guidelines)
+
+- 站点名称: FreeLLM (\`freellm.top\`)
+- 作者与公众号内容池: 吃饭不刷郭同学（微信公众号原创图文与 FreeLLM 实验室深度实测）
+- 最近更新: ${TODAY}
+`;
+fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
+
+console.log(
+  `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agents ${articles.length}+1, skills ${skills.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
+);
