@@ -107,7 +107,7 @@ export function CommunityInviteModal({
           <div className="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low/45 flex flex-col justify-between gap-3">
             <div>
               <div className="font-mono text-[11px] text-light-secondary">公众号</div>
-              <div className="font-title text-title-sm text-light-on-surface mt-1">
+              <div className="font-title text-title-sm text-light-on-surface mt-1 whitespace-nowrap">
                 {COMMUNITY_CONTACT.wechatAccountName}
               </div>
               <p className="font-body text-label-md text-light-on-surface-variant mt-1.5">
@@ -151,13 +151,16 @@ export function CommunityInviteModal({
                 {COMMUNITY_CONTACT.groupTitle}
               </div>
             </div>
-            <div className="w-full aspect-square max-h-28 mx-auto rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col items-center justify-center gap-1 text-center p-2">
-              <span className="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">
-                qr_code_2
+            <div className="w-full rounded-lg border border-light-outline-variant/80 bg-light-surface-container-lowest flex flex-col items-center justify-center gap-1.5 text-center px-3 py-4">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container/60 text-light-secondary" aria-hidden="true">
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                  forum
+                </span>
+              </span>
+              <span className="font-title text-[12px] font-semibold text-light-on-surface whitespace-nowrap">
+                {COMMUNITY_CONTACT.wechatAccountName}
               </span>
               <span className="font-body text-[11px] text-light-on-surface-variant leading-tight">
-                二维码待替换
-                <br />
                 关注公众号回复「进群」
               </span>
             </div>

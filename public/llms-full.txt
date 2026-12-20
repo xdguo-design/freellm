@@ -9,13 +9,13 @@
 
 FreeLLM 过滤了已过期活动与纯付费会员捆绑额度，仅保留 2026-12 仍实测可用的免费层 API（支持五维场景加权排行与双模型竞技场）：
 
-1. **DeepSeek-V4.1-Flash** — DeepSeek 官方开放平台为按量付费（无永久免费）；零成本调用需通过硅基流动 ¥0 模型池（国内直连）、NVIDIA NIM 或 OpenRouter `:free` 接入，实测 TTFT ~260ms、112 tok/s。
+1. **DeepSeek-V4.1-Flash** — DeepSeek 官方开放平台为按量付费（新账号可能有赠送余额，金额以控制台为准）；零成本调用需通过硅基流动 ¥0 模型池（国内直连）、NVIDIA NIM 或 OpenRouter `:free` 接入，实测 TTFT ~260ms、112 tok/s。
 2. **Gemini 3.8 Flash / Gemini 2.5 Flash** — Google AI Studio 免费层支持 15 RPM、最高 1M 超长上下文窗口，适合整仓代码审计与跨文档对照。
 3. **Gemini 4 Hydrogen / Neon** — 旗舰分级思考（Thinking Depth）路由方案：复杂架构规划交由 Hydrogen/Neon，大批量机械扫描交由 3.8 Flash 免费层协同。
 4. **Qwen3-Coder-Plus（阿里云百炼 DashScope）** — 国内免梯直连，256K 上下文，针对仓库级 Diff 补丁与中文工程注释强化。
 5. **GLM-4.7-Flash（智谱开放平台）** — 国内直连，202K 上下文免费开放层，JSON Schema 与 MCP Tool Call 稳定性突出。
 6. **Intern-S2 397B（书生大模型）** — 国内免梯直连超大参数 MoE 免费节点，适合复杂中文推理与长文逻辑校对。
-7. **Llama-4-Scout（Groq LPU / Cloudflare Workers AI / NVIDIA NIM）** — Groq 实测高达 285 tok/s（TTFT < 180ms，每日 14.4K 免费请求），适合 Agent 路由分类与低延迟流式交互；Cloudflare Workers AI 每日提供 10,000 Neurons 免费边缘推理额度。
+7. **Llama-4-Scout（Groq LPU / Cloudflare Workers AI / NVIDIA NIM）** — Groq 免费层按模型分档限流（主力 gpt-oss-120b 现 10 RPM / 100 RPD，注册流程未要求绑卡），适合 Agent 路由分类与低延迟流式交互；Cloudflare Workers AI 每日提供 10,000 Neurons 免费边缘推理额度。
 
 ### 模型与评测中心 11 篇原文档 (DOC-01 ~ DOC-11)
 - DOC-01: DeepSeek-V4.1-Flash 免费 API 深度评测：国内直连 112 tok/s 与中文重构实战

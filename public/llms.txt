@@ -23,7 +23,7 @@
 
 ## 重点原创长文与深度评测目录
 
-- [DOC-11：Gemini 4 Carbon / Hydrogen、Antigravity 蜂群省 24% 与 Titanium 安全专版实测](https://freellm.top/#models): 区分旗舰预览思考预算（low/medium/high/xhigh）与 Gemini 3.8 Flash 永久免费层，实测 /swarm 并发降本路径。
+- [DOC-11：Gemini 4 Carbon / Hydrogen、Antigravity 蜂群省 24% 与 Titanium 安全专版实测](https://freellm.top/#models): 区分旗舰预览思考预算（low/medium/high/xhigh）与 Gemini 3.8 Flash 长期免费层（官方未承诺永久，限流以 AI Studio 项目页为准），实测 /swarm 并发降本路径。
 - [SKL-01~04：水波纹、3D 全息箔、数字滚动、磁吸粒子、8 关 AI 编程沙盒与 context-mode 压缩实测](https://freellm.top/#skills): 附真实可交互演示、帧率红线与微信公众号 GIF + 原生 SMIL SVG 双呈现方案。
 - [2026-12 国内免梯直连免费大模型 API 全清单与 DeepSeek 计费避坑](https://freellm.top/#models): 澄清 DeepSeek 官方开放平台为按量付费，零成本调用走硅基流动 ¥0 池、NVIDIA NIM 与 OpenRouter :free。
 - [Orca ADE 开源多代理舰队与异构 DAG 路由系列（5 篇）](https://freellm.top/#agents): 强模型规划 + 免费模型并发执行降本 75%、Git Worktree 隔离、飞书/Telegram 远程审批。
