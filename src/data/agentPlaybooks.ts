@@ -1,4 +1,8 @@
-export type PlaybookCategory = 'ide' | 'cli' | 'web';
+import { AGENT_PLAYBOOKS_EXTRA_A } from './agentPlaybooksExtraA';
+import { AGENT_PLAYBOOKS_EXTRA_B } from './agentPlaybooksExtraB';
+import { PLAYBOOK_DEPTH } from './agentPlaybookDepth';
+
+export type PlaybookCategory = 'ide' | 'cli' | 'web' | 'agent';
 
 export interface PlaybookInstallStep {
   summary: string;
@@ -54,13 +58,20 @@ export interface AgentPlaybook {
   oneLiner: string;
   boundSeriesIds: string[];
   wechatKeywords: string[];
+  /** 选型速览（深度字段）：适合谁 / 强项 / 短板 / 免费机制 / 国内可用性 / 核验日期 */
+  audience?: string;
+  strengths?: string[];
+  limits?: string[];
+  pricingNote?: string;
+  chinaAccess?: string;
+  lastVerifiedAt?: string;
   step1Install: PlaybookInstallStep;
   step2Plugins: PlaybookPluginStep;
   step3Models: PlaybookModelStep;
   step4FreeModel: PlaybookFreeModelStep;
 }
 
-export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
+const BASE_PLAYBOOKS: AgentPlaybook[] = [
   {
     id: 'trae',
     name: 'Trae（国内版 / 国际版）',
@@ -158,14 +169,14 @@ API Key：填入你在控制台申请的 sk-xxxx`,
   },
   {
     id: 'cursor',
-    name: 'Cursor / Windsurf',
+    name: 'Cursor',
     shortName: 'Cursor',
     badge: '精细开发 IDE',
     category: 'ide',
     officialUrl: 'https://cursor.com/',
     heroImg:
       'https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png',
-    oneLiner: '工程化最成熟的两款 AI 编辑器，擅长 @引用规则文档、局部精确改代码与长项目持续迭代。',
+    oneLiner: '工程化最成熟的 AI 编辑器之一，擅长 @引用规则文档、局部精确改代码与长项目持续迭代（Windsurf 已拆为独立专栏）。',
     boundSeriesIds: ['codex-oss-series'],
     wechatKeywords: ['cursor', 'windsurf', 'rules', 'composer'],
     step1Install: {
@@ -499,7 +510,7 @@ ANTHROPIC_BASE_URL="你的免费网关" claude`,
   },
   {
     id: 'deepseek',
-    name: 'DeepSeek / Kimi 网页版',
+    name: 'DeepSeek 网页版',
     shortName: 'DeepSeek',
     badge: '国内零安装',
     category: 'web',
@@ -696,3 +707,44 @@ ANTHROPIC_BASE_URL="你的免费网关" claude`,
     },
   },
 ];
+
+/**
+ * Full playbook list: original 8 (with depth fields merged in)
+ * + 14 added 2026-12-20 (Muse / Codex / Antigravity / Copilot /
+ * Windsurf / Kimi / Cline / OpenCode / Aider / Qwen Code /
+ * CodeBuddy / Manus / v0 / Dify). Order is editorial, not alphabetical.
+ */
+const PLAYBOOK_ORDER = [
+  'muse',
+  'trae',
+  'cursor',
+  'windsurf',
+  'claude',
+  'codex',
+  'gemini',
+  'antigravity',
+  'copilot',
+  'orca',
+  'cline',
+  'opencode',
+  'aider',
+  'qwen-code',
+  'codebuddy',
+  'deepseek',
+  'kimi',
+  'chatgpt',
+  't3',
+  'manus',
+  'v0',
+  'dify',
+];
+
+export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
+  ...BASE_PLAYBOOKS.map((pb) => ({ ...pb, ...(PLAYBOOK_DEPTH[pb.id] ?? {}) })),
+  ...AGENT_PLAYBOOKS_EXTRA_A,
+  ...AGENT_PLAYBOOKS_EXTRA_B,
+].sort((a, b) => {
+  const ia = PLAYBOOK_ORDER.indexOf(a.id);
+  const ib = PLAYBOOK_ORDER.indexOf(b.id);
+  return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+});

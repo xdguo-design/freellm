@@ -1,6 +1,7 @@
 import type { BriefItem, PageId } from './portalData';
 import type { WeChatLinkEntry } from '../lib/firebase';
 import type { WeChatArticleSection } from '../utils/wechatFormatter';
+import { AGENT_SERIES_EXTRA } from './agentSeriesExtra';
 
 export type ContentOriginType = 'wechat' | 'original' | 'curated';
 
@@ -31,7 +32,7 @@ export interface AgentSeries {
   articles: SeriesArticle[];
 }
 
-export const AGENT_SERIES: AgentSeries[] = [
+const BASE_AGENT_SERIES: AgentSeries[] = [
   {
     id: 'gemini-series',
     name: 'Gemini 4 / 3.8 与 Gemini CLI 全栈实战系列',
@@ -970,6 +971,13 @@ export const AGENT_SERIES: AgentSeries[] = [
     ],
   },
 ];
+
+/**
+ * All agent series: original 5 series / 22 articles
+ * + 5 series / 15 articles added 2026-12-20
+ * (Muse / AI IDE / open-source BYOK / domestic tools / AI builders).
+ */
+export const AGENT_SERIES: AgentSeries[] = [...BASE_AGENT_SERIES, ...AGENT_SERIES_EXTRA];
 
 export interface OriginalEditorialPost {
   id: string;
