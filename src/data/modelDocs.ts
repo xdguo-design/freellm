@@ -1,5 +1,6 @@
 import type { BriefItem } from './portalData.ts';
 import type { WeChatArticleSection } from '../utils/wechatFormatter.ts';
+import { MODEL_SELECTION_GUIDE_DOC } from './modelSelectionGuide.ts';
 
 export type ModelDocCategory = 'deep-dive' | 'comparison' | 'methodology';
 
@@ -20,6 +21,7 @@ export interface ModelEvalDocument {
 }
 
 export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
+  MODEL_SELECTION_GUIDE_DOC,
   {
     id: 'model-doc-deepseek-v41',
     code: 'DOC-01',
@@ -81,7 +83,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
       {
         heading: '生产级晚高峰防抖动与主备降级实战建议',
         paragraphs: [
-          '任何免费层推理节点在工作日晚 20:00–22:30 都会遇到一定的并发排队压力，单押一个节点容易在关键时刻卡顿。我们在个人自动化脚本中长期跑通了一套“双保险”组合：主力走 DeepSeek-V4.1-Flash，客户端内置 15 秒首包超时与 HTTP 429/503 捕获；一旦连续 2 次触发限流，自动将同类请求无感降级到智谱永久免费的 GLM-4.7-Flash 或阿里云百炼的 Qwen3-Coder-Plus。',
+          '任何免费层推理节点在工作日晚 20:00–22:30 都会遇到一定的并发排队压力，单押一个节点容易在关键时刻卡顿。我们在个人自动化脚本中长期跑通了一套“双保险”组合：主力走 DeepSeek-V4.1-Flash，客户端内置 15 秒首包超时与 HTTP 429/503 捕获；一旦连续 2 次触发限流，自动将同类请求无感降级到智谱长期免费层（官方未承诺永久）的 GLM-4.7-Flash 或阿里云百炼的 Qwen3-Coder-Plus。',
           '同时，针对接近 100K 上下文的大型项目任务，建议养成「先跑只读摘要再落盘修改」的习惯——不要把整个 node_modules、锁文件或几万行构建日志一股脑塞进请求体里。保持单次输入控制在 30K–60K Token 以内，DeepSeek-V4.1-Flash 不仅首字响应快到飞起，输出准确率也能一直稳在第一梯队。',
         ],
         bullets: [
@@ -98,7 +100,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     category: 'deep-dive',
     categoryLabel: '单模型深测',
     subMenu: 'free-api',
-    title: 'Gemini 3.8 Flash 百万上下文实测：15 RPM 免费层、缓存提速与整仓审计技巧',
+    title: 'Gemini 3.8 Flash 百万上下文实测：免费层限流策略、缓存提速与整仓审计技巧',
     summary:
       '实测 Google AI Studio 免费层 Gemini 3.8 Flash：1M 原生多模态窗口、TTFT 245ms、138 tok/s，在 128K 规则冲突大海捞针测试中拿下 98 分全场最高，附限流防抖与上下文缓存实操。',
     date: '2026-12-16',
@@ -106,10 +108,10 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     tags: ['Gemini', '1M上下文', 'GoogleAIStudio', '模型评测'],
     cmd: 'curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d \'{"contents":[{"parts":[{"text":"请审计以下仓库架构并列出 3 个高风险耦合点"}]}]}\'',
     points: [
-      'Google AI Studio 免费层提供 15 RPM 与输入/输出/上下文缓存免费额度，实测 TTFT 245ms、吞吐 138 tokens/s。',
+      'Google AI Studio 免费层提供输入/输出/上下文缓存免费额度（具体 RPM/RPD 以 AI Studio 控制台实时限流为准），实测 TTFT 245ms、吞吐 138 tokens/s。',
       '百万（1M）原生上下文在 FreeLLM 128K 规则冲突检索真题中拿下 98 分，能精准揪出跨文件隐藏冲突条款。',
       '整仓代码审计、长篇 PDF 论文精读、中文 OWL 本体实体消歧（94 分）表现断层领先，尤其适合「一次吃进全部资料」的分析型任务。',
-      '避坑提示：国内调用需搭配稳定低噪固定出口（如东京 CN2 GIA 网关），并在客户端做好 429 指数退避，防止并发突发撞上 15 RPM 上限。',
+      '避坑提示：国内调用需搭配稳定低噪固定出口（如东京 CN2 GIA 网关），并在客户端做好 429 指数退避，防止并发突发撞上免费层实时限流上限（以 AI Studio 控制台显示为准）。',
     ],
     sections: [
       {
@@ -140,10 +142,10 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
         ],
       },
       {
-        heading: '用好免费层 15 RPM 的三条实战铁律（附一键调用示例）',
+        heading: '用好免费层限流配额的三条实战铁律（附一键调用示例）',
         paragraphs: [
-          '不少个人开发者吐槽 Google AI Studio 免费层动不动报 HTTP 429 Too Many Requests，仔细一查日志才发现，他们把原本 1 次请求就能干完的活写成了 `Promise.all` 并发 20 次小请求，瞬间撞穿每分钟 15 次请求（15 RPM）的免费天花板。',
-          '只要把调用方式从「高频碎请求」改造成「合并批处理 + 上下文缓存 + 退避降级」，15 RPM 免费层足以支撑个人每天高强度研发和文档自动化流水线：',
+          '不少个人开发者吐槽 Google AI Studio 免费层动不动报 HTTP 429 Too Many Requests，仔细一查日志才发现，他们把原本 1 次请求就能干完的活写成了 `Promise.all` 并发 20 次小请求，瞬间撞穿免费层每分钟请求数（RPM，以控制台实时配额为准）上限。',
+          '只要把调用方式从「高频碎请求」改造成「合并批处理 + 上下文缓存 + 退避降级」，免费层实时配额足以支撑个人每天高强度研发和文档自动化流水线：',
         ],
         bullets: [
           '铁律一（请求合并）：审查 10 个模块或提取 20 段笔记时，合并成 1 次结构化 JSON 数组请求，把 10 次 RPM 消耗直接压缩成 1 次。',
@@ -234,13 +236,13 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     subMenu: 'china-api',
     title: '国内免梯免费双雄横评：GLM-4.7-Flash (202K) vs Intern-S2 (397B) 怎么选？',
     summary:
-      '一边是智谱官方永久免费的 GLM-4.7-Flash（202K、105 tok/s），一边是书生大模型 397B 开源旗舰 Intern-S2（256K、跨本体公理推理 95 分）。逐项对比中文知识库、推理深度与免费配额策略。',
+      '一边是智谱官方长期免费层（非永久承诺）的 GLM-4.7-Flash（202K、105 tok/s），一边是书生大模型 397B 开源旗舰 Intern-S2（256K、跨本体公理推理 95 分）。逐项对比中文知识库、推理深度与免费配额策略。',
     date: '2026-12-15',
     readMinutes: 8,
     tags: ['GLM47Flash', 'InternS2', '国内直连', '双模型对比'],
     cmd: 'curl https://open.bigmodel.cn/api/paas/v4/chat/completions -H "Authorization: Bearer $ZHIPU_API_KEY" -H "Content-Type: application/json" -d \'{"model":"glm-4.7-flash","messages":[{"role":"user","content":"提炼这份中文合同中的 5 项核心履约风险"}]}\'',
     points: [
-      'GLM-4.7-Flash 免费额度充裕度 97 分（全站第一），官方永久免费、202K 上下文、105 tok/s，是中文合同审阅、公文总结与常驻客服/知识库问答最省心的选择。',
+      'GLM-4.7-Flash 免费额度充裕度 97 分（全站第一），官方长期免费层（未承诺永久）、202K 上下文、105 tok/s，是中文合同审阅、公文总结与常驻客服/知识库问答最省心的选择。',
       'Intern-S2 (397B) 拥有 397B 超大参数量，在中文 OWL/RDF 本体公理推导中拿下 95 分全场第一，擅长科研论文拆解、复杂逻辑证伪与深层架构评审。',
       '两者的速度与定位完全互补：GLM-4.7-Flash（TTFT 280ms）负责日常高频与批量清洗，Intern-S2（TTFT 390ms / 76 tok/s）负责高难度推理与终审把关。',
       '组合玩法：在多 Agent 工作流里用 GLM-4.7-Flash 做初筛和摘要，仅把高难争议项转交 Intern-S2 复核，零成本兼得速度与深度。',
@@ -250,7 +252,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
         heading: '为什么不该找「唯一最强」，而要用国产免费双雄打配合？',
         paragraphs: [
           '很多个人开发者和中小团队在做模型选型时，总习惯问一个问题：“国内免梯免费的 API 里到底哪一款综合最强？”但在真实的生产自动化与知识库工程里，试图用单一模型包打天下往往是最容易翻车的做法——要么为了追求极深推理忍受缓慢的首字响应和紧张的每日配额，要么为了追求永久无限免费而牺牲复杂逻辑题的严谨度。',
-          '在 2026-12 国内免梯直连的免费生态中，智谱官方永久免费的 GLM-4.7-Flash（202K 上下文）与书生大模型 397B 参数开源旗舰 Intern-S2（256K 上下文），恰好构成了一组定位高度互补的「黄金双雄」：前者把配额充裕度（97 分）和中文轻快响应（105 tok/s）做到极致，后者则把超大参数带来的硬核逻辑推理与本体知识推导（95 分）拉到第一梯队。',
+          '在 2026-12 国内免梯直连的免费生态中，智谱官方长期免费层（未承诺永久）的 GLM-4.7-Flash（202K 上下文）与书生大模型 397B 参数开源旗舰 Intern-S2（256K 上下文），恰好构成了一组定位高度互补的「黄金双雄」：前者把配额充裕度（97 分）和中文轻快响应（105 tok/s）做到极致，后者则把超大参数带来的硬核逻辑推理与本体知识推导（95 分）拉到第一梯队。',
         ],
       },
       {
@@ -263,14 +265,14 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
           rows: [
             ['上下文窗口与协议', '202K · OpenAI 兼容', '256K · OpenAI 兼容', '均支持国内直连，免绑海外卡'],
             ['首字延迟 / 吞吐速度', '280ms / 105 tok/s', '390ms / 76 tok/s', 'GLM 体感更轻快，适合交互与批处理'],
-            ['免费额度充裕度', '97 分（官方永久免费）', '88 分（每日充裕免费层）', 'GLM 几乎零配额焦虑，极适合托底'],
+            ['免费额度充裕度', '97 分（官方长期免费层）', '88 分（每日充裕免费层）', 'GLM 几乎零配额焦虑，极适合托底'],
             ['中文 OWL/RDF 公理推理', '92 分（业务术语自然）', '95 分（全场第一）', 'Intern-S2 传递推理与冲突证伪更深'],
             ['TypeScript AST 跨文件重构', '85 分（中小型脚本稳）', '91 分（复杂泛型更准）', '复杂逻辑与硬核架构评审选 Intern-S2'],
             ['128K 长文规则冲突检索', '91 分（稳健通过）', '92 分（稳健通过）', '双方长中文文档表现均非常扎实'],
           ],
         },
         bullets: [
-          'GLM-4.7-Flash 的王牌场景：7×24 小时定时新闻/公众号内容清洗、中文合同与医疗/政务公文要点提炼、个人网站客服与常驻 FAQ 问答、全链路异常降级时的永久免费托底节点。',
+          'GLM-4.7-Flash 的王牌场景：7×24 小时定时新闻/公众号内容清洗、中文合同与医疗/政务公文要点提炼、个人网站客服与常驻 FAQ 问答、全链路异常降级时的长期免费层托底节点。',
           'Intern-S2 (397B) 的王牌场景：硬核科研论文公式与方法论核验、复杂多表 SQL 与状态机逻辑审计、跨本体知识图谱冲突证伪、高价值长文深度审校把关。',
         ],
       },
@@ -279,7 +281,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
         paragraphs: [
           '把两者的长处串联起来，只需要不到 20 行路由逻辑就能搭出一套“既跑得飞快、关键结论又绝不翻车”的双阶段处理管道：所有海量文档先经过 GLM-4.7-Flash 免费做结构化抽取、打标签和低风险初审；只有当置信度低于阈值、或者检测到条款冲突与复杂架构决策时，才自动升级转交给 397B 参数的 Intern-S2 做终审裁决。',
         ],
-        code: '# 1. 智谱 GLM-4.7-Flash 永久免费节点快速验证（中文合同/知识库初筛）\ncurl https://open.bigmodel.cn/api/paas/v4/chat/completions \\\n  -H "Authorization: Bearer $ZHIPU_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "model": "glm-4.7-flash",\n    "temperature": 0.2,\n    "messages": [\n      {"role": "system", "content": "仅输出合法 JSON，包含 riskLevel(low/high) 与 findings 数组。"},\n      {"role": "user", "content": "提炼这份中文技术服务合同中的 5 项核心履约与验收风险"}\n    ]\n  }\'\n\n# 2. 当 riskLevel == "high" 时，自动交由 Intern-S2 (397B) 做深层条款冲突终审',
+        code: '# 1. 智谱 GLM-4.7-Flash 长期免费层节点快速验证（中文合同/知识库初筛）\ncurl https://open.bigmodel.cn/api/paas/v4/chat/completions \\\n  -H "Authorization: Bearer $ZHIPU_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "model": "glm-4.7-flash",\n    "temperature": 0.2,\n    "messages": [\n      {"role": "system", "content": "仅输出合法 JSON，包含 riskLevel(low/high) 与 findings 数组。"},\n      {"role": "user", "content": "提炼这份中文技术服务合同中的 5 项核心履约与验收风险"}\n    ]\n  }\'\n\n# 2. 当 riskLevel == "high" 时，自动交由 Intern-S2 (397B) 做深层条款冲突终审',
         callout: '两款模型在多步 MCP Tool Call（GLM 88 分 vs Intern-S2 87 分）时偶发在 JSON 前后附加中文解释，建议在 System Prompt 中强约束“仅输出纯 JSON，禁止 Markdown 代码块与额外说明”，并在服务端用正则提取 JSON 对象。',
       },
       {
@@ -369,7 +371,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     cmd: 'cat << \'EOF\' > fallback-router.json\n{"primary":"deepseek-v4.1-flash","coding":"qwen3-coder-plus","permanentFallback":"glm-4.7-flash","deepReasoner":"intern-s2-397b"}\nEOF',
     points: [
       'FreeLLM 评测室每月自动清理历史过期活动（如 2025 旧优惠、限时结束活动与仅限付费订阅捆绑额度），只保留当月实测可跑通的免费层。',
-      '国内免梯「黄金四角」组合：DeepSeek-V4.1-Flash（全能均衡）、Qwen3-Coder-Plus（仓库重构）、GLM-4.7-Flash（永久免费高频）、Intern-S2 397B（深度推理与本体）。',
+      '国内免梯「黄金四角」组合：DeepSeek-V4.1-Flash（全能均衡）、Qwen3-Coder-Plus（仓库重构）、GLM-4.7-Flash（长期免费层高频）、Intern-S2 397B（深度推理与本体）。',
       '四家平台全部原生兼容 OpenAI Chat Completions 协议，无需海外代理与国际信用卡，手机或邮箱注册即可获得稳定 API Key。',
       '通过简单的 30 行客户端降级包装器，在主模型遇到瞬时 429 或超时时 500ms 内无感切到备用免费端点，实现个人开发 99.9% 可用率。',
     ],
@@ -391,19 +393,19 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
           rows: [
             ['日常全能主力', 'DeepSeek-V4.1-Flash', '硅基流动 SiliconFlow', '128K · 112 tok/s', '日常问答、中文编码、MCP 规划'],
             ['仓库重构专精', 'Qwen3-Coder-Plus', '阿里云百炼 / 魔搭', '256K · 94 tok/s', '多文件 Diff 补丁、Agent 自动改码'],
-            ['永久免费托底', 'GLM-4.7-Flash', '智谱 BigModel 官方', '202K · 105 tok/s', '7×24 批处理、合同摘要、容灾兜底'],
+            ['长期免费层托底', 'GLM-4.7-Flash', '智谱 BigModel 官方', '202K · 105 tok/s', '7×24 批处理、合同摘要、容灾兜底'],
             ['硬核推理终审', 'Intern-S2 (397B)', '书生大模型官方 API', '256K · 76 tok/s', '跨本体推理、科研论文与复杂逻辑审计'],
           ],
         },
         bullets: [
           '零协议改造痛点：四家官方/正规推理平台全部原生兼容 OpenAI Chat Completions 协议，一份统一的 `fetch` 或 `openai` SDK 客户端代码即可无缝调度全部四款模型。',
-          '按任务精细派单：把写代码的活派给 Qwen3-Coder-Plus，把日常高频清洗交给永久免费的 GLM-4.7-Flash，把难啃的架构与知识图谱推理留给 Intern-S2，把综合主力交给 DeepSeek-V4.1-Flash。',
+          '按任务精细派单：把写代码的活派给 Qwen3-Coder-Plus，把日常高频清洗交给长期免费层的 GLM-4.7-Flash，把难啃的架构与知识图谱推理留给 Intern-S2，把综合主力交给 DeepSeek-V4.1-Flash。',
         ],
       },
       {
         heading: '30 行打造个人 99.9% 可用率的三层自动容灾降级代码',
         paragraphs: [
-          '单押任何一家免费 API，都难免在晚高峰碰上偶发 429 限流或 502 网关抖动。真正优雅的工程解法是写一个极轻量的「顺序容灾包装器」：按优先级依次尝试主用节点、备选编码节点和永久免费托底节点，只要捕获到 HTTP 429 / 502 / 503 或 12 秒首包超时，500ms 内自动切换下一个节点继续完成请求，上层业务完全无感知：',
+          '单押任何一家免费 API，都难免在晚高峰碰上偶发 429 限流或 502 网关抖动。真正优雅的工程解法是写一个极轻量的「顺序容灾包装器」：按优先级依次尝试主用节点、备选编码节点和长期免费层托底节点，只要捕获到 HTTP 429 / 502 / 503 或 12 秒首包超时，500ms 内自动切换下一个节点继续完成请求，上层业务完全无感知：',
         ],
         code: '// 个人零成本三层容灾路由配置（OpenAI 兼容协议通用）\nconst PROVIDERS = [\n  {\n    name: "deepseek-primary",\n    url: "https://api.siliconflow.cn/v1/chat/completions",\n    model: "deepseek-ai/DeepSeek-V4.1-Flash",\n    apiKey: process.env.SILICONFLOW_KEY,\n  },\n  {\n    name: "qwen-coding-backup",\n    url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",\n    model: "qwen3-coder-plus",\n    apiKey: process.env.DASHSCOPE_API_KEY,\n  },\n  {\n    name: "glm-permanent-fallback",\n    url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",\n    model: "glm-4.7-flash",\n    apiKey: process.env.ZHIPU_API_KEY,\n  },\n];\n\n// 请求失败(429/5xx/12s超时)自动按数组顺序切换下一节点，个人全天候几乎零中断',
         callout: '所有 API Key 务必仅保存在服务端环境变量（`.env` 或云端 Secrets）中，严禁直接暴露在前端浏览器打包代码或公开 GitHub 仓库里。',
@@ -567,7 +569,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     cmd: 'gemini-api generate "对比以下两套微服务事件总线方案的最终一致性边界" -m gemini-4-neon --dry-run',
     points: [
       'Gemini 4 Hydrogen 与 Neon 主打多步深推理、复杂跨模块系统设计与原生多模态长链路规划，适合作为高难任务的「顶层架构师」。',
-      'Gemini 3.8 Flash 凭借 AI Studio 免费层 15 RPM、245ms 首字延迟与 1M 百万上下文，依旧是日常整仓审计、PDF 精读与高频批处理的绝对性价比之王。',
+      'Gemini 3.8 Flash 凭借 AI Studio 免费层（限流以控制台为准）、245ms 首字延迟与 1M 百万上下文，依旧是日常整仓审计、PDF 精读与高频批处理的绝对性价比之王。',
       'Gemini 3.5 Flash-Lite 专注超低成本结构化提取与海量日志归类，搭配 Context Caching 可把重复系统上下文开销压缩至极低水平。',
       '最佳工程分层：80% 日常读写、长文检索与单测补全跑 Gemini 3.8 Flash 免费层；仅在 20% 关键架构拍板、疑难死锁排查与深层方案评审时升级至 Gemini 4。',
     ],
@@ -591,9 +593,9 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
           rows: [
             ['核心定位', '复杂系统设计、深推理旗舰', '百万上下文全能免费主力', '极速批处理、轻量结构化提取'],
             ['上下文与多模态', '超长原生多模态 + 深思考链', '1M 原生文本/图像/PDF/代码', '高吞吐轻量多模态与文本流'],
-            ['免费层与成本策略', '限额更紧，适合关键节点精准调用', 'AI Studio 免费层 15 RPM + 缓存', '单位 Token 成本最低，适合海量任务'],
+            ['免费层与成本策略', '限额更紧，适合关键节点精准调用', 'AI Studio 免费层（实时限流为准）+ 缓存', '单位 Token 成本最低，适合海量任务'],
             ['最佳落地场景', '架构拍板、疑难并发 Bug 根因定位', '整仓依赖审计、长 PDF 冲突检索', '日志清洗、标签分类、翻译与摘要'],
-            ['典型避坑点', '简单任务开深思考会白白拖慢响应', '并发过高易撞 15 RPM，需批处理合并', '复杂跨文件重构精度不及 3.8 / 4'],
+            ['典型避坑点', '简单任务开深思考会白白拖慢响应', '并发过高易撞免费层限流，需批处理合并', '复杂跨文件重构精度不及 3.8 / 4'],
           ],
         },
         bullets: [
@@ -613,7 +615,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
       {
         heading: '个人开发者零成本双保险落地清单',
         paragraphs: [
-          '如果你想把这套分层架构立刻落地到自己的日常工作流里，只需记住三条落地动作：第一，把项目全局规范写进根目录 `GEMINI.md`，减少每轮重复背景说明；第二，将批量文档与日志处理合并为单次结构化 JSON 请求，绕开 15 RPM 碎请求陷阱；第三，在本地聚合网关里把国产免梯的 DeepSeek-V4.1-Flash 与智谱 GLM-4.7-Flash 配成 429 自动容灾备胎，让 Gemini 旗舰和免费层各展所长、永不断档。',
+          '如果你想把这套分层架构立刻落地到自己的日常工作流里，只需记住三条落地动作：第一，把项目全局规范写进根目录 `GEMINI.md`，减少每轮重复背景说明；第二，将批量文档与日志处理合并为单次结构化 JSON 请求，绕开免费层 RPM 碎请求限流陷阱；第三，在本地聚合网关里把国产免梯的 DeepSeek-V4.1-Flash 与智谱 GLM-4.7-Flash 配成 429 自动容灾备胎，让 Gemini 旗舰和免费层各展所长、永不断档。',
         ],
       },
     ],
@@ -689,7 +691,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     subMenu: 'free-api',
     title: '2026-12-17 模型观察：Gemini 4 Carbon/Hydrogen、Antigravity 蜂群省 24% 与 Titanium 安全专版怎么用？',
     summary:
-      '系统梳理 2026 年 12 月中旬最新曝光与落地的 Google 模型及编排更新：Gemini 4 Carbon（高难规划）、Gemini 4 Hydrogen（四档思考执行）配合 Antigravity /swarm 蜂群实测省 24% 额度，以及防御型 Gemini Titanium 与 Gemini 3.8 永久免费层的正确分层路径。',
+      '系统梳理 2026 年 12 月中旬最新曝光与落地的 Google 模型及编排更新：Gemini 4 Carbon（高难规划）、Gemini 4 Hydrogen（四档思考执行）配合 Antigravity /swarm 蜂群实测省 24% 额度，以及防御型 Gemini Titanium 与 Gemini 3.8 长期免费层（官方未承诺永久）的正确分层路径。',
     date: '2026-12-17',
     readMinutes: 9,
     tags: ['Gemini4Carbon', 'Gemini4Hydrogen', 'Antigravity', 'GeminiTitanium'],
@@ -698,14 +700,14 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
       '明确层级分工：Gemini 4 Carbon 面向高难度规划与架构拍板（Preview / 限额档），Gemini 4 Hydrogen 提供 low/medium/high/xhigh 四档思考深度用于高频执行（非“全系永久无限白嫖”）。',
       'Antigravity 企业蜂群模式（`/swarm`）实测通过「Carbon 拆解全局 DAG + 多路 Hydrogen 并行干活」，在复杂重构任务中比单模型硬推节省约 24% 额度消耗。',
       '面向系统与安全研究的 Gemini Titanium 专版已在 48 小时内验证自动化零日缺陷定位能力，侧重内建安全审计与补丁验证，普通研发无需为高风险探测接口付费。',
-      '个人开发者零成本最佳实践：日常 80% 整仓阅读与脚本生成依然锚定 Google AI Studio 永久免费层 Gemini 3.8 Flash（15 RPM · 1M 窗口）+ 国内免梯 DeepSeek-V4.1-Flash / GLM-4.7-Flash 兜底。',
+      '个人开发者零成本最佳实践：日常 80% 整仓阅读与脚本生成依然锚定 Google AI Studio 长期免费层 Gemini 3.8 Flash（限流以控制台为准 · 1M 窗口）+ 国内免梯 DeepSeek-V4.1-Flash / GLM-4.7-Flash 兜底。',
     ],
     sections: [
       {
         heading: '12 月 17 日模型版图剧变：别被“全免费神话”带偏，先看清真实定位',
         paragraphs: [
           '截至 2026 年 12 月 17 日，围绕 Google AI Studio、Antigravity 编排平台和新一代 Gemini 4 家族的讨论几乎刷爆了各大开发者社群：一边是以高难系统推理著称的 **Gemini 4 Carbon** 与支持四档思考调节（`low / medium / high / xhigh`）的 **Gemini 4 Hydrogen**，另一边则是专门在安全领域内建漏洞挖掘护栏的 **Gemini Titanium**，再加上刚刚跑通商业化验证的 **Antigravity 蜂群协同（`/swarm`）**。',
-          '但在很多自媒体的情绪化转发里，最容易把个人开发者带进沟里的误区就是“好像所有最顶配的 Gemini 4 Carbon / Titanium 都能当免费白菜随便无限调”。事实恰好相反：FreeLLM 在 2026-12-17 的最新核验里必须把边界划清楚——只有像 **Gemini 3.8 Flash**（15 RPM · 1M 上下文）以及硅基流动/智谱 BigModel 这类明确写入公开定价表免费层的节点才是真正长期零成本的主力；而 Gemini 4 Carbon 与 Titanium 目前仍属于严格限额、Preview 或面向企业/安全研究专项开放的高阶能力。',
+          '但在很多自媒体的情绪化转发里，最容易把个人开发者带进沟里的误区就是“好像所有最顶配的 Gemini 4 Carbon / Titanium 都能当免费白菜随便无限调”。事实恰好相反：FreeLLM 在 2026-12-17 的最新核验里必须把边界划清楚——只有像 **Gemini 3.8 Flash**（限流以控制台为准 · 1M 上下文）以及硅基流动/智谱 BigModel 这类明确写入公开定价表免费层的节点才是真正长期零成本的主力；而 Gemini 4 Carbon 与 Titanium 目前仍属于严格限额、Preview 或面向企业/安全研究专项开放的高阶能力。',
           '只有把「前沿旗舰的真实优势」与「个人零成本可白嫖边界」拆开看清，你才能真正从这波更新里拿到省钱、提效的红利。',
         ],
         callout: 'FreeLLM 核验原则：不把 Preview 高阶限额或专项研究版本包装成“永久不限次免费模型”；先用 Gemini 3.8 Flash 免费层打底，再精准把 Carbon / Hydrogen 放到刀刃上。',
@@ -722,7 +724,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
             ['Gemini 4 Carbon', 'Preview / 限额高阶规划模型', '深度架构推导与跨仓决策', '仅用于任务拆解首轮、复杂状态机与死锁拍板'],
             ['Gemini 4 Hydrogen', '开发者核心执行模型（非无限免费）', 'low / medium / high / xhigh 四档思考', '按子任务复杂度调思考预算，拒绝一刀切高消耗'],
             ['Gemini Titanium', '防御型安全审计专版', '48 小时内验证自动化漏洞排查', '聚焦代码安全审计、依赖风险与护栏内建验证'],
-            ['Gemini 3.8 Flash', 'AI Studio 官方永久免费层（已核验）', '15 RPM · 1M 上下文 · 138 tok/s', '日常 80% 整仓阅读、PDF 解析与批处理绝对主力'],
+            ['Gemini 3.8 Flash', 'AI Studio 官方长期免费层（非永久承诺）', '限流以控制台为准 · 1M 上下文 · 138 tok/s', '日常 80% 整仓阅读、PDF 解析与批处理绝对主力'],
           ],
         },
         bullets: [
@@ -733,7 +735,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
       {
         heading: '个人开发者 2026-12-17 最优零元复刻方案（无需昂贵订阅）',
         paragraphs: [
-          '哪怕你手头还没有企业级 Carbon / Antigravity 全量商业席位，也完全可以用开源的 **Orca 多代理舰队 + Gemini CLI / AI Studio 永久免费层 + 国产免梯模型** 1:1 复刻这套省 24% 甚至省 75% 成本的分层思想：',
+          '哪怕你手头还没有企业级 Carbon / Antigravity 全量商业席位，也完全可以用开源的 **Orca 多代理舰队 + Gemini CLI / AI Studio 长期免费层 + 国产免梯模型** 1:1 复刻这套省 24% 甚至省 75% 成本的分层思想：',
         ],
         code: '# 1. 第 1 层【架构规划官】：用 Gemini 3.8 Flash 免费层一次吃进整仓 @src\ngemini-api generate "输出 3 路无文件冲突的并行改造 DAG，附每个模块输入输出契约" \\\n  -m gemini-3.8-flash\n\n# 2. 第 2 层【并行施工队】：Orca Worktree 并发派单给国产免梯免费主力\n#    - 窗口 A: Qwen3-Coder-Plus（阿里云百炼免费层 · 核心 TypeScript Diff）\n#    - 窗口 B: DeepSeek-V4.1-Flash（硅基流动长期 ¥0 池 · API 与单测补全）\n\n# 3. 第 3 层【提交前安全护栏】：跑通安全体检 + 编译 lint 双重验收\nnpx skills add cloudflare/security-audit-skill && npm run lint',
         callout: '如果你想同时把这套“强模型出蓝图 + 轻量/免费模型并行交付”的模式可视化落地到桌面端，可以直接切到 FreeLLM「Agent 系列」查看 Orca 5 篇完整实战手册。',
