@@ -106,15 +106,27 @@ const SERIES_COVER_MAP: Record<string, string> = {
 
 function matchPlaybookIdForAgent(agentId: string, agentName: string): string {
   const hay = `${agentId} ${agentName}`.toLowerCase();
-  if (hay.includes('gemini')) return 'gemini';
+  if (hay.includes('muse')) return 'muse';
+  if (hay.includes('manus')) return 'manus';
+  if (hay.includes('antigravity')) return 'antigravity';
+  if (hay.includes('copilot')) return 'copilot';
+  if (hay.includes('windsurf')) return 'windsurf';
+  if (hay.includes('kimi')) return 'kimi';
+  if (hay.includes('cline') || hay.includes('roo')) return 'cline';
+  if (hay.includes('opencode') || hay.includes('hermes')) return 'opencode';
+  if (hay.includes('aider') || hay.includes('pi')) return 'aider';
+  if (hay.includes('qwen')) return 'qwen-code';
+  if (hay.includes('codebuddy') || hay.includes('workbuddy')) return 'codebuddy';
+  if (hay.includes('dify') || hay.includes('coze')) return 'dify';
+  if (hay.includes('v0') || hay.includes('lovable') || hay.includes('bolt')) return 'v0';
+  if (hay.includes('gemini') || hay.includes('astudio')) return 'gemini';
   if (hay.includes('claude')) return 'claude';
   if (hay.includes('orca')) return 'orca';
-  if (hay.includes('chatgpt') || hay.includes('codex')) return 'chatgpt';
-  if (hay.includes('deepseek') || hay.includes('kimi')) return 'deepseek';
+  if (hay.includes('codex')) return 'codex';
+  if (hay.includes('chatgpt') || hay.includes('grok')) return 'chatgpt';
+  if (hay.includes('deepseek')) return 'deepseek';
   if (hay.includes('t3')) return 't3';
-  if (hay.includes('cursor') || hay.includes('windsurf') || hay.includes('pi') || hay.includes('openhands')) {
-    return 'cursor';
-  }
+  if (hay.includes('cursor') || hay.includes('openhands')) return 'cursor';
   return 'trae';
 }
 
@@ -335,13 +347,18 @@ export function AgentsView({
               从 0 上手 AI 编程工具：装好、配插件、接免费模型
             </h1>
             <p className="font-body text-sm text-light-on-surface-variant max-w-2xl">
-              点选下方任意一个 IDE 或 Agent，按「01 安装 → 02 配置插件 → 03 选模型 → 04 接免费模型 → 05 周边文章」一路跟着配完就能开干。
+              已收录 {AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、国产 CodeBuddy
+              等）与 {AGENT_SERIES.length} 个系列共{' '}
+              {AGENT_SERIES.reduce((n, s) => n + s.articles.length, 0)}{' '}
+              篇实战文章。点选任意工具，先看选型速览，再按「01 安装 → 02 配置插件 → 03 选模型 → 04
+              接免费模型 → 05 周边文章」一路配完就能开干。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             {(
               [
                 { id: 'all', label: `全部 (${AGENT_PLAYBOOKS.length})` },
+                { id: 'agent', label: '通用 Agent' },
                 { id: 'ide', label: 'IDE 桌面端' },
                 { id: 'cli', label: '终端 CLI' },
                 { id: 'web', label: '网页免安装' },
@@ -367,7 +384,7 @@ export function AgentsView({
         <div
           role="tablist"
           aria-label="选择 Agent 开荒专栏"
-          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"
+          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2.5"
         >
           {filteredPlaybooks.map((pb) => {
             const active = pb.id === activePlaybook.id;
@@ -476,6 +493,76 @@ export function AgentsView({
 
         {/* 5-Step Onboarding Body */}
         <div className="p-5 lg:p-7 flex flex-col gap-8">
+          {/* Selection Brief: audience / strengths / limits / free tier / China access */}
+          {(activePlaybook.audience || activePlaybook.strengths) && (
+            <section aria-label="选型速览" className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-headline text-xl text-light-on-surface">选型速览</h3>
+                <span className="font-mono text-[11px] text-light-on-surface-variant">
+                  {activePlaybook.lastVerifiedAt
+                    ? `核验于 ${activePlaybook.lastVerifiedAt} · 额度以官网为准`
+                    : '额度以官网为准'}
+                  {' · '}
+                  <a
+                    href={`/agents/tools/${activePlaybook.id}/`}
+                    className="text-light-primary hover:underline"
+                  >
+                    独立页 ↗
+                  </a>
+                </span>
+              </div>
+              {activePlaybook.audience && (
+                <p className="font-body text-sm text-light-on-surface leading-relaxed">
+                  <span className="font-semibold">适合谁：</span>
+                  {activePlaybook.audience}
+                </p>
+              )}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {!!activePlaybook.strengths?.length && (
+                  <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex flex-col gap-1.5">
+                    <span className="font-title text-sm text-emerald-900">强项</span>
+                    <ul className="flex flex-col gap-1">
+                      {activePlaybook.strengths.map((s) => (
+                        <li key={s} className="flex gap-2 text-xs text-emerald-950/90 leading-relaxed">
+                          <span className="font-bold shrink-0">✓</span>
+                          <span>{s}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!!activePlaybook.limits?.length && (
+                  <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 flex flex-col gap-1.5">
+                    <span className="font-title text-sm text-amber-900">短板与避坑</span>
+                    <ul className="flex flex-col gap-1">
+                      {activePlaybook.limits.map((s) => (
+                        <li key={s} className="flex gap-2 text-xs text-amber-950/90 leading-relaxed">
+                          <span className="font-bold shrink-0">!</span>
+                          <span>{s}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                {activePlaybook.pricingNote && (
+                  <p className="p-3.5 rounded-xl bg-sj-surface border border-sj-outline-variant text-light-on-surface-variant">
+                    <span className="font-semibold text-light-on-surface">免费机制：</span>
+                    {activePlaybook.pricingNote}
+                  </p>
+                )}
+                {activePlaybook.chinaAccess && (
+                  <p className="p-3.5 rounded-xl bg-sj-surface border border-sj-outline-variant text-light-on-surface-variant">
+                    <span className="font-semibold text-light-on-surface">国内可用性：</span>
+                    {activePlaybook.chinaAccess}
+                  </p>
+                )}
+              </div>
+              <hr className="border-sj-outline-variant/80" />
+            </section>
+          )}
+
           {/* Step 1: Install */}
           <section id="pb-step-1" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div className="lg:col-span-6 flex flex-col gap-3">
