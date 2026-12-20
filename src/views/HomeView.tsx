@@ -670,7 +670,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               <div className="inline-flex items-center gap-2 text-xs text-slate-500">
                 <span className="w-2 h-2 rounded-full bg-light-primary/70 animate-pulse" aria-hidden="true" />
                 <span>
-                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 继续下拉自动加载
+                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 可点击下方按钮或下拉继续加载
                 </span>
               </div>
               <button
