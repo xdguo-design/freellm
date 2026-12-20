@@ -64,9 +64,11 @@ export const SARAH_MEDIA = SARAH_POSES;
 export function DynamicCardCover({
   template,
   hovered,
+  eager = false,
 }: {
   template: SjTemplate;
   hovered: boolean;
+  eager?: boolean;
 }) {
   // 1) Romantic seaside wedding photo slideshow with rolling ocean waves & golden sparkles
   if (template.id === 'wedding-invite') {
@@ -662,7 +664,9 @@ export function DynamicCardCover({
         src={template.img}
         alt={template.title}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        fetchPriority={eager ? 'high' : undefined}
         className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
       />
     </div>
