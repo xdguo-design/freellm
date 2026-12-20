@@ -1,0 +1,100 @@
+{
+  "redirects": [
+    {
+      "source": "/offers/cerebras-free",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offers/cerebras-free/",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offers/aliyun-qwen-free-quota",
+      "destination": "/offers/aliyun-bailian-dashscope-free/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offers/aliyun-qwen-free-quota/",
+      "destination": "/offers/aliyun-bailian-dashscope-free/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offers/deepseek",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offers/deepseek/",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/china-free-ai-api",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/china-free-ai-api/",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/models/all",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/models/all/",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/models/center",
+      "destination": "/models/",
+      "statusCode": 301
+    },
+    {
+      "source": "/models/center/",
+      "destination": "/models/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/providers/",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skills/lab",
+      "destination": "/skills/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skills/lab/",
+      "destination": "/skills/",
+      "statusCode": 301
+    },
+    {
+      "source": "/logs",
+      "destination": "/offers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/logs/",
+      "destination": "/offers/",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
