@@ -206,9 +206,9 @@ export function TakeoffPackDrawer({
         </header>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
+        <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-3.5">
           {/* 5-Piece Overview Card */}
-          <div className="rounded-xl bg-sj-surface border border-sj-outline-variant p-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div className="rounded-xl bg-sj-surface border border-sj-outline-variant p-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {[
               { k: '01 模板骨架', v: recipe.selectedTemplateTitle || theme.name },
               { k: '02 配色板', v: palette.label },

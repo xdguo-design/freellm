@@ -259,6 +259,7 @@ function FreeLLMApp() {
       {activePage === 'home' && (
         <HomeView
           searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
           activeSubMenu={activeSubMenu}
           onNavigate={handleNavigate}
           onOpenBrief={openStaticBrief}
