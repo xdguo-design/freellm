@@ -694,7 +694,7 @@ export function PortalShell({
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-sj-surface text-light-on-surface relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-sj-surface text-light-on-surface relative overflow-x-clip">
       <PoeticBackdrop />
 
       {/* 3-Tier Sticky Header matching sj.html */}
