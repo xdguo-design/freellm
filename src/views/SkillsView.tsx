@@ -99,7 +99,7 @@ export type { SkillFuncCat };
 const INITIAL_BATCH_SIZE = 9;
 
 const SJ_EFFECT_TABS: Array<{ id: 'all' | SjEffectItem['cat']; label: string }> = [
-  { id: 'all', label: '全部精选 (12)' },
+  { id: 'all', label: `全部精选 (${SJ_EFFECTS.length})` },
   { id: 'liquid', label: '液态与水波' },
   { id: 'mask', label: '遮罩与字效' },
   { id: 'interact', label: '交互反馈' },
@@ -396,7 +396,7 @@ export function SkillsView({
   };
 
   return (
-    <div className="flex flex-col gap-10 pb-24">
+    <div className="flex flex-col gap-10 pb-32">
       {/* Unified Header + Target Page & Slot Control Deck */}
       <section className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 lg:p-8 flex flex-col gap-6 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -912,7 +912,7 @@ export function SkillsView({
             </div>
           ) : (
             <p className="text-sm text-slate-600 leading-relaxed">
-              页面默认聚焦上方 {12 + TESTED_SKILL_SHOWCASES.length} 款互不重复、可直接互动的特效积木，均已配备标准{' '}
+              页面默认聚焦上方 {SJ_EFFECTS.length + TESTED_SKILL_SHOWCASES.length} 款互不重复、可直接互动的特效积木，均已配备标准{' '}
               <a
                 href="/skills/README.md"
                 target="_blank"
