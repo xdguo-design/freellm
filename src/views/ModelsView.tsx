@@ -1,4 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import imgDeepSeekDocCover from '../assets/images/doc_deepseek_v41_flash.jpg';
+import imgGemini38DocCover from '../assets/images/doc_gemini_38_flash.jpg';
+import imgQwen3CoderDocCover from '../assets/images/doc_qwen3_coder_plus.jpg';
+import imgGlmInternDocCover from '../assets/images/doc_glm47_intern_s2.jpg';
+import imgGroqLlama4DocCover from '../assets/images/doc_llama4_groq_router.jpg';
+import imgChinaMatrixDocCover from '../assets/images/doc_china_direct_matrix.jpg';
+import imgFiveDimDocCover from '../assets/images/doc_five_dim_methodology.jpg';
+import imgEvalLedgerDocCover from '../assets/images/doc_personal_eval_ledger.jpg';
+import imgGemini4Vs38DocCover from '../assets/images/doc_gemini4_vs_38.jpg';
+import imgOrcaGeminiDocCover from '../assets/images/doc_orca_gemini_hybrid.jpg';
+import imgModelWatchDocCover from '../assets/images/doc_model_watch_202612.jpg';
 import {
   ArrowRight,
   Award,
@@ -310,17 +321,17 @@ export function ModelsView({
           categoryLabel: doc.categoryLabel,
         })),
         {
-          'model-doc-deepseek-v41': BESPOKE_IMAGES.modelBench,
-          'model-doc-gemini-38-flash': BESPOKE_IMAGES.geminiSeries,
-          'model-doc-qwen3-coder-plus': SKILL_SHOWCASE_IMAGES.cyberStage,
-          'model-doc-glm47-intern-s2': SKILL_SHOWCASE_IMAGES.crystalRefraction,
-          'model-doc-llama4-groq-router': SKILL_SHOWCASE_IMAGES.neonRackMatrix,
-          'model-doc-china-direct-matrix': BESPOKE_IMAGES.vpsGateway,
-          'model-doc-five-dim-methodology': COVER_LEGACY_IMAGES.modelMicrometer,
-          'model-doc-personal-eval-ledger': SKILL_SHOWCASE_IMAGES.editorialSealDesk,
-          'model-doc-gemini4-vs-38': COVER_LEGACY_IMAGES.geminiPrism,
-          'model-doc-orca-gemini-hybrid': SKILL_SHOWCASE_IMAGES.obsidianTitanium,
-          'model-doc-gemini4-carbon-hydrogen-20261217': SKILL_SHOWCASE_IMAGES.luminousAfter,
+          'model-doc-deepseek-v41': imgDeepSeekDocCover,
+          'model-doc-gemini-38-flash': imgGemini38DocCover,
+          'model-doc-qwen3-coder-plus': imgQwen3CoderDocCover,
+          'model-doc-glm47-intern-s2': imgGlmInternDocCover,
+          'model-doc-llama4-groq-router': imgGroqLlama4DocCover,
+          'model-doc-china-direct-matrix': imgChinaMatrixDocCover,
+          'model-doc-five-dim-methodology': imgFiveDimDocCover,
+          'model-doc-personal-eval-ledger': imgEvalLedgerDocCover,
+          'model-doc-gemini4-vs-38': imgGemini4Vs38DocCover,
+          'model-doc-orca-gemini-hybrid': imgOrcaGeminiDocCover,
+          'model-doc-gemini4-carbon-hydrogen-20261217': imgModelWatchDocCover,
         }
       ),
     []
