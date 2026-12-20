@@ -22,6 +22,34 @@ import {
 
 type PackTabId = 'prompt' | 'prd' | 'tokens' | 'skills' | 'deploy';
 
+function renderMarkdownPreview(text: string): React.ReactNode[] {
+  return text.split('\n').map((rawLine, lineIdx) => {
+    const line = rawLine.startsWith('> ') ? rawLine.slice(2) : rawLine;
+    const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return (
+      <span key={lineIdx} className="block min-h-[1.25em]">
+        {tokens.map((tok, i) => {
+          if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+            return (
+              <strong key={i} className="font-semibold text-white">
+                {tok.slice(2, -2)}
+              </strong>
+            );
+          }
+          if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
+            return (
+              <code key={i} className="px-1 py-0.5 rounded bg-white/10 text-terminal-accent">
+                {tok.slice(1, -1)}
+              </code>
+            );
+          }
+          return tok;
+        })}
+      </span>
+    );
+  });
+}
+
 const QUICK_REWRITE_NOTES = [
   '再柔和一点',
   '字大一点',
@@ -169,12 +197,19 @@ export function TakeoffPackDrawer({
         {/* Drawer Header */}
         <header className="px-6 py-4 border-b border-sj-outline-variant flex items-center justify-between gap-4 shrink-0">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <h2
-              id="takeoff-pack-title"
-              className="font-headline text-headline-md text-light-on-surface truncate"
-            >
-              我的 5 件套起飞包
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                id="takeoff-pack-title"
+                className="font-headline text-headline-md text-light-on-surface"
+              >
+                我的 5 件套起飞包
+              </h2>
+              {skills.length === 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-sj-surface-low border border-sj-outline-variant text-[11px] font-medium text-light-on-surface-variant whitespace-nowrap">
+                  默认示例方案
+                </span>
+              )}
+            </div>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               把人话自动翻译成结构化视觉方案，直接粘给任意 AI 编程助手即可开跑。
             </p>
@@ -192,23 +227,40 @@ export function TakeoffPackDrawer({
         </header>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
+        <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-3.5">
           {/* 5-Piece Overview Card */}
-          <div className="rounded-xl bg-sj-surface border border-sj-outline-variant p-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div className="rounded-xl bg-sj-surface border border-sj-outline-variant p-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {[
               { k: '01 模板骨架', v: recipe.selectedTemplateTitle || theme.name },
               { k: '02 配色板', v: palette.label },
               { k: '03 动效积木', v: `${skills.length} 款` },
               { k: '04 数据存储', v: storage.name.split('（')[0] },
-              { k: '05 上线通道', v: deploy.name.split('（')[0] },
+              { k: '05 上线通道', v: deploy.name.split('（')[0], target: 'vps' as const },
             ].map((item) => (
               <div key={item.k} className="flex flex-col gap-1 min-w-0">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   {item.k}
                 </span>
-                <span className="font-title text-title-sm text-light-on-surface truncate">
-                  {item.v}
-                </span>
+                {item.target ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onNavigate('vps');
+                    }}
+                    title="前往上线部署查看步骤"
+                    className="text-left font-title text-title-sm text-light-primary hover:underline leading-snug line-clamp-2 break-words"
+                  >
+                    {item.v} →
+                  </button>
+                ) : (
+                  <span
+                    title={item.v}
+                    className="font-title text-title-sm text-light-on-surface leading-snug line-clamp-2 break-words"
+                  >
+                    {item.v}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -257,7 +309,7 @@ export function TakeoffPackDrawer({
                       title="点击移除该动效"
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sj-primary-container/60 text-sj-on-primary-container font-label text-label-sm hover:opacity-80"
                     >
-                      <span className="truncate max-w-[120px]">{sk.name}</span>
+                      <span className="max-w-[180px] text-left leading-tight break-words">{sk.name}</span>
                       <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
                         close
                       </span>
@@ -375,6 +427,11 @@ export function TakeoffPackDrawer({
             </div>
           </div>
 
+          {/* Why use Takeoff Pack + file layout hint for Cursor/Trae */}
+          <p className="font-body text-[11px] text-light-on-surface-variant leading-relaxed">
+            为什么要用起飞包：把模板、配色、特效、存储与上线清单打包成可直接投喂 AI 的结构化上下文。下载后的 <code className="font-mono">5件套起飞包.md</code> 内含分步剧本、<code className="font-mono">PRD.md</code>、<code className="font-mono">DESIGN.css</code> 与上线清单，放进 Cursor / Trae 项目根目录按节执行即可。
+          </p>
+
           {/* 5-Tab Dark Terminal Console (#0B111A) */}
           <div className="rounded-xl overflow-hidden border border-white/10 bg-terminal-bg text-on-terminal">
             <div className="px-3 pt-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
@@ -411,7 +468,7 @@ export function TakeoffPackDrawer({
               </button>
             </div>
             <pre className="p-4 max-h-72 overflow-auto font-mono text-mono-sm leading-relaxed whitespace-pre-wrap text-on-terminal/95">
-              {tabOutput}
+              {activeTab === 'tokens' ? tabOutput : renderMarkdownPreview(tabOutput)}
             </pre>
           </div>
         </div>
@@ -444,7 +501,7 @@ export function TakeoffPackDrawer({
               onClick={onOpenCommunity}
               className="px-3 py-2 rounded border border-sj-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
             >
-              一起玩
+              分享与联系
             </button>
           </div>
           <div className="flex flex-wrap items-center gap-2">

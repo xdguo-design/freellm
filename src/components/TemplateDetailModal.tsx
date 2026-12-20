@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { getTemplateDetail } from '../data/sjTemplateDetails';
 import { LiveTemplateStage } from './LiveTemplateStage';
@@ -22,6 +22,8 @@ export function TemplateDetailModal({
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>('desktop');
   const [stageTab, setStageTab] = useState<'live' | 'cover' | 'sub0' | 'sub1'>('live');
   const [paletteIdx, setPaletteIdx] = useState(0);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!template) return;
@@ -32,11 +34,16 @@ export function TemplateDetailModal({
 
   useEffect(() => {
     if (!template) return;
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    window.requestAnimationFrame(() => closeBtnRef.current?.focus());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      openerRef.current?.focus();
+    };
   }, [template, onClose]);
 
   if (!template) return null;
@@ -236,6 +243,7 @@ export function TemplateDetailModal({
               {template.shortTitle}
             </span>
             <button
+              ref={closeBtnRef}
               type="button"
               aria-label="关闭详情"
               onClick={onClose}
@@ -248,7 +256,7 @@ export function TemplateDetailModal({
           </header>
 
           {/* Scrollable Editorial Body */}
-          <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-6">
+          <div className="flex-1 overflow-y-auto px-6 py-5 pb-20 lg:pb-6 flex flex-col gap-6">
             {/* Title + Curator + Tagline + Tags */}
             <div className="flex flex-col gap-2.5">
               <h2
@@ -433,16 +441,18 @@ export function TemplateDetailModal({
             <button
               type="button"
               onClick={() => onApplyTemplate(template, paletteIdx)}
-              className="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+              title="仅添加到本地起飞清单，不会公开发布"
+              className="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 inline-flex flex-col items-start transition-colors whitespace-nowrap"
             >
-              <span>加入起飞清单</span>
+              <span>仅加入本地清单</span>
+              <span className="text-[10px] font-normal text-slate-400">不会公开发布</span>
             </button>
             <button
               type="button"
               onClick={() => onOpenTakeoffPack(template, paletteIdx)}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shadow-sm"
             >
-              <span>做个同款</span>
+              <span>打开起飞包</span>
               <span className="px-1.5 py-0.5 rounded bg-blue-500/90 text-white text-[10px] font-bold">
                 免费
               </span>

@@ -687,18 +687,18 @@ export function PortalShell({
   const isMoreActive = activePage === 'skills' || activePage === 'vps' || activePage === 'ontology';
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 font-label text-label-lg py-5 border-b-2 transition-colors duration-state-change ${
+    `whitespace-nowrap shrink-0 font-label text-label-lg py-5 border-b-2 transition-colors duration-100 ${
       active
-        ? 'text-light-primary border-light-primary'
+        ? 'text-light-primary border-light-primary font-semibold'
         : 'text-light-on-surface-variant border-transparent hover:text-light-on-surface'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-sj-surface text-light-on-surface relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-sj-surface text-light-on-surface relative overflow-x-clip">
       <PoeticBackdrop />
 
       {/* 3-Tier Sticky Header matching sj.html */}
-      <header className="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-sj-outline-variant">
+      <header className="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-sj-outline-variant">
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Brand wordmark + 4-square building-blocks icon */}
           <a
@@ -731,21 +731,33 @@ export function PortalShell({
           <nav aria-label="主导航" className="hidden md:flex items-center gap-7 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigate('home')}
+              aria-current={activePage === 'home' ? 'page' : undefined}
+              onClick={() => {
+                setMoreOpen(false);
+                onNavigate('home');
+              }}
               className={navLinkClass(activePage === 'home')}
             >
               画廊
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('models')}
+              aria-current={activePage === 'models' ? 'page' : undefined}
+              onClick={() => {
+                setMoreOpen(false);
+                onNavigate('models');
+              }}
               className={navLinkClass(activePage === 'models')}
             >
               模型介绍
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('agents')}
+              aria-current={activePage === 'agents' ? 'page' : undefined}
+              onClick={() => {
+                setMoreOpen(false);
+                onNavigate('agents');
+              }}
               className={navLinkClass(activePage === 'agents')}
             >
               教程与技巧
@@ -776,7 +788,7 @@ export function PortalShell({
               </button>
 
               {moreOpen && (
-                <div role="menu" aria-label="更多栏目" className="absolute left-0 top-full pt-1 w-48 z-40">
+                <div role="menu" aria-label="更多栏目" className="absolute right-0 lg:left-0 top-full pt-1.5 w-48 z-50">
                   <div className="rounded-lg bg-light-surface-container-lowest border border-sj-outline-variant shadow-xl py-1.5 flex flex-col">
                     {(
                       [
@@ -861,9 +873,11 @@ export function PortalShell({
                 <span className="material-symbols-outlined text-[16px] sm:text-[17px]" aria-hidden="true">
                   inventory_2
                 </span>
-                <span className="hidden sm:inline">我的起飞包</span>
+                <span className="hidden sm:inline">{recipeCount > 0 ? '我的起飞包' : '示例起飞包'}</span>
                 <span className="sm:hidden">起飞包</span>
-                <span className="font-mono text-[11px] sm:text-[12px] tabular-nums opacity-90">({recipeCount})</span>
+                {recipeCount > 0 && (
+                  <span className="font-mono text-[11px] sm:text-[12px] tabular-nums opacity-90">({recipeCount})</span>
+                )}
               </button>
             )}
 
@@ -1094,7 +1108,12 @@ export function PortalShell({
               AI 知识库
             </button>
             {onOpenCommunity && (
-              <button type="button" onClick={onOpenCommunity} className="hover:text-light-primary">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={onOpenCommunity}
+                className="hover:text-light-primary transition-colors cursor-pointer"
+              >
                 一起玩
               </button>
             )}
@@ -1115,4 +1134,3 @@ export function PortalShell({
     </div>
   );
 }
-

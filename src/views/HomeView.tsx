@@ -87,8 +87,10 @@ export function HomeView({
   onToggleRecipeSkill,
   onOpenRecipeDrawer,
   onOpenCommunity,
+  onClearSearch,
 }: {
   searchQuery: string;
+  onClearSearch?: () => void;
   activeSubMenu: string;
   onNavigate: (page: PageId, subMenu?: string, anchor?: string) => void;
   onOpenBrief: (id: string) => void;
@@ -460,6 +462,22 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           </div>
         </div>
 
+        {searchQuery.trim() && (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-primary/5 border border-light-primary/20 text-xs text-slate-700">
+            <span className="tabular-nums">
+              当前搜索：<strong className="font-semibold text-light-primary">「{searchQuery.trim()}」</strong> · 共匹配 {filteredTemplates.length} 套模板
+            </span>
+            <button
+              type="button"
+              onClick={() => onClearSearch?.()}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 hover:border-light-primary text-slate-700 hover:text-light-primary font-medium whitespace-nowrap"
+            >
+              <span>清除搜索</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
+
         {activeStyle !== 'all' && !searchQuery.trim() && (
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
             <span className="tabular-nums">
@@ -503,9 +521,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
 
       {/* Clean 4-Column Infinite-Scroll Gallery Grid (Manus-grade hairline borders + ruler-aligned tags) */}
       <section aria-label="场景模板作品画廊" className="-mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
-        {visibleTemplates.map((tpl) => {
+        {visibleTemplates.map((tpl, idx) => {
           const isPicked = selectedTemplate?.id === tpl.id;
-          const isNew = isTemplateNew(tpl);
+          const isNew = idx < 6 && isTemplateNew(tpl);
           const isSaved = savedSet.has(tpl.id);
           const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew;
           return (
@@ -526,13 +544,21 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               className="group flex flex-col gap-2 cursor-pointer focus:outline-none"
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-slate-100 transition-all duration-300 ease-out ${
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 transition-all duration-300 ease-out ${
                   isPicked
                     ? 'ring-2 ring-light-primary shadow-md'
                     : 'shadow-[0_0_0_0.5px_rgba(15,23,42,0.10)] group-hover:shadow-[0_8px_24px_rgba(15,23,42,0.10)] group-focus-visible:ring-2 group-focus-visible:ring-light-primary'
                 }`}
               >
-                <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] text-slate-400 animate-pulse"
+                >
+                  预览加载中...
+                </div>
+                <div className="relative z-[1] w-full h-full">
+                  <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} eager={idx < 4} />
+                </div>
 
                 {/* Interactive Favorite / Star button (visible on hover/focus or when saved) */}
                 <button
@@ -540,7 +566,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   aria-label={isSaved ? `取消收藏 ${tpl.shortTitle}` : `收藏 ${tpl.shortTitle}`}
                   title={isSaved ? '取消收藏' : '收藏模板'}
                   onClick={(e) => toggleSaveTemplate(e, tpl.id)}
-                  className={`absolute top-2.5 left-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full backdrop-blur-md shadow-sm transition-all duration-200 ${
+                  className={`absolute top-2 left-2 z-20 inline-flex items-center justify-center w-7 h-7 rounded-full backdrop-blur-md shadow-sm transition-all duration-200 ${
                     isSaved
                       ? 'bg-slate-950/75 text-amber-400 opacity-100 scale-100'
                       : 'bg-slate-950/45 text-white/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-slate-950/75 hover:text-amber-300'
@@ -562,7 +588,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 {isNew && (
                   <span
                     title={tpl.publishedAt ? `上线日期：${tpl.publishedAt}（7 天内自动标记）` : '本周新上线'}
-                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
                   >
                     NEW
                   </span>
@@ -572,7 +598,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   <span
                     title={tpl.featuredBadge || '精选'}
                     aria-label={tpl.featuredBadge || '精选'}
-                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -649,7 +675,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               <div className="inline-flex items-center gap-2 text-xs text-slate-500">
                 <span className="w-2 h-2 rounded-full bg-light-primary/70 animate-pulse" aria-hidden="true" />
                 <span>
-                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 继续下拉自动加载
+                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 可点击下方按钮或下拉继续加载
                 </span>
               </div>
               <button

@@ -182,7 +182,10 @@ export function VpsView({
       <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-light-secondary">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-light-secondary">
+              <span className="text-[11px] text-light-on-surface-variant">
+                核验说明：延迟与价格随节点波动，部署前请以云厂商实时报价与本地实测为准
+              </span>
               <span>上线部署 · 免费托管与全球出口</span>
               <span aria-hidden="true">·</span>
               <span>{sortedProviders.length} 家 API 端点实测</span>
@@ -318,7 +321,9 @@ export function VpsView({
           <div className="flex items-center justify-between border-b border-sj-outline-variant/70 pb-3">
             <div>
               <h2 className="font-headline text-xl text-light-on-surface">上线前安全自检</h2>
-              <p className="font-body text-xs text-light-on-surface-variant mt-0.5">勾完这 4 项再放心对外发链接。</p>
+              <p className="font-body text-xs text-light-on-surface-variant mt-0.5">
+                勾完这 4 项再放心对外发链接（勾选状态仅保存在当前浏览器）。
+              </p>
             </div>
             <span className="font-mono text-xs text-light-secondary tabular-nums">
               {checkedIds.length}/{SECURITY_CHECKS.length}
@@ -546,6 +551,9 @@ tailscale up --advertise-routes=10.10.0.0/24`}
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               测试环境：{freellmData.latency?.vantage} · {freellmData.latency?.note}
+            </p>
+            <p className="font-body text-[11px] text-light-on-surface-variant/85 mt-0.5">
+              说明：HTTP <code className="font-mono">401/403</code> 仅代表接口需鉴权，说明端点本身网络可达（并非宕机）；延迟受测试时间、地区与运营商影响，仅供参考。
             </p>
           </div>
           <div className="flex items-center gap-1.5" role="tablist" aria-label="延迟区间筛选">

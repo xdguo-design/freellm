@@ -141,7 +141,13 @@ function FreeLLMApp() {
         return;
       }
       const next = parseHashRoute();
-      setActivePage(next.page);
+      setActivePage((prev) => {
+        if (prev !== next.page) {
+          setSearchQuery('');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        return next.page;
+      });
       setActiveSubMenu(next.subMenu);
     };
     const onKeyDown = (e: KeyboardEvent) => {
@@ -175,18 +181,20 @@ function FreeLLMApp() {
       if (window.location.hash !== targetHash) {
         window.history.pushState(null, '', targetHash);
       }
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          if (resolvedAnchor) {
+      if (resolvedAnchor) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
             const el = document.getElementById(resolvedAnchor);
             if (el) {
               el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               return;
             }
-          }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 40);
-      });
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }, 40);
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
   };
 
@@ -252,6 +260,7 @@ function FreeLLMApp() {
       {activePage === 'home' && (
         <HomeView
           searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
           activeSubMenu={activeSubMenu}
           onNavigate={handleNavigate}
           onOpenBrief={openStaticBrief}

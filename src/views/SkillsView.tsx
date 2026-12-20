@@ -99,7 +99,7 @@ export type { SkillFuncCat };
 const INITIAL_BATCH_SIZE = 9;
 
 const SJ_EFFECT_TABS: Array<{ id: 'all' | SjEffectItem['cat']; label: string }> = [
-  { id: 'all', label: '全部精选 (12)' },
+  { id: 'all', label: `全部精选 (${SJ_EFFECTS.length})` },
   { id: 'liquid', label: '液态与水波' },
   { id: 'mask', label: '遮罩与字效' },
   { id: 'interact', label: '交互反馈' },
@@ -107,7 +107,7 @@ const SJ_EFFECT_TABS: Array<{ id: 'all' | SjEffectItem['cat']; label: string }> 
 ];
 
 const FUNC_TABS: Array<{ id: SkillFuncCat; label: string; desc: string }> = [
-  { id: 'all', label: `全部积木 (${TESTED_SKILL_SHOWCASES.length})`, desc: '首屏按需加载 9 款，扩展至 64 款依然流畅' },
+  { id: 'all', label: `全部积木 (${TESTED_SKILL_SHOWCASES.length})`, desc: `首屏按需加载 9 款，扩展至 ${TESTED_SKILL_SHOWCASES.length} 款依然流畅` },
   { id: 'shader', label: '物理与粒子', desc: '星图连线 / 流星 / 星空穿梭 / 斥力微尘 / 纸屑 / 字符雨 / 雷达 / 频谱' },
   { id: 'material', label: '光影与边框', desc: '全息箔 / 玻璃 / 极光 / 流光按钮 / 旋转渐变框 / 3D 透视网格 / 胶片噪点' },
   { id: 'motion', label: '文字与微交互', desc: 'Dock / 解码 / 渐变字 / 打字机 / 逐字波浪 / 滑动指示器 / 水波按钮 / 折叠' },
@@ -396,7 +396,7 @@ export function SkillsView({
   };
 
   return (
-    <div className="flex flex-col gap-10 pb-24">
+    <div className="flex flex-col gap-10 pb-32">
       {/* Unified Header + Target Page & Slot Control Deck */}
       <section className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 lg:p-8 flex flex-col gap-6 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -405,10 +405,10 @@ export function SkillsView({
               风格与特效 · 先选页面再插局部积木
             </p>
             <h1 className="font-headline text-3xl lg:text-[2.4rem] leading-tight text-slate-900 tracking-tight text-balance">
-              把网页点活的 12 款轻盈交互特效
+              把网页点活的 {SJ_EFFECTS.length} 款轻盈交互特效
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed text-pretty">
-              全页 {12 + TESTED_SKILL_SHOWCASES.length} 款特效共用同一套选配栏与视觉风格。每一张卡片都能现场点击或悬停体验，选中目标页面与部位后自动锁定局部提示词。
+              全页 {SJ_EFFECTS.length + TESTED_SKILL_SHOWCASES.length} 款特效共用同一套选配栏与视觉风格。每一张卡片都能现场点击或悬停体验，选中目标页面与部位后自动锁定局部提示词。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -602,7 +602,7 @@ export function SkillsView({
                 更多风格与公众号 SVG 交互积木
               </h2>
               <p className="text-sm text-slate-600">
-                与上方 12 款共用同一套目标页面与挂载部位锁。点任意卡片即可同步到底部提示词栏，或展开查看完整参数与源码。
+                与上方 {SJ_EFFECTS.length} 款共用同一套目标页面与挂载部位锁。点任意卡片即可同步到底部提示词栏，或展开查看完整参数与源码。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -912,7 +912,7 @@ export function SkillsView({
             </div>
           ) : (
             <p className="text-sm text-slate-600 leading-relaxed">
-              页面默认聚焦上方 {12 + TESTED_SKILL_SHOWCASES.length} 款互不重复、可直接互动的特效积木，均已配备标准{' '}
+              页面默认聚焦上方 {SJ_EFFECTS.length + TESTED_SKILL_SHOWCASES.length} 款互不重复、可直接互动的特效积木，均已配备标准{' '}
               <a
                 href="/skills/README.md"
                 target="_blank"

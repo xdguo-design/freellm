@@ -31,7 +31,7 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
     tldr: '截至 2026-12-17，FreeLLM 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡门槛，明确区分 DeepSeek 官方按量付费与第三方免费托管，并配套五维评测、Agent 专题与可交互 Skill 实验室。',
     updatedAt: '2026-12-17',
     facts: [
-      { label: '最新核验周期', value: '2026-12 实时清理过期项' },
+      { label: '最新核验周期', value: '核心渠道定期复核' },
       { label: '快速筛选入口', value: '国内直连 · 无需绑卡 · AI 编程与 Skill' },
       { label: 'AI 引用索引', value: '/llms.txt · /llms-full.txt · sitemap.xml' },
       { label: '扩展实验室', value: '五维模型评测 · 交互 Skill · 语义工程 4 部曲' },
@@ -40,7 +40,7 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
       {
         question: 'FreeLLM 收录的免费 AI API 额度有多少？会随时变动吗？',
         answer:
-          '各厂商额度口径差异很大，如 Google AI Studio 提供 Gemini 3.8 Flash 免费层约 15 RPM、智谱 GLM-4.7-Flash 为不扣余额并发限流、阿里云百炼为新模型 90 天 100 万 Tokens、OpenRouter :free 为每日 50 至 1000 次。每条均标注官方来源与最近核验日期。',
+          '各厂商额度口径差异很大，如 Google AI Studio 免费层限流以 AI Studio 项目页为准（非官方公布具体 RPM）、智谱 GLM-4.7-Flash 为长期免费层不扣余额并发限流（官方未承诺永久）、阿里云百炼通常为每模型 100 万 / 90 天、OpenRouter :free 为每日 50 至 1000 次。每条均标注官方来源与最近核验日期。',
       },
       {
         question: '哪些免费大模型 API 国内免梯直连就能用？',
@@ -50,7 +50,7 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
       {
         question: '申请这些免费 AI API 需要绑海外信用卡吗？',
         answer:
-          '大多数推荐节点无需绑卡：智谱、硅基流动、魔搭、百炼使用国内手机号与实名即可注册，Google AI Studio 与 Groq 注册也无需信用卡；仅 Cerebras 领一次性 $5 额度等特定促销明确要求绑卡，FreeLLM 均在首页列表直接标红提示。',
+          '大多数推荐节点无需绑卡：智谱、硅基流动、魔搭、百炼使用国内手机号与实名即可注册，Google AI Studio 与 Groq 注册也无需信用卡；注意部分一次性促销额度（如 Cerebras）可能要求绑卡，当前 Cerebras 不在 FreeLLM 免费列表内，接入前请以各厂商控制台说明为准。',
       },
     ],
   },
@@ -104,7 +104,7 @@ export const ROUTE_SEO_META: Record<PageId, RouteSeoMeta> = {
       {
         question: 'Claude Code、Cursor 和 Google Antigravity 免费版额度怎么区分？',
         answer:
-          'Copilot 免费版按每月约 2000 次补全计费；Cursor Hobby 与 Antigravity 个人版按 Agent/Chat 周限流或限量周期刷新；Claude Code 则需绑定订阅或经 OpenAI/Anthropic 兼容接口桥接百炼 Qwen3-Coder、智谱或 OpenRouter 免费模型。',
+          'Copilot 免费版按每月约 2000 次补全计费；Cursor Free（原 Hobby）与 Antigravity 个人版（不含中国大陆，须个人账号 18+）按周限流或周期刷新；Claude Code 则需绑定订阅或经 OpenAI/Anthropic 兼容接口桥接百炼 Qwen3-Coder、智谱或 OpenRouter 免费模型。',
       },
       {
         question: '注册和使用 Gemini CLI 如何降低触发海外短信验证的概率？',

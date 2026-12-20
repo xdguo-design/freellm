@@ -252,7 +252,7 @@ export function WeChatLinkGrid({
                     </a>
                   ) : (
                     <span className="font-label text-label-sm text-light-on-surface-variant">
-                      待补充有效链接
+                      暂未关联原文链接
                     </span>
                   )}
                 </footer>

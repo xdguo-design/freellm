@@ -195,6 +195,14 @@
   --transition-duration-surface-exit: 150ms;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .sky-backdrop {
   background: linear-gradient(180deg, #CFE8EE 0%, #DFEFF3 26%, #EDF6F8 58%, #F7F9FB 100%);
 }

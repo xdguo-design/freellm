@@ -1871,6 +1871,37 @@ async function startServer() {
     next();
   });
 
+  // Legacy SEO path 301 redirects -> SPA hash routes
+  const LEGACY_REDIRECTS: Record<string, string> = {
+    '/offers/groq-free': '/#models',
+    '/offers/google-ai-studio-free': '/#models',
+    '/offers/openrouter-free': '/#models',
+    '/offers/cerebras-free': '/#models',
+    '/offers/siliconflow-free-models': '/#models',
+    '/offers/modelscope-api-inference-free': '/#models',
+    '/offers/aliyun-qwen-free-quota': '/#models',
+    '/offers/zhipu-glm-4-7-flash-free-api': '/#models',
+    '/offers/deepseek': '/#models',
+    '/offers/github-copilot-free': '/#agents',
+    '/offers/cursor-hobby': '/#agents',
+    '/offers/google-antigravity-free': '/#agents',
+    '/guides/china-free-ai-api': '/#models',
+    '/models/all': '/#models',
+    '/models/center': '/#models',
+    '/providers': '/#models',
+    '/skills/lab': '/#skills',
+    '/logs': '/#models',
+  };
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const cleanPath = req.path.length > 1 && req.path.endsWith('/') ? req.path.slice(0, -1) : req.path;
+    const target = LEGACY_REDIRECTS[cleanPath];
+    if (target) {
+      res.redirect(301, target);
+      return;
+    }
+    next();
+  });
+
   // Frontend mounting: lazy-ready Vite middleware in dev so port 3000 binds immediately without cold-start timeouts
   if (!IS_PROD) {
     const vitePromise = import('vite').then(({ createServer: createViteServer }) =>

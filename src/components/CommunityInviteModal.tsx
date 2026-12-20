@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   buildShareRecipeUrl,
   COMMUNITY_CONTACT,
@@ -15,13 +15,21 @@ export function CommunityInviteModal({
   onClose: () => void;
 }) {
   const [copiedKey, setCopiedKey] = useState<'email' | 'invite' | 'wechat' | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    if (!open) return;
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    window.requestAnimationFrame(() => closeBtnRef.current?.focus());
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    if (open) window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      openerRef.current?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -58,16 +66,17 @@ export function CommunityInviteModal({
               id="community-modal-title"
               className="font-headline text-headline-sm text-light-on-surface mt-0.5"
             >
-              邀请朋友一起来玩 · 联系我们
+              分享与联系 · 一起交流
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
               第一次用 AI 做出作品最开心的是有人一起交流、互抄好主题、一起解决部署小问题。
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="关闭联系与邀请弹窗"
+            aria-label="关闭分享与联系弹窗"
             className="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -107,7 +116,7 @@ export function CommunityInviteModal({
           <div className="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low/45 flex flex-col justify-between gap-3">
             <div>
               <div className="font-mono text-[11px] text-light-secondary">公众号</div>
-              <div className="font-title text-title-sm text-light-on-surface mt-1">
+              <div className="font-title text-title-sm text-light-on-surface mt-1 whitespace-nowrap">
                 {COMMUNITY_CONTACT.wechatAccountName}
               </div>
               <p className="font-body text-label-md text-light-on-surface-variant mt-1.5">
@@ -151,13 +160,16 @@ export function CommunityInviteModal({
                 {COMMUNITY_CONTACT.groupTitle}
               </div>
             </div>
-            <div className="w-full aspect-square max-h-28 mx-auto rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col items-center justify-center gap-1 text-center p-2">
-              <span className="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">
-                qr_code_2
+            <div className="w-full rounded-lg border border-light-outline-variant/80 bg-light-surface-container-lowest flex flex-col items-center justify-center gap-1.5 text-center px-3 py-4">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container/60 text-light-secondary" aria-hidden="true">
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                  forum
+                </span>
+              </span>
+              <span className="font-title text-[12px] font-semibold text-light-on-surface whitespace-nowrap">
+                {COMMUNITY_CONTACT.wechatAccountName}
               </span>
               <span className="font-body text-[11px] text-light-on-surface-variant leading-tight">
-                二维码待替换
-                <br />
                 关注公众号回复「进群」
               </span>
             </div>
