@@ -12,6 +12,7 @@ export const SJ_STYLE_OPTIONS = [
   '东方宋韵',
   '日系绘本',
   '瑞士极简',
+  '极简清爽',
   '苹果 Bento',
 ];
 

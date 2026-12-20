@@ -37,7 +37,6 @@ export const DETAILS_OWN_AND_MEDICAL: Record<string, Partial<SjTemplateDetail>> 
     creatorNotes: [
       '站长做 HIS 十余年，最熟的就是门诊、住院、医生工作站和护士工作站。这个 EHR 平台是把临床一线真正高频的病历查看路径单独抽出来做的控制台。',
       '设计原则是「医生找信息不超过三次点击」：患者列表快速检索，就诊记录按时间线展开，生命体征、检验检查和病历文档在同一屏内互相印证，不用来回跳系统。',
-      '',
     ],
     highlights: [
       {
@@ -63,7 +62,6 @@ export const DETAILS_OWN_AND_MEDICAL: Record<string, Partial<SjTemplateDetail>> 
     creatorNotes: [
       '预约是医院线上化的第一道门：号源放多少、时段怎么切、停诊怎么处理，直接决定患者体验和门诊秩序。这个平台把分时预约的核心链路做成了可直接体验的演示。',
       '患者侧看的是清楚：哪天、哪个时段、还剩几个号，颜色状态一眼分明；管理侧看的是可控：医生排班、号源投放和预约记录都在同一套逻辑里。',
-      '',
     ],
     highlights: [
       {
@@ -89,7 +87,6 @@ export const DETAILS_OWN_AND_MEDICAL: Record<string, Partial<SjTemplateDetail>> 
     creatorNotes: [
       '互联网医院最有价值的场景不是首诊，而是复诊和慢病随访：病情稳定、用药明确的患者，线上问诊加处方流转就能闭环。这个门户就是围绕这条链路做的。',
       '患者侧入口简单：找科室、找医生、发起问诊、看处方和随访提醒；医生侧则把待接诊、问诊中、待随访的状态排得清清楚楚。',
-      '',
     ],
     highlights: [
       {

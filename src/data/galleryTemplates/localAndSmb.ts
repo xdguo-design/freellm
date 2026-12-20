@@ -145,7 +145,7 @@ export const TPL_LOCAL_AND_SMB: SjTemplate[] = [
     effectsCount: 2,
     sceneLabel: '开业抽奖、团购秒杀、节日裂变与门店按周换活动页',
     featureLabel: '波普撞色漫画风 + 巨型倒计时条 + 优惠券与大转盘',
-    prompt: '做一个高能量波普漫画风的 H5 秒杀与幸运大转盘活动页，高饱和珊瑚红、明黄、钴蓝撞色块配粗黑描边，左侧放巨型倒计时牌和三张撕边优惠券，右侧放彩色幸运转盘与立即抽奖按钮',
+    prompt: '做一个高能量波普漫画风的 H5 秒杀与幸运大转盘活动页，高饱和珊瑚红、明黄、钴蓝撞色块配粗黑描边；390px 移动端强制单列竖排（顺序：倒计时 → 大转盘 → 优惠券，桌面端 lg 以上再切双栏），严禁出现横向溢出；大转盘内置 6 个具体奖品扇区与中奖结果弹窗，倒计时支持结束态切换，三张撕边优惠券支持点击复制核销码；若含留资表单，必须在提交按钮旁明示「手机号仅作抽奖核销留资用途，不作他用」，无真实后端时禁止伪造提交成功',
     recommendedSkills: ['magnetic-cta-button', 'kinetic-number-ticker'],
     defaultColors: { bg: '#FFE63B', surface: '#FFFFFF', accent: '#EF4444', label: '波普狂欢' },
   },

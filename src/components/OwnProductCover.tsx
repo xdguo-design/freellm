@@ -187,14 +187,8 @@ export function OwnProductCover({
         >
           <OwnProductIcon kind={kind} className={large ? 'w-7 h-7' : 'w-5 h-5'} />
         </span>
-        <span className="flex flex-col leading-tight">
-          <span className={`font-semibold text-white drop-shadow ${large ? 'text-base' : 'text-[12px]'}`}>
-            {template.shortTitle}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-white/85">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
-            自研产品
-          </span>
+        <span className={`font-semibold text-white drop-shadow leading-tight ${large ? 'text-base' : 'text-[12px]'}`}>
+          {template.shortTitle}
         </span>
       </div>
     </div>
