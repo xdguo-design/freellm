@@ -38,41 +38,6 @@ const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: '3d-event', label: '3D·活动' },
 ];
 
-const MY_PRODUCTS = [
-  {
-    id: 'ai-assistant',
-    name: 'AI 智能助手平台',
-    icon: 'smart_toy',
-    cover: '/assets/products/ai-assistant-home.png',
-    desc: '面向团队与业务场景的多模型对话、知识检索与流程协同工作台。',
-    note: '私有化演示环境 · 联系获取体验',
-  },
-  {
-    id: 'ehr-platform',
-    name: 'EHR 电子病历工作台',
-    icon: 'clinical_notes',
-    cover: '',
-    desc: '临床结构化病历录入、语义质控与辅助诊疗工作台。',
-    note: '私有化演示环境 · 联系获取体验',
-  },
-  {
-    id: 'appointment-platform',
-    name: '智能预约挂号平台',
-    icon: 'calendar_month',
-    cover: '',
-    desc: '多院区号源排班、患者分时段预约与智能分诊服务。',
-    note: '私有化演示环境 · 联系获取体验',
-  },
-  {
-    id: 'internet-hospital',
-    name: '互联网医院服务平台',
-    icon: 'local_hospital',
-    cover: '',
-    desc: '在线复诊、处方流转与全病程随访管理一体化系统。',
-    note: '私有化演示环境 · 联系获取体验',
-  },
-] as const;
-
 const K9_STAGE_FILTERS = [
   { key: 'all', label: '全部学段' },
   { key: '幼儿园', label: '幼儿园' },
@@ -150,7 +115,6 @@ export function HomeView({
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizStep, setQuizStep] = useState(0);
   const [showBuilder, setShowBuilder] = useState<boolean>(() => expandBuilderSignal > 0);
-  const [showProducts, setShowProducts] = useState<boolean>(false);
 
   useEffect(() => {
     if (expandBuilderSignal > 0) {
@@ -769,98 +733,6 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               onOpenCommunity={onOpenCommunity}
               onNavigate={onNavigate}
             />
-          </div>
-        )}
-      </section>
-
-      {/* 作者自研行业系统案例（默认折叠，移出首屏且不暴露裸 IP HTTPS 链接） */}
-      <section
-        id="section-my-products"
-        aria-label="作者自研行业系统案例"
-        className="rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-5 flex flex-col gap-4 scroll-mt-20"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-headline text-lg font-semibold text-slate-900">作者自研行业系统案例（4 款）</h2>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[11px] font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                私有化演示环境 · 联系体验
-              </span>
-            </div>
-            <p className="font-body text-xs text-slate-500">
-              覆盖 AI 智能助手、EHR 电子病历、预约挂号与互联网医院系统；部署于独立私有环境，避免浏览器证书告警，欢迎联系获取正式演示账号。
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              aria-expanded={showProducts}
-              onClick={() => setShowProducts((v) => !v)}
-              className="px-3.5 py-1.5 rounded-lg border border-sj-outline-variant bg-white text-slate-700 font-label text-xs hover:border-light-primary hover:text-light-primary whitespace-nowrap transition-colors"
-            >
-              {showProducts ? '收起产品列表' : '查看 4 款行业产品'}
-            </button>
-            {onOpenCommunity && (
-              <button
-                type="button"
-                onClick={onOpenCommunity}
-                className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap transition-colors"
-              >
-                <AppIcon name="mail" className="text-[15px]" />
-                <span>预约演示 / 合作</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {showProducts && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-sj-outline-variant">
-            {MY_PRODUCTS.map((product) => (
-              <article
-                key={product.id}
-                className="rounded-xl border border-sj-outline-variant bg-white overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-50 to-sky-50 border-b border-sj-outline-variant overflow-hidden">
-                    {product.cover ? (
-                      <img
-                        src={product.cover}
-                        alt={`${product.name} 界面预览`}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-light-primary px-3 text-center">
-                        <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white border border-sj-outline-variant shadow-sm">
-                          <AppIcon name={product.icon} className="text-[24px]" />
-                        </span>
-                        <span className="font-mono text-[10px] text-slate-500">私有化演示系统</span>
-                      </div>
-                    )}
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 border border-sj-outline-variant font-mono text-[10px] text-slate-600">
-                      行业案例
-                    </span>
-                  </div>
-                  <div className="p-3 flex flex-col gap-1">
-                    <h3 className="font-title text-sm font-semibold text-slate-900">{product.name}</h3>
-                    <p className="font-body text-xs text-slate-600 leading-relaxed">{product.desc}</p>
-                  </div>
-                </div>
-                <div className="px-3 py-2.5 border-t border-sj-outline-variant/70 bg-slate-50/70 flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-emerald-700 font-medium">{product.note}</span>
-                  {onOpenCommunity && (
-                    <button
-                      type="button"
-                      onClick={onOpenCommunity}
-                      className="text-[11px] font-semibold text-light-primary hover:underline shrink-0"
-                    >
-                      联系体验 →
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
           </div>
         )}
       </section>
