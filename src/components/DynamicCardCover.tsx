@@ -72,7 +72,7 @@ export function DynamicCardCover({
   eager?: boolean;
 }) {
   // 0) 站长自研在线产品：专属图标徽章 + 微动效动态封面
-  if (template.ownProductUrl) {
+  if (template.ownProductIcon) {
     return <OwnProductCover template={template} hovered={hovered} />;
   }
 

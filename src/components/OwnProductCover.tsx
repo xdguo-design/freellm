@@ -193,7 +193,7 @@ export function OwnProductCover({
           </span>
           <span className="inline-flex items-center gap-1 text-[10px] font-medium text-white/85">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
-            自研产品 · 在线可体验
+            自研产品
           </span>
         </span>
       </div>

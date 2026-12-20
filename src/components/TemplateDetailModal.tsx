@@ -30,7 +30,7 @@ export function TemplateDetailModal({
     if (!template) return;
     setDeviceMode('desktop');
     setPaletteIdx(0);
-    setStageTab(template.liveDemoKind || template.ownProductUrl ? 'live' : 'cover');
+    setStageTab(template.liveDemoKind || template.ownProductIcon ? 'live' : 'cover');
   }, [template]);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export function TemplateDetailModal({
           {/* Top view switcher */}
           <div className="flex items-center justify-between gap-2 z-10">
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/85 backdrop-blur-md border border-black/5 shadow-sm">
-              {(template.liveDemoKind || template.ownProductUrl) && (
+              {(template.liveDemoKind || template.ownProductIcon) && (
                 <button
                   type="button"
                   onClick={() => setStageTab('live')}
@@ -95,7 +95,7 @@ export function TemplateDetailModal({
                   <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
                     play_circle
                   </span>
-                  <span>{template.ownProductUrl ? '产品动态' : '动态演示'}</span>
+                  <span>{template.ownProductIcon ? '产品动态' : '动态演示'}</span>
                 </button>
               )}
               <button
@@ -173,7 +173,7 @@ export function TemplateDetailModal({
                 </div>
               )}
               <div className={`w-full ${deviceMode === 'mobile' ? 'h-[calc(100%-20px)]' : 'h-full'}`}>
-                {stageTab === 'live' && template.ownProductUrl ? (
+                {stageTab === 'live' && template.ownProductIcon ? (
                   <OwnProductCover template={template} hovered large />
                 ) : stageTab === 'live' && template.liveDemoKind ? (
                   <LiveTemplateStage
@@ -200,8 +200,8 @@ export function TemplateDetailModal({
                 isDarkStage ? 'text-white/70' : 'text-slate-600'
               }`}
             >
-              {template.ownProductUrl
-                ? '站长自研产品 · 右侧有说明，底部可直达在线演示'
+              {template.ownProductIcon
+                ? '站长自研产品 · 右侧有功能说明与核心模块'
                 : stageTab === 'live' && template.liveDemoKind
                 ? '可直接在左侧点击、滑动体验交互效果'
                 : `${template.style} · ${template.privacy}`}
@@ -298,7 +298,7 @@ export function TemplateDetailModal({
             </div>
 
             {/* 自研产品说明 */}
-            {template.ownProductUrl && (
+            {template.ownProductIcon && (
               <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 flex flex-col gap-2.5">
                 <div className="flex items-center gap-2.5">
                   <span
@@ -308,35 +308,24 @@ export function TemplateDetailModal({
                     <OwnProductIcon kind={template.ownProductIcon || 'ai-assistant'} className="w-6 h-6" />
                   </span>
                   <div className="flex flex-col leading-tight">
-                    <span className="text-sm font-bold text-slate-900">站长自研 · 在线产品</span>
-                    <span className="text-[11px] text-slate-500">真实部署的演示环境，不是效果图</span>
+                    <span className="text-sm font-bold text-slate-900">站长自研产品</span>
+                    <span className="text-[11px] text-slate-500">多年 HIS / 医疗信息化实战沉淀</span>
                   </div>
                   <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-                    在线
+                    自研
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-slate-600">
-                  这是站长多年 HIS / 医疗信息化经验沉淀下来的自研产品之一。下方是它的功能说明与核心模块，点「打开在线产品」即可进入演示环境亲自体验；演示数据为示例数据，请勿录入真实患者信息。
+                  这是站长多年 HIS / 医疗信息化经验沉淀下来的自研产品之一。下方是它的功能说明、核心模块与适用场景。
                 </p>
-                <a
-                  href={template.ownProductUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
-                >
-                  打开在线产品
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    open_in_new
-                  </span>
-                </a>
               </section>
             )}
 
             {/* 创作者手记 */}
             <section className="flex flex-col gap-2">
               <h3 className="text-[15px] font-bold text-slate-900">
-                {template.ownProductUrl ? '产品说明' : '创作者手记'}
+                {template.ownProductIcon ? '产品说明' : '创作者手记'}
               </h3>
               {detail.creatorNotes.map((note, idx) => (
                 <p key={idx} className="text-[13.5px] leading-[1.72] text-slate-600">
@@ -452,10 +441,10 @@ export function TemplateDetailModal({
               </div>
               <div className="py-2 flex items-center justify-between gap-3">
                 <span className="text-slate-400 shrink-0">
-                  {template.ownProductUrl ? '产品状态' : '预计出稿'}
+                  {template.ownProductIcon ? '产品状态' : '预计出稿'}
                 </span>
                 <span className="text-slate-700">
-                  {template.ownProductUrl ? '在线演示 · 可直接打开体验' : detail.estimatedTime}
+                  {template.ownProductIcon ? '自研产品 · 私有化部署' : detail.estimatedTime}
                 </span>
               </div>
               <div className="py-2 flex items-center justify-between gap-3">
@@ -494,19 +483,6 @@ export function TemplateDetailModal({
               <span>仅加入本地清单</span>
               <span className="text-[10px] font-normal text-slate-400">不会公开发布</span>
             </button>
-            {template.ownProductUrl ? (
-              <a
-                href={template.ownProductUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shadow-sm"
-              >
-                <span>打开在线产品</span>
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  open_in_new
-                </span>
-              </a>
-            ) : (
               <button
                 type="button"
                 onClick={() => onOpenTakeoffPack(template, paletteIdx)}
@@ -517,7 +493,6 @@ export function TemplateDetailModal({
                   免费
                 </span>
               </button>
-            )}
           </footer>
         </div>
       </div>
