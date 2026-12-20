@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AGENT_SERIES } from '../src/data/originalContent.ts';
+import { AGENT_PLAYBOOKS } from '../src/data/agentPlaybooks.ts';
 import { TESTED_SKILL_SHOWCASES, WATER_RIPPLE_SHOWCASE } from '../src/data/skillShowcases.ts';
 import { MODEL_EVAL_DOCS } from '../src/data/modelDocs.ts';
 import { MEDICAL_SEMANTIC_ARTICLES } from '../src/data/medicalSeries.ts';
@@ -152,12 +153,56 @@ for (const d of MODEL_EVAL_DOCS) {
   });
 }
 
+// ---- Agent tool playbooks (one real page per tool) ----
+const CATEGORY_LABEL: Record<string, string> = {
+  agent: '通用 Agent',
+  ide: 'IDE 桌面端',
+  cli: '终端 CLI',
+  web: '网页免安装',
+};
+for (const pb of AGENT_PLAYBOOKS) {
+  const bound = articles.filter((a) => pb.boundSeriesIds.includes(a.seriesId));
+  add({
+    url: `/agents/tools/${pb.id}/`,
+    title: `${pb.name} 开荒专栏：安装、插件、选模型与免费接力`,
+    desc: pb.oneLiner,
+    type: 'Article',
+    date: pb.lastVerifiedAt,
+    body: `<p class="meta"><a href="/agents/">Agent 教程</a> / 工具开荒专栏 / ${esc(CATEGORY_LABEL[pb.category] || pb.category)}${pb.lastVerifiedAt ? ` · 核验于 ${esc(pb.lastVerifiedAt)}` : ''}</p><h1>${esc(pb.name)}</h1><p>${esc(pb.oneLiner)}</p>
+<table>
+<tr><th>定位</th><td>${esc(pb.badge)}</td></tr>
+${pb.audience ? `<tr><th>适合谁</th><td>${esc(pb.audience)}</td></tr>` : ''}
+${pb.pricingNote ? `<tr><th>免费机制</th><td>${esc(pb.pricingNote)}</td></tr>` : ''}
+${pb.chinaAccess ? `<tr><th>国内可用性</th><td>${esc(pb.chinaAccess)}</td></tr>` : ''}
+<tr><th>官网</th><td><a href="${esc(pb.officialUrl)}" rel="noopener">${esc(pb.officialUrl)}</a></td></tr>
+</table>
+${pb.strengths?.length ? `<h2>强项</h2><ul>${pb.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+${pb.limits?.length ? `<h2>短板与避坑</h2><ul>${pb.limits.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+<h2>01 怎么安装</h2><p>${esc(pb.step1Install.summary)}</p><p>${esc(pb.step1Install.platformNote)}</p>${
+      pb.step1Install.command ? `<pre>${esc(pb.step1Install.command)}</pre>` : ''
+    }<ul>${pb.step1Install.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>02 怎么配置插件与规则</h2><p>${esc(pb.step2Plugins.summary)}</p><ul>${pb.step2Plugins.items
+      .map((i) => `<li><strong>${esc(i.name)}</strong>${i.required ? '（必装）' : ''}：${esc(i.purpose)}</li>`)
+      .join('')}</ul>${pb.step2Plugins.configSnippet ? `<pre>${esc(pb.step2Plugins.configSnippet)}</pre>` : ''}
+<h2>03 怎么选模型</h2><p>${esc(pb.step3Models.summary)}</p><table><tr><th>场景</th><th>推荐</th><th>理由</th></tr>${pb.step3Models.recommendations
+      .map((r) => `<tr><td>${esc(r.scenario)}</td><td>${esc(r.model)}</td><td>${esc(r.reason)}</td></tr>`)
+      .join('')}</table>
+<h2>04 如何配置上免费模型</h2><p>${esc(pb.step4FreeModel.summary)}</p><p>路线：${esc(pb.step4FreeModel.route)}</p>${
+      pb.step4FreeModel.configSnippet ? `<pre>${esc(pb.step4FreeModel.configSnippet)}</pre>` : ''
+    }<ol>${pb.step4FreeModel.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p><strong>${esc(pb.step4FreeModel.pitfall)}</strong></p>
+${bound.length ? `<h2>相关实战文章</h2>${list(bound.map((a) => ({ url: `/agents/${a.id}/`, title: a.title, desc: a.summary })))}` : ''}
+<h2>其他工具专栏</h2>${list(AGENT_PLAYBOOKS.filter((x) => x.id !== pb.id).slice(0, 8).map((x) => ({ url: `/agents/tools/${x.id}/`, title: x.name, desc: x.badge })))}`,
+  });
+}
+
 // ---- Agent articles ----
 add({
   url: '/agents/',
   title: 'Agent 教程与实战系列',
-  desc: `${AGENT_SERIES.length} 个系列共 ${articles.length} 篇 Agent 工具实战教程。`,
-  body: `<h1>Agent 教程与实战系列</h1>${AGENT_SERIES.map(
+  desc: `${AGENT_PLAYBOOKS.length} 个工具开荒专栏，${AGENT_SERIES.length} 个系列共 ${articles.length} 篇 Agent 工具实战教程。`,
+  body: `<h1>Agent 教程与实战系列</h1><p>收录 ${AGENT_PLAYBOOKS.length} 个 AI 编程与通用 Agent 工具（Muse、Trae、Cursor、Claude Code、Codex、Gemini CLI、Antigravity、Copilot、国产 CodeBuddy 等），每个工具一页开荒专栏：选型速览、安装、插件、选模型与免费接力；另有 ${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战文章。</p><h2>工具开荒专栏（${AGENT_PLAYBOOKS.length}）</h2>${list(
+    AGENT_PLAYBOOKS.map((pb) => ({ url: `/agents/tools/${pb.id}/`, title: pb.name, desc: pb.oneLiner })),
+  )}${AGENT_SERIES.map(
     (s) => `<h2>${esc(s.name)}</h2><p>${esc(s.description)}</p>${list(s.articles.map((a) => ({ url: `/agents/${a.id}/`, title: a.title, desc: a.summary })))}`,
   ).join('\n')}`,
 });
@@ -267,7 +312,7 @@ const llms = `# FreeLLM (freellm.top)
 
 - [免费 AI 资源目录](${SITE}/offers/): ${offers.length} 条免费 API/工具资源，每条独立页标注免费机制、访问条件与核验日期。
 - [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。
-- [Agent 教程系列](${SITE}/agents/): ${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
+- [Agent 教程系列](${SITE}/agents/): ${AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、CodeBuddy 等，独立页 /agents/tools/<id>/），${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
 - [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
 - [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
 - [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
@@ -285,5 +330,5 @@ ${MEDICAL_SEMANTIC_ARTICLES.map((m) => `- [${m.title}](${SITE}${m.htmlPath}): ${
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 
 console.log(
-  `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agents ${articles.length}+1, skills ${skills.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
+  `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agent-tools ${AGENT_PLAYBOOKS.length}, agents ${articles.length}+1, skills ${skills.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
 );
