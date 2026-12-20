@@ -945,6 +945,23 @@
   will-change: transform, opacity;
 }
 
+/* 自研产品动态封面：心电线描绘 + 号源格逐个点亮 */
+@keyframes ownEcgDraw {
+  0% { stroke-dashoffset: 220; opacity: 0.35; }
+  55% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -220; opacity: 0.35; }
+}
+.anim-own-ecg {
+  animation: ownEcgDraw 3.6s ease-in-out infinite;
+}
+@keyframes ownSlotGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.anim-own-slot {
+  animation: ownSlotGlow 2.1s ease-in-out infinite;
+}
+
 @keyframes pendulumSwing22 {
   0% {
     transform: rotate(-22deg);
