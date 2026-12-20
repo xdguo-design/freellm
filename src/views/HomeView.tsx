@@ -355,7 +355,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             先喜欢上一个样子，再把它变成你的。
           </h1>
           <p className="text-sm text-slate-500">
-            精选 12 套高频可交互样板，按分类浏览共 {SJ_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
+            精选 12 套高频可交互样板，按分类浏览共 {VETTED_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
           </p>
         </div>
 
@@ -521,13 +521,21 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               className="group flex flex-col gap-2 cursor-pointer focus:outline-none"
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-slate-100 transition-all duration-300 ease-out ${
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 transition-all duration-300 ease-out ${
                   isPicked
                     ? 'ring-2 ring-light-primary shadow-md'
                     : 'shadow-[0_0_0_0.5px_rgba(15,23,42,0.10)] group-hover:shadow-[0_8px_24px_rgba(15,23,42,0.10)] group-focus-visible:ring-2 group-focus-visible:ring-light-primary'
                 }`}
               >
-                <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] text-slate-400 animate-pulse"
+                >
+                  预览加载中...
+                </div>
+                <div className="relative z-[1] w-full h-full">
+                  <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
+                </div>
 
                 {/* Interactive Favorite / Star button (visible on hover/focus or when saved) */}
                 <button
@@ -535,7 +543,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   aria-label={isSaved ? `取消收藏 ${tpl.shortTitle}` : `收藏 ${tpl.shortTitle}`}
                   title={isSaved ? '取消收藏' : '收藏模板'}
                   onClick={(e) => toggleSaveTemplate(e, tpl.id)}
-                  className={`absolute top-2.5 left-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full backdrop-blur-md shadow-sm transition-all duration-200 ${
+                  className={`absolute top-2 left-2 z-20 inline-flex items-center justify-center w-7 h-7 rounded-full backdrop-blur-md shadow-sm transition-all duration-200 ${
                     isSaved
                       ? 'bg-slate-950/75 text-amber-400 opacity-100 scale-100'
                       : 'bg-slate-950/45 text-white/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-slate-950/75 hover:text-amber-300'
@@ -557,7 +565,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 {isNew && (
                   <span
                     title={tpl.publishedAt ? `上线日期：${tpl.publishedAt}（7 天内自动标记）` : '本周新上线'}
-                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
                   >
                     NEW
                   </span>
@@ -567,7 +575,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   <span
                     title={tpl.featuredBadge || '精选'}
                     aria-label={tpl.featuredBadge || '精选'}
-                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
                   >
                     <svg
                       viewBox="0 0 24 24"
