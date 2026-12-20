@@ -87,8 +87,10 @@ export function HomeView({
   onToggleRecipeSkill,
   onOpenRecipeDrawer,
   onOpenCommunity,
+  onClearSearch,
 }: {
   searchQuery: string;
+  onClearSearch?: () => void;
   activeSubMenu: string;
   onNavigate: (page: PageId, subMenu?: string, anchor?: string) => void;
   onOpenBrief: (id: string) => void;
@@ -455,6 +457,22 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           </div>
         </div>
 
+        {searchQuery.trim() && (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-primary/5 border border-light-primary/20 text-xs text-slate-700">
+            <span className="tabular-nums">
+              当前搜索：<strong className="font-semibold text-light-primary">「{searchQuery.trim()}」</strong> · 共匹配 {filteredTemplates.length} 套模板
+            </span>
+            <button
+              type="button"
+              onClick={() => onClearSearch?.()}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 hover:border-light-primary text-slate-700 hover:text-light-primary font-medium whitespace-nowrap"
+            >
+              <span>清除搜索</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
+
         {activeStyle !== 'all' && !searchQuery.trim() && (
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
             <span className="tabular-nums">
@@ -498,9 +516,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
 
       {/* Clean 4-Column Infinite-Scroll Gallery Grid (Manus-grade hairline borders + ruler-aligned tags) */}
       <section aria-label="场景模板作品画廊" className="-mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
-        {visibleTemplates.map((tpl) => {
+        {visibleTemplates.map((tpl, idx) => {
           const isPicked = selectedTemplate?.id === tpl.id;
-          const isNew = isTemplateNew(tpl);
+          const isNew = idx < 6 && isTemplateNew(tpl);
           const isSaved = savedSet.has(tpl.id);
           const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew;
           return (
@@ -534,7 +552,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   预览加载中...
                 </div>
                 <div className="relative z-[1] w-full h-full">
-                  <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
+                  <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} eager={idx < 4} />
                 </div>
 
                 {/* Interactive Favorite / Star button (visible on hover/focus or when saved) */}
