@@ -1,3 +1,4 @@
+import { OWN_PRODUCT_TEMPLATES } from './ownProducts';
 import imgPolaroidBaby from '../assets/images/tpl_polaroid_baby_1797675812726.jpg';
 import imgDarkAiSaas from '../assets/images/tpl_dark_ai_saas_1797675812561.jpg';
 import imgPourOverCafe from '../assets/images/tpl_pour_over_cafe_1797675813905.jpg';
@@ -167,6 +168,8 @@ export interface SjTemplate {
   publishedAt?: string;
   gradeStage?: string;
   liveDemoKind?: LiveDemoKind;
+  /** 站长自研产品：动态封面 + 专属图标 + 详情页产品说明（不挂外链） */
+  ownProductIcon?: 'ai-assistant' | 'ehr' | 'appointment' | 'internet-hospital';
   privacy: string;
   deploy: string;
   effectsCount: number;
@@ -204,7 +207,7 @@ export const SJ_HERO_IMAGES = {
  * 100% visually audited template catalog (43 templates).
  * Every single cover image and secondary image matches its title & content — zero unrelated filler art.
  */
-export const SJ_TEMPLATES: SjTemplate[] = [
+const SJ_TEMPLATES_BASE: SjTemplate[] = [
   // === 1. 生活与个人精选（含用户点名 6 大场景）===
   {
     id: 'wedding-invite',
@@ -2114,6 +2117,9 @@ export const SJ_TEMPLATES: SjTemplate[] = [
     defaultColors: { bg: '#F4F5F7', surface: '#FFFFFF', accent: '#111827', label: '清朗市集' },
   },
 ];
+
+/** 首页画廊全集：站长自研在线产品置顶，其后为模板库 */
+export const SJ_TEMPLATES: SjTemplate[] = [...OWN_PRODUCT_TEMPLATES, ...SJ_TEMPLATES_BASE];
 
 export const SJ_STYLE_OPTIONS = [
   '涂鸦街头',
