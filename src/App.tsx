@@ -143,6 +143,7 @@ function FreeLLMApp() {
       const next = parseHashRoute();
       setActivePage((prev) => {
         if (prev !== next.page) {
+          setSearchQuery('');
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
         return next.page;
