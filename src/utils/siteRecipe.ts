@@ -860,7 +860,7 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
   const skillList =
     skills.map((s) => `\`${s.slug}\`（${s.tagline}；红线：${s.pitfallTip}）`).join('\n  - ') || '仅使用柔和悬停过渡';
 
-  return `> 💡 使用说明：不要一次性让 AI 写完所有东西！把下面 **4 段剧本** 按顺序逐段粘给 **${agent.name}**，成品颜值和稳定度提升 3 倍。
+  return `使用说明：不要一次性让 AI 写完所有东西！按以下 5 步执行，逐段粘给 ${agent.name}，成品颜值和稳定度更可控。
 
 === 第 1 步 / 搭骨架与存储（先保证能跑）===
 你是一位资深全栈前端工程师。我要用 React + TypeScript + Vite + Tailwind CSS 打造一个【${universe.label}】：
@@ -868,6 +868,7 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
 - 目标定位：${goal}${personalPromptLine ? `\n${personalPromptLine}` : ''}${templateModuleLine}
 - 数据存储方案：${storage.name}（${storage.summary}）
 - 请先规划清晰目录并实现以上页面模块骨架与真实中文示例内容，确保 \`npm run build\` 通过。
+- 表单诚信红线：未接真实后端或表单服务前，禁止伪造「提交成功 / 已发送」提示，需明确标注「仅本地预览」。
 
 === 第 2 步 / 注入主题皮肤与设计规范（定高级颜值）===
 现在严格按「${theme.name} · ${theme.styleLabel}」给整个应用换装：
@@ -886,7 +887,7 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
 
 === 第 4 步 / 适配、GitHub 上传与上线检查（${publishMode.label} → ${deploy.name}）===
 1. 检查 390px 手机端和 1440px 桌面端，确保无溢出、对比度 >= 4.5:1。
-2. 同步 \`index.html\` 的 \`<title>\`、\`description\` 与分享元数据。
+2. 同步 \`index.html\` 的 \`<title>\`、\`description\`，并补齐 \`og:image\` 与 \`twitter:image\` 分享元数据。
 3. 确认构建零报错，并给我一份「GitHub 推送 + ${deploy.name} 发布」的傻瓜检查步骤（${deploy.cost}）。
 
 === 第 5 步 / 第 2~N 轮防改乱微调咒语（需要局部修改时直接复制）===
