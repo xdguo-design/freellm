@@ -1137,7 +1137,117 @@
   animation: pcFanSpin 4.2s linear infinite;
 }
 
+/* === 3D Translucent Crystal Cube (Bento Product Hall) === */
+@keyframes crystalCubeSpin {
+  0% {
+    transform: rotateX(-22deg) rotateY(0deg);
+  }
+  25% {
+    transform: rotateX(-16deg) rotateY(90deg);
+  }
+  50% {
+    transform: rotateX(-24deg) rotateY(180deg);
+  }
+  75% {
+    transform: rotateX(-18deg) rotateY(270deg);
+  }
+  100% {
+    transform: rotateX(-22deg) rotateY(360deg);
+  }
+}
+
+@keyframes crystalCoreCounterSpin {
+  0% {
+    transform: rotateX(18deg) rotateY(360deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(-18deg) rotateY(180deg) rotateZ(180deg);
+  }
+  100% {
+    transform: rotateX(18deg) rotateY(0deg) rotateZ(360deg);
+  }
+}
+
+@keyframes crystalLevitate {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes crystalShadowBreathe {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1.02) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.84) scaleY(0.88);
+    opacity: 0.24;
+  }
+}
+
+@keyframes crystalCoreGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes crystalPrismShift {
+  0%, 100% {
+    filter: hue-rotate(0deg) saturate(1.02);
+  }
+  50% {
+    filter: hue-rotate(24deg) saturate(1.18);
+  }
+}
+
+.anim-crystal-spin {
+  animation: crystalCubeSpin 14s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .anim-crystal-spin {
+  animation-duration: 7.5s;
+}
+
+.anim-crystal-core-spin {
+  animation: crystalCoreCounterSpin 11s linear infinite;
+  will-change: transform;
+}
+
+.anim-crystal-float {
+  animation: crystalLevitate 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-crystal-shadow {
+  animation: crystalShadowBreathe 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-crystal-glow {
+  animation: crystalCoreGlow 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-crystal-prism {
+  animation: crystalPrismShift 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .anim-crystal-spin,
+  .anim-crystal-core-spin,
+  .anim-crystal-float,
+  .anim-crystal-shadow,
+  .anim-crystal-glow,
+  .anim-crystal-prism,
   .anim-pc-fan,
   .anim-ev-lightbar,
   .anim-ev-aero,

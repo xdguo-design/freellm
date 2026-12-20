@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { SjTemplate } from '../data/sjGalleryData';
+import { CrystalCube3D } from './CrystalCube3D';
 import imgWeddingSunset from '../assets/images/wedding_seaside_sunset_1797692641661.jpg';
 import imgWeddingCeremony from '../assets/images/wedding_coastal_ceremony_1797692646025.jpg';
 import imgWeddingRings from '../assets/images/wedding_wave_rings_1797692639903.jpg';
@@ -380,6 +381,278 @@ export function DynamicCardCover({
   // 18) PC Tower Launch Keynote: titanium/carbon backdrop + spinning chassis fans + thermal airflow lines
   if (template.id === 'pc-tower-launch') {
     return <PcLaunchStageCover template={template} />;
+  }
+
+  // 19) Rising warm steam for breakfast steamer, hotpot, wonton bowl & shaomai basket
+  if (
+    template.id === 'food-breakfast-shop' ||
+    template.id === 'food-hotpot-night' ||
+    template.id === 'food-wonton-noodle' ||
+    template.id === 'food-shaomai-steamer'
+  ) {
+    const pos =
+      template.id === 'food-hotpot-night'
+        ? { left: '46%', top: '42%' }
+        : template.id === 'food-wonton-noodle'
+        ? { left: '28%', top: '42%' }
+        : template.id === 'food-shaomai-steamer'
+        ? { left: '61%', top: '28%' }
+        : { left: '39%', top: '32%' };
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-slate-900">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute flex gap-2.5"
+          style={pos}
+        >
+          <span className="w-[3px] h-5 rounded-full bg-white/65 blur-[1px] anim-steam motion-reduce:animate-none" style={{ animationDelay: '0ms' }} />
+          <span className="w-[3px] h-6 rounded-full bg-white/55 blur-[1px] anim-steam motion-reduce:animate-none" style={{ animationDelay: '700ms' }} />
+          <span className="w-[2.5px] h-4 rounded-full bg-white/60 blur-[1px] anim-steam motion-reduce:animate-none" style={{ animationDelay: '1400ms' }} />
+        </div>
+      </div>
+    );
+  }
+
+  // 20) Warm ember glow pulse for late-night BBQ skewers & candlelight bistro
+  if (template.id === 'food-bbq-skewers' || template.id === 'food-western-bistro') {
+    const isBbq = template.id === 'food-bbq-skewers';
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-[#141210]">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 mix-blend-screen anim-aurora-breathe-slow motion-reduce:animate-none"
+          style={{
+            background: isBbq
+              ? 'radial-gradient(ellipse 42% 55% at 32% 85%, rgba(251,146,60,0.28) 0%, transparent 72%)'
+              : 'radial-gradient(ellipse 44% 52% at 35% 32%, rgba(253,224,71,0.18) 0%, transparent 72%)',
+          }}
+        />
+      </div>
+    );
+  }
+
+  // 21) Subtle location ping for local service booking map & online pulse ring for creator link-in-bio
+  if (template.id === 'local-booking-hub' || template.id === 'creator-link-bio') {
+    const isMap = template.id === 'local-booking-hub';
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-slate-100">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+          style={{ left: isMap ? '83.5%' : '53.5%', top: isMap ? '46.5%' : '23.5%' }}
+        >
+          <span
+            className={`w-5 h-5 rounded-full animate-ping motion-reduce:animate-none ${
+              isMap ? 'bg-teal-500/35' : 'bg-blue-500/35'
+            }`}
+            style={{ animationDuration: '2.8s' }}
+          />
+          <span
+            className={`absolute w-2 h-2 rounded-full ring-1 ring-white shadow-sm ${
+              isMap ? 'bg-teal-600' : 'bg-blue-600'
+            }`}
+          />
+        </span>
+      </div>
+    );
+  }
+
+  // 22) Reading progress bar gleam for independent SEO blog
+  if (template.id === 'indie-seo-blog') {
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-slate-100">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[9.5%] left-[12.5%] right-[12.5%] h-[2px] bg-black/5 overflow-hidden rounded-full"
+        >
+          <div className="h-full w-1/3 bg-emerald-700/70 anim-aurora-breathe motion-reduce:animate-none rounded-full" />
+        </div>
+      </div>
+    );
+  }
+
+  // 23) Bento Product Hall: live rotating & transforming 3D translucent crystal cube
+  if (template.id === 'bento-product-hall') {
+    return <BentoCrystalCover template={template} hovered={hovered} />;
+  }
+
+  // 24) High-tech radar / telemetry beacon pulses (drone, satellite, mine dispatch, maritime AIS, resource nav)
+  if (
+    template.id === 'dtc-drone-store' ||
+    template.id === 'aerospace-satellite' ||
+    template.id === 'mining-dispatch' ||
+    template.id === 'maritime-ais-tracker' ||
+    template.id === 'resource-nav-dir'
+  ) {
+    const beaconPos =
+      template.id === 'dtc-drone-store'
+        ? { left: '78.2%', top: '31.5%', color: 'bg-cyan-400' }
+        : template.id === 'aerospace-satellite'
+        ? { left: '68.8%', top: '23.8%', color: 'bg-sky-300' }
+        : template.id === 'mining-dispatch'
+        ? { left: '73.5%', top: '43.5%', color: 'bg-amber-400' }
+        : template.id === 'maritime-ais-tracker'
+        ? { left: '50.8%', top: '74.5%', color: 'bg-cyan-300' }
+        : { left: '59.8%', top: '27.8%', color: 'bg-lime-300' };
+
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-[#080E16]">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+          style={{ left: beaconPos.left, top: beaconPos.top }}
+        >
+          <span
+            className={`w-6 h-6 rounded-full opacity-45 animate-ping motion-reduce:animate-none ${beaconPos.color}`}
+            style={{ animationDuration: '2.5s' }}
+          />
+          <span className={`absolute w-2 h-2 rounded-full ${beaconPos.color} ring-1 ring-white/80`} />
+        </span>
+      </div>
+    );
+  }
+
+  // 25) Wild industrial spark & neon glow breathing (CNC, laser cutting, cyberpunk mechanical keyboard)
+  if (
+    template.id === 'cnc-machine-tool' ||
+    template.id === 'laser-cutting-quote' ||
+    template.id === 'dtc-gaming-gear'
+  ) {
+    const glowStyle =
+      template.id === 'laser-cutting-quote'
+        ? 'radial-gradient(ellipse 36% 42% at 59% 50%, rgba(249,115,22,0.34) 0%, transparent 72%)'
+        : template.id === 'cnc-machine-tool'
+        ? 'radial-gradient(ellipse 34% 40% at 31% 56%, rgba(251,191,36,0.28) 0%, transparent 72%)'
+        : 'radial-gradient(ellipse 46% 36% at 52% 36%, rgba(132,204,22,0.22) 0%, rgba(249,115,22,0.12) 48%, transparent 74%)';
+
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-[#0B0E11]">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mix-blend-screen anim-aurora-breathe-slow motion-reduce:animate-none"
+          style={{ background: glowStyle }}
+        />
+      </div>
+    );
+  }
+
+  // 26) Batch 5 subtle accents: community map pin, campus live parking pulse, skill-tree progress glow, campaign wheel sheen
+  if (
+    template.id === 'property-service-hub' ||
+    template.id === 'property-campus-guide' ||
+    template.id === 'edu-skill-tree-grid' ||
+    template.id === 'local-h5-campaign'
+  ) {
+    const pos =
+      template.id === 'property-service-hub'
+        ? { left: '78.2%', top: '54.2%', color: 'bg-emerald-500' }
+        : template.id === 'property-campus-guide'
+        ? { left: '76.8%', top: '26.5%', color: 'bg-teal-500' }
+        : template.id === 'edu-skill-tree-grid'
+        ? { left: '41.5%', top: '4.5%', color: 'bg-cyan-400' }
+        : { left: '78.5%', top: '52.0%', color: 'bg-amber-300' };
+
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-slate-900/5">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+          style={{ left: pos.left, top: pos.top }}
+        >
+          <span
+            className={`w-6 h-6 rounded-full opacity-45 animate-ping motion-reduce:animate-none ${pos.color}`}
+            style={{ animationDuration: '2.6s' }}
+          />
+          <span className={`absolute w-2 h-2 rounded-full ${pos.color} ring-1 ring-white`} />
+        </span>
+      </div>
+    );
+  }
+
+  // 27) Batch 6 Maker lab subtle ambient glows (3D printer, desktop CNC, laser engraver, robot arm, garage STL hub)
+  if (
+    template.id === 'maker-3d-printer' ||
+    template.id === 'maker-desktop-cnc' ||
+    template.id === 'maker-laser-engraver' ||
+    template.id === 'maker-robot-arm' ||
+    template.id === 'maker-garage-lab'
+  ) {
+    const glow =
+      template.id === 'maker-3d-printer'
+        ? 'radial-gradient(ellipse 26% 32% at 50% 48%, rgba(34,211,238,0.28) 0%, transparent 72%)'
+        : template.id === 'maker-desktop-cnc'
+        ? 'radial-gradient(ellipse 28% 28% at 51% 45%, rgba(251,191,36,0.28) 0%, transparent 72%)'
+        : template.id === 'maker-laser-engraver'
+        ? 'radial-gradient(ellipse 26% 24% at 52.5% 49%, rgba(249,115,22,0.34) 0%, transparent 72%)'
+        : template.id === 'maker-robot-arm'
+        ? 'radial-gradient(ellipse 26% 28% at 60% 62%, rgba(96,165,250,0.24) 0%, transparent 72%)'
+        : 'radial-gradient(ellipse 32% 30% at 67% 28%, rgba(234,179,8,0.18) 0%, transparent 72%)';
+
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-[#0E1116]">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mix-blend-screen anim-aurora-breathe-slow motion-reduce:animate-none"
+          style={{ background: glow }}
+        />
+      </div>
+    );
   }
 
   // Default: calm, Manus-grade crisp cover (responds cleanly to hover without distracting generic glows)
@@ -835,92 +1108,32 @@ function LiveTelemetryCover({ template }: { template: SjTemplate }) {
   );
 }
 
-/* ---------------- 10. Junior Science Lab Live Line Cover ---------------- */
+/* ---------------- 10. Junior Science Lab Live Pendulum Cover (sub-pixel aligned to 1344x756) ---------------- */
 function ScienceLabLineCover({ template }: { template: SjTemplate }) {
   return (
-    <div className="relative w-full h-full overflow-hidden bg-slate-50">
-      <img
-        src={template.img}
-        alt={template.title}
-        referrerPolicy="no-referrer"
-        loading="lazy"
-        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
-      />
-
-      {/* Live swinging pendulum anchored precisely on the gray pivot circle (2.20s full period) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute flex justify-center"
-        style={{ left: '23.6%', top: '47.5%', width: '2%', height: '21.5%' }}
-      >
-        <div className="anim-pendulum-22 motion-reduce:animate-none relative w-[1.2px] h-full bg-[#334155]/75 flex flex-col justify-end items-center">
-          <span className="w-2 h-2 rounded-full bg-[#2563EB] ring-1 ring-white shadow-sm translate-y-1" />
-        </div>
-      </div>
-
-      {/* Subtle flowing optical beam aligned along the prism glass face */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 120 40"
-        className="pointer-events-none absolute"
-        style={{ left: '38%', top: '52%', width: '21%', height: '13%' }}
-        fill="none"
-      >
-        <line
-          x1="0"
-          y1="26"
-          x2="48"
-          y2="16"
-          stroke="#2563EB"
-          strokeOpacity="0.55"
-          strokeWidth="1.2"
-          strokeDasharray="4 4"
-          className="anim-optic-dash motion-reduce:animate-none"
+    <div className="relative w-full h-full overflow-hidden bg-[#F4F6F9] flex items-center justify-center">
+      {/* Locked strictly to source JPEG aspect ratio (1344x756) so pivot never drifts across viewports */}
+      <div className="relative h-full aspect-[1344/756] shrink-0">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover"
         />
-        <line
-          x1="62"
-          y1="15"
-          x2="118"
-          y2="12"
-          stroke="#0EA5E9"
-          strokeOpacity="0.5"
-          strokeWidth="1.1"
-          strokeDasharray="4 4"
-          className="anim-optic-dash motion-reduce:animate-none"
-        />
-        <line
-          x1="62"
-          y1="18"
-          x2="118"
-          y2="25"
-          stroke="#F59E0B"
-          strokeOpacity="0.45"
-          strokeWidth="1.1"
-          strokeDasharray="4 4"
-          className="anim-optic-dash motion-reduce:animate-none"
-        />
-      </svg>
 
-      {/* Clean opaque sine waveform box aligned inside Telemetry chart borders (zero double-wave) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute overflow-hidden bg-white"
-        style={{ left: '68.6%', top: '75.5%', width: '24%', height: '9.5%' }}
-      >
-        <svg
-          viewBox="0 0 240 40"
-          preserveAspectRatio="none"
-          className="w-[200%] h-full anim-sine-scroll motion-reduce:animate-none"
-          fill="none"
+        {/* Pendulum anchored dead-center on the measured gray pivot knob (372px, 338px on 1344x756) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-x-1/2 flex justify-center"
+          style={{ left: '27.68%', top: '44.71%', width: '4%', height: '20.6%' }}
         >
-          <path
-            d="M0 20 Q15 4 30 20 T60 20 T90 20 T120 20 T150 20 T180 20 T210 20 T240 20"
-            stroke="#0F766E"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <line x1="0" y1="20" x2="240" y2="20" stroke="#CBD5E1" strokeWidth="0.8" strokeDasharray="3 3" />
-        </svg>
+          <div className="anim-pendulum-22 motion-reduce:animate-none relative w-[1.5px] h-full bg-[#334155]/85 flex flex-col justify-end items-center rounded-full">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-1 ring-white shadow-sm translate-y-1/2 shrink-0" />
+          </div>
+          {/* Tiny fixed pivot cap dot directly over the original gray axle knob */}
+          <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-slate-500 ring-1 ring-white" />
+        </div>
       </div>
     </div>
   );
@@ -1187,6 +1400,82 @@ function PcLaunchStageCover({ template }: { template: SjTemplate }) {
           <span>RTX 5090 · 128GB</span>
         </span>
         <span className="text-sky-200/90 tabular-nums">{temp}°C · 28 dB</span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- 14. Bento Product Hall Rotating 3D Crystal Cover ---------------- */
+function BentoCrystalCover({
+  template,
+  hovered,
+}: {
+  template: SjTemplate;
+  hovered: boolean;
+}) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [cubeSize, setCubeSize] = useState(50);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) {
+        // Match the original static crystal visual footprint without clipping bento cards when expanded
+        setCubeSize(Math.max(28, Math.min(108, Math.round(w * 0.132))));
+      }
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden bg-[#DCE3EC] flex items-center justify-center">
+      {/* Locked to exact source JPEG aspect ratio (1264x848) so overlay stays pixel-aligned at every viewport */}
+      <div ref={frameRef} className="relative w-full aspect-[1264/848] shrink-0">
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out"
+        />
+
+        {/* Feathered radial silver-mist patch masking only the static center crystal */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute"
+          style={{
+            left: '31.2%',
+            top: '26.6%',
+            width: '37.3%',
+            height: '40.8%',
+            background:
+              'linear-gradient(155deg, #EAEFF5 0%, #E4E9F1 48%, #DCE3EC 100%)',
+            maskImage:
+              'radial-gradient(ellipse 72% 72% at 50% 48%, black 66%, rgba(0,0,0,0.86) 80%, rgba(0,0,0,0.22) 92%, transparent 100%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 72% 72% at 50% 48%, black 66%, rgba(0,0,0,0.86) 80%, rgba(0,0,0,0.22) 92%, transparent 100%)',
+          }}
+        />
+
+        {/* Live CSS 3D rotating & facet-expanding translucent glass crystal cube */}
+        <div
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+          style={{ left: '49.6%', top: '47.2%' }}
+        >
+          <CrystalCube3D
+            size={cubeSize}
+            theme="ice"
+            exploded={hovered}
+            autoSpin={true}
+            showShadow={true}
+          />
+        </div>
       </div>
     </div>
   );

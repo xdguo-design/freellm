@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
 import { SARAH_MEDIA, WEDDING_MEDIA } from './DynamicCardCover';
+import {
+  CRYSTAL_THEMES,
+  CrystalCube3D,
+  type CrystalThemeId,
+} from './CrystalCube3D';
 import imgCorvidCamera from '../assets/images/tpl_corvid_camera_uniq.jpg';
 
 /**
@@ -96,6 +101,8 @@ export function LiveTemplateStage({
       return <ZineCvDemo deviceMode={deviceMode} />;
     case 'creator-presskit':
       return <CreatorPresskitDemo deviceMode={deviceMode} />;
+    case 'bento-product-hall':
+      return <BentoProductHallDemo deviceMode={deviceMode} />;
     default:
       return null;
   }
@@ -2391,6 +2398,201 @@ function CreatorPresskitDemo({ deviceMode: _deviceMode }: { deviceMode: 'desktop
       <div className="rounded-lg bg-white/80 px-3 py-2 text-[11px] text-slate-600 flex items-center justify-between">
         <span>NOW 此刻近况：筹备 2027 极简工作坊</span>
         <span className="font-mono text-[10px] text-blue-700">高清头像包可下载</span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- NEW. Bento 产品展厅（可拖拽旋转 / 展开变换 / 材质切换 3D 水晶） ---------------- */
+function BentoProductHallDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const [themeId, setThemeId] = useState<CrystalThemeId>('ice');
+  const [exploded, setExploded] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(true);
+  const [rot, setRot] = useState<{ x: number; y: number } | null>(null);
+  const dragRef = React.useRef<{ active: boolean; lastX: number; lastY: number }>({
+    active: false,
+    lastX: 0,
+    lastY: 0,
+  });
+
+  const isMobile = deviceMode === 'mobile';
+  const themeSpec = CRYSTAL_THEMES[themeId];
+  const cubeSize = isMobile ? 86 : 112;
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
+    setAutoSpin(false);
+    setRot((prev) => prev ?? { x: -22, y: 36 });
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.lastX;
+    const dy = e.clientY - dragRef.current.lastY;
+    dragRef.current.lastX = e.clientX;
+    dragRef.current.lastY = e.clientY;
+    setRot((prev) => {
+      const base = prev ?? { x: -22, y: 36 };
+      return {
+        x: Math.max(-72, Math.min(72, base.x - dy * 0.65)),
+        y: base.y + dx * 0.85,
+      };
+    });
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  return (
+    <div
+      className="w-full h-full flex flex-col overflow-hidden text-slate-900 select-none"
+      style={{
+        background: 'linear-gradient(155deg, #EEF2F7 0%, #E3E9F1 55%, #D9E1EB 100%)',
+      }}
+    >
+      {/* Top Showroom Header */}
+      <div className="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-black/5 bg-white/45 backdrop-blur-md">
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-slate-900 truncate">
+            THE DESIGN SHOWROOM
+          </p>
+          <p className="text-[9.5px] tracking-[0.1em] text-slate-500">
+            TRANSLUCENT CORE · 3D 交互展厅
+          </p>
+        </div>
+        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/75 border border-black/5 text-slate-600 shrink-0">
+          {themeSpec.label}
+        </span>
+      </div>
+
+      {/* Main Bento Stage */}
+      <div className="flex-1 min-h-0 p-3 sm:p-4 grid grid-cols-12 gap-2.5 sm:gap-3 items-center">
+        {/* Left info card (desktop only) */}
+        {!isMobile && (
+          <div className="col-span-3 flex flex-col gap-2.5">
+            <div className="rounded-xl bg-white/72 backdrop-blur-md border border-white/80 shadow-sm p-3">
+              <p className="text-[10px] font-bold tracking-wider text-slate-500">OPTICAL CORE</p>
+              <p className="mt-1 text-xs font-semibold text-slate-900">双层折射晶体</p>
+              <p className="mt-1 text-[10.5px] leading-relaxed text-slate-600">
+                外层 2×2 切割玻璃壳与内层反向自转暖光核，支持自由拖拽与展开。
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/72 backdrop-blur-md border border-white/80 shadow-sm p-3">
+              <p className="text-[10px] font-bold tracking-wider text-slate-500">交互提示</p>
+              <p className="mt-1 text-[10.5px] text-slate-600">按住中间水晶任意拖拽旋转</p>
+              <p className="mt-0.5 text-[10.5px] text-slate-600">点击下方按钮切换拆解与材质</p>
+            </div>
+          </div>
+        )}
+
+        {/* Center Interactive 3D Crystal Viewport */}
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          className={`${
+            isMobile ? 'col-span-12 h-[270px]' : 'col-span-6 h-full min-h-[260px]'
+          } relative flex flex-col items-center justify-center rounded-2xl cursor-grab active:cursor-grabbing touch-none`}
+        >
+          <CrystalCube3D
+            size={cubeSize}
+            theme={themeId}
+            exploded={exploded}
+            autoSpin={autoSpin}
+            manualRotX={autoSpin ? undefined : rot?.x ?? -22}
+            manualRotY={autoSpin ? undefined : rot?.y ?? 36}
+            showShadow={true}
+          />
+          <span className="pointer-events-none mt-1 text-[10px] text-slate-500/90">
+            {autoSpin ? '自动 3D 旋转中 · 拖拽可自由控角' : '手动控角模式 · 可恢复自动旋转'}
+          </span>
+        </div>
+
+        {/* Right telemetry cards (desktop only) */}
+        {!isMobile && (
+          <div className="col-span-3 flex flex-col gap-2.5">
+            <div className="rounded-xl bg-white/72 backdrop-blur-md border border-white/80 shadow-sm p-3">
+              <p className="text-[10px] font-bold tracking-wider text-slate-500">GLOBAL REACH</p>
+              <p className="mt-1 text-lg font-bold text-slate-900 tabular-nums">2.5M</p>
+              <p className="text-[10px] text-emerald-700 font-semibold">+18.4% 展厅停留提升</p>
+            </div>
+            <div className="rounded-xl bg-white/72 backdrop-blur-md border border-white/80 shadow-sm p-3 flex flex-col gap-1.5">
+              <p className="text-[10px] font-bold tracking-wider text-slate-500">材质状态</p>
+              <div className="flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-600">结构形态</span>
+                <span className="font-semibold text-slate-900">
+                  {exploded ? '展开折射' : '闭合立方'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-600">渲染引擎</span>
+                <span className="font-mono text-[10px] text-slate-700">CSS 3D</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Interactive Control Bar */}
+      <div className="shrink-0 px-3 sm:px-4 py-2.5 bg-white/65 backdrop-blur-md border-t border-black/5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          {(Object.keys(CRYSTAL_THEMES) as CrystalThemeId[]).map((id) => {
+            const t = CRYSTAL_THEMES[id];
+            const active = id === themeId;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setThemeId(id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold transition-all border ${
+                  active
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    : 'bg-white/85 text-slate-700 border-black/10 hover:bg-white'
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+                  style={{ backgroundColor: t.swatch }}
+                />
+                <span className="whitespace-nowrap">{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setExploded((v) => !v)}
+            className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border transition-colors ${
+              exploded
+                ? 'bg-teal-700 text-white border-teal-700'
+                : 'bg-white/85 text-slate-700 border-black/10 hover:bg-white'
+            }`}
+          >
+            {exploded ? '还原立方' : '展开变换'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAutoSpin((v) => {
+                const next = !v;
+                if (next) setRot(null);
+                return next;
+              });
+            }}
+            className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border transition-colors ${
+              autoSpin
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white/85 text-slate-700 border-black/10 hover:bg-white'
+            }`}
+          >
+            {autoSpin ? '暂停旋转' : '自动旋转'}
+          </button>
+        </div>
       </div>
     </div>
   );

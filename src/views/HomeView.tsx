@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { BriefItem, PageId } from '../data/portalData';
 import { filterUserOwnWeChatLinks } from '../data/originalContent';
 import {
+  isTemplateNew,
   SJ_STYLE_OPTIONS,
   SJ_TEMPLATES,
   type SjAisleKey,
@@ -26,7 +27,7 @@ import type { WeChatLinkEntry } from '../lib/firebase';
 
 const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: 'featured', label: '精选' },
-  { key: 'life-personal', label: '生活·个人' },
+  { key: 'life-personal', label: '个人主页·工作台' },
   { key: 'family-k9', label: '家庭·K-9' },
   { key: 'business', label: '商业·餐饮' },
   { key: 'ecommerce', label: '电商零售' },
@@ -111,7 +112,31 @@ export function HomeView({
   const [showBuilder, setShowBuilder] = useState(false);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(12);
+  const [onlySaved, setOnlySaved] = useState(false);
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('freellm_saved_templates_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
+
+  const toggleSaveTemplate = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    setSavedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem('freellm_saved_templates_v1', JSON.stringify(next));
+      } catch {
+        // Ignore quota errors
+      }
+      return next;
+    });
+  };
 
 // Strict quality gate: hide templates whose real bespoke covers are still pending regeneration
 // so every visible homepage card strictly matches its image, title, and motion effect.
@@ -143,8 +168,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = VETTED_TEMPLATES.filter((t) => {
+      if (onlySaved && !savedSet.has(t.id)) return false;
       // On default Featured tab, show ALL templates ordered with curated featured items first so infinite scroll loads the entire gallery seamlessly
-      if (!q && activeAisle !== 'featured') {
+      if (!q && !onlySaved && activeAisle !== 'featured') {
         if (t.aisle !== activeAisle) return false;
       }
       if (!q && activeAisle === 'family-k9' && activeStage !== 'all') {
@@ -164,10 +190,14 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       );
     });
     if (!q && activeAisle === 'featured') {
-      return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      return [...list].sort(
+        (a, b) =>
+          Number(isTemplateNew(b)) - Number(isTemplateNew(a)) ||
+          Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+      );
     }
     return list;
-  }, [activeAisle, activeStage, activeStyle, searchQuery]);
+  }, [activeAisle, activeStage, activeStyle, searchQuery, onlySaved, savedSet]);
 
   // Reset visible window whenever filters or search change
   useEffect(() => {
@@ -386,19 +416,43 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             })}
           </div>
 
-          <select
-            aria-label="按审美流派筛选"
-            value={activeStyle}
-            onChange={(e) => setActiveStyle(e.target.value)}
-            className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0 tabular-nums"
-          >
-            <option value="all">全部风格 ({VETTED_TEMPLATES.length})</option>
-            {SJ_STYLE_OPTIONS.map((style) => (
-              <option key={style} value={style}>
-                {style} ({styleCounts[style] || 0})
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setOnlySaved((v) => !v)}
+              aria-pressed={onlySaved}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap tabular-nums ${
+                onlySaved
+                  ? 'bg-amber-50 border-amber-300 text-amber-800'
+                  : 'bg-white/90 border-slate-200 text-slate-600 hover:text-slate-950'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined text-[15px] ${
+                  onlySaved ? 'text-amber-500' : 'text-slate-400'
+                }`}
+                style={{ fontVariationSettings: onlySaved ? "'FILL' 1" : "'FILL' 0" }}
+                aria-hidden="true"
+              >
+                star
+              </span>
+              <span>收藏{savedIds.length > 0 ? ` (${savedIds.length})` : ''}</span>
+            </button>
+
+            <select
+              aria-label="按审美流派筛选"
+              value={activeStyle}
+              onChange={(e) => setActiveStyle(e.target.value)}
+              className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0 tabular-nums"
+            >
+              <option value="all">全部风格 ({VETTED_TEMPLATES.length})</option>
+              {SJ_STYLE_OPTIONS.map((style) => (
+                <option key={style} value={style}>
+                  {style} ({styleCounts[style] || 0})
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {activeStyle !== 'all' && !searchQuery.trim() && (
@@ -446,8 +500,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       <section aria-label="场景模板作品画廊" className="-mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
         {visibleTemplates.map((tpl) => {
           const isPicked = selectedTemplate?.id === tpl.id;
-          const isNew = tpl.featuredBadge === '新' || tpl.featuredBadge?.toLowerCase() === 'new';
-          const isFeaturedStar = Boolean(tpl.featuredBadge) && !isNew;
+          const isNew = isTemplateNew(tpl);
+          const isSaved = savedSet.has(tpl.id);
+          const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew;
           return (
             <article
               key={tpl.id}
@@ -474,8 +529,36 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               >
                 <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} />
 
+                {/* Interactive Favorite / Star button (visible on hover/focus or when saved) */}
+                <button
+                  type="button"
+                  aria-label={isSaved ? `取消收藏 ${tpl.shortTitle}` : `收藏 ${tpl.shortTitle}`}
+                  title={isSaved ? '取消收藏' : '收藏模板'}
+                  onClick={(e) => toggleSaveTemplate(e, tpl.id)}
+                  className={`absolute top-2.5 left-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full backdrop-blur-md shadow-sm transition-all duration-200 ${
+                    isSaved
+                      ? 'bg-slate-950/75 text-amber-400 opacity-100 scale-100'
+                      : 'bg-slate-950/45 text-white/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-slate-950/75 hover:text-amber-300'
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-3.5 h-3.5 shrink-0"
+                    fill={isSaved ? 'currentColor' : 'none'}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.3l-5.8 3.07 1.11-6.47-4.7-4.58 6.49-.94L12 2.5z" />
+                  </svg>
+                </button>
+
                 {isNew && (
-                  <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm">
+                  <span
+                    title={tpl.publishedAt ? `上线日期：${tpl.publishedAt}（7 天内自动标记）` : '本周新上线'}
+                    className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
+                  >
                     NEW
                   </span>
                 )}
@@ -486,13 +569,14 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                     aria-label={tpl.featuredBadge || '精选'}
                     className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950/45 backdrop-blur-md shadow-sm"
                   >
-                    <span
-                      className="material-symbols-outlined text-[15px] text-amber-400"
-                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-3.5 h-3.5 text-amber-400 shrink-0"
+                      fill="currentColor"
                       aria-hidden="true"
                     >
-                      star
-                    </span>
+                      <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.3l-5.8 3.07 1.11-6.47-4.7-4.58 6.49-.94L12 2.5z" />
+                    </svg>
                   </span>
                 )}
               </div>
