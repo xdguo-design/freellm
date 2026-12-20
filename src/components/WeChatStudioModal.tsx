@@ -654,10 +654,8 @@ export function WeChatStudioModal({
               {serverStatus?.wechatConfigured
                 ? '公众号 API 已就绪'
                 : serverStatus
-                ? `待补充 Secrets：${!serverStatus.hasAppId ? 'WECHAT_APP_ID' : ''}${
-                    !serverStatus.hasAppId && !serverStatus.hasAppSecret ? '、' : ''
-                  }${!serverStatus.hasAppSecret ? 'WECHAT_APP_SECRET' : ''}`
-                : '公众号 API 检测中...'}
+                ? '公众号自动同步暂未启用'
+                : '公众号服务检测中...'}
             </span>
 
             {serverStatus?.usingCustomProxy && (
@@ -742,9 +740,7 @@ export function WeChatStudioModal({
             </div>
             <ol className="list-decimal list-inside flex flex-col gap-1 text-light-on-surface-variant">
               <li>
-                服务端 Secrets 配置 <code className="font-mono">WECHAT_APP_ID</code>、
-                <code className="font-mono">WECHAT_APP_SECRET</code> 与固定 IP 代理{' '}
-                <code className="font-mono">WECHAT_API_BASE_URL</code>（当前已就绪）。
+                管理员已在服务端完成公众号接口与代理通道配置后，即可启用一键同步草稿箱。
               </li>
               <li>
                 在第①步使用「多图文合集打包（每组最多 8 篇）」，全站 {catalog.length} 篇文章只需生成{' '}
