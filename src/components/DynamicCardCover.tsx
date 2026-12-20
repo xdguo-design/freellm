@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { CrystalCube3D } from './CrystalCube3D';
+import { OwnProductCover } from './OwnProductCover';
 import imgWeddingSunset from '../assets/images/wedding_seaside_sunset_1797692641661.jpg';
 import imgWeddingCeremony from '../assets/images/wedding_coastal_ceremony_1797692646025.jpg';
 import imgWeddingRings from '../assets/images/wedding_wave_rings_1797692639903.jpg';
@@ -70,6 +71,11 @@ export function DynamicCardCover({
   hovered: boolean;
   eager?: boolean;
 }) {
+  // 0) 站长自研在线产品：专属图标徽章 + 微动效动态封面
+  if (template.ownProductIcon) {
+    return <OwnProductCover template={template} hovered={hovered} />;
+  }
+
   // 1) Romantic seaside wedding photo slideshow with rolling ocean waves & golden sparkles
   if (template.id === 'wedding-invite') {
     return <SeasideWeddingCover hovered={hovered} />;
