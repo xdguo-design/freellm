@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   buildShareRecipeUrl,
   COMMUNITY_CONTACT,
@@ -15,13 +15,21 @@ export function CommunityInviteModal({
   onClose: () => void;
 }) {
   const [copiedKey, setCopiedKey] = useState<'email' | 'invite' | 'wechat' | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    if (!open) return;
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    window.requestAnimationFrame(() => closeBtnRef.current?.focus());
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    if (open) window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      openerRef.current?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -58,16 +66,17 @@ export function CommunityInviteModal({
               id="community-modal-title"
               className="font-headline text-headline-sm text-light-on-surface mt-0.5"
             >
-              邀请朋友一起来玩 · 联系我们
+              分享与联系 · 一起交流
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
               第一次用 AI 做出作品最开心的是有人一起交流、互抄好主题、一起解决部署小问题。
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="关闭联系与邀请弹窗"
+            aria-label="关闭分享与联系弹窗"
             className="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">

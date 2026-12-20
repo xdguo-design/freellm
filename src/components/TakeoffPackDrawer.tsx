@@ -392,7 +392,7 @@ export function TakeoffPackDrawer({
               onClick={onOpenCommunity}
               className="px-3 py-2 rounded border border-sj-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
             >
-              一起玩
+              分享与联系
             </button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
