@@ -175,7 +175,7 @@ export function WeChatBatchTab({
       return;
     }
     if (!wechatConfigured) {
-      onGlobalError('服务端尚未检测到 WECHAT_APP_ID / WECHAT_APP_SECRET，请先在 Settings → Secrets 配置。');
+      onGlobalError('公众号自动推送服务暂未完成配置，请联系站长处理。');
       return;
     }
 
