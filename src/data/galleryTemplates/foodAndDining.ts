@@ -54,7 +54,7 @@ export const TPL_FOOD_AND_DINING: SjTemplate[] = [
     effectsCount: 2,
     sceneLabel: '包子铺、豆浆油条、生煎早茶等社区早餐门店',
     featureLabel: '蒸笼热气动效 + 招牌热卖角标 + 门店地址电话',
-    prompt: '做一个温暖有烟火气的社区早点铺展示网页，米白纸感底色，展示小笼包、生煎、豆浆油条和糯米鸡摄影卡片，突出招牌热卖标签、营业时间、门店地址与一键电话订餐',
+    prompt: '做一个温暖有烟火气的社区早点铺展示网页，米白纸感底色，包含菜单卡片（每项列清菜名、单价、份量与状态标签，含「已售罄」置灰态）、早点套餐区、营业时段、门店地址与 href="tel:" 一键拨号订餐；图片加载失败时使用暖调占位兜底；叠加轻量 CSS 蒸笼热气动效并支持 prefers-reduced-motion: reduce 静态降级；390px 移动端单列排布并固定底部电话订餐栏，确保无横向溢出',
     recommendedSkills: ['focus-blur-text-reveal', 'sticky-card-stack'],
     defaultColors: { bg: '#F8F2E7', surface: '#FFFFFF', accent: '#B45B35', label: '晨光暖米' },
   },
