@@ -220,69 +220,139 @@ export function DynamicCardCover({
     );
   }
 
-  // 11) Pour-over Cafe: real coffee drip inside V60 carafe + animated top-down latte-art cup medallion
+  // 11) Pour-over Cafe: pure warm flat-lay tabletop -> spinning porcelain cup -> silky golden-crema heart blooms -> carafe photo + brand reveal
   if (template.id === 'pour-over-cafe') {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-[#f5efe6]">
+      <div className="relative w-full h-full overflow-hidden bg-[#EFE6D8] flex items-center justify-center">
+        {/* Clean, distraction-free sunlit oat-linen surface while pouring */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#FBF6ED_0%,#EFE5D4_58%,#DFCEB5_100%)]"
+        />
+        {/* Original V60 pour-over carafe photo softly cross-fades in ONLY AFTER the latte heart finishes */}
         <img
           src={template.img}
           alt={template.title}
           referrerPolicy="no-referrer"
           loading="lazy"
-          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+          className="anim-latte-photo-reveal absolute inset-0 w-full h-full object-cover object-center mix-blend-multiply"
         />
-        {/* Delicate coffee drip falling inside the amber glass server */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute w-[2.5px] h-2 rounded-full bg-[#3b1f0e]/85 anim-coffee-drip motion-reduce:animate-none"
-          style={{ left: '61.6%', top: '71.5%' }}
-        />
-        {/* Subtle rising steam wisps right above the V60 filter cone */}
+
+        {/* Centered pure flat-lay porcelain cup & silky blooming latte heart */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute flex gap-1.5"
-          style={{ left: '58.5%', top: '39%' }}
+          className="pointer-events-none relative flex flex-col items-center justify-center"
         >
-          <span className="w-[2px] h-3.5 rounded-full bg-white/70 blur-[0.6px] anim-steam" style={{ animationDelay: '0ms' }} />
-          <span className="w-[2px] h-4 rounded-full bg-white/65 blur-[0.6px] anim-steam" style={{ animationDelay: '750ms' }} />
-          <span className="w-[2px] h-3 rounded-full bg-white/60 blur-[0.6px] anim-steam" style={{ animationDelay: '1500ms' }} />
-        </div>
-        {/* Miniature live top-down latte art cup medallion (self-drawing rosetta/heart milk foam) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-2.5 left-2.5 w-12 h-12 rounded-full bg-[#F5EFE6] ring-2 ring-white/90 shadow-md flex items-center justify-center p-1"
-        >
-          <div className="w-full h-full rounded-full bg-[radial-gradient(circle_at_38%_35%,#8C5836_0%,#5B341E_58%,#3C2012_100%)] flex items-center justify-center overflow-hidden shadow-inner">
-            <svg viewBox="0 0 64 64" className="w-full h-full anim-latte-swirl motion-reduce:animate-none" fill="none">
-              <path
-                d="M32 49 C22 41 16 33 17 25 C18 19 25 18 32 25 C39 18 46 19 47 25 C48 33 42 41 32 49 Z"
-                stroke="#F7EFE4"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="anim-latte-draw motion-reduce:animate-none"
-              />
-              <path
-                d="M32 40 C26 35 23 30 24 25 C25 22 29 22 32 26 C35 22 39 22 40 25 C41 30 38 35 32 40 Z"
-                stroke="#FFFBF5"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                className="anim-latte-draw motion-reduce:animate-none"
-                style={{ animationDelay: '0.45s' }}
-              />
-              <line
-                x1="32"
-                y1="15"
-                x2="32"
-                y2="50"
-                stroke="#F7EFE4"
-                strokeOpacity="0.8"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                className="anim-latte-draw motion-reduce:animate-none"
-                style={{ animationDelay: '0.7s' }}
-              />
-            </svg>
+          <div className="anim-latte-pure-cup relative flex items-center justify-center">
+            {/* Soft directional studio contact shadow */}
+            <div className="absolute -bottom-2.5 w-[108px] h-[108px] rounded-full bg-[#6E4A26]/18 blur-[10px]" />
+
+            {/* Glossy thick-rimmed ceramic handle (right side, matching real café flat-lay) */}
+            <div
+              className="absolute -right-[19px] top-1/2 -translate-y-1/2 w-[26px] h-[22px] rounded-r-[8px] border-[7px] border-l-0 border-[#FCF8F1] shadow-[3px_4px_10px_rgba(92,58,25,0.22)]"
+              style={{
+                background: 'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(215,198,172,0.35) 100%)',
+              }}
+            />
+
+            {/* Outer white porcelain cup rim */}
+            <div className="relative w-[112px] h-[112px] rounded-full bg-[radial-gradient(circle_at_30%_26%,#FFFFFF_0%,#FAF4EA_62%,#E5D6BE_100%)] shadow-[0_12px_28px_rgba(90,54,20,0.22),inset_0_-3px_6px_rgba(160,125,84,0.24)] flex items-center justify-center p-[7px]">
+              {/* Inner golden caramel espresso crema surface */}
+              <div
+                className="relative w-full h-full rounded-full overflow-hidden shadow-[inset_0_3px_10px_rgba(95,46,8,0.45)]"
+                style={{
+                  background:
+                    'radial-gradient(circle at 38% 32%, #ECAD46 0%, #D98B26 46%, #B86512 80%, #8C450A 100%)',
+                }}
+              >
+                {/* Layered feathered milk-foam heart (realistic soft edges, not thin wireframe) */}
+                <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
+                  <defs>
+                    <filter id="milkBlurSoft" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.1" />
+                    </filter>
+                    <filter id="milkBlurEdge" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="0.95" />
+                    </filter>
+                    <radialGradient id="foamGrad" cx="46%" cy="42%" r="58%">
+                      <stop offset="0%" stopColor="#FFFDF8" />
+                      <stop offset="68%" stopColor="#FAF0DC" />
+                      <stop offset="100%" stopColor="#E9BE78" stopOpacity="0.65" />
+                    </radialGradient>
+                    <radialGradient id="cremaRimSwirl" cx="50%" cy="50%" r="50%">
+                      <stop offset="72%" stopColor="rgba(255,244,218,0)" />
+                      <stop offset="92%" stopColor="rgba(255,235,190,0.26)" />
+                      <stop offset="100%" stopColor="rgba(162,84,18,0)" />
+                    </radialGradient>
+                  </defs>
+
+                  {/* Delicate golden foam halo around the cup rim */}
+                  <circle cx="50" cy="50" r="46" fill="url(#cremaRimSwirl)" />
+
+                  {/* Outer soft blended milk base heart */}
+                  <path
+                    d="M50 79 C43 72 22 57 22 40 C22 29 31 23 41 25 C46 26 49 30 50 35 C51 30 54 26 59 25 C69 23 78 29 78 40 C78 57 57 72 50 79 Z"
+                    fill="#F5D399"
+                    fillOpacity="0.62"
+                    filter="url(#milkBlurSoft)"
+                    className="anim-latte-bloom-outer"
+                  />
+
+                  {/* Main plump silky ivory heart */}
+                  <path
+                    d="M50 76 C44 69 26 56 26 41 C26 31 34 26 42 28 C46.5 29 49 33 50 37 C51 33 53.5 29 58 28 C66 26 74 31 74 41 C74 56 56 69 50 76 Z"
+                    fill="url(#foamGrad)"
+                    filter="url(#milkBlurEdge)"
+                    className="anim-latte-bloom-mid"
+                  />
+
+                  {/* Inner bright micro-foam sheen lobes */}
+                  <path
+                    d="M50 69 C45 64 33 53 33 42 C33 35.5 38 32 43.5 33.5 C47 34.5 49 37.5 50 41 C51 37.5 53 34.5 56.5 33.5 C62 32 67 35.5 67 42 C67 53 55 64 50 69 Z"
+                    fill="#FFFDF7"
+                    fillOpacity="0.92"
+                    filter="url(#milkBlurEdge)"
+                    className="anim-latte-bloom-core"
+                  />
+
+                  {/* Subtle center crease & pointed tip from barista pull-through */}
+                  <path
+                    d="M50 35 C49.3 49 49.4 64 50 81"
+                    stroke="#CF8A33"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    filter="url(#milkBlurEdge)"
+                    className="anim-latte-crema-pull"
+                  />
+
+                  {/* Soft glossy specular window reflection along top-left rim */}
+                  <path
+                    d="M24 27 C31 17 44 12 58 14"
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.48"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Warm editorial coffee brand & logo reveal after the heart settles */}
+          <div className="anim-latte-pure-brand -mt-1 flex flex-col items-center text-center px-3 py-1 rounded-full bg-[#FBF6ED]/82 backdrop-blur-[2px] shadow-[0_4px_14px_rgba(90,54,20,0.12)]">
+            <div className="flex items-center gap-1.5">
+              <svg viewBox="0 0 20 20" className="w-4 h-4 text-[#4A2912]" fill="none">
+                <circle cx="10" cy="10" r="8.2" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M10 4.6 C7.6 7.1 7.6 12.9 10 15.4 C12.4 12.9 12.4 7.1 10 4.6 Z" stroke="currentColor" strokeWidth="1.35" />
+                <path d="M10 4.6 C9.1 8 10.9 12 10 15.4" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+              </svg>
+              <span className="font-headline text-[13px] font-semibold tracking-[0.22em] text-[#2E190B]">
+                SOLIS
+              </span>
+            </div>
+            <span className="mt-0.5 font-mono text-[6.5px] tracking-[0.24em] text-[#664123] uppercase">
+              Coffee Roasters · Est. 2019
+            </span>
           </div>
         </div>
       </div>
@@ -380,9 +450,14 @@ export function DynamicCardCover({
     return <AutoLaunchStageCover template={template} />;
   }
 
-  // 18) PC Tower Launch Keynote: titanium/carbon backdrop + spinning chassis fans + thermal airflow lines
+  // 18) PC Tower Launch Keynote: titanium/carbon backdrop + frosted glass telemetry
   if (template.id === 'pc-tower-launch') {
     return <PcLaunchStageCover template={template} />;
+  }
+
+  // 18b) Interactive 3D Modeling Viewport: live real-time Canvas 3D rotating polyhedron + wireframe shell + XYZ gizmo
+  if (template.id === 'cad-3d-viewer') {
+    return <Rotating3dModelCover hovered={hovered} />;
   }
 
   // 19) Rising warm steam for breakfast steamer, hotpot, wonton bowl & shaomai basket
@@ -1060,6 +1135,37 @@ function PomodoroTickCover({ template }: { template: SjTemplate }) {
         loading="lazy"
         className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
       />
+      {/* Cozy shooting stars gliding across the dusk sky inside the browser window */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6.5%] right-[6.5%] top-[14.5%] bottom-[16%] overflow-hidden motion-reduce:hidden"
+      >
+        {[
+          { left: '8%', top: '12%', width: 42, dur: '5.6s', delay: '-0.8s' },
+          { left: '54%', top: '8%', width: 48, dur: '7.2s', delay: '-3.4s' },
+          { left: '18%', top: '34%', width: 34, dur: '8.4s', delay: '-5.6s' },
+          { left: '62%', top: '28%', width: 38, dur: '6.6s', delay: '-2.1s' },
+        ].map((m, idx) => (
+          <span
+            key={idx}
+            className="anim-pixel-meteor absolute block h-[1.5px] rounded-full"
+            style={
+              {
+                left: m.left,
+                top: m.top,
+                width: `${m.width}px`,
+                background:
+                  'linear-gradient(90deg, rgba(255,248,220,0) 0%, rgba(255,242,196,0.5) 68%, rgba(255,255,255,0.98) 100%)',
+                boxShadow: '0 0 5px rgba(255,244,200,0.65)',
+                '--meteor-dur': m.dur,
+                '--meteor-delay': m.delay,
+              } as React.CSSProperties
+            }
+          >
+            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-white shadow-[0_0_6px_1px_rgba(255,244,196,0.95)]" />
+          </span>
+        ))}
+      </div>
       <span
         aria-hidden="true"
         className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/75 text-white font-mono text-[10px] tabular-nums backdrop-blur-sm shadow-sm"
@@ -1193,103 +1299,70 @@ function StudyPlannerStampCover({ template }: { template: SjTemplate }) {
 /* ---------------- 12. Auto Launch Keynote Stage Cover ---------------- */
 function AutoLaunchStageCover({ template }: { template: SjTemplate }) {
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#070B12]">
+    <div className="relative w-full h-full overflow-hidden bg-[#060910]">
       <img
         src={template.img}
         alt={template.title}
         referrerPolicy="no-referrer"
         loading="lazy"
-        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
       />
-      {/* Top crisp launch headline */}
+      {/* Refined top/bottom cinema vignette to keep stage mist & reflections vivid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-3 flex flex-col items-center text-white"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#04070D]/75 via-transparent to-[#04070D]/85"
+      />
+      {/* Subtle diagonal stage spotlight sweep on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_58%,rgba(103,232,249,0.18),transparent_58%)] opacity-80 transition-opacity duration-700 group-hover:opacity-100"
+      />
+
+      {/* Crisp launch headline positioned cleanly in upper dark negative space above the roofline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-2.5 flex flex-col items-center text-center px-4"
       >
-        <span className="font-mono text-[8px] tracking-[0.28em] text-cyan-200/80 uppercase">
-          Global Premiere
+        <span className="font-mono text-[7px] tracking-[0.34em] text-cyan-200/80 uppercase">
+          Global Premiere · 2026
         </span>
-        <span className="font-headline text-[16px] leading-tight font-semibold tracking-[0.06em] drop-shadow">
+        <span className="mt-0.5 font-headline text-[19px] leading-none font-semibold tracking-[0.16em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">
           AURA GT-1
         </span>
+        <div className="mt-1.5 flex items-center justify-center w-28">
+          <div className="h-[1px] w-full rounded-full bg-gradient-to-r from-transparent via-cyan-200/90 to-transparent shadow-[0_0_10px_rgba(103,232,249,0.9)] anim-ev-lightbar motion-reduce:animate-none" />
+        </div>
       </div>
 
-      {/* EV fastback coupe silhouette + continuous LED light bar + aero flow streamlines */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 320 110"
-        className="pointer-events-none absolute inset-x-[6%] bottom-[13%] w-[88%] h-auto"
-        fill="none"
-      >
-        {/* Flowing aerodynamic wind streamlines over roofline */}
-        <path
-          d="M28 60 Q95 26 168 24 T296 36"
-          stroke="#67E8F9"
-          strokeOpacity="0.65"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          className="anim-ev-aero motion-reduce:animate-none"
-        />
-        <path
-          d="M44 50 Q112 18 178 16 T286 28"
-          stroke="#E0F2FE"
-          strokeOpacity="0.38"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-          className="anim-ev-aero motion-reduce:animate-none"
-          style={{ animationDelay: '-1.1s' }}
-        />
-
-        {/* Glossy obsidian car body silhouette */}
-        <path
-          d="M42 74 C44 64 56 59 78 55 L114 40 C138 33 176 32 204 40 L248 53 C266 56 276 62 278 72 L278 78 L42 78 Z"
-          fill="#0B111A"
-          stroke="#94A3B8"
-          strokeOpacity="0.45"
-          strokeWidth="1"
-        />
-        {/* Sleek side window glass arc */}
-        <path
-          d="M118 42 C142 36 174 36 198 42 L226 52 L106 52 Z"
-          fill="#1E293B"
-          fillOpacity="0.7"
-        />
-        {/* Continuous LED DRL light bar (front + tail) */}
-        <path
-          d="M44 65 L86 62"
-          stroke="#E0F2FE"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          className="anim-ev-lightbar motion-reduce:animate-none"
-          style={{ filter: 'drop-shadow(0 0 6px rgba(103,232,249,0.95))' }}
-        />
-        <path
-          d="M250 58 L275 61"
-          stroke="#F43F5E"
-          strokeWidth="2"
-          strokeLinecap="round"
-          className="anim-ev-lightbar motion-reduce:animate-none"
-          style={{ filter: 'drop-shadow(0 0 5px rgba(244,63,94,0.85))' }}
-        />
-        {/* Wheels */}
-        <circle cx="94" cy="78" r="13" fill="#06090F" stroke="#64748B" strokeWidth="1.5" />
-        <circle cx="94" cy="78" r="5.5" fill="none" stroke="#94A3B8" strokeOpacity="0.6" strokeWidth="1" />
-        <circle cx="226" cy="78" r="13" fill="#06090F" stroke="#64748B" strokeWidth="1.5" />
-        <circle cx="226" cy="78" r="5.5" fill="none" stroke="#94A3B8" strokeOpacity="0.6" strokeWidth="1" />
-        {/* Stage floor soft glow under chassis */}
-        <ellipse cx="160" cy="92" rx="110" ry="4.5" fill="#67E8F9" fillOpacity="0.16" />
-      </svg>
-
-      {/* Bottom restrained EV launch telemetry */}
+      {/* Bottom frosted-glass keynote spec strip */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[8.5px] text-white/80"
+        className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-lg bg-[#05080F]/55 backdrop-blur-md border border-white/12 px-2.5 py-1.5 grid grid-cols-3 divide-x divide-white/12 text-center shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
       >
-        <span className="inline-flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          <span>0–100 km/h · 2.78s</span>
-        </span>
-        <span className="text-cyan-200/85">820 km CLTC</span>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-white tabular-nums">
+            2.78s
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            0–100 km/h
+          </span>
+        </div>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-cyan-200 tabular-nums">
+            820 km
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            CLTC
+          </span>
+        </div>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-white tabular-nums">
+            800 V
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            超充架构
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -1307,103 +1380,375 @@ function PcLaunchStageCover({ template }: { template: SjTemplate }) {
   const temp = 41 + (tick % 4);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#0A0D12]">
+    <div className="relative w-full h-full overflow-hidden bg-[#080A0E]">
       <img
         src={template.img}
         alt={template.title}
         referrerPolicy="no-referrer"
         loading="lazy"
-        className="w-full h-full object-cover object-center opacity-55 transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+        className="w-full h-full object-cover object-center opacity-95 transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
+      />
+      {/* Directional dark editorial wash so brushed titanium & carbon weave pop cleanly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#06080D]/88 via-[#06080D]/28 to-[#06080D]/62"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A0F]/92 via-[#070A0F]/35 to-[#070A0F]/72"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06080D]/55 via-transparent to-[#06080D]/80"
       />
 
-      {/* Top launch headline */}
+      {/* Precision industrial top-left launch lockup */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-3 flex flex-col items-center text-white"
+        className="pointer-events-none absolute inset-x-3.5 top-3 flex items-start justify-between"
       >
-        <span className="font-mono text-[7.5px] tracking-[0.26em] text-sky-300/85 uppercase">
-          Flagship Workstation
-        </span>
-        <span className="font-headline text-[15px] leading-tight font-semibold tracking-[0.06em]">
-          CORE X1
-        </span>
+        <div className="flex flex-col">
+          <span className="font-mono text-[7px] tracking-[0.28em] text-sky-300/90 uppercase">
+            Flagship Workstation
+          </span>
+          <div className="mt-0.5 flex items-baseline gap-1.5">
+            <span className="font-headline text-[19px] leading-none font-semibold tracking-[0.08em] text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              CORE X1
+            </span>
+            <span className="rounded px-1 py-[1px] font-mono text-[6.5px] tracking-[0.12em] text-sky-200 border border-sky-300/35 bg-sky-400/10 uppercase">
+              Titanium
+            </span>
+          </div>
+          <span className="mt-1 text-[8.5px] tracking-[0.12em] text-white/70">
+            CNC 钛金属 · 静音风道工作站
+          </span>
+        </div>
       </div>
 
-      {/* Minimalist chassis cutaway + dual spinning fans + thermal airflow lines */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 260 110"
-        className="pointer-events-none absolute inset-x-[10%] bottom-[16%] w-[80%] h-auto"
-        fill="none"
-      >
-        {/* Horizontal cooling airflow streamlines passing through chassis */}
-        {[34, 54, 74].map((y, i) => (
-          <line
-            key={y}
-            x1="12"
-            y1={y}
-            x2="248"
-            y2={y}
-            stroke="#38BDF8"
-            strokeOpacity={0.35 + i * 0.08}
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            className="anim-ev-aero motion-reduce:animate-none"
-            style={{ animationDelay: `${i * -0.7}s` }}
-          />
-        ))}
-
-        {/* Brushed titanium workstation chassis frame */}
-        <rect
-          x="66"
-          y="16"
-          width="128"
-          height="78"
-          rx="8"
-          fill="#0D121B"
-          fillOpacity="0.92"
-          stroke="#CBD5E1"
-          strokeOpacity="0.55"
-          strokeWidth="1.2"
-        />
-        <line x1="168" y1="22" x2="168" y2="88" stroke="#64748B" strokeOpacity="0.4" strokeWidth="1" />
-        {/* Tiny power status LED */}
-        <circle cx="182" cy="28" r="2.2" fill="#38BDF8" className="animate-pulse" />
-
-        {/* Dual spinning cooling fans */}
-        {[98, 140].map((cx) => (
-          <g key={cx} transform={`translate(${cx} 55)`}>
-            <circle r="16" fill="#070B12" stroke="#475569" strokeWidth="1.2" />
-            <g className="anim-pc-fan motion-reduce:animate-none">
-              {[0, 60, 120, 180, 240, 300].map((deg) => (
-                <path
-                  key={deg}
-                  d="M0 0 C4 -6 10 -8 12 -2 C8 1 4 2 0 0 Z"
-                  fill="#94A3B8"
-                  fillOpacity="0.72"
-                  transform={`rotate(${deg})`}
-                />
-              ))}
-              <circle r="3.2" fill="#38BDF8" />
-            </g>
-          </g>
-        ))}
-      </svg>
-
-      {/* Bottom restrained hardware spec telemetry */}
+      {/* Bottom frosted-glass precision telemetry strip */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[8.5px] text-white/85"
+        className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-lg bg-[#05080E]/60 backdrop-blur-md border border-white/12 px-2.5 py-1.5 grid grid-cols-3 divide-x divide-white/12 text-center shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
       >
-        <span className="inline-flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-          <span>RTX 5090 · 128GB</span>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-white tabular-nums">
+            RTX 5090
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            Graphics
+          </span>
+        </div>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-white tabular-nums">
+            128 GB
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            Unified
+          </span>
+        </div>
+        <div className="flex flex-col leading-tight">
+          <span className="font-mono text-[9.5px] font-semibold text-sky-200 tabular-nums">
+            {temp}°C · 28dB
+          </span>
+          <span className="text-[7px] tracking-[0.08em] text-white/55 uppercase">
+            Thermal
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- 13b. Real-Time Rotating 3D CAD Viewport Cover ---------------- */
+function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const hoverRef = useRef(hovered);
+  hoverRef.current = hovered;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Golden-ratio icosahedron vertices & triangular faces
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts: [number, number, number][] = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+    ];
+    const verts = rawVerts.map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z);
+      return [x / len, y / len, z / len] as [number, number, number];
+    });
+    const faces: [number, number, number][] = [
+      [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+      [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+      [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+      [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+    ];
+    // Unique edges for clean wireframe shell
+    const edgeSet = new Set<string>();
+    const edges: [number, number][] = [];
+    for (const f of faces) {
+      for (let i = 0; i < 3; i++) {
+        const a = f[i];
+        const b = f[(i + 1) % 3];
+        const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+        if (!edgeSet.has(key)) {
+          edgeSet.add(key);
+          edges.push([a, b]);
+        }
+      }
+    }
+
+    const rot = (
+      [x, y, z]: [number, number, number],
+      ax: number,
+      ay: number,
+      az: number,
+    ): [number, number, number] => {
+      // Rotate Y
+      const cy = Math.cos(ay), sy = Math.sin(ay);
+      const x1 = x * cy + z * sy;
+      const z1 = -x * sy + z * cy;
+      // Rotate X
+      const cx = Math.cos(ax), sx = Math.sin(ax);
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      // Rotate Z
+      const cz = Math.cos(az), sz = Math.sin(az);
+      return [x1 * cz - y2 * sz, x1 * sz + y2 * cz, z2];
+    };
+
+    const project = (
+      [x, y, z]: [number, number, number],
+      w: number,
+      h: number,
+      scale: number,
+      camDist: number,
+    ) => {
+      const f = camDist / (camDist - z);
+      return {
+        x: w * 0.5 + x * scale * f,
+        y: h * 0.48 + y * scale * f,
+        z,
+        f,
+      };
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: rect.width, h: rect.height };
+    };
+
+    let size = resize();
+    const ro = new ResizeObserver(() => {
+      size = resize();
+    });
+    ro.observe(canvas);
+
+    let raf = 0;
+    let angle = 0.65;
+    let last = performance.now();
+
+    const draw = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!prefersReduced) {
+        angle += dt * (hoverRef.current ? 1.15 : 0.48);
+      }
+
+      const { w, h } = size;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle radial studio light behind the 3D mesh
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.46, 8, w * 0.5, h * 0.5, w * 0.62);
+      bg.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
+      bg.addColorStop(0.45, 'rgba(15, 23, 42, 0.45)');
+      bg.addColorStop(1, 'rgba(7, 10, 16, 1)');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Perspective CAD floor grid
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 0.75;
+      const horizonY = h * 0.64;
+      const gridLines = 7;
+      for (let i = -gridLines; i <= gridLines; i++) {
+        const bx = w * 0.5 + i * (w * 0.11);
+        const tx = w * 0.5 + i * (w * 0.032);
+        ctx.beginPath();
+        ctx.moveTo(tx, horizonY);
+        ctx.lineTo(bx, h + 6);
+        ctx.stroke();
+      }
+      for (let r = 0; r < 5; r++) {
+        const t = r / 4;
+        const gy = horizonY + Math.pow(t, 1.55) * (h - horizonY + 4);
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Soft ground contact shadow under the rotating model
+      const shadowGrad = ctx.createRadialGradient(w * 0.5, h * 0.78, 2, w * 0.5, h * 0.78, w * 0.19);
+      shadowGrad.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
+      shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = shadowGrad;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.78, w * 0.2, h * 0.06, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const scale = Math.min(w, h) * 0.31;
+      const ax = 0.38 + Math.sin(angle * 0.55) * 0.22;
+      const ay = angle;
+      const az = Math.sin(angle * 0.35) * 0.14;
+
+      // 1) Outer counter-rotating wireframe geodesic cage
+      const outerVerts = verts.map((v) =>
+        rot([v[0] * 1.24, v[1] * 1.24, v[2] * 1.24], -ax * 0.7, -ay * 0.65, az * 0.5),
+      );
+      const outerProj = outerVerts.map((v) => project(v, w, h, scale, 4.2));
+      ctx.save();
+      for (const [a, b] of edges) {
+        const pa = outerProj[a];
+        const pb = outerProj[b];
+        const depthAlpha = Math.max(0.12, Math.min(0.45, ((pa.z + pb.z) * 0.5 + 1.3) * 0.2));
+        ctx.strokeStyle = `rgba(103, 232, 249, ${depthAlpha.toFixed(2)})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2) Inner Phong-lit faceted metallic core
+      const innerVerts = verts.map((v) => rot(v, ax, ay, az));
+      const innerProj = innerVerts.map((v) => project(v, w, h, scale, 4.2));
+
+      // Light vector (key light top-right-front)
+      const lx = 0.55, ly = -0.62, lz = 0.56;
+      const lLen = Math.hypot(lx, ly, lz);
+      const light: [number, number, number] = [lx / lLen, ly / lLen, lz / lLen];
+
+      const sortedFaces = faces
+        .map((f) => {
+          const v0 = innerVerts[f[0]];
+          const v1 = innerVerts[f[1]];
+          const v2 = innerVerts[f[2]];
+          const e1x = v1[0] - v0[0], e1y = v1[1] - v0[1], e1z = v1[2] - v0[2];
+          const e2x = v2[0] - v0[0], e2y = v2[1] - v0[1], e2z = v2[2] - v0[2];
+          let nx = e1y * e2z - e1z * e2y;
+          let ny = e1z * e2x - e1x * e2z;
+          let nz = e1x * e2y - e1y * e2x;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+          const zAvg = (v0[2] + v1[2] + v2[2]) / 3;
+          return { f, nx, ny, nz, zAvg };
+        })
+        .filter((item) => item.nz > -0.15)
+        .sort((a, b) => a.zAvg - b.zAvg);
+
+      for (const item of sortedFaces) {
+        const { f, nx, ny, nz } = item;
+        const p0 = innerProj[f[0]];
+        const p1 = innerProj[f[1]];
+        const p2 = innerProj[f[2]];
+
+        const diff = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
+        const spec = Math.pow(Math.max(0, nz * 0.6 + diff * 0.55), 8);
+        const r = Math.round(18 + diff * 48 + spec * 135);
+        const g = Math.round(38 + diff * 132 + spec * 105);
+        const b = Math.round(62 + diff * 165 + spec * 60);
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.88)`;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+
+      // Crisp vertex nodes on outer cage
+      for (const p of outerProj) {
+        if (p.z > -0.4) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8 * p.f, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${Math.min(0.95, 0.35 + (p.z + 1) * 0.3)})`;
+          ctx.fill();
+        }
+      }
+
+      // 3) Mini rotating RGB XYZ axis gizmo (bottom-left)
+      const gx = 24, gy = h - 24, gLen = 13;
+      const axes: { v: [number, number, number]; color: string; label: string }[] = [
+        { v: [1, 0, 0], color: '#F87171', label: 'X' },
+        { v: [0, -1, 0], color: '#4ADE80', label: 'Y' },
+        { v: [0, 0, 1], color: '#38BDF8', label: 'Z' },
+      ];
+      axes
+        .map((axis) => ({ ...axis, r: rot(axis.v, ax, ay, az) }))
+        .sort((a, b) => a.r[2] - b.r[2])
+        .forEach(({ r, color }) => {
+          const ex = gx + r[0] * gLen;
+          const ey = gy + r[1] * gLen;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(ex, ey);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(ex, ey, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        });
+
+      if (!prefersReduced) {
+        raf = window.requestAnimationFrame(draw);
+      }
+    };
+
+    raf = window.requestAnimationFrame(draw);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden bg-[#070A10]">
+      <canvas ref={canvasRef} className="block w-full h-full" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-3 top-2.5 flex items-center justify-between font-mono text-[8px] tracking-[0.14em] uppercase"
+      >
+        <span className="text-slate-300/80 transition-opacity duration-200 group-hover:opacity-0">
+          Viewport · Persp
         </span>
-        <span className="text-sky-200/90 tabular-nums">{temp}°C · 28 dB</span>
+        <span className="rounded px-1.5 py-0.5 bg-cyan-400/12 border border-cyan-300/30 text-cyan-200/90">
+          Shaded + Wire
+        </span>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 bottom-2 font-mono text-[8px] text-slate-400/85 tabular-nums"
+      >
+        20 Faces · Real-Time 3D
       </div>
     </div>
   );

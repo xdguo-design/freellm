@@ -37,6 +37,41 @@ const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: '3d-event', label: '3D·活动' },
 ];
 
+const MY_PRODUCTS = [
+  {
+    id: 'ai-assistant',
+    name: 'AI 智能助手平台',
+    url: 'https://119.3.216.103/',
+    icon: 'smart_toy',
+    cover: '/assets/products/ai-assistant-home.png',
+    note: '现有产品 · 可联系',
+  },
+  {
+    id: 'ehr-platform',
+    name: 'EHR 平台',
+    url: 'https://119.3.216.103/ehr-console/',
+    icon: 'clinical_notes',
+    cover: '',
+    note: '现有产品 · 可联系',
+  },
+  {
+    id: 'appointment-platform',
+    name: '预约平台',
+    url: 'https://119.3.216.103/appointment/',
+    icon: 'calendar_month',
+    cover: '',
+    note: '现有产品 · 可联系',
+  },
+  {
+    id: 'internet-hospital',
+    name: '互联网医院',
+    url: 'https://119.3.216.103/ih/',
+    icon: 'local_hospital',
+    cover: '',
+    note: '现有产品 · 可联系',
+  },
+] as const;
+
 const K9_STAGE_FILTERS = [
   { key: 'all', label: '全部学段' },
   { key: '幼儿园', label: '幼儿园' },
@@ -158,7 +193,6 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   // Also hidden until bespoke unique covers replace reused skill/site artwork
   'smart-factory-iot',
   'alpine-camp-booking',
-  'keynote-event-page',
   'pc-tower-launch',
 ]);
 
@@ -390,6 +424,80 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             </span>
             <span>随便看看</span>
           </button>
+        </div>
+      </section>
+
+      {/* 我的产品：现有产品 · 可联系（置顶展示） */}
+      <section
+        id="section-my-products"
+        aria-label="我的产品"
+        className="rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-4 md:p-5 flex flex-col gap-4 scroll-mt-20"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-headline text-[20px] font-semibold text-slate-900">我的产品</h2>
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[11px] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              现有产品 · 可联系
+            </span>
+            <span className="text-xs text-slate-500">已上线可访问，如需演示、部署或合作欢迎联系。</span>
+          </div>
+          {onOpenCommunity && (
+            <button
+              type="button"
+              onClick={onOpenCommunity}
+              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap shrink-0 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">mail</span>
+              <span>联系体验 / 合作</span>
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          {MY_PRODUCTS.map((product) => (
+            <a
+              key={product.id}
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-xl border border-sj-outline-variant bg-white overflow-hidden flex flex-col hover:border-light-primary hover:shadow-md transition-all"
+            >
+              <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-50 to-sky-50 border-b border-sj-outline-variant overflow-hidden">
+                {product.cover ? (
+                  <img
+                    src={product.cover}
+                    alt={`${product.name} 主页截图`}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center scale-[1.7] group-hover:scale-[1.78] transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-light-primary">
+                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-sj-outline-variant shadow-sm">
+                      <span className="material-symbols-outlined text-[26px]" aria-hidden="true">{product.icon}</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-400">登录后访问</span>
+                  </div>
+                )}
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 border border-sj-outline-variant font-mono text-[10px] text-slate-600">
+                  现有产品
+                </span>
+              </div>
+              <div className="p-3 flex flex-col gap-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-title text-sm font-semibold text-slate-900 group-hover:text-light-primary transition-colors truncate">
+                    {product.name}
+                  </h3>
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-light-primary shrink-0">
+                    访问
+                    <span className="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_new</span>
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] text-slate-400 truncate">{product.url}</span>
+                <span className="text-[11px] text-emerald-700">可联系</span>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 
