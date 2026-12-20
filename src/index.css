@@ -1249,7 +1249,217 @@
   animation: crystalPrismShift 9s ease-in-out infinite;
 }
 
+/* Pixel Study cozy shooting stars (compositor-only transform + opacity) */
+@keyframes pixelMeteorStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(28deg) scaleX(0.35);
+  }
+  8% {
+    opacity: 0.95;
+    transform: translate3d(14px, 7px, 0) rotate(28deg) scaleX(1);
+  }
+  30% {
+    opacity: 0.85;
+    transform: translate3d(76px, 40px, 0) rotate(28deg) scaleX(1.1);
+  }
+  42% {
+    opacity: 0;
+    transform: translate3d(104px, 55px, 0) rotate(28deg) scaleX(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(104px, 55px, 0) rotate(28deg) scaleX(0.5);
+  }
+}
+
+.anim-pixel-meteor {
+  animation: pixelMeteorStreak var(--meteor-dur, 6.2s) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  animation-delay: var(--meteor-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Pure flat-lay latte art heart story (clean background -> spin cup -> silky milk bloom -> brand + carafe reveal) */
+@keyframes lattePureCup {
+  0% {
+    transform: scale(0.88) rotate(-110deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  75%, 94% {
+    transform: scale(0.76) translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.76) translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes latteFoamBloomOuter {
+  0%, 18% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+  34% {
+    transform: scale(0.72);
+    opacity: 0.92;
+  }
+  52% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  62%, 94% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes latteFoamBloomMid {
+  0%, 26% {
+    transform: scale(0.06);
+    opacity: 0;
+  }
+  44% {
+    transform: scale(0.95);
+    opacity: 0.95;
+  }
+  58%, 94% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes latteFoamBloomCore {
+  0%, 34% {
+    transform: scale(0.05);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  62%, 94% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes latteCremaPull {
+  0%, 48% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  58%, 94% {
+    transform: scaleY(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes lattePhotoReveal {
+  0%, 66% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  76%, 92% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes lattePureBrand {
+  0%, 69% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  78%, 93% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.anim-latte-pure-cup {
+  animation: lattePureCup 8s cubic-bezier(0.22, 0.78, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-bloom-outer {
+  transform-origin: 50px 54px;
+  animation: latteFoamBloomOuter 8s cubic-bezier(0.22, 0.9, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-bloom-mid {
+  transform-origin: 50px 52px;
+  animation: latteFoamBloomMid 8s cubic-bezier(0.22, 0.9, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-bloom-core {
+  transform-origin: 50px 50px;
+  animation: latteFoamBloomCore 8s cubic-bezier(0.22, 0.9, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-crema-pull {
+  transform-origin: 50px 30px;
+  animation: latteCremaPull 8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-photo-reveal {
+  animation: lattePhotoReveal 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-latte-pure-brand {
+  animation: lattePureBrand 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .anim-latte-pure-cup,
+  .anim-latte-bloom-outer,
+  .anim-latte-bloom-mid,
+  .anim-latte-bloom-core,
+  .anim-latte-crema-pull,
+  .anim-latte-photo-reveal,
+  .anim-latte-pure-brand,
+  .anim-pixel-meteor,
   .anim-crystal-spin,
   .anim-crystal-core-spin,
   .anim-crystal-float,
@@ -1289,7 +1499,60 @@
   .anim-sarah-breathe,
   .anim-steam,
   .anim-stage-spotlight,
-  .anim-eq-bar {
+    .anim-eq-bar {
     animation: none !important;
+  }
+}
+
+/* === Skills Verified MVP: GPU-composited spotlight & tactile hover === */
+.skill-card-lift {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+
+.skill-card-lift:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.skill-spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.skill-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+    rgba(0, 55, 176, 0.08),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.skill-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.skill-spotlight-dark::before {
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+    rgba(132, 213, 204, 0.16),
+    transparent 62%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card-lift:hover {
+    transform: none;
+  }
+  .skill-spotlight-card::before {
+    display: none;
   }
 }

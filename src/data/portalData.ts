@@ -1,3 +1,4 @@
+import type { WeChatArticleSection } from '../utils/wechatFormatter';
 import imgAgentHub from '../assets/images/home_gemini_shield_1797573637874.jpg';
 import imgHeroOntology from '../assets/images/home_ontology_bridge_1797573635001.jpg';
 import imgMcpGit from '../assets/images/skill_neon_rack_matrix_1797580547303.jpg';
@@ -20,6 +21,12 @@ export interface BriefItem {
   wechatSvgCode?: string;
   url?: string;
   points: string[];
+  sections?: WeChatArticleSection[];
+  inlineGifPaths?: string[];
+  tags?: string[];
+  compatibility?: string[];
+  sourceRef?: string;
+  slug?: string;
 }
 
 export const IMAGES = {

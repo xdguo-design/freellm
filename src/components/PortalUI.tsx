@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { BriefItem, PageId } from '../data/portalData';
+import { WECHAT_INLINE_GIF_CHOICES } from '../utils/wechatFormatter';
 import { PoeticBackdrop } from './PoeticBackdrop';
 import {
   isSafeExternalUrl,
@@ -91,6 +92,120 @@ export function ResilientImage({
   );
 }
 
+type InstallClientTab = 'claude-code' | 'cursor' | 'gemini-cli';
+
+function isRealCliCommand(cmd?: string): boolean {
+  if (!cmd) return false;
+  const trimmed = cmd.trim();
+  return /^(npx|npm|bun|pnpm|git|mkdir|curl|docker|ollama|tailscale|claude\s+plugin|code\s+--install)/i.test(
+    trimmed
+  );
+}
+
+function renderInlineMarkdown(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-light-on-surface">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={i}
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-light-surface-container text-light-primary font-mono text-[12px]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
+function buildClientInstallGuide(
+  brief: BriefItem,
+  client: InstallClientTab
+): { modeLabel: string; isCli: boolean; command: string; hint: string } {
+  const slug = brief.slug || brief.id.replace(/^skill-/, '');
+  const rawCmd = (brief.cmd || '').trim();
+  const realCli = isRealCliCommand(rawCmd);
+  const localSkillPath = brief.skillMdUrl?.startsWith('/skills/') ? brief.skillMdUrl : '';
+
+  if (client === 'claude-code') {
+    if (realCli) {
+      return {
+        modeLabel: '真实 CLI 命令',
+        isCli: true,
+        command: rawCmd,
+        hint: localSkillPath
+          ? `执行后将把规范写入 .claude/skills/${slug}/SKILL.md，重启或新会话即可自动识别。`
+          : '在项目根目录终端运行，Claude Code 会自动加载该 Skill 或组件依赖。',
+      };
+    }
+    return {
+      modeLabel: 'Prompt 规范导入',
+      isCli: false,
+      command:
+        rawCmd ||
+        `mkdir -p .claude/skills/${slug} && pbcopy # 将下方 SKILL.md 保存为 .claude/skills/${slug}/SKILL.md`,
+      hint: `该条为声明式工程规范（无外部 npm 包）：推荐复制下方完整 SKILL.md 存为 .claude/skills/${slug}/SKILL.md，或在对话中直接粘贴提示词。`,
+    };
+  }
+
+  if (client === 'cursor') {
+    if (localSkillPath) {
+      return {
+        modeLabel: 'Cursor Rules 导入',
+        isCli: true,
+        command: `mkdir -p .cursor/rules && curl -fsSL https://freellm.top${localSkillPath} -o .cursor/rules/${slug}.mdc`,
+        hint: `下载后即可在 Cursor Agent / Composer 中通过 @${slug} 显式调用或按规则自动生效。`,
+      };
+    }
+    if (realCli && /^(npx\s+skills|npx\s+shadcn|git\s+clone)/i.test(rawCmd)) {
+      return {
+        modeLabel: '真实 CLI 命令',
+        isCli: true,
+        command: rawCmd,
+        hint: `安装后可将对应 SKILL.md 复制到 .cursor/rules/${slug}.mdc，确保 Cursor Agent 全程遵守工程护栏。`,
+      };
+    }
+    return {
+      modeLabel: 'Cursor Rules 规范',
+      isCli: false,
+      command: `mkdir -p .cursor/rules\n# 将下方 SKILL.md 完整内容粘贴保存为 .cursor/rules/${slug}.mdc`,
+      hint: '在 Cursor 设置或项目 .cursor/rules/ 目录保存为 .mdc 规则文件即可长期复用。',
+    };
+  }
+
+  // gemini-cli
+  if (localSkillPath) {
+    return {
+      modeLabel: 'Gemini CLI 导入',
+      isCli: true,
+      command: `mkdir -p .gemini/skills/${slug} && curl -fsSL https://freellm.top${localSkillPath} -o .gemini/skills/${slug}/SKILL.md`,
+      hint: `写入 .gemini/skills/${slug}/SKILL.md 后，Gemini CLI 在当前仓库会话中即可按需读取规范。`,
+    };
+  }
+  if (realCli && /^(npx\s+skills|npx\s+shadcn|git\s+clone)/i.test(rawCmd)) {
+    return {
+      modeLabel: '真实 CLI 命令',
+      isCli: true,
+      command: rawCmd,
+      hint: `拉取仓库或技能包后，在项目 GEMINI.md 中注明使用 ${slug} 规范即可生效。`,
+    };
+  }
+  return {
+    modeLabel: 'Gemini CLI 规范',
+    isCli: false,
+    command: `mkdir -p .gemini/skills/${slug}\n# 将下方 SKILL.md 保存为 .gemini/skills/${slug}/SKILL.md 并在 GEMINI.md 中引用`,
+    hint: '适合 Gemini CLI / Antigravity 本地项目级规范挂载，零外部依赖。',
+  };
+}
+
 export function BriefDrawer({
   brief,
   onClose,
@@ -100,10 +215,11 @@ export function BriefDrawer({
   onClose: () => void;
   onGenerateWeChat?: (brief: BriefItem) => void;
 }) {
-  const [copiedKey, setCopiedKey] = useState<'cmd' | 'prompt' | 'skill' | 'svg' | 'react' | 'html' | null>(null);
-  const [drawerCodeTab, setDrawerCodeTab] = useState<'react' | 'html' | 'skill'>('react');
-  const [tuneSpeed, setTuneSpeed] = useState(1.0);
-  const [tuneAccent, setTuneAccent] = useState('#38BDF8');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [clientTab, setClientTab] = useState<InstallClientTab>('claude-code');
+  const [specTab, setSpecTab] = useState<'skill-md' | 'wechat-svg'>('skill-md');
+  const [fetchedSkillMd, setFetchedSkillMd] = useState<string | null>(null);
+  const [skillMdLoading, setSkillMdLoading] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -117,13 +233,40 @@ export function BriefDrawer({
 
   useEffect(() => {
     setCopiedKey(null);
-    setDrawerCodeTab('react');
-    setTuneSpeed(1.0);
-  }, [brief?.id]);
+    setClientTab('claude-code');
+    setSpecTab(brief?.wechatSvgCode ? 'wechat-svg' : 'skill-md');
+    setFetchedSkillMd(null);
+
+    const mdUrl = brief?.skillMdUrl;
+    if (!mdUrl || !mdUrl.startsWith('/')) {
+      setSkillMdLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setSkillMdLoading(true);
+    fetch(mdUrl)
+      .then((res) => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((text) => {
+        if (!cancelled && text.trim().length > 0) {
+          setFetchedSkillMd(text);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFetchedSkillMd(null);
+      })
+      .finally(() => {
+        if (!cancelled) setSkillMdLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [brief?.id, brief?.skillMdUrl, brief?.wechatSvgCode]);
 
   if (!brief) return null;
 
-  const copyValue = (key: 'cmd' | 'prompt' | 'skill' | 'svg' | 'react' | 'html', text?: string) => {
+  const copyValue = (key: string, text?: string) => {
     if (!text) return;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).catch(() => {});
@@ -132,16 +275,18 @@ export function BriefDrawer({
     window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1500);
   };
 
-  const reactSnippet = brief.skillMdText
-    ? `// 可上线级组件骨架（自动响应 reduced-motion）\n// 调参：速率 ${tuneSpeed.toFixed(1)}x · 主色 ${tuneAccent}\nexport function ReadyMotionWrapper({ children }: { children: React.ReactNode }) {\n  return (\n    <div\n      style={{ ['--fx-speed' as string]: '${(1 / tuneSpeed).toFixed(2)}s', ['--fx-accent' as string]: '${tuneAccent}' }}\n      className="relative overflow-hidden rounded-md motion-reduce:animate-none"\n    >\n      {children}\n    </div>\n  );\n}`
-    : '';
-
-  const htmlSnippet = brief.skillMdText
-    ? `<!-- 纯 HTML / CSS 单文件即拷版（零框架依赖） -->\n<style>\n  :root { --fx-speed: ${(1 / tuneSpeed).toFixed(2)}s; --fx-accent: ${tuneAccent}; }\n  .fx-stage { position: relative; overflow: hidden; border: 1px solid var(--fx-accent); }\n  @media (prefers-reduced-motion: reduce) { .fx-stage * { animation: none !important; transition: none !important; } }\n</style>\n<section class="fx-stage" aria-label="${brief.title}">\n  <!-- 将 AI 按 SKILL.md 生成的装饰层放在 pointer-events: none 容器内 -->\n</section>`
-    : '';
-
+  const resolvedSkillMd = fetchedSkillMd || brief.skillMdText || '';
   const hasValidUrl = Boolean(brief.url && isSafeExternalUrl(brief.url));
-  const hasSkillMdUrl = Boolean(brief.skillMdUrl && (brief.skillMdUrl.startsWith('/') || isSafeExternalUrl(brief.skillMdUrl)));
+  const hasSkillMdUrl = Boolean(
+    brief.skillMdUrl && (brief.skillMdUrl.startsWith('/') || isSafeExternalUrl(brief.skillMdUrl))
+  );
+  const hasSections = Boolean(brief.sections && brief.sections.length > 0);
+  const hasSkillInstallGuide = Boolean(
+    brief.skillMdText || brief.skillMdUrl || brief.wechatSvgCode || brief.compatibility?.length
+  );
+  const activeInstall = buildClientInstallGuide(brief, clientTab);
+
+  const gifMetaByPath = new Map(WECHAT_INLINE_GIF_CHOICES.map((g) => [g.assetPath, g.label]));
 
   return (
     <div
@@ -151,21 +296,34 @@ export function BriefDrawer({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-light-scrim/40 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex justify-end bg-light-scrim/45 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl p-6 flex flex-col justify-between gap-6 overflow-y-auto">
+      <div
+        className={`w-full ${
+          hasSections ? 'max-w-2xl' : 'max-w-xl'
+        } h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl p-6 flex flex-col justify-between gap-6 overflow-y-auto`}
+      >
         <div className="flex flex-col gap-5">
+          {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant">
-            <div className="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant">
-              <span className="tabular-nums">{brief.code}</span>
+            <div className="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant min-w-0">
+              <span className="tabular-nums shrink-0">{brief.code}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-light-secondary font-semibold">{brief.cat}</span>
+              <span className="text-light-secondary font-semibold truncate">{brief.cat}</span>
+              {brief.sourceRef && (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <span className="hidden sm:inline text-light-on-surface-variant truncate">
+                    {brief.sourceRef}
+                  </span>
+                </>
+              )}
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="关闭摘要抽屉"
-              className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant transition-colors duration-state-change"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-light-surface-container text-light-on-surface-variant transition-colors duration-state-change shrink-0"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 close
@@ -173,48 +331,168 @@ export function BriefDrawer({
             </button>
           </div>
 
+          {/* Title & Summary */}
           <div className="flex flex-col gap-2.5">
-            <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-              {brief.meta}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                {brief.meta}
+              </span>
+              {brief.tags?.slice(0, 4).map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded-full bg-sj-surface-low text-light-primary font-label text-[11px]"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
             <h2
               id="drawer-title"
-              className="font-headline text-headline-md text-light-on-surface text-balance"
+              className="font-headline text-headline-md text-light-on-surface text-balance leading-snug"
             >
               {brief.title}
             </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+            <p className="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
               {brief.summary}
             </p>
+            {brief.compatibility && brief.compatibility.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-label text-light-on-surface-variant mr-1">
+                  兼容客户端：
+                </span>
+                {brief.compatibility.map((c) => (
+                  <span
+                    key={c}
+                    className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant/80 font-mono text-[11px] text-light-on-surface"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
-          {(brief.cmd || brief.promptExample) && (
-            <div className="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant">
-              {brief.cmd && (
-                <>
-                  <div className="flex items-center justify-between">
-                    <span className="font-label text-label-md text-light-on-surface">
-                      安装 / 接入命令
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyValue('cmd', brief.cmd)}
-                      className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
+          {/* Inline Live GIFs (for SKILL_EVAL_DOCS long-form articles) */}
+          {brief.inlineGifPaths && brief.inlineGifPaths.length > 0 && (
+            <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <span className="font-label text-label-md text-light-on-surface inline-flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">
+                    gif_box
+                  </span>
+                  <span>本地实录动效演示 ({brief.inlineGifPaths.length})</span>
+                </span>
+                <span className="font-mono text-[11px] text-light-secondary">
+                  60fps 逐帧录屏 · 真实输出
+                </span>
+              </div>
+              <div
+                className={`grid gap-3 ${
+                  brief.inlineGifPaths.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                }`}
+              >
+                {brief.inlineGifPaths.map((gifPath, idx) => {
+                  const caption = gifMetaByPath.get(gifPath) || `实测动效录屏 #${idx + 1}`;
+                  return (
+                    <figure
+                      key={gifPath}
+                      className="rounded-xl overflow-hidden border border-sj-outline-variant bg-[#0B111A] flex flex-col"
                     >
-                      {copiedKey === 'cmd' ? '已复制命令' : '复制命令'}
+                      <img
+                        src={gifPath}
+                        alt={caption}
+                        loading="lazy"
+                        className="w-full h-44 object-cover bg-[#0B111A]"
+                      />
+                      <figcaption className="px-3 py-2 text-[11px] font-mono text-on-terminal/85 border-t border-white/10">
+                        {caption}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Client-switchable Install Guide (for Skills) OR plain cmd (for Articles/General Briefs) */}
+          {hasSkillInstallGuide ? (
+            <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-label text-label-md text-light-on-surface">
+                  分客户端安装引导
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded font-mono text-[11px] ${
+                    activeInstall.isCli
+                      ? 'bg-light-secondary-container/50 text-light-on-secondary-container'
+                      : 'bg-sj-surface-low text-light-primary'
+                  }`}
+                >
+                  {activeInstall.modeLabel}
+                </span>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="选择 AI 编码客户端"
+                className="inline-flex p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant self-start gap-1"
+              >
+                {(
+                  [
+                    { id: 'claude-code', label: 'Claude Code' },
+                    { id: 'cursor', label: 'Cursor' },
+                    { id: 'gemini-cli', label: 'Gemini CLI' },
+                  ] as const
+                ).map((tab) => {
+                  const active = clientTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setClientTab(tab.id)}
+                      className={`px-3 py-1 rounded-md text-xs font-label transition-colors whitespace-nowrap ${
+                        active
+                          ? 'bg-light-primary text-light-on-primary shadow-xs'
+                          : 'text-light-on-surface-variant hover:text-light-on-surface'
+                      }`}
+                    >
+                      {tab.label}
                     </button>
-                  </div>
-                  <pre className="p-3 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm overflow-x-auto leading-relaxed">
-                    {brief.cmd}
-                  </pre>
-                </>
-              )}
+                  );
+                })}
+              </div>
+
+              <div className="rounded-xl overflow-hidden border border-dark-outline-variant/60 bg-terminal-bg">
+                <div className="px-3 py-2 border-b border-white/10 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-terminal-accent">
+                    {clientTab} · {activeInstall.isCli ? 'terminal' : 'setup guide'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyValue(`install-${clientTab}`, activeInstall.command)}
+                    className="inline-flex items-center gap-1 font-label text-[11px] text-white/90 hover:text-terminal-accent whitespace-nowrap"
+                  >
+                    <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                      {copiedKey === `install-${clientTab}` ? 'check' : 'content_copy'}
+                    </span>
+                    <span>{copiedKey === `install-${clientTab}` ? '已复制' : '一键复制'}</span>
+                  </button>
+                </div>
+                <pre className="p-3.5 text-on-terminal font-mono text-mono-sm overflow-x-auto leading-relaxed whitespace-pre-wrap break-all">
+                  {activeInstall.command}
+                </pre>
+              </div>
+              <p className="text-xs text-light-on-surface-variant leading-relaxed">
+                {activeInstall.hint}
+              </p>
 
               {brief.promptExample && (
-                <>
-                  <div className="flex items-center justify-between mt-1">
-                    <span className="font-label text-label-md text-light-on-surface">
-                      AI 对话触发示例
+                <div className="flex flex-col gap-1.5 mt-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-label text-label-sm text-light-on-surface">
+                      对话触发提示词示例
                     </span>
                     <button
                       type="button"
@@ -224,133 +502,287 @@ export function BriefDrawer({
                       {copiedKey === 'prompt' ? '已复制提示词' : '复制提示词'}
                     </button>
                   </div>
-                  <p className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                  <p className="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant leading-relaxed">
                     {brief.promptExample}
                   </p>
-                </>
+                </div>
               )}
             </div>
+          ) : (
+            (brief.cmd || brief.promptExample) && (
+              <div className="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant">
+                {brief.cmd && (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="font-label text-label-md text-light-on-surface">
+                        {isRealCliCommand(brief.cmd) ? '安装 / 接入命令' : '触发参考命令'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyValue('cmd', brief.cmd)}
+                        className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
+                      >
+                        {copiedKey === 'cmd' ? '已复制命令' : '复制命令'}
+                      </button>
+                    </div>
+                    <pre className="p-3 rounded-lg bg-terminal-bg text-on-terminal font-mono text-mono-sm overflow-x-auto leading-relaxed">
+                      {brief.cmd}
+                    </pre>
+                  </>
+                )}
+
+                {brief.promptExample && (
+                  <>
+                    <div className="flex items-center justify-between mt-1">
+                      <span className="font-label text-label-md text-light-on-surface">
+                        AI 对话触发示例
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyValue('prompt', brief.promptExample)}
+                        className="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
+                      >
+                        {copiedKey === 'prompt' ? '已复制提示词' : '复制提示词'}
+                      </button>
+                    </div>
+                    <p className="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      {brief.promptExample}
+                    </p>
+                  </>
+                )}
+              </div>
+            )
           )}
 
-          {brief.skillMdText && (
-            <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
+          {/* Real SKILL.md Preview + Optional WeChat Zero-JS SVG Source */}
+          {(resolvedSkillMd || brief.wechatSvgCode) && (
+            <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-label text-label-md text-light-on-surface">
-                  可上线调参与多框架代码包
+                  {brief.wechatSvgCode ? '零 JS SVG 源码 & SKILL.md 规范' : '真实 SKILL.md 规范预览'}
                 </span>
                 <span className="font-mono text-[11px] text-light-secondary">
-                  60fps · Reduced Motion · 移动端实测
+                  {fetchedSkillMd
+                    ? `已加载源文件 ${brief.skillMdUrl}`
+                    : skillMdLoading
+                      ? '正在加载 SKILL.md...'
+                      : '结构化工程规范'}
                 </span>
               </div>
 
-              <div className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
-                <label className="flex items-center gap-2 font-label text-[12px] text-light-on-surface">
-                  <span>速率</span>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="2.0"
-                    step="0.1"
-                    value={tuneSpeed}
-                    onChange={(e) => setTuneSpeed(parseFloat(e.target.value))}
-                    className="w-24 accent-light-primary"
-                  />
-                  <span className="font-mono text-[11px] tabular-nums">{tuneSpeed.toFixed(1)}x</span>
-                </label>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-label text-[12px] text-light-on-surface">主色</span>
-                  {['#38BDF8', '#1D4ED8', '#10B981', '#F59E0B', '#EC4899'].map((hex) => (
-                    <button
-                      key={hex}
-                      type="button"
-                      aria-label={`选择主色 ${hex}`}
-                      onClick={() => setTuneAccent(hex)}
-                      className={`w-4 h-4 rounded-sm border ${
-                        tuneAccent === hex ? 'border-light-on-surface scale-110' : 'border-black/15'
-                      }`}
-                      style={{ backgroundColor: hex }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-md overflow-hidden border border-dark-outline-variant/60 bg-[#0B111A]">
-                <div className="px-2.5 pt-2 flex items-center justify-between border-b border-white/10">
+              <div className="rounded-xl overflow-hidden border border-dark-outline-variant/60 bg-terminal-bg">
+                <div className="px-3 pt-2 flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-1">
-                    {(
-                      [
-                        { id: 'react', label: 'React 组件' },
-                        { id: 'html', label: '纯 HTML/CSS' },
-                        { id: 'skill', label: 'SKILL.md' },
-                      ] as const
-                    ).map((t) => (
+                    {brief.wechatSvgCode && (
                       <button
-                        key={t.id}
                         type="button"
-                        onClick={() => setDrawerCodeTab(t.id)}
-                        className={`px-2.5 py-1 text-[11px] font-label border-b-2 transition-colors ${
-                          drawerCodeTab === t.id
-                            ? 'text-white border-dark-secondary'
+                        onClick={() => setSpecTab('wechat-svg')}
+                        className={`px-2.5 py-1.5 text-[11px] font-label border-b-2 transition-colors whitespace-nowrap ${
+                          specTab === 'wechat-svg'
+                            ? 'text-white border-terminal-accent'
                             : 'text-dark-on-surface-variant border-transparent hover:text-white'
                         }`}
                       >
-                        {t.label}
+                        公众号零 JS SVG 源码
                       </button>
-                    ))}
+                    )}
+                    {resolvedSkillMd && (
+                      <button
+                        type="button"
+                        onClick={() => setSpecTab('skill-md')}
+                        className={`px-2.5 py-1.5 text-[11px] font-label border-b-2 transition-colors whitespace-nowrap ${
+                          specTab === 'skill-md' || !brief.wechatSvgCode
+                            ? 'text-white border-terminal-accent'
+                            : 'text-dark-on-surface-variant border-transparent hover:text-white'
+                        }`}
+                      >
+                        SKILL.md 原文
+                      </button>
+                    )}
                   </div>
                   <button
                     type="button"
                     onClick={() =>
                       copyValue(
-                        drawerCodeTab,
-                        drawerCodeTab === 'react'
-                          ? reactSnippet
-                          : drawerCodeTab === 'html'
-                            ? htmlSnippet
-                            : brief.skillMdText
+                        specTab === 'wechat-svg' && brief.wechatSvgCode ? 'svg' : 'skill',
+                        specTab === 'wechat-svg' && brief.wechatSvgCode
+                          ? brief.wechatSvgCode
+                          : resolvedSkillMd
                       )
                     }
-                    className="font-label text-[11px] text-dark-secondary hover:underline pb-1 whitespace-nowrap"
+                    className="font-label text-[11px] text-terminal-accent hover:underline pb-1 whitespace-nowrap"
                   >
-                    {copiedKey === drawerCodeTab ? '已复制' : '复制代码'}
+                    {specTab === 'wechat-svg' && brief.wechatSvgCode
+                      ? copiedKey === 'svg'
+                        ? '已复制 SVG'
+                        : '复制 SVG 源码'
+                      : copiedKey === 'skill'
+                        ? '已复制 SKILL.md'
+                        : '复制 SKILL.md'}
                   </button>
                 </div>
-                <pre className="p-3 max-h-44 overflow-auto font-mono text-[11px] leading-relaxed text-dark-on-surface/95 whitespace-pre-wrap">
-                  {drawerCodeTab === 'react'
-                    ? reactSnippet
-                    : drawerCodeTab === 'html'
-                      ? htmlSnippet
-                      : brief.skillMdText}
+                <pre className="p-3.5 max-h-64 overflow-auto font-mono text-[11.5px] leading-relaxed text-on-terminal/95 whitespace-pre-wrap">
+                  {specTab === 'wechat-svg' && brief.wechatSvgCode
+                    ? brief.wechatSvgCode
+                    : resolvedSkillMd}
                 </pre>
               </div>
             </div>
           )}
 
-          <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
-            <span className="font-label text-label-md text-light-primary">使用要点与优化</span>
-            <ol className="flex flex-col gap-2.5">
-              {brief.points.map((pt, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2.5 p-3 rounded bg-light-surface-container-low border border-light-outline-variant"
-                >
-                  <span className="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">
-                    0{idx + 1}.
-                  </span>
-                  <span className="font-body text-body-sm text-light-on-surface">{pt}</span>
-                </li>
+          {/* Key Takeaways / Points */}
+          {brief.points.length > 0 && (
+            <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+              <span className="font-label text-label-md text-light-primary">
+                {hasSections ? '核心实测结论速览' : '使用要点与优化'}
+              </span>
+              <ol className="flex flex-col gap-2">
+                {brief.points.map((pt, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/80"
+                  >
+                    <span className="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface leading-relaxed">
+                      {renderInlineMarkdown(pt)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {/* Full Structured Long-Form Sections (for SKILL_EVAL_DOCS) */}
+          {hasSections && brief.sections && (
+            <article className="pt-4 border-t border-light-outline-variant flex flex-col gap-7">
+              <div className="flex items-center justify-between">
+                <span className="font-label text-label-md text-light-secondary">
+                  完整实测正文 ({brief.sections.length} 节)
+                </span>
+                <span className="font-mono text-[11px] text-light-on-surface-variant">
+                  含对比数据表 & 工程护栏代码
+                </span>
+              </div>
+
+              {brief.sections.map((sec, sIdx) => (
+                <section key={sIdx} className="flex flex-col gap-3.5">
+                  <h3 className="font-headline text-headline-sm text-light-on-surface leading-snug flex items-baseline gap-2.5">
+                    <span className="font-mono text-mono-sm text-light-primary shrink-0">
+                      {String(sIdx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{sec.heading}</span>
+                  </h3>
+
+                  <div className="flex flex-col gap-2.5">
+                    {sec.paragraphs.map((p, pIdx) => (
+                      <p
+                        key={pIdx}
+                        className="font-body text-body-md text-light-on-surface-variant leading-7 text-pretty"
+                      >
+                        {renderInlineMarkdown(p)}
+                      </p>
+                    ))}
+                  </div>
+
+                  {sec.table && (
+                    <div className="overflow-x-auto rounded-xl border border-sj-outline-variant bg-white">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="bg-sj-surface-low/80 border-b border-sj-outline-variant">
+                            {sec.table.headers.map((h, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="px-3 py-2.5 font-label font-semibold text-light-on-surface whitespace-nowrap"
+                              >
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-sj-outline-variant/70">
+                          {sec.table.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className={rIdx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'}
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`px-3 py-2.5 leading-relaxed align-top ${
+                                    cIdx === 0
+                                      ? 'font-medium text-light-on-surface whitespace-nowrap'
+                                      : 'text-light-on-surface-variant'
+                                  }`}
+                                >
+                                  {renderInlineMarkdown(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul className="flex flex-col gap-2 pl-1">
+                      {sec.bullets.map((b, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="flex items-start gap-2 font-body text-body-sm text-light-on-surface leading-relaxed"
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-light-secondary mt-2 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{renderInlineMarkdown(b)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {sec.code && (
+                    <div className="rounded-xl overflow-hidden border border-dark-outline-variant/60 bg-terminal-bg">
+                      <div className="px-3 py-1.5 border-b border-white/10 flex items-center justify-between">
+                        <span className="font-mono text-[11px] text-terminal-accent">
+                          实测规范代码 / 命令
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => copyValue(`sec-code-${sIdx}`, sec.code)}
+                          className="font-label text-[11px] text-white/85 hover:text-terminal-accent whitespace-nowrap"
+                        >
+                          {copiedKey === `sec-code-${sIdx}` ? '已复制' : '复制代码'}
+                        </button>
+                      </div>
+                      <pre className="p-3.5 overflow-x-auto font-mono text-[12px] leading-relaxed text-on-terminal whitespace-pre">
+                        {sec.code}
+                      </pre>
+                    </div>
+                  )}
+
+                  {sec.callout && (
+                    <aside className="p-3.5 rounded-r-xl border-l-4 border-light-secondary bg-light-secondary-container/25 text-body-sm text-light-on-surface leading-relaxed">
+                      <span className="font-label text-light-secondary mr-1.5">实测提示：</span>
+                      {renderInlineMarkdown(sec.callout)}
+                    </aside>
+                  )}
+                </section>
               ))}
-            </ol>
-          </div>
+            </article>
+          )}
         </div>
 
+        {/* Sticky-like Footer Actions */}
         <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            {brief.skillMdText && (
+            {resolvedSkillMd && (
               <button
                 type="button"
-                onClick={() => copyValue('skill', brief.skillMdText)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-secondary/45 bg-light-secondary/10 text-light-secondary hover:bg-light-secondary/20 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
+                onClick={() => copyValue('skill', resolvedSkillMd)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-secondary/45 bg-light-secondary/10 text-light-secondary hover:bg-light-secondary/20 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
                   {copiedKey === 'skill' ? 'check' : 'description'}
@@ -362,7 +794,7 @@ export function BriefDrawer({
               <button
                 type="button"
                 onClick={() => copyValue('svg', brief.wechatSvgCode)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-primary/40 bg-light-primary/10 text-light-primary hover:bg-light-primary/15 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-primary/40 bg-light-primary/10 text-light-primary hover:bg-light-primary/15 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
                   {copiedKey === 'svg' ? 'check' : 'code'}
@@ -375,19 +807,19 @@ export function BriefDrawer({
                 href={brief.skillMdUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
               >
-                <span>SKILL.md</span>
+                <span>打开 SKILL.md</span>
                 <span className="material-symbols-outlined text-label-md" aria-hidden="true">
                   open_in_new
                 </span>
               </a>
             )}
-            {!brief.skillMdText && brief.cmd && (
+            {!resolvedSkillMd && brief.cmd && (
               <button
                 type="button"
                 onClick={() => copyValue('cmd', brief.cmd)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
                   {copiedKey === 'cmd' ? 'check' : 'content_copy'}
@@ -400,7 +832,7 @@ export function BriefDrawer({
                 href={brief.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md"
               >
                 <span>打开原文链接</span>
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
@@ -412,7 +844,7 @@ export function BriefDrawer({
               <button
                 type="button"
                 onClick={() => onGenerateWeChat(brief)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container font-label text-label-md transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container font-label text-label-md transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
                   edit_document
@@ -424,7 +856,7 @@ export function BriefDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
           >
             完成阅读
           </button>

@@ -251,22 +251,6 @@ export function ModelsView({
   const [modelAId, setModelAId] = useState<string>(BENCHMARK_MODELS[0].id);
   const [modelBId, setModelBId] = useState<string>(BENCHMARK_MODELS[1].id);
 
-  const [customEvals, setCustomEvals] = useState<CustomEvalRecord[]>(() => {
-    try {
-      const saved = localStorage.getItem(CUSTOM_EVAL_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as CustomEvalRecord[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [evalModelId, setEvalModelId] = useState<string>(BENCHMARK_MODELS[0].id);
-  const [evalTask, setEvalTask] = useState('');
-  const [evalLatency, setEvalLatency] = useState('280');
-  const [evalScore, setEvalScore] = useState('9');
-  const [evalPassed, setEvalPassed] = useState(true);
-  const [evalNotes, setEvalNotes] = useState('');
-  const [evalError, setEvalError] = useState('');
-
   useEffect(() => {
     if (activeSubMenu === 'all-offers') setCatFilter('all');
     else if (activeSubMenu === 'free-api') setCatFilter('api');
@@ -348,49 +332,6 @@ export function ModelsView({
   const handleWeightChange = (key: keyof BenchmarkWeights, val: number) => {
     setPresetId('custom');
     setWeights((prev) => ({ ...prev, [key]: val }));
-  };
-
-  const handleAddCustomEval = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanTask = evalTask.trim();
-    if (cleanTask.length < 2) {
-      setEvalError('请填写至少 2 个字的实测任务名称（例如：Vue3 表单重构、JSON 提取）');
-      return;
-    }
-    const latencyNum = Math.max(10, Math.min(30000, Number(evalLatency) || 300));
-    const scoreNum = Math.max(1, Math.min(10, Number(evalScore) || 8));
-    const targetModel = BENCHMARK_MODELS.find((m) => m.id === evalModelId) || BENCHMARK_MODELS[0];
-    const nextRecord: CustomEvalRecord = {
-      id: `eval-${Date.now()}`,
-      modelId: targetModel.id,
-      modelName: targetModel.name,
-      taskTitle: cleanTask,
-      latencyMs: latencyNum,
-      score: scoreNum,
-      passed: evalPassed,
-      notes: evalNotes.trim() || '实测完成，结论已归档',
-      createdAt: new Date().toISOString().slice(0, 10),
-    };
-    const updated = [nextRecord, ...customEvals].slice(0, 30);
-    setCustomEvals(updated);
-    try {
-      localStorage.setItem(CUSTOM_EVAL_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore storage quota errors
-    }
-    setEvalTask('');
-    setEvalNotes('');
-    setEvalError('');
-  };
-
-  const handleDeleteCustomEval = (id: string) => {
-    const updated = customEvals.filter((r) => r.id !== id);
-    setCustomEvals(updated);
-    try {
-      localStorage.setItem(CUSTOM_EVAL_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
   };
 
   const q = searchQuery.trim().toLowerCase();
@@ -546,17 +487,6 @@ export function ModelsView({
                 <dt className="font-label text-[11px] text-light-on-surface-variant truncate">核验免费渠道</dt>
                 <dd className="font-mono text-base text-light-secondary font-semibold tabular-nums leading-tight">
                   {latestOffers.length} 条
-                </dd>
-              </div>
-            </div>
-            <div className="p-3 rounded-lg bg-sj-surface-low/70 border border-sj-outline-variant/60 flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-white border border-sj-outline-variant/70 flex items-center justify-center text-light-on-surface shrink-0">
-                <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <dt className="font-label text-[11px] text-light-on-surface-variant truncate">个人实测账本</dt>
-                <dd className="font-mono text-base text-light-on-surface font-semibold tabular-nums leading-tight">
-                  {customEvals.length} 条
                 </dd>
               </div>
             </div>
@@ -972,10 +902,10 @@ export function ModelsView({
       {/* Section 2: Head-to-Head Model Arena + Custom Lab Logger */}
       <section
         id="section-model-arena"
-        aria-label="双模型真题竞技场与个人评测记录"
+        aria-label="双模型真题竞技场"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-24"
       >
-        <div className="lg:col-span-7 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
+        <div className="lg:col-span-12 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
             <div>
               <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm text-light-on-surface">
@@ -1084,170 +1014,6 @@ export function ModelsView({
             })}
           </div>
         </div>
-
-        <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col gap-4 shadow-sm">
-          <div className="border-b border-light-outline-variant pb-3">
-            <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm text-light-on-surface">
-              <FlaskConical className="w-5 h-5 text-light-secondary shrink-0" aria-hidden="true" />
-              <span>03. 记录我的模型实测笔记</span>
-            </h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              把你在自己业务 Prompt 上的真实延迟与打分沉淀到本地评测账本中。
-            </p>
-          </div>
-
-          <form onSubmit={handleAddCustomEval} className="flex flex-col gap-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="eval-model" className="font-label text-label-sm text-light-on-surface">
-                  被测模型
-                </label>
-                <select
-                  id="eval-model"
-                  value={evalModelId}
-                  onChange={(e) => setEvalModelId(e.target.value)}
-                  className="px-2.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface"
-                >
-                  {BENCHMARK_MODELS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="eval-task" className="font-label text-label-sm text-light-on-surface">
-                  实测任务名称 *
-                </label>
-                <input
-                  id="eval-task"
-                  type="text"
-                  value={evalTask}
-                  onChange={(e) => setEvalTask(e.target.value)}
-                  placeholder="例如：SQL 转 Prisma Schema"
-                  className="px-2.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="eval-latency" className="font-label text-label-sm text-light-on-surface">
-                  首字延迟 (ms)
-                </label>
-                <input
-                  id="eval-latency"
-                  type="number"
-                  min={10}
-                  max={30000}
-                  value={evalLatency}
-                  onChange={(e) => setEvalLatency(e.target.value)}
-                  className="px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-body-sm text-light-on-surface"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="eval-score" className="font-label text-label-sm text-light-on-surface">
-                  实测评分 (1-10)
-                </label>
-                <input
-                  id="eval-score"
-                  type="number"
-                  min={1}
-                  max={10}
-                  step={0.5}
-                  value={evalScore}
-                  onChange={(e) => setEvalScore(e.target.value)}
-                  className="px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-body-sm text-light-on-surface"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface">用例结论</span>
-                <button
-                  type="button"
-                  onClick={() => setEvalPassed((v) => !v)}
-                  className={`py-1.5 px-2.5 rounded border font-label text-label-md inline-flex items-center justify-center gap-1 ${
-                    evalPassed
-                      ? 'bg-light-secondary-container/60 border-light-secondary text-light-on-secondary-container'
-                      : 'bg-light-error-container/60 border-light-error text-light-on-error-container'
-                  }`}
-                >
-                  {evalPassed ? (
-                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                  <span>{evalPassed ? '通过' : '未通过'}</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="eval-notes" className="font-label text-label-sm text-light-on-surface">
-                观察记录（可选）
-              </label>
-              <input
-                id="eval-notes"
-                type="text"
-                value={evalNotes}
-                onChange={(e) => setEvalNotes(e.target.value)}
-                placeholder="例如：代码一次跑通，无多余废话"
-                className="px-2.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface"
-              />
-            </div>
-
-            {evalError && <p className="font-body text-body-sm text-light-error">{evalError}</p>}
-
-            <button
-              type="submit"
-              className="w-full py-2 px-4 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors"
-            >
-              保存评测记录
-            </button>
-          </form>
-
-          <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
-            <span className="font-label text-label-md text-light-on-surface tabular-nums">
-              我的实测账本 ({customEvals.length})
-            </span>
-            {customEvals.length === 0 ? (
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                暂无个人实测记录。在上方填入任意 Prompt 实测表现即可生成专属对比账本。
-              </p>
-            ) : (
-              <div className="flex flex-col gap-2 max-h-60 overflow-y-auto">
-                {customEvals.map((rec) => (
-                  <div
-                    key={rec.id}
-                    className="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-2"
-                  >
-                    <div className="flex items-start gap-2 min-w-0">
-                      <ModelProviderIcon name={rec.modelName} size="xs" className="mt-0.5" />
-                      <div className="min-w-0">
-                        <div className="font-title text-title-sm text-light-on-surface truncate">
-                          {rec.taskTitle} · {rec.modelName}
-                        </div>
-                        <div className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                          {rec.passed ? '通过' : '未通过'} · {rec.score}/10 · {rec.latencyMs}ms · {rec.createdAt}
-                        </div>
-                        <p className="font-body text-body-sm text-light-on-surface-variant truncate">
-                          {rec.notes}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      aria-label={`删除评测记录 ${rec.taskTitle}`}
-                      onClick={() => handleDeleteCustomEval(rec.id)}
-                      className="text-light-on-surface-variant hover:text-light-error p-1 rounded shrink-0"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
       </section>
 
       <AdSenseSlot placement="feed" />
@@ -1262,7 +1028,7 @@ export function ModelsView({
           <div>
             <h2 className="inline-flex items-center gap-2 font-headline text-headline-sm lg:text-headline-md text-light-on-surface">
               <Globe className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
-              <span>04. 最新核验免费额度目录</span>
+              <span>03. 最新核验免费额度目录</span>
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
               已剔除过期促销与登录墙深链，所有入口均直达服务商公开官网或文档页。

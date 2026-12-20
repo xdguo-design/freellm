@@ -1783,7 +1783,7 @@
       "id": "anthropics-docx",
       "name": "docx",
       "category": "documents",
-      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional docume",
+      "description": "Anthropic 官方 Word 文档（.docx / .dotx）全流程读写与排版技能，支持修订批注、样式继承与结构化目录生成。适用场景：技术报告自动排版、合同模板批量填充与管理层周报产出。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1800,7 +1800,7 @@
       "id": "anthropics-pdf",
       "name": "pdf",
       "category": "documents",
-      "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PD",
+      "description": "Anthropic 官方 PDF 深度处理技能：支持文本与复杂表格抽取、多文件合并拆分、页面旋转、水印叠加、表单填充与程序化生成专业 PDF。适用场景：论文解析、财务报表归档与发票合同批处理。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1817,7 +1817,7 @@
       "id": "anthropics-doc-coauthoring",
       "name": "doc-coauthoring",
       "category": "documents",
-      "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine conte",
+      "description": "Anthropic 官方结构化文档协作工作流：通过上下文收集、分节迭代打磨与读者视角盲测三个阶段协同成稿。适用场景：撰写架构设计方案（RFC）、产品 PRD、技术决策记录（ADR）与项目立项提案。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1834,7 +1834,7 @@
       "id": "anthropics-xlsx",
       "name": "xlsx",
       "category": "data-office",
-      "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting",
+      "description": "Anthropic 官方电子表格读写与建模技能：处理 .xlsx / .xlsm / .csv / .tsv 文件，自动编写动态公式、数据清洗、财务规范化配色与可视化图表生成。适用场景：评测数据表整理、财务测算模型与自动报表。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1851,7 +1851,7 @@
       "id": "anthropics-pptx",
       "name": "pptx",
       "category": "presentations",
-      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted conte",
+      "description": "Anthropic 官方幻灯片解析与制作技能：读写、编辑或从零生成 .pptx / .potx 演示文稿，严格控制版面留白、视觉层级与品牌风格一致。适用场景：技术架构宣讲、产品发布会 Deck 与季度汇报。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1868,7 +1868,7 @@
       "id": "anthropics-frontend-design",
       "name": "frontend-design",
       "category": "product-design",
-      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "description": "Anthropic 官方反模板化前端视觉设计技能：帮助确立鲜明审美方向、杂志级字体排印阶梯、高对比色板与克制动效，彻底消除千篇一律的“AI 套壳感”。适用场景：官网改版、产品着陆页与高质感交互界面。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1885,7 +1885,7 @@
       "id": "anthropics-canvas-design",
       "name": "canvas-design",
       "category": "product-design",
-      "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work t",
+      "description": "Anthropic 官方静态平面与海报视觉创作技能：基于专业平面设计哲学输出原创高分辨率 .png 与 .pdf 视觉画作，拒绝生硬拼贴。适用场景：活动主视觉海报、专栏封面图与印刷级画报设计。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1902,7 +1902,7 @@
       "id": "anthropics-brand-guidelines",
       "name": "brand-guidelines",
       "category": "product-design",
-      "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+      "description": "Anthropic 官方品牌视觉识别规范技能：将标准品牌配色、字族体系与视觉比例精准落地到文档、演示稿与网页产物中。适用场景：企业对外白皮书、品牌手册对齐与统一组件库视觉基线。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1919,7 +1919,7 @@
       "id": "anthropics-theme-factory",
       "name": "theme-factory",
       "category": "product-design",
-      "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fl",
+      "description": "Anthropic 官方多主题换肤工具包：内置 10 套高完成度配色与字体预设，并支持按场景即时生成专属主题，一键套用于幻灯片、报告与 HTML 页面。适用场景：快速视觉提案、多风格对比与静态页换肤。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1936,7 +1936,7 @@
       "id": "anthropics-algorithmic-art",
       "name": "algorithmic-art",
       "category": "product-design",
-      "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather th",
+      "description": "Anthropic 官方算法生成艺术技能：基于 p5.js 结合可复现随机种子（Seed）、流场与粒子动力学打造可实时调参的原创生成艺术。适用场景：数字艺术展板、创意视觉背景与参数化图形实验。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1953,7 +1953,7 @@
       "id": "anthropics-internal-comms",
       "name": "internal-comms",
       "category": "email-office",
-      "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates,",
+      "description": "Anthropic 官方团队内部沟通写作规范：覆盖状态周报、管理层更新、3P 进展、事故复盘与全员简报等标准模板。适用场景：研发项目同步、跨团队里程碑通告与高频职场公文提效。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1970,7 +1970,7 @@
       "id": "anthropics-mcp-builder",
       "name": "mcp-builder",
       "category": "development",
-      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/Type",
+      "description": "Anthropic 官方 MCP Server 工程构建指南：覆盖 Python（FastMCP）与 Node/TypeScript 服务端架构、工具 Schema 设计、分页错误处理与安全评测。适用场景：将内部 API、数据库或 SaaS 封装为标准 MCP 工具。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -1987,7 +1987,7 @@
       "id": "anthropics-skill-creator",
       "name": "skill-creator",
       "category": "development",
-      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or opt",
+      "description": "Anthropic 官方 Skill 全生命周期研发与评测套件：支持从零编写 SKILL.md、优化触发描述、运行自动化 Eval 用例及方差基准分析。适用场景：沉淀团队专属 Agent 能力规范并量化验收命中率。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -2004,7 +2004,7 @@
       "id": "anthropics-web-artifacts-builder",
       "name": "web-artifacts-builder",
       "category": "development",
-      "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple sin",
+      "description": "Anthropic 官方多组件前端应用打包套件：使用 React、Tailwind CSS 与 shadcn/ui 构建带状态管理与多视图路由的单文件 HTML 交互产物。适用场景：交互式仪表盘、可运行产品原型与便携前端工具。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -2021,7 +2021,7 @@
       "id": "anthropics-webapp-testing",
       "name": "webapp-testing",
       "category": "development",
-      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "description": "Anthropic 官方 Playwright 本地 Web 应用自动化测试技能：支持自动拉起开发服务器、验证交互路径、排查 UI 缺陷、截取页面截图并检查控制台报错日志。适用场景：前端回归验收与 E2E 自动化排障。",
       "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
       "cloneCommand": "git clone https://github.com/anthropics/skills.git",
       "compatibility": [
@@ -2038,7 +2038,7 @@
       "id": "obra-brainstorming",
       "name": "brainstorming",
       "category": "planning-office",
-      "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+      "description": "Superpowers 需求脑暴与设计探索门禁：在任何编码或重构前强制先对齐业务意图、边界条件与多方案利弊，显著降低中途返工。适用场景：新特性立项、复杂交互方案设计与架构选型评审前奏。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2055,7 +2055,7 @@
       "id": "obra-writing-plans",
       "name": "writing-plans",
       "category": "planning-office",
-      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "description": "Superpowers 实施计划拆解规范：在改动代码之前，将多步骤需求细化为精确到文件、接口与验证命令的原子任务清单。适用场景：跨模块重构、中大型需求拆解与多会话接力开发。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/writing-plans",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2072,7 +2072,7 @@
       "id": "obra-executing-plans",
       "name": "executing-plans",
       "category": "planning-office",
-      "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+      "description": "Superpowers 计划分批落地执行技能：在独立会话中严格按照书面实施计划分阶段推进，并在关键节点设置人工或自动审查检查点。适用场景：长程迭代防偏航、分批提交验证与可靠交付。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/executing-plans",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2089,7 +2089,7 @@
       "id": "obra-systematic-debugging",
       "name": "systematic-debugging",
       "category": "planning-office",
-      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "description": "Superpowers 系统化根因排障协议：遇到 Bug、测试失败或异常行为时，强制先稳定复现、采集日志并锁定根因后再提出修复方案，禁止盲猜乱改。适用场景：复杂故障排查、构建失败定位与偶发竞态分析。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2106,7 +2106,7 @@
       "id": "obra-test-driven-development",
       "name": "test-driven-development",
       "category": "planning-office",
-      "description": "Use when implementing any feature or bugfix, before writing implementation code",
+      "description": "Superpowers 测试驱动开发（TDD）纪律技能：要求在编写实现代码前先写最小失败测试，再以最简代码转绿并安全重构。适用场景：核心算法、状态机逻辑与防回归高风险修复。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2123,7 +2123,7 @@
       "id": "obra-requesting-code-review",
       "name": "requesting-code-review",
       "category": "planning-office",
-      "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+      "description": "Superpowers 结构化代码审查发起技能：在完成重大特性或合并分支前，自动归纳变更范围、边界风险与核验结果并发起高信噪比 Review。适用场景：PR 合入前自检与团队协作代码评审。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2140,7 +2140,7 @@
       "id": "obra-receiving-code-review",
       "name": "receiving-code-review",
       "category": "planning-office",
-      "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+      "description": "Superpowers 代码审查反馈处理规范：在落实 Review 建议前先核实上下文与技术合理性，拒绝流于表面的盲从修改与表演式认同。适用场景：处理存疑评审意见、架构权衡讨论与严谨缺陷修复。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/receiving-code-review",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2157,7 +2157,7 @@
       "id": "obra-verification-before-completion",
       "name": "verification-before-completion",
       "category": "planning-office",
-      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "description": "Superpowers 交付前铁律核验技能：在宣称“已完成/已修复/测试通过”前必须真实执行构建与单测命令并核对输出——永远先拿证据再下结论。适用场景：提交代码、提 PR 与上线验收最后一道防线。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2174,7 +2174,7 @@
       "id": "obra-subagent-driven-development",
       "name": "subagent-driven-development",
       "category": "planning-office",
-      "description": "Use when executing implementation plans with independent tasks in the current session",
+      "description": "Superpowers 子代理并行编排开发技能：在当前会话内将相互独立的实施子任务派发给多个子代理并行编码与独立审查，大幅缩短交付周期。适用场景：多模块并行改造、批量测试补全与仓库级迁移。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2191,7 +2191,7 @@
       "id": "obra-writing-skills",
       "name": "writing-skills",
       "category": "development",
-      "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "description": "Superpowers 技能编写与上线验收指南：系统规范 SKILL.md 的触发条件、指令粒度与反模式清单，并在发布前完成真实对抗验证。适用场景：团队自定义 Agent 技能沉淀与既有规范提纯。",
       "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/writing-skills",
       "cloneCommand": "git clone https://github.com/obra/superpowers.git",
       "compatibility": [
@@ -2208,7 +2208,7 @@
       "id": "vercel-labs-composition-patterns",
       "name": "vercel-composition-patterns",
       "category": "development",
-      "description": "React composition patterns that scale. Use when refactoring components with",
+      "description": "Vercel 官方可扩展 React 组件组合模式：根治布尔 Props 膨胀与难维护的巨型组件，推行复合组件、插槽组合与清晰的状态边界。适用场景：设计系统建设与中大型 React/Next.js 组件库重构。",
       "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
       "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
       "compatibility": [
@@ -2225,7 +2225,7 @@
       "id": "vercel-labs-react-best-practices",
       "name": "vercel-react-best-practices",
       "category": "development",
-      "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pa",
+      "description": "Vercel 工程团队 React 与 Next.js 性能优化铁律：系统消除异步请求瀑布流、收紧首包体积、理清 Server/Client 边界并抑制多余重渲染。适用场景：Next.js 性能体检、慢页面提速与前端代码审查。",
       "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
       "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
       "compatibility": [
@@ -2242,7 +2242,7 @@
       "id": "vercel-labs-react-native-skills",
       "name": "vercel-react-native-skills",
       "category": "development",
-      "description": "React Native and Expo best practices for building performant mobile apps. Use",
+      "description": "Vercel 官方 React Native 与 Expo 移动应用性能指南：覆盖长列表虚拟化、60fps UI 线程动画、原生导航架构与包体瘦身。适用场景：跨端 App 性能调优、Expo 项目搭建与流畅度排障。",
       "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
       "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
       "compatibility": [
@@ -2259,7 +2259,7 @@
       "id": "vercel-labs-web-design-guidelines",
       "name": "web-design-guidelines",
       "category": "product-design",
-      "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+      "description": "Vercel 官方 Web 界面设计合规审计技能：对照无障碍（a11y）、键盘焦点、表单可用性、色彩对比度与交互反馈清单逐行体检 UI 代码。适用场景：上线前 UX/UI 评审与网页可访问性自查。",
       "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
       "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
       "compatibility": [
@@ -2276,7 +2276,7 @@
       "id": "blader-humanizer",
       "name": "humanizer",
       "category": "writing",
-      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, st",
+      "description": "开源高星去 AI 味深度润色技能：在不改变原意的前提下，精准清除“不是 X 而是 Y”、强行三段排比、滥用破折号、浮夸营销词与模板化结语。适用场景：技术博客润色、公众号长文改写与产品文案去 AI 腔。",
       "githubUrl": "https://github.com/blader/humanizer/tree/main",
       "cloneCommand": "git clone https://github.com/blader/humanizer.git",
       "compatibility": [

@@ -85,6 +85,8 @@ import imgMakerDesktopCnc from '../assets/images/tpl_maker_desktop_cnc_179773404
 import imgMakerLaserEngraver from '../assets/images/tpl_maker_laser_engraver_1797734040494.jpg';
 import imgMakerRobotArm from '../assets/images/tpl_maker_robot_arm_1797734042595.jpg';
 import imgMakerGarageLab from '../assets/images/tpl_maker_garage_lab_1797734040206.jpg';
+import imgHobbyEnglishClub from '../assets/images/tpl_hobby_english_club.png';
+import imgAuraGt1Launch from '../assets/images/tpl_aura_gt1_launch.png';
 
 import imgNeonRackMatrix from '../assets/images/skill_neon_rack_matrix_1797580547303.jpg';
 import imgHomeModelBench from '../assets/images/home_model_benchmark_1797573637058.jpg';
@@ -147,7 +149,8 @@ export type LiveDemoKind =
   | 'podcast-talkshow'
   | 'zine-cv'
   | 'creator-presskit'
-  | 'bento-product-hall';
+  | 'bento-product-hall'
+  | 'cad-3d-viewer';
 
 export interface SjTemplate {
   id: string;
@@ -1479,6 +1482,29 @@ export const SJ_TEMPLATES: SjTemplate[] = [
     recommendedSkills: ['interactive-confetti-burst', 'split-char-hover-wave'],
     defaultColors: { bg: '#FAF4E7', surface: '#FFFFFF', accent: '#D67C4E', label: '水彩森林' },
   },
+  {
+    id: 'hobby-english-club',
+    recipeThemeId: 'kids-picture-story',
+    shortTitle: '英语戏剧特长班',
+    title: '少儿英语戏剧与口语特长班招生站',
+    cat: 'edu',
+    aisle: 'family-k9',
+    featured: true,
+    featuredBadge: '新',
+    gradeStage: '幼儿园大班 – 小学 6 年级',
+    style: '暖调杂志',
+    img: imgHobbyEnglishClub,
+    secondaryImgs: [],
+    tags: ['英语特长班', '戏剧口语', '试听预约'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 2,
+    sceneLabel: '英语口语、戏剧表演与阅读表达兴趣班招生',
+    featureLabel: '分龄课表 + 外教简介 + 试听预约卡',
+    prompt: '做一个温暖明亮的少儿英语戏剧与口语特长班招生落地页，奶油暖白纸张底色搭配雾霾钴蓝重点色，首页放小舞台与绘本主视觉，下方展示分龄课程阶梯、每周课表、师资卡片和一键预约免费试听表单',
+    recommendedSkills: ['focus-blur-text-reveal', 'sticky-card-stack'],
+    defaultColors: { bg: '#FAF6EE', surface: '#FFFFFF', accent: '#3B6F99', label: '暖木钴蓝' },
+  },
 
   // === 3. 医疗健康 & 宠物服务（3 套，全部 100% 实图匹配）===
   {
@@ -1834,6 +1860,29 @@ export const SJ_TEMPLATES: SjTemplate[] = [
 
   // === 7. 3D 创意 · 活动发布 · 趣味游戏 ===
   {
+    id: 'cad-3d-viewer',
+    recipeThemeId: 'biz-dark-ai-saas',
+    liveDemoKind: 'cad-3d-viewer',
+    shortTitle: '3D 建模展示台',
+    title: '交互式 3D 建模渲染与旋转展示台',
+    cat: '3d',
+    aisle: '3d-event',
+    featured: true,
+    featuredBadge: '新',
+    style: '赛博高科',
+    img: imgCyberStage,
+    secondaryImgs: [],
+    tags: ['3D 建模', '实时旋转', '线框渲染'],
+    privacy: '公网公开',
+    deploy: 'Cloudflare 免费',
+    effectsCount: 3,
+    sceneLabel: '3D 设计师、产品建模、CAD 模型与作品集展示',
+    featureLabel: '实时旋转多面体 + 线框外笼 + 三轴坐标指示器',
+    prompt: '做一个暗夜极简风的交互式 3D 建模展示台网页，中央实时渲染可平滑旋转的金属切面多面体模型与外层线框笼，底部带透视工程网格和同步旋转的 X/Y/Z 三轴坐标指示器，悬停可加速查看细节',
+    recommendedSkills: ['border-beam-spotlight', 'bento-modular-telemetry'],
+    defaultColors: { bg: '#070A10', surface: '#0F172A', accent: '#22D3EE', label: '深空青线' },
+  },
+  {
     id: 'christmas-qr-tree',
     recipeThemeId: 'biz-dark-ai-saas',
     shortTitle: '圣诞二维码树',
@@ -1910,7 +1959,7 @@ export const SJ_TEMPLATES: SjTemplate[] = [
     featured: true,
     featuredBadge: '新',
     style: '暗夜电影',
-    img: imgCyberStage,
+    img: imgAuraGt1Launch,
     secondaryImgs: [],
     tags: ['汽车发布', '贯穿灯带', '暗夜电影'],
     privacy: '公网公开',

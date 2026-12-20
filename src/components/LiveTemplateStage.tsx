@@ -7,6 +7,7 @@ import {
   type CrystalThemeId,
 } from './CrystalCube3D';
 import imgCorvidCamera from '../assets/images/tpl_corvid_camera_uniq.jpg';
+import { Cad3dViewerStage } from './Cad3dViewerStage';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal
@@ -103,6 +104,8 @@ export function LiveTemplateStage({
       return <CreatorPresskitDemo deviceMode={deviceMode} />;
     case 'bento-product-hall':
       return <BentoProductHallDemo deviceMode={deviceMode} />;
+    case 'cad-3d-viewer':
+      return <Cad3dViewerStage deviceMode={deviceMode} accent={accent} />;
     default:
       return null;
   }

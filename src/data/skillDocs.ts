@@ -289,5 +289,8 @@ export function skillEvalDocToBrief(doc: SkillEvalDocument): BriefItem {
     summary: doc.summary,
     cmd: doc.cmd,
     points: doc.points,
+    sections: doc.sections,
+    inlineGifPaths: doc.inlineGifPaths,
+    tags: doc.tags,
   };
 }
