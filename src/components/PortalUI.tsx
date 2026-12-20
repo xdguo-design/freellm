@@ -520,18 +520,18 @@ export function SubscribeModal({
 
         {submitted ? (
           <div className="flex flex-col gap-4 py-2">
-            <div className="p-4 rounded bg-light-secondary-container/40 border border-light-secondary/30 flex items-start gap-3">
+            <div className="p-4 rounded bg-amber-50 border border-amber-200 flex items-start gap-3">
               <span
-                className="material-symbols-outlined text-title-lg text-light-secondary"
+                className="material-symbols-outlined text-title-lg text-amber-700"
                 aria-hidden="true"
               >
-                check_circle
+                info
               </span>
               <div className="flex flex-col gap-1">
-                <span className="font-title text-title-sm text-light-on-surface">订阅成功</span>
+                <span className="font-title text-title-sm text-light-on-surface">邮件周报尚未正式上线（仅本地预览）</span>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  每周将向 <span className="font-mono text-light-on-surface">{email}</span>{' '}
-                  发送免费模型额度变动、公众号新文章精选与 MCP/Skill 雷达。
+                  邮箱 <span className="font-mono text-light-on-surface">{email}</span>{' '}
+                  当前仅保存在本机浏览器预览，暂不会自动发送周报邮件。最新免费模型额度变动、公众号新文章与 MCP/Skill 雷达，请先关注微信公众号「吃饭不刷郭同学」。
                 </p>
               </div>
             </div>
