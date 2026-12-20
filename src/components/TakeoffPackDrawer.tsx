@@ -214,18 +214,32 @@ export function TakeoffPackDrawer({
               { k: '02 配色板', v: palette.label },
               { k: '03 动效积木', v: `${skills.length} 款` },
               { k: '04 数据存储', v: storage.name.split('（')[0] },
-              { k: '05 上线通道', v: deploy.name.split('（')[0] },
+              { k: '05 上线通道', v: deploy.name.split('（')[0], target: 'vps' as const },
             ].map((item) => (
               <div key={item.k} className="flex flex-col gap-1 min-w-0">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   {item.k}
                 </span>
-                <span
-                  title={item.v}
-                  className="font-title text-title-sm text-light-on-surface leading-snug line-clamp-2 break-words"
-                >
-                  {item.v}
-                </span>
+                {item.target ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onNavigate('vps');
+                    }}
+                    title="前往上线部署查看步骤"
+                    className="text-left font-title text-title-sm text-light-primary hover:underline leading-snug line-clamp-2 break-words"
+                  >
+                    {item.v} →
+                  </button>
+                ) : (
+                  <span
+                    title={item.v}
+                    className="font-title text-title-sm text-light-on-surface leading-snug line-clamp-2 break-words"
+                  >
+                    {item.v}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -322,6 +336,11 @@ export function TakeoffPackDrawer({
               })}
             </div>
           </div>
+
+          {/* Why use Takeoff Pack + file layout hint for Cursor/Trae */}
+          <p className="font-body text-[11px] text-light-on-surface-variant leading-relaxed">
+            为什么要用起飞包：把模板、配色、特效、存储与上线清单打包成可直接投喂 AI 的结构化上下文。下载后的 <code className="font-mono">5件套起飞包.md</code> 内含分步剧本、<code className="font-mono">PRD.md</code>、<code className="font-mono">DESIGN.css</code> 与上线清单，放进 Cursor / Trae 项目根目录按节执行即可。
+          </p>
 
           {/* 5-Tab Dark Terminal Console (#0B111A) */}
           <div className="rounded-xl overflow-hidden border border-white/10 bg-terminal-bg text-on-terminal">
