@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { getTemplateDetail } from '../data/sjTemplateDetails';
 import { LiveTemplateStage } from './LiveTemplateStage';
@@ -91,9 +92,7 @@ export function TemplateDetailModal({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                    play_circle
-                  </span>
+                  <AppIcon name="play_circle" className="text-[13px]" />
                   <span>动态演示</span>
                 </button>
               )}
@@ -213,9 +212,7 @@ export function TemplateDetailModal({
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  desktop_windows
-                </span>
+                <AppIcon name="desktop_windows" className="text-[18px]" />
               </button>
               <button
                 type="button"
@@ -227,9 +224,7 @@ export function TemplateDetailModal({
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  smartphone
-                </span>
+                <AppIcon name="smartphone" className="text-[18px]" />
               </button>
             </div>
           </div>
@@ -249,9 +244,7 @@ export function TemplateDetailModal({
               onClick={onClose}
               className="w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors shrink-0"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                close
-              </span>
+              <AppIcon name="close" className="text-[20px]" />
             </button>
           </header>
 
@@ -338,9 +331,7 @@ export function TemplateDetailModal({
                     key={mod}
                     className="flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg"
                   >
-                    <span className="material-symbols-outlined text-[14px] text-emerald-600 shrink-0" aria-hidden="true">
-                      check_circle
-                    </span>
+                    <AppIcon name="check_circle" className="text-[14px] text-emerald-600 shrink-0" />
                     <span className="truncate">{mod}</span>
                   </div>
                 ))}
@@ -390,9 +381,7 @@ export function TemplateDetailModal({
                             : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-400'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                          {added ? 'check' : 'add'}
-                        </span>
+                        <AppIcon name={added ? 'check' : 'add'} className="text-[13px]" />
                         <span>{slug}</span>
                       </button>
                     );

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import freellmData from '../data/freellmSyncedData.json';
 import type { BriefItem, PageId } from '../data/portalData';
 import {
@@ -34,7 +35,7 @@ const AGENT_TEMPLATES = {
     badge: '双模型互审',
     cost: '约 $0.00 / 次',
     guard: '只读 Git Diff · 自动跳过秘钥文件',
-    cmd: '$ npx @ainexus/agent-runner --template review.yml --free-only',
+    cmd: 'git diff origin/main...HEAD | npx -y @google/gemini-cli -p "按 review.yml 审查变更影响面与类型风险"',
     yaml: `name: pr-dual-review
 on: pull_request
 steps:
@@ -50,7 +51,7 @@ steps:
     badge: '定时任务',
     cost: '约 $0.00 / 天',
     guard: '仅抓取官方 RSS · JSON Schema 校验',
-    cmd: '$ npx @ainexus/agent-runner --template intel.yml --cron "0 9 * * *"',
+    cmd: 'npx -y @google/gemini-cli -p "拉取官方 RSS 源并按 JSON Schema 输出 reports/daily-digest.md"',
     yaml: `name: daily-free-model-intel
 schedule: "0 9 * * *"
 steps:
@@ -66,7 +67,7 @@ steps:
     badge: 'Worktree 隔离',
     cost: '约 $0.00 / 批',
     guard: '独立分支沙箱 · 单测全绿才允许 PR',
-    cmd: '$ npx @ainexus/agent-runner --template refactor.yml --isolate',
+    cmd: 'git worktree add ../wt-refactor -b feat/safe-refactor && cd ../wt-refactor && npx -y @google/gemini-cli',
     yaml: `name: worktree-safe-refactor
 isolation: git-worktree
 steps:
@@ -206,15 +207,15 @@ function InstallVisualCard({ playbook }: { playbook: AgentPlaybook }) {
       </div>
       <div className="p-4 grid grid-cols-3 gap-2 text-center">
         <div className="p-2.5 rounded-lg bg-sj-surface border border-sj-outline-variant/80">
-          <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">download</span>
+          <AppIcon name="download" className="text-[20px] text-light-primary" />
           <div className="text-[11px] text-light-on-surface mt-1 font-medium">1. 官网下载</div>
         </div>
         <div className="p-2.5 rounded-lg bg-sj-surface border border-sj-outline-variant/80">
-          <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">folder_open</span>
+          <AppIcon name="folder_open" className="text-[20px] text-light-primary" />
           <div className="text-[11px] text-light-on-surface mt-1 font-medium">2. 打开文件夹</div>
         </div>
         <div className="p-2.5 rounded-lg bg-sj-secondary-container/40 border border-light-secondary/30">
-          <span className="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">play_circle</span>
+          <AppIcon name="play_circle" className="text-[20px] text-light-secondary" />
           <div className="text-[11px] text-light-on-surface mt-1 font-medium">3. 呼出对话</div>
         </div>
       </div>
@@ -337,7 +338,7 @@ export function AgentsView({
   return (
     <>
       {/* Page Intro + Category Filter */}
-      <section className="flex flex-col gap-4 pt-1">
+      <section id="section-cli-agents" className="flex flex-col gap-4 pt-1 scroll-mt-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <span className="font-mono text-xs text-light-secondary">
@@ -1115,7 +1116,7 @@ export function AgentsView({
                 className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
                 aria-label="关闭弹窗"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                <AppIcon name="close" className="text-[20px]" />
               </button>
             </div>
             <p className="font-body text-sm text-light-on-surface-variant">{activeTutArticle.desc}</p>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { User } from 'firebase/auth';
 import {
   createWeChatLink,
@@ -305,9 +306,7 @@ export function WeChatPoolModal({
         <div className="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3 bg-light-surface-container-low">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-secondary text-light-on-secondary">
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                rss_feed
-              </span>
+              <AppIcon name="rss_feed" className="text-title-lg" />
             </span>
             <div>
               <h2
@@ -327,9 +326,7 @@ export function WeChatPoolModal({
             aria-label="关闭内容池管理台"
             className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-title-md" />
           </button>
         </div>
 
@@ -387,9 +384,7 @@ export function WeChatPoolModal({
                   onClick={handleSignIn}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-60"
                 >
-                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                    login
-                  </span>
+                  <AppIcon name="login" className="text-title-sm" />
                   <span>{authLoading ? '登录中...' : 'Google 管理员登录'}</span>
                 </button>
               )}
@@ -413,9 +408,7 @@ export function WeChatPoolModal({
                 onClick={onOpenStudio}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md shrink-0"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  edit_document
-                </span>
+                <AppIcon name="edit_document" className="text-title-sm" />
                 <span>进入公众号创作与推草稿工作台 →</span>
               </button>
             </div>
@@ -475,9 +468,7 @@ export function WeChatPoolModal({
                   onClick={handleParseWeChatUrl}
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md shrink-0 disabled:opacity-60"
                 >
-                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                    auto_fix_high
-                  </span>
+                  <AppIcon name="auto_fix_high" className="text-title-sm" />
                   <span>{parsing ? '解析中...' : '自动解析公众号元数据'}</span>
                 </button>
               </div>
@@ -695,9 +686,7 @@ export function WeChatPoolModal({
                 disabled={saving || !isAdmin}
                 className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg disabled:opacity-50"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  publish
-                </span>
+                <AppIcon name="publish" className="text-title-sm" />
                 <span>
                   {saving
                     ? '保存中...'

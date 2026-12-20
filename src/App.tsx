@@ -72,6 +72,12 @@ function FreeLLMApp() {
   const [recipe, setRecipe] = useState<SiteRecipeState>(() => loadSavedRecipe());
   const [recipeDrawerOpen, setRecipeDrawerOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
+  const [expandBuilderSignal, setExpandBuilderSignal] = useState<number>(() => {
+    if (typeof window === 'undefined') return 0;
+    const hash = window.location.hash.toLowerCase();
+    const hasRecipe = new URLSearchParams(window.location.search).has('recipe');
+    return hash.includes('home/site-builder') || hasRecipe ? 1 : 0;
+  });
   const [recipeRestoredNotice, setRecipeRestoredNotice] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).has('recipe');
@@ -149,6 +155,9 @@ function FreeLLMApp() {
         return next.page;
       });
       setActiveSubMenu(next.subMenu);
+      if (window.location.hash.toLowerCase().includes('home/site-builder')) {
+        setExpandBuilderSignal((n) => n + 1);
+      }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
@@ -175,6 +184,9 @@ function FreeLLMApp() {
     setActivePage(page);
     setActiveSubMenu(resolvedSub);
     setSearchQuery('');
+    if (page === 'home' && subMenu === 'site-builder') {
+      setExpandBuilderSignal((n) => n + 1);
+    }
 
     if (typeof window !== 'undefined') {
       const targetHash = subMenu ? `#${page}/${resolvedSub}` : `#${page}`;
@@ -272,6 +284,7 @@ function FreeLLMApp() {
           onToggleRecipeSkill={toggleRecipeSkill}
           onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
           onOpenCommunity={() => setCommunityOpen(true)}
+          expandBuilderSignal={expandBuilderSignal}
         />
       )}
       {activePage === 'models' && (

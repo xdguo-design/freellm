@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import { auth, createWeChatLink, type WeChatLinkEntry } from '../lib/firebase';
 import { getNavConfig } from '../data/navConfig';
 import type { PageId } from '../data/portalData';
@@ -330,9 +331,7 @@ export function WeChatAutoSyncTab({
               onClick={handleAutoPullFromWeChat}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-60"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                sync
-              </span>
+              <AppIcon name="sync" className="text-title-sm" />
               <span>{pulling ? '正在拉取公众号列表...' : '一键自动拉取已发布文章'}</span>
             </button>
           </div>
@@ -356,9 +355,7 @@ export function WeChatAutoSyncTab({
                 onClick={handleImportAllPulled}
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md disabled:opacity-50"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  done_all
-                </span>
+                <AppIcon name="done_all" className="text-title-sm" />
                 <span>
                   {importingPulled
                     ? '批量入库中...'
@@ -432,9 +429,7 @@ export function WeChatAutoSyncTab({
             onClick={handleBulkPasteImport}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md disabled:opacity-50"
           >
-            <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-              playlist_add_check
-            </span>
+            <AppIcon name="playlist_add_check" className="text-title-sm" />
             <span>
               {bulkImporting
                 ? '正在批量导入...'

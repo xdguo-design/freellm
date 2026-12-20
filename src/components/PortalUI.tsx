@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AppIcon } from './AppIcon';
 import { BriefItem, PageId } from '../data/portalData';
 import { WECHAT_INLINE_GIF_CHOICES } from '../utils/wechatFormatter';
 import { PoeticBackdrop } from './PoeticBackdrop';
@@ -34,9 +35,7 @@ export function CopyButton({
   return (
     <button type="button" onClick={handleCopy} className={className}>
       {icon && (
-        <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-          {copied ? 'check' : icon}
-        </span>
+        <AppIcon name={copied ? 'check' : icon} className="text-title-sm" />
       )}
       <span>{copied ? copiedLabel : label}</span>
     </button>
@@ -68,12 +67,7 @@ export function ResilientImage({
         aria-label={alt}
         className={`${className} bg-gradient-to-br from-dark-surface-container-lowest via-dark-surface-container to-light-primary/20 flex flex-col items-center justify-center gap-1.5 text-dark-on-surface-variant p-3`}
       >
-        <span
-          className="material-symbols-outlined text-headline-md text-dark-secondary"
-          aria-hidden="true"
-        >
-          hub
-        </span>
+        <AppIcon name="hub" className="text-headline-md text-dark-secondary" />
         <span className="font-mono text-mono-sm text-center text-dark-on-surface-variant line-clamp-1">
           {fallbackLabel || alt}
         </span>
@@ -97,7 +91,7 @@ type InstallClientTab = 'claude-code' | 'cursor' | 'gemini-cli';
 function isRealCliCommand(cmd?: string): boolean {
   if (!cmd) return false;
   const trimmed = cmd.trim();
-  return /^(npx|npm|bun|pnpm|git|mkdir|curl|docker|ollama|tailscale|claude\s+plugin|code\s+--install)/i.test(
+  return /^(npx|npm|bun|pnpm|uvx|pip|git|mkdir|curl|docker|ollama|tailscale|riot|pyshacl|claude\s+plugin|code\s+--install)/i.test(
     trimmed
   );
 }
@@ -136,14 +130,20 @@ function buildClientInstallGuide(
   const localSkillPath = brief.skillMdUrl?.startsWith('/skills/') ? brief.skillMdUrl : '';
 
   if (client === 'claude-code') {
+    if (localSkillPath) {
+      return {
+        modeLabel: '跨平台 CLI 下载',
+        isCli: true,
+        command: `curl -fsSL --create-dirs https://freellm.top${localSkillPath} -o .claude/skills/${slug}/SKILL.md`,
+        hint: `Windows (PowerShell/CMD) / macOS / Linux 通用命令：自动创建目录并写入 .claude/skills/${slug}/SKILL.md，重启或新会话即可识别。`,
+      };
+    }
     if (realCli) {
       return {
         modeLabel: '真实 CLI 命令',
         isCli: true,
         command: rawCmd,
-        hint: localSkillPath
-          ? `执行后将把规范写入 .claude/skills/${slug}/SKILL.md，重启或新会话即可自动识别。`
-          : '在项目根目录终端运行，Claude Code 会自动加载该 Skill 或组件依赖。',
+        hint: '在项目根目录终端运行，Claude Code 会自动加载该 Skill 或工具依赖。',
       };
     }
     return {
@@ -151,8 +151,8 @@ function buildClientInstallGuide(
       isCli: false,
       command:
         rawCmd ||
-        `mkdir -p .claude/skills/${slug} && pbcopy # 将下方 SKILL.md 保存为 .claude/skills/${slug}/SKILL.md`,
-      hint: `该条为声明式工程规范（无外部 npm 包）：推荐复制下方完整 SKILL.md 存为 .claude/skills/${slug}/SKILL.md，或在对话中直接粘贴提示词。`,
+        `# 1. 在项目根目录新建文件：.claude/skills/${slug}/SKILL.md\n# 2. 点击下方「复制 SKILL.md」粘贴保存，或在对话中直接发送规范正文`,
+      hint: `该条为声明式工程规范（无外部 npm 包）：Windows / macOS / Linux 均可直接复制下方 SKILL.md 存为 .claude/skills/${slug}/SKILL.md，或在对话中直接粘贴提示词。`,
     };
   }
 
@@ -161,8 +161,8 @@ function buildClientInstallGuide(
       return {
         modeLabel: 'Cursor Rules 导入',
         isCli: true,
-        command: `mkdir -p .cursor/rules && curl -fsSL https://freellm.top${localSkillPath} -o .cursor/rules/${slug}.mdc`,
-        hint: `下载后即可在 Cursor Agent / Composer 中通过 @${slug} 显式调用或按规则自动生效。`,
+        command: `curl -fsSL --create-dirs https://freellm.top${localSkillPath} -o .cursor/rules/${slug}.mdc`,
+        hint: `跨平台通用命令：下载后即可在 Cursor Agent / Composer 中通过 @${slug} 显式调用或按规则自动生效。`,
       };
     }
     if (realCli && /^(npx\s+skills|npx\s+shadcn|git\s+clone)/i.test(rawCmd)) {
@@ -176,8 +176,8 @@ function buildClientInstallGuide(
     return {
       modeLabel: 'Cursor Rules 规范',
       isCli: false,
-      command: `mkdir -p .cursor/rules\n# 将下方 SKILL.md 完整内容粘贴保存为 .cursor/rules/${slug}.mdc`,
-      hint: '在 Cursor 设置或项目 .cursor/rules/ 目录保存为 .mdc 规则文件即可长期复用。',
+      command: `# 1. 在项目根目录新建文件：.cursor/rules/${slug}.mdc\n# 2. 点击下方「复制 SKILL.md」粘贴保存即可在 Cursor 中自动加载`,
+      hint: '在 Cursor 设置或项目 .cursor/rules/ 目录保存为 .mdc 规则文件即可长期复用（全平台通用）。',
     };
   }
 
@@ -186,8 +186,8 @@ function buildClientInstallGuide(
     return {
       modeLabel: 'Gemini CLI 导入',
       isCli: true,
-      command: `mkdir -p .gemini/skills/${slug} && curl -fsSL https://freellm.top${localSkillPath} -o .gemini/skills/${slug}/SKILL.md`,
-      hint: `写入 .gemini/skills/${slug}/SKILL.md 后，Gemini CLI 在当前仓库会话中即可按需读取规范。`,
+      command: `curl -fsSL --create-dirs https://freellm.top${localSkillPath} -o .gemini/skills/${slug}/SKILL.md`,
+      hint: `跨平台通用命令：写入 .gemini/skills/${slug}/SKILL.md 后，Gemini CLI 在当前仓库会话中即可按需读取规范。`,
     };
   }
   if (realCli && /^(npx\s+skills|npx\s+shadcn|git\s+clone)/i.test(rawCmd)) {
@@ -201,8 +201,8 @@ function buildClientInstallGuide(
   return {
     modeLabel: 'Gemini CLI 规范',
     isCli: false,
-    command: `mkdir -p .gemini/skills/${slug}\n# 将下方 SKILL.md 保存为 .gemini/skills/${slug}/SKILL.md 并在 GEMINI.md 中引用`,
-    hint: '适合 Gemini CLI / Antigravity 本地项目级规范挂载，零外部依赖。',
+    command: `# 1. 在项目根目录新建文件：.gemini/skills/${slug}/SKILL.md\n# 2. 粘贴下方 SKILL.md 内容保存，并在 GEMINI.md 中注明引用`,
+    hint: '适合 Gemini CLI / Antigravity 本地项目级规范挂载，零外部依赖（全平台通用）。',
   };
 }
 
@@ -325,9 +325,7 @@ export function BriefDrawer({
               aria-label="关闭摘要抽屉"
               className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-light-surface-container text-light-on-surface-variant transition-colors duration-state-change shrink-0"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                close
-              </span>
+              <AppIcon name="close" className="text-title-md" />
             </button>
           </div>
 
@@ -377,9 +375,7 @@ export function BriefDrawer({
             <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="font-label text-label-md text-light-on-surface inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">
-                    gif_box
-                  </span>
+                  <AppIcon name="gif_box" className="text-[16px] text-light-secondary" />
                   <span>本地实录动效演示 ({brief.inlineGifPaths.length})</span>
                 </span>
                 <span className="font-mono text-[11px] text-light-secondary">
@@ -474,9 +470,7 @@ export function BriefDrawer({
                     onClick={() => copyValue(`install-${clientTab}`, activeInstall.command)}
                     className="inline-flex items-center gap-1 font-label text-[11px] text-white/90 hover:text-terminal-accent whitespace-nowrap"
                   >
-                    <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-                      {copiedKey === `install-${clientTab}` ? 'check' : 'content_copy'}
-                    </span>
+                    <AppIcon name={copiedKey === `install-${clientTab}` ? 'check' : 'content_copy'} className="text-[14px]" />
                     <span>{copiedKey === `install-${clientTab}` ? '已复制' : '一键复制'}</span>
                   </button>
                 </div>
@@ -784,9 +778,7 @@ export function BriefDrawer({
                 onClick={() => copyValue('skill', resolvedSkillMd)}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-secondary/45 bg-light-secondary/10 text-light-secondary hover:bg-light-secondary/20 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  {copiedKey === 'skill' ? 'check' : 'description'}
-                </span>
+                <AppIcon name={copiedKey === 'skill' ? 'check' : 'description'} className="text-title-sm" />
                 <span>{copiedKey === 'skill' ? '已复制 SKILL.md' : '复制 SKILL.md'}</span>
               </button>
             )}
@@ -796,9 +788,7 @@ export function BriefDrawer({
                 onClick={() => copyValue('svg', brief.wechatSvgCode)}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-primary/40 bg-light-primary/10 text-light-primary hover:bg-light-primary/15 font-label text-label-sm whitespace-nowrap transition-colors duration-state-change"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  {copiedKey === 'svg' ? 'check' : 'code'}
-                </span>
+                <AppIcon name={copiedKey === 'svg' ? 'check' : 'code'} className="text-title-sm" />
                 <span>{copiedKey === 'svg' ? '已复制 SVG' : '复制公众号 SVG'}</span>
               </button>
             )}
@@ -810,9 +800,7 @@ export function BriefDrawer({
                 className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm whitespace-nowrap"
               >
                 <span>打开 SKILL.md</span>
-                <span className="material-symbols-outlined text-label-md" aria-hidden="true">
-                  open_in_new
-                </span>
+                <AppIcon name="open_in_new" className="text-label-md" />
               </a>
             )}
             {!resolvedSkillMd && brief.cmd && (
@@ -821,9 +809,7 @@ export function BriefDrawer({
                 onClick={() => copyValue('cmd', brief.cmd)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  {copiedKey === 'cmd' ? 'check' : 'content_copy'}
-                </span>
+                <AppIcon name={copiedKey === 'cmd' ? 'check' : 'content_copy'} className="text-title-sm" />
                 <span>{copiedKey === 'cmd' ? '已复制' : '复制命令'}</span>
               </button>
             )}
@@ -835,9 +821,7 @@ export function BriefDrawer({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md"
               >
                 <span>打开原文链接</span>
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  open_in_new
-                </span>
+                <AppIcon name="open_in_new" className="text-title-sm" />
               </a>
             )}
             {onGenerateWeChat && (
@@ -846,9 +830,7 @@ export function BriefDrawer({
                 onClick={() => onGenerateWeChat(brief)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container font-label text-label-md transition-colors duration-state-change"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  edit_document
-                </span>
+                <AppIcon name="edit_document" className="text-title-sm" />
                 <span>生成公众号推草稿箱</span>
               </button>
             )}
@@ -930,9 +912,7 @@ export function SubscribeModal({
         <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary">
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                mail
-              </span>
+              <AppIcon name="mail" className="text-title-md" />
             </span>
             <h2 id="subscribe-title" className="font-headline text-headline-sm text-light-on-surface">
               订阅 FreeLLM 技术周报
@@ -944,21 +924,14 @@ export function SubscribeModal({
             aria-label="关闭订阅弹窗"
             className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-title-md" />
           </button>
         </div>
 
         {submitted ? (
           <div className="flex flex-col gap-4 py-2">
             <div className="p-4 rounded bg-light-secondary-container/40 border border-light-secondary/30 flex items-start gap-3">
-              <span
-                className="material-symbols-outlined text-title-lg text-light-secondary"
-                aria-hidden="true"
-              >
-                check_circle
-              </span>
+              <AppIcon name="check_circle" className="text-title-lg text-light-secondary" />
               <div className="flex flex-col gap-1">
                 <span className="font-title text-title-sm text-light-on-surface">订阅成功</span>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
@@ -1209,14 +1182,9 @@ export function PortalShell({
                 className={`inline-flex items-center gap-1 ${navLinkClass(isMoreActive)}`}
               >
                 <span>更多</span>
-                <span
-                  className={`material-symbols-outlined text-[16px] transition-transform ${
+                <AppIcon name="expand_more" className={`text-[16px] transition-transform ${
                     moreOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                >
-                  expand_more
-                </span>
+                  }`} />
               </button>
 
               {moreOpen && (
@@ -1245,12 +1213,7 @@ export function PortalShell({
                               : 'text-light-on-surface hover:bg-sj-surface-low'
                           }`}
                         >
-                          <span
-                            className="material-symbols-outlined text-[18px] text-light-secondary"
-                            aria-hidden="true"
-                          >
-                            {item.icon}
-                          </span>
+                          <AppIcon name={item.icon} className="text-[18px] text-light-secondary" />
                           <span className="whitespace-nowrap">{item.label}</span>
                         </button>
                       );
@@ -1268,9 +1231,7 @@ export function PortalShell({
                           className="flex items-center justify-between gap-2 px-4 py-2.5 text-left font-label text-label-md text-light-secondary hover:bg-sj-surface-low"
                         >
                           <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                              rss_feed
-                            </span>
+                            <AppIcon name="rss_feed" className="text-[18px]" />
                             <span>公众号链接池</span>
                           </span>
                           <span className="font-mono text-mono-sm tabular-nums">{poolCount}</span>
@@ -1291,9 +1252,7 @@ export function PortalShell({
               onClick={() => setSearchOpen(true)}
               className="w-9 h-9 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-sj-surface-low transition-colors"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                search
-              </span>
+              <AppIcon name="search" className="text-[20px]" />
             </button>
 
             {onOpenRecipeDrawer && (
@@ -1302,9 +1261,7 @@ export function PortalShell({
                 onClick={onOpenRecipeDrawer}
                 className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 transition-opacity font-label text-label-sm sm:text-label-md whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[16px] sm:text-[17px]" aria-hidden="true">
-                  inventory_2
-                </span>
+                <AppIcon name="inventory_2" className="text-[16px] sm:text-[17px]" />
                 <span className="hidden sm:inline">{recipeCount > 0 ? '我的起飞包' : '示例起飞包'}</span>
                 <span className="sm:hidden">起飞包</span>
                 {recipeCount > 0 && (
@@ -1320,9 +1277,7 @@ export function PortalShell({
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="md:hidden w-9 h-9 rounded border border-sj-outline-variant inline-flex items-center justify-center text-light-on-surface shrink-0"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              <AppIcon name={mobileMenuOpen ? 'close' : 'menu'} className="text-[20px]" />
             </button>
           </div>
         </div>
@@ -1358,9 +1313,7 @@ export function PortalShell({
                       : 'text-light-on-surface-variant hover:bg-sj-surface-low'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    {item.icon}
-                  </span>
+                  <AppIcon name={item.icon} className="text-[18px]" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -1406,9 +1359,7 @@ export function PortalShell({
         >
           <div className="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
             <div className="flex items-center gap-3 px-4 py-3 border-b border-sj-outline-variant">
-              <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">
-                search
-              </span>
+              <AppIcon name="search" className="text-[20px] text-light-primary" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -1432,9 +1383,7 @@ export function PortalShell({
                 onClick={() => setSearchOpen(false)}
                 className="w-8 h-8 rounded hover:bg-sj-surface-low inline-flex items-center justify-center text-light-on-surface-variant"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  close
-                </span>
+                <AppIcon name="close" className="text-[18px]" />
               </button>
             </div>
             <div className="p-4 flex flex-col gap-3">

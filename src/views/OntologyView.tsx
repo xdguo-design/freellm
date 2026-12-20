@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import freellmData from '../data/freellmSyncedData.json';
 import { AXIOMS, ONTO_TOOLS, STACK_DATA, type BriefItem } from '../data/portalData';
 import {
@@ -1156,7 +1157,7 @@ export function OntologyView({
                 className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
                 aria-label="关闭弹窗"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                <AppIcon name="close" className="text-[20px]" />
               </button>
             </div>
             <p className="font-body text-sm text-light-on-surface-variant">{activeTerm.summary}</p>
@@ -1204,7 +1205,7 @@ export function OntologyView({
                   className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
                   aria-label="关闭弹窗"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                  <AppIcon name="close" className="text-[20px]" />
                 </button>
               </div>
               {activeKbArticle.paragraphs.map((p, i) => (

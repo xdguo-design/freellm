@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import {
   THEME_UNIVERSE,
   type FontPersonalityId,
@@ -403,9 +404,7 @@ export function ThemePreviewModal({
             aria-label="关闭主题预览"
             className="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-title-md" />
           </button>
         </div>
 
@@ -560,9 +559,7 @@ export function ThemeCompareModal({
             aria-label="关闭对比弹窗"
             className="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-title-md" />
           </button>
         </div>
 

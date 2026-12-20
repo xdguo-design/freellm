@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import { WATER_RIPPLE_SHOWCASE } from '../data/skillShowcases';
 
 type HeroFxMode = 'constellation' | 'ripple' | 'bus';
@@ -25,7 +26,7 @@ const MODE_META: Record<HeroFxMode, { label: string; status: string }> = {
   },
 };
 
-const QUICK_SYNC_CMD = 'npx @freellm/skill-sync add vfx-pack';
+const QUICK_SYNC_CMD = 'npx skills add anthropics/skills --skill frontend-design';
 
 export function SkillVfxHeroLab({
   totalCount,
@@ -370,9 +371,7 @@ export function SkillVfxHeroLab({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap"
               >
                 <span>浏览全部特效</span>
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  arrow_downward
-                </span>
+                <AppIcon name="arrow_downward" className="text-title-sm" />
               </button>
             </div>
           </div>
@@ -445,9 +444,7 @@ export function SkillVfxHeroLab({
             onClick={handleCopyCmd}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
           >
-            <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-              {copied ? 'check' : 'content_copy'}
-            </span>
+            <AppIcon name={copied ? 'check' : 'content_copy'} className="text-title-sm" />
             <span>{copied ? '已复制命令' : '复制命令'}</span>
           </button>
         </div>

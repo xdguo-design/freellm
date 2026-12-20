@@ -5,6 +5,7 @@ import { SKILL_EVAL_DOCS } from '../data/skillDocs.ts';
 import {
   buildFallbackWeChatArticle,
   clampWeChatArticle,
+  countWeChatArticleChars,
   getDefaultCoverForChannel,
   validatePublishedWeChatUrl,
   type WeChatArticleSection,
@@ -195,19 +196,43 @@ export function buildArticleFromCatalogItem(
   if (item.sections && item.sections.length > 0) {
     const channelCta =
       item.channel === 'agents'
-        ? '觉得这份 Orca / Gemini 实战手册有帮助的话，欢迎点赞、在看并收藏备用！更多完整系列与可执行配置模板已同步至 FreeLLM (freellm.top)。'
+        ? '觉得这份 AI Agent 实战手册有帮助的话，欢迎点赞、在看并收藏备用！更多完整系列与可执行配置模板已同步至 FreeLLM (freellm.top)。'
         : item.channel === 'skills'
         ? '想在浏览器里亲自点击体验文中的水波纹、3D 磁吸粒子、流体玻璃与 Token 压缩交互开关？欢迎访问 FreeLLM Skill 实验室 (freellm.top/#skills) 在线试玩并一键复制安装命令！'
         : '觉得这份实测文档有帮助的话，欢迎点赞、在看并收藏备用！更多免费模型五维评测与双模型竞技场已同步至 FreeLLM (freellm.top)。';
-    return clampWeChatArticle({
+    const sections: WeChatArticleSection[] = [...item.sections];
+    let built = clampWeChatArticle({
       title: item.title,
       author: cleanAuthor,
       digest: item.summary,
       lead: item.summary,
-      sections: item.sections,
+      sections,
       cta: channelCta,
       tags: item.tags,
     });
+    if (countWeChatArticleChars(built) < 1200 && item.points.length > 0) {
+      sections.push({
+        heading: '实操要点速查与上手自检清单',
+        paragraphs: [
+          `在实际落地「${item.title}」时，建议不要一上来就照搬全套重配置，而是先把核心路径跑通、确认免费额度与本地权限边界，再按团队或个人节奏逐步扩展自动化能力。`,
+          '每次切换模型路由、升级客户端版本或把任务交给多代理执行前，先用下面几条关键结论对照检查，能避免绝大多数限流报错、上下文跑偏与意外扣费问题：',
+        ],
+        bullets: item.points,
+        code: item.cmd,
+        callout:
+          '工程建议：先在独立测试分支或小仓库跑通端到端闭环（安装 → 接入免费模型 → 审阅 Diff → 运行构建/测试），再逐步应用到主力项目。',
+      });
+      built = clampWeChatArticle({
+        title: item.title,
+        author: cleanAuthor,
+        digest: item.summary,
+        lead: item.summary,
+        sections,
+        cta: channelCta,
+        tags: item.tags,
+      });
+    }
+    return built;
   }
   return buildFallbackWeChatArticle({
     topic: item.title,

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import freellmData from '../data/freellmSyncedData.json';
 import type { BriefItem } from '../data/portalData';
 import { SKILL_EVAL_DOCS, skillEvalDocToBrief } from '../data/skillDocs';
@@ -259,12 +260,13 @@ const HOT_SEARCH_KEYWORDS = ['context-mode', '安全审计', '水波纹', 'front
 
 const MCP_CONFIG_JSON = `{
   "mcpServers": {
-    "git-graph": {
-      "command": "npx",
-      "args": ["-y", "@freellm/mcp-git-graph-analyzer", "--repo", "."]
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git", "--repository", "."]
     },
-    "worldmonitor": {
-      "url": "https://worldmonitor.app/mcp"
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
     }
   }
 }`;
@@ -801,7 +803,7 @@ ${skill.description}
           <div className="flex flex-col gap-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary/10 border border-light-secondary/25 text-light-secondary text-[11px] font-semibold">
-                <span className="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                <AppIcon name="verified" className="text-[13px]" />
                 <span>核验目录 · 拒绝空壳代码</span>
               </span>
               <span className="font-mono text-[11px] text-slate-500">
@@ -840,12 +842,7 @@ ${skill.description}
         {/* Inline Real-Time Search + Quick Keyword Pills */}
         <div className="flex flex-col md:flex-row md:items-center gap-3 pt-4 border-t border-sj-outline-variant/70">
           <div className="relative flex-1">
-            <span
-              className="material-symbols-outlined text-[19px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            >
-              search
-            </span>
+            <AppIcon name="search" className="text-[19px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={localSearch}
@@ -907,9 +904,7 @@ ${skill.description}
                       : 'text-slate-600 hover:text-slate-900 hover:bg-sj-surface-low'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                    {item.icon}
-                  </span>
+                  <AppIcon name={item.icon} className="text-[15px]" />
                   <span>{item.label}</span>
                   <span
                     className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
@@ -1366,9 +1361,7 @@ ${skill.description}
                         </span>
                         <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums shrink-0">
                           <span className="inline-flex items-center gap-0.5 text-light-secondary font-semibold">
-                            <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                              verified
-                            </span>
+                            <AppIcon name="verified" className="text-[13px]" />
                             <span>已核验</span>
                           </span>
                           <span className="text-slate-600 font-semibold">
@@ -1741,9 +1734,7 @@ ${skill.description}
                             : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                          {inPack ? 'check' : 'add'}
-                        </span>
+                        <AppIcon name={inPack ? 'check' : 'add'} className="text-[13px]" />
                         <span>{inPack ? '已入包' : '起飞包'}</span>
                       </button>
                     )}
@@ -1829,12 +1820,7 @@ ${skill.description}
 
                         {/* Measured Outcome / Performance Indicator */}
                         <div className="px-2.5 py-2 rounded-lg bg-light-secondary-container/25 border border-light-secondary/20 flex items-start gap-1.5">
-                          <span
-                            className="material-symbols-outlined text-[14px] text-light-secondary mt-0.5 shrink-0"
-                            aria-hidden="true"
-                          >
-                            speed
-                          </span>
+                          <AppIcon name="speed" className="text-[14px] text-light-secondary mt-0.5 shrink-0" />
                           <span className="text-[11px] text-slate-700 leading-relaxed line-clamp-2">
                             {skill.measuredOutcome}
                           </span>
@@ -1903,9 +1889,7 @@ ${skill.description}
                               : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                            {inRecipe ? 'check' : 'add'}
-                          </span>
+                          <AppIcon name={inRecipe ? 'check' : 'add'} className="text-[13px]" />
                           <span>{inRecipe ? '已入包' : '起飞包'}</span>
                         </button>
                       )}
@@ -1969,9 +1953,7 @@ ${skill.description}
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[11px] font-semibold">
-                  <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                    sports_esports
-                  </span>
+                  <AppIcon name="sports_esports" className="text-[13px]" />
                   <span>互动体验工坊 · 默认折叠不打断选品</span>
                 </span>
               </div>
@@ -1992,9 +1974,7 @@ ${skill.description}
                   : 'bg-light-primary text-white hover:bg-light-primary-container shadow-xs'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                {playgroundOpen ? 'expand_less' : 'play_arrow'}
-              </span>
+              <AppIcon name={playgroundOpen ? 'expand_less' : 'play_arrow'} className="text-[16px]" />
               <span>{playgroundOpen ? '收起 8 关工坊' : '展开 8 关互动工坊'}</span>
             </button>
           </div>
@@ -2282,7 +2262,7 @@ ${skill.description}
                   className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
                   aria-label="关闭弹窗"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                  <AppIcon name="close" className="text-[20px]" />
                 </button>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">{previewEffect.desc}</p>

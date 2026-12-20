@@ -860,7 +860,9 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
   const skillList =
     skills.map((s) => `\`${s.slug}\`（${s.tagline}；红线：${s.pitfallTip}）`).join('\n  - ') || '仅使用柔和悬停过渡';
 
-  return `> 💡 使用说明：不要一次性让 AI 写完所有东西！把下面 **4 段剧本** 按顺序逐段粘给 **${agent.name}**，成品颜值和稳定度提升 3 倍。
+  return `# 分步开发 Prompt 剧本（发给 ${agent.name}）
+
+> 💡 使用说明：不要一次性让 AI 写完所有东西！把下面 **4 段 Prompt 剧本** 按顺序逐段粘给 **${agent.name}**，成品颜值和稳定度提升 3 倍。
 
 === 第 1 步 / 搭骨架与存储（先保证能跑）===
 你是一位资深全栈前端工程师。我要用 React + TypeScript + Vite + Tailwind CSS 打造一个【${universe.label}】：

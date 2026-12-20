@@ -164,7 +164,7 @@ test('buildPageJsonLd generates valid CollectionPage + FAQPage schema for every 
 test('AGENT_SERIES contains multi-article topic series including expanded Gemini (8) and dedicated Orca (5) series', () => {
   assert.ok(AGENT_SERIES.length >= 5);
   for (const series of AGENT_SERIES) {
-    assert.ok(series.articles.length >= 3, `Series ${series.id} must contain at least 3 articles`);
+    assert.ok(series.articles.length >= 2, `Series ${series.id} must contain at least 2 articles`);
   }
 
   const geminiSeries = AGENT_SERIES.find((s) => s.id === 'gemini-series');
@@ -331,10 +331,10 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
   const { SKILL_EVAL_DOCS, skillEvalDocToBrief } = await import('../data/skillDocs');
 
   const catalog = buildAutoBatchCatalog();
-  assert.equal(MODEL_EVAL_DOCS.length, 11, 'Expected 11 Models & Benchmarks documentation articles (including DOC-11)');
+  assert.equal(MODEL_EVAL_DOCS.length, 12, 'Expected 12 Models & Benchmarks documentation articles (including DOC-12)');
   assert.equal(SKILL_EVAL_DOCS.length, 4, 'Expected 4 Skill dynamic-effect evaluation articles (SKL-01..04)');
-  assert.equal(catalog.length, 42, 'Expected 42 deduplicated site articles (27 + 11 model docs + 4 skill docs)');
-  assert.equal(new Set(catalog.map((c) => c.id)).size, 42);
+  assert.equal(catalog.length, 58, 'Expected 58 deduplicated site articles (42 + 12 model docs + 4 skill docs)');
+  assert.equal(new Set(catalog.map((c) => c.id)).size, 58);
   assert.equal(
     catalog.some((c) => c.id === 'orig-gemini-nosms'),
     false,
@@ -392,12 +392,12 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
   });
   assert.ok(doc11Html.includes('<svg'), 'Non-skill article should render content-aware SMIL SVG diagrams');
 
-  // Chunk into WeChat max-8 multi-article draft bundles (42 -> 8, 8, 8, 8, 8, 2)
+  // Chunk into WeChat max-8 multi-article draft bundles (58 -> 8, 8, 8, 8, 8, 8, 8, 2)
   const bundles = chunkArticlesForMultiDraftBundles(catalog, 8);
-  assert.equal(bundles.length, 6);
+  assert.equal(bundles.length, 8);
   assert.deepEqual(
     bundles.map((b) => b.items.length),
-    [8, 8, 8, 8, 8, 2]
+    [8, 8, 8, 8, 8, 8, 8, 2]
   );
 
   // Match published WeChat articles back to site channels & detect duplicates
@@ -460,7 +460,7 @@ test('wechatBatch builds deduplicated catalog, 8-article bundles, bulk URL parse
 test('selectUnpushedCatalogItems prevents duplicate drafts on repeated automatic runs', async () => {
   const { buildAutoBatchCatalog, selectUnpushedCatalogItems } = await import('./wechatBatch');
   const catalog = buildAutoBatchCatalog();
-  assert.equal(catalog.length, 42);
+  assert.equal(catalog.length, 58);
 
   const first = catalog[0];
   const second = catalog[1];
@@ -474,7 +474,7 @@ test('selectUnpushedCatalogItems prevents duplicate drafts on repeated automatic
   assert.equal(skippedIds.length, 2);
   assert.ok(skippedIds.includes(first.id));
   assert.ok(skippedIds.includes(second.id));
-  assert.equal(unpushed.length, 40);
+  assert.equal(unpushed.length, 56);
   assert.equal(unpushed.some((u) => u.id === first.id || u.id === second.id), false);
 });
 

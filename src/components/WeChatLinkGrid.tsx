@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import { isSafeExternalUrl, type MediaType, type WeChatLinkEntry } from '../lib/firebase';
 import { EditorialCover } from './EditorialCover';
 import { assignUniqueCovers } from '../utils/mediaRegistry';
@@ -125,9 +126,7 @@ export function WeChatLinkGrid({
               onClick={onOpenPoolManager}
               className="inline-flex items-center gap-1 px-3 py-1 rounded border border-light-secondary bg-light-secondary-container/40 text-light-on-secondary-container hover:bg-light-secondary-container font-label text-label-md whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                add_link
-              </span>
+              <AppIcon name="add_link" className="text-title-sm" />
               <span>新增我的公众号链接</span>
             </button>
           )}
@@ -137,12 +136,7 @@ export function WeChatLinkGrid({
       {filtered.length === 0 ? (
         <div className="p-6 rounded-md bg-light-surface-container-lowest border border-dashed border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span
-              className="material-symbols-outlined text-headline-md text-light-secondary"
-              aria-hidden="true"
-            >
-              rss_feed
-            </span>
+            <AppIcon name="rss_feed" className="text-headline-md text-light-secondary" />
             <div className="flex flex-col">
               <span className="font-title text-title-sm text-light-on-surface">
                 {emptyHint || '当前筛选条件下暂无已发布的公众号内容'}
@@ -190,9 +184,7 @@ export function WeChatLinkGrid({
                       />
                       {item.mediaType === 'video' && (
                         <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-surface-container-lowest/85 text-dark-on-surface font-mono text-label-sm">
-                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                            play_circle
-                          </span>
+                          <AppIcon name="play_circle" className="text-body-md" />
                           视频直达
                         </span>
                       )}
@@ -246,9 +238,7 @@ export function WeChatLinkGrid({
                       className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline whitespace-nowrap"
                     >
                       <span>{meta.actionText}</span>
-                      <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                        open_in_new
-                      </span>
+                      <AppIcon name="open_in_new" className="text-title-sm" />
                     </a>
                   ) : (
                     <span className="font-label text-label-sm text-light-on-surface-variant">

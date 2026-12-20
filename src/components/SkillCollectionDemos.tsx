@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 
 function useVisibleGuard(ref: React.RefObject<HTMLDivElement | null>) {
   const visibleRef = useRef(true);
@@ -1013,9 +1014,7 @@ export function CopySuccessMorphDemo() {
                 : 'bg-white/10 border border-white/20 text-white hover:border-dark-secondary'
             }`}
           >
-            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-              {copied ? 'check' : 'content_copy'}
-            </span>
+            <AppIcon name={copied ? 'check' : 'content_copy'} className="text-[15px]" />
             <span>{copied ? '已复制' : '复制'}</span>
           </button>
         </div>

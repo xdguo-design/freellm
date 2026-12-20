@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { AuthErrorGuidance } from '../utils/wechatBatch';
 
 export function AuthErrorBanner({
@@ -27,12 +28,7 @@ export function AuthErrorBanner({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2 min-w-0">
-          <span
-            className="material-symbols-outlined text-title-md text-light-error shrink-0 mt-0.5"
-            aria-hidden="true"
-          >
-            warning
-          </span>
+          <AppIcon name="warning" className="text-title-md text-light-error shrink-0 mt-0.5" />
           <div className="flex flex-col gap-1 min-w-0">
             <span className="font-title text-title-sm text-light-on-error-container">
               {guidance.isUnauthorizedDomain
@@ -48,9 +44,7 @@ export function AuthErrorBanner({
           aria-label="关闭登录错误提示"
           className="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-light-error/15 shrink-0"
         >
-          <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-            close
-          </span>
+          <AppIcon name="close" className="text-title-sm" />
         </button>
       </div>
 
@@ -64,9 +58,7 @@ export function AuthErrorBanner({
             onClick={handleCopyHost}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-error text-white font-label text-label-md hover:opacity-90"
           >
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              {copiedHost ? 'check' : 'content_copy'}
-            </span>
+            <AppIcon name={copiedHost ? 'check' : 'content_copy'} className="text-body-md" />
             <span>{copiedHost ? '已复制域名' : '复制当前域名'}</span>
           </button>
           <a
@@ -76,9 +68,7 @@ export function AuthErrorBanner({
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-error/40 bg-white/80 text-light-on-surface hover:border-light-error font-label text-label-md"
           >
             <span>打开 Firebase 授权域名设置</span>
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              open_in_new
-            </span>
+            <AppIcon name="open_in_new" className="text-body-md" />
           </a>
         </div>
       )}

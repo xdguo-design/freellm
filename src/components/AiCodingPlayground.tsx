@@ -229,10 +229,9 @@ export function AiCodingPlayground() {
   const freeRecipe = FREE_STACK_RECIPES[stackKey];
 
   return (
-    <section
-      id="section-vibe-playground"
+    <div
       aria-label="零基础能玩的 AI 编程互动自学工坊"
-      className="flex flex-col gap-5 rounded-md bg-light-surface-container-lowest border border-light-primary/35 p-5 lg:p-6 scroll-mt-24"
+      className="flex flex-col gap-5 rounded-md bg-light-surface-container-lowest border border-light-primary/35 p-5 lg:p-6"
     >
       {/* Top Header + Gamified Progress */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
@@ -1044,6 +1043,6 @@ export function AiCodingPlayground() {
           </div>
         )}
       </div>
-    </section>
+    </div>
   );
 }

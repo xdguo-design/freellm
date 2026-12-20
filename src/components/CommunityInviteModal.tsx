@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import {
   buildShareRecipeUrl,
   COMMUNITY_CONTACT,
@@ -79,9 +80,7 @@ export function CommunityInviteModal({
             aria-label="关闭分享与联系弹窗"
             className="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-title-md" />
           </button>
         </div>
 
@@ -102,9 +101,7 @@ export function CommunityInviteModal({
               onClick={() => copyText(shareUrl, 'invite')}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-90 whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                {copiedKey === 'invite' ? 'check' : 'share'}
-              </span>
+              <AppIcon name={copiedKey === 'invite' ? 'check' : 'share'} className="text-[15px]" />
               <span>{copiedKey === 'invite' ? '已复制邀请链接' : '复制好友邀请链接'}</span>
             </button>
           </div>
@@ -162,9 +159,7 @@ export function CommunityInviteModal({
             </div>
             <div className="w-full rounded-lg border border-light-outline-variant/80 bg-light-surface-container-lowest flex flex-col items-center justify-center gap-1.5 text-center px-3 py-4">
               <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container/60 text-light-secondary" aria-hidden="true">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  forum
-                </span>
+                <AppIcon name="forum" className="text-[20px]" />
               </span>
               <span className="font-title text-[12px] font-semibold text-light-on-surface whitespace-nowrap">
                 {COMMUNITY_CONTACT.wechatAccountName}

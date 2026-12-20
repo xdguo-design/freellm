@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { User } from 'firebase/auth';
 import {
   auth,
@@ -509,9 +510,7 @@ export function WeChatStudioModal({
           <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  lock
-                </span>
+                <AppIcon name="lock" className="text-title-md" />
               </span>
               <div className="flex flex-col">
                 <h2
@@ -531,9 +530,7 @@ export function WeChatStudioModal({
               aria-label="关闭站长登录窗口"
               className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                close
-              </span>
+              <AppIcon name="close" className="text-title-md" />
             </button>
           </div>
 
@@ -568,9 +565,7 @@ export function WeChatStudioModal({
               onClick={handleSignIn}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-60"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                login
-              </span>
+              <AppIcon name="login" className="text-title-sm" />
               <span>{authLoading ? '验证中...' : 'Google 管理员登录'}</span>
             </button>
           </div>
@@ -594,9 +589,7 @@ export function WeChatStudioModal({
         <div className="px-5 py-4 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shrink-0">
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                auto_mode
-              </span>
+              <AppIcon name="auto_mode" className="text-title-lg" />
             </span>
             <div className="min-w-0">
               <h2
@@ -617,9 +610,7 @@ export function WeChatStudioModal({
                 onClick={onOpenPoolManager}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface"
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  rss_feed
-                </span>
+                <AppIcon name="rss_feed" className="text-body-md" />
                 <span>链接池管理</span>
               </button>
             )}
@@ -629,9 +620,7 @@ export function WeChatStudioModal({
               aria-label="关闭公众号创作工作台"
               className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant shrink-0"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                close
-              </span>
+              <AppIcon name="close" className="text-title-md" />
             </button>
           </div>
         </div>
@@ -671,9 +660,7 @@ export function WeChatStudioModal({
                 onClick={handleVerifyProxy}
                 className="inline-flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-secondary font-label text-label-sm text-light-on-surface disabled:opacity-60"
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  network_check
-                </span>
+                <AppIcon name="network_check" className="text-body-md" />
                 <span>{verifyingProxy ? '测试中...' : '测代理连通'}</span>
               </button>
             )}
@@ -700,9 +687,7 @@ export function WeChatStudioModal({
                 onClick={handleSignIn}
                 className="inline-flex items-center gap-1 px-3 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container disabled:opacity-60"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  login
-                </span>
+                <AppIcon name="login" className="text-title-sm" />
                 <span>{authLoading ? '登录中...' : 'Google 管理员登录'}</span>
               </button>
             )}
@@ -1000,9 +985,7 @@ export function WeChatStudioModal({
                     onClick={handleTemplateGenerate}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-on-surface"
                   >
-                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                      bolt
-                    </span>
+                    <AppIcon name="bolt" className="text-title-sm" />
                     <span>结构化模板即时生成</span>
                   </button>
                   <button
@@ -1011,9 +994,7 @@ export function WeChatStudioModal({
                     onClick={handleAiGenerate}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-60"
                   >
-                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                      auto_awesome
-                    </span>
+                    <AppIcon name="auto_awesome" className="text-title-sm" />
                     <span>{generating ? 'AI 撰稿中...' : 'AI 深度生成全文'}</span>
                   </button>
                 </div>
@@ -1118,9 +1099,7 @@ export function WeChatStudioModal({
                           onClick={handlePushSingleToWeChat}
                           className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md disabled:opacity-60"
                         >
-                          <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                            cloud_upload
-                          </span>
+                          <AppIcon name="cloud_upload" className="text-title-sm" />
                           <span>{pushing ? '推送中...' : '推送此篇到微信草稿箱'}</span>
                         </button>
                       </div>

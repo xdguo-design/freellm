@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { SjEffectItem } from '../data/sjGalleryData';
 
 function useStageCanvas(
@@ -631,9 +632,7 @@ function LaserBorderStage() {
             }}
           />
           <div className="relative px-7 py-3.5 rounded-[14.5px] bg-[#0D1320]/95 backdrop-blur-sm text-white text-sm font-medium tracking-wide flex items-center gap-2.5 shadow-inner">
-            <span className="material-symbols-outlined text-[16px] text-[#5EEAD4]" aria-hidden="true">
-              auto_awesome
-            </span>
+            <AppIcon name="auto_awesome" className="text-[16px] text-[#5EEAD4]" />
             <span>立即开启免费构建</span>
           </div>
         </div>
@@ -739,9 +738,7 @@ function MagneticButtonStage() {
           className="inline-flex items-center gap-2 transition-transform duration-150"
         >
           <span>靠近感受磁吸</span>
-          <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-            arrow_forward
-          </span>
+          <AppIcon name="arrow_forward" className="text-[15px]" />
         </span>
       </div>
 
@@ -858,9 +855,7 @@ function ConfettiBurstStage() {
         }}
         className="relative z-10 px-5 py-2.5 rounded-full bg-white/95 text-slate-900 text-xs font-semibold shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-1.5"
       >
-        <span className="material-symbols-outlined text-[15px] text-amber-500" aria-hidden="true">
-          celebration
-        </span>
+        <AppIcon name="celebration" className="text-[15px] text-amber-500" />
         <span>点此释放彩带</span>
       </button>
       <span className="pointer-events-none absolute bottom-3 left-3.5 text-[11px] font-medium text-white/60">

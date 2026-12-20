@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 
 type Vec3 = [number, number, number];
 type Face = [number, number, number];
@@ -516,7 +517,7 @@ export function Cad3dViewerStage({
             onClick={() => setZoom((z) => Math.max(0.55, z - 0.15))}
             className="w-7 h-7 rounded-md inline-flex items-center justify-center hover:bg-white/10"
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            <AppIcon name="remove" className="text-[16px]" />
           </button>
           <button
             type="button"
@@ -524,7 +525,7 @@ export function Cad3dViewerStage({
             onClick={() => setZoom((z) => Math.min(1.8, z + 0.15))}
             className="w-7 h-7 rounded-md inline-flex items-center justify-center hover:bg-white/10"
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <AppIcon name="add" className="text-[16px]" />
           </button>
           <button
             type="button"
@@ -533,9 +534,7 @@ export function Cad3dViewerStage({
             onClick={() => setAutoRotate((v) => !v)}
             className={`w-7 h-7 rounded-md inline-flex items-center justify-center ${autoRotate ? 'bg-white/15 text-white' : 'hover:bg-white/10'}`}
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-              {autoRotate ? 'pause' : '360'}
-            </span>
+            <AppIcon name={autoRotate ? 'pause' : '360'} className="text-[16px]" />
           </button>
           <button
             type="button"
@@ -543,7 +542,7 @@ export function Cad3dViewerStage({
             onClick={resetView}
             className="w-7 h-7 rounded-md inline-flex items-center justify-center hover:bg-white/10"
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+            <AppIcon name="restart_alt" className="text-[16px]" />
           </button>
         </div>
       </div>

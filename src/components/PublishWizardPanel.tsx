@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AppIcon } from './AppIcon';
 import {
   FREE_VPS_DEPLOY_STEPS,
   FREE_VPS_GUIDE,
@@ -30,9 +31,7 @@ function CopyCmdBox({ cmd }: { cmd: string }) {
         onClick={handleCopy}
         className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-label text-[11px] whitespace-nowrap shrink-0"
       >
-        <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-          {copied ? 'check' : 'content_copy'}
-        </span>
+        <AppIcon name={copied ? 'check' : 'content_copy'} className="text-[13px]" />
         <span>{copied ? '已复制' : '复制'}</span>
       </button>
     </div>
@@ -92,9 +91,7 @@ function InteractiveStepList({
                       : 'border-light-outline-variant bg-white text-transparent hover:border-light-primary'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-                    check
-                  </span>
+                  <AppIcon name="check" className="text-[14px]" />
                 </button>
                 <div className="min-w-0 flex-1">
                   <div

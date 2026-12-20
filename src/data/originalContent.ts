@@ -101,7 +101,7 @@ const BASE_AGENT_SERIES: AgentSeries[] = [
         date: '2026-12-14',
         readMinutes: 7,
         tags: ['429 限流', '故障切换', '免费层'],
-        cmd: 'docker compose up -d freellm-router',
+        cmd: 'docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest',
         points: [
           '将高频轻量任务（提交信息生成、代码注释）自动路由至 GLM-4.7-Flash 或 Groq Llama-4-Scout，把 Gemini 额度留给长上下文任务。',
           '开启 Context Caching 复用大型仓库系统提示词，既减少重复传输又降低触发每分钟 Token 上限的风险。',
@@ -429,7 +429,7 @@ const BASE_AGENT_SERIES: AgentSeries[] = [
         date: '2026-12-14',
         readMinutes: 8,
         tags: ['Orca', 'DAG 编排', '成本优化'],
-        cmd: 'npx @ainexus/orca-cli run --graph workflow.yaml',
+        cmd: 'git worktree add ../wt-dag-task -b feat/dag-task && cd ../wt-dag-task && npx -y @google/gemini-cli',
         points: [
           '顶层拆解与最终验收使用强推理模型，中间资料清洗、单测补全与格式化全部并发交给免费 Flash 模型。',
           '节点结果自动落盘为检查点，遇到限流支持断点续跑，不浪费前面步骤的上下文。',
@@ -877,7 +877,7 @@ const BASE_AGENT_SERIES: AgentSeries[] = [
         date: '2026-12-16',
         readMinutes: 8,
         tags: ['Orca', 'Dify', 'LangGraph', '多Agent选型'],
-        cmd: 'git clone https://github.com/langgenius/dify && npx @ainexus/orca-cli --version',
+        cmd: 'git clone https://github.com/langgenius/dify.git && cd dify/docker && cp .env.example .env && docker compose up -d',
         points: [
           'Orca 专精「本地软件工程与多路编码代理舰队」，优势在 Git Worktree 隔离、终端 CLI 混搭与飞书/Telegram 移动审批。',
           'Dify 专精「非编码业务工作流与企业知识库应用发布」，优势在可视化拖拉拽画布、开箱即用的 Web 对话入口与丰富 MCP 插件生态。',
@@ -1097,7 +1097,7 @@ export const ORIGINAL_HOME_POSTS: OriginalEditorialPost[] = [
     date: '2026-12-13',
     readMinutes: 7,
     tags: ['VPS 网关', 'CN2 GIA', 'RK3588'],
-    cmd: 'docker compose up -d vps-ai-gateway',
+    cmd: 'docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest',
     points: [
       '东京 CN2 GIA 晚高峰 RTT 稳定 38ms、丢包 0.1%，4GB 内存可同时常驻聚合网关与 SQLite-vec。',
       '通过 Tailscale 子网路由安全直连，无需将私有 API Key 或 MCP 端口暴露在公网上。',

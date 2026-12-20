@@ -1,4 +1,5 @@
 import React from 'react';
+import { AppIcon } from './AppIcon';
 
 interface State {
   hasError: boolean;
@@ -28,9 +29,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
         <div className="min-h-screen bg-light-surface text-light-on-surface flex items-center justify-center p-6">
           <div className="max-w-lg w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-6 flex flex-col gap-4">
             <div className="flex items-center gap-2 text-light-error">
-              <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                error
-              </span>
+              <AppIcon name="error" className="text-headline-sm" />
               <h1 className="font-headline text-headline-sm">数据加载或权限异常</h1>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant break-all">

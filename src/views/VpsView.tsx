@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import freellmData from '../data/freellmSyncedData.json';
 import type { BriefItem } from '../data/portalData';
 import { ORIGINAL_HOME_POSTS, originalPostToBrief } from '../data/originalContent';
@@ -474,9 +475,9 @@ export function VpsView({
                 {ROUTE_TEXT[activeRoute]}
               </span>
               <CopyButton
-                text="docker compose up -d vps-ai-gateway"
-                label="复制一键网关脚本"
-                copiedLabel="已复制脚本"
+                text="docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest"
+                label="复制一键网关命令"
+                copiedLabel="已复制命令"
                 icon="content_copy"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-secondary text-dark-on-secondary font-label text-xs hover:opacity-90"
               />
@@ -518,8 +519,9 @@ export function VpsView({
           </div>
 
           <pre className="p-3.5 rounded-lg bg-terminal-bg text-on-terminal font-mono text-mono-sm overflow-x-auto leading-relaxed">
-{`# 一键启动多模型聚合网关 + Tailscale 子网路由
-docker compose up -d vps-ai-gateway
+{`# 无需额外 docker-compose.yml，单容器直接启动 New API 聚合网关
+docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest
+# 可选：通过 Tailscale 暴露内网子网路由，避免公网直连端口
 tailscale up --advertise-routes=10.10.0.0/24`}
           </pre>
 
@@ -817,7 +819,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                   className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
                   aria-label="关闭弹窗"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                  <AppIcon name="close" className="text-[20px]" />
                 </button>
               </div>
               <ol className="flex flex-col gap-2">
@@ -869,7 +871,7 @@ tailscale up --advertise-routes=10.10.0.0/24`}
                 className="p-1.5 rounded-lg hover:bg-sj-surface-low text-light-on-surface-variant"
                 aria-label="关闭弹窗"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                <AppIcon name="close" className="text-[20px]" />
               </button>
             </div>
             <div className="flex flex-col gap-2">

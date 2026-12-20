@@ -10,6 +10,7 @@ import imgEvalLedgerDocCover from '../assets/images/doc_personal_eval_ledger.jpg
 import imgGemini4Vs38DocCover from '../assets/images/doc_gemini4_vs_38.jpg';
 import imgOrcaGeminiDocCover from '../assets/images/doc_orca_gemini_hybrid.jpg';
 import imgModelWatchDocCover from '../assets/images/doc_model_watch_202612.jpg';
+import imgSelectionGuideDocCover from '../assets/images/model_doc_five_dim_eval.jpg';
 import {
   ArrowRight,
   Award,
@@ -316,6 +317,7 @@ export function ModelsView({
           'model-doc-gemini4-vs-38': imgGemini4Vs38DocCover,
           'model-doc-orca-gemini-hybrid': imgOrcaGeminiDocCover,
           'model-doc-gemini4-carbon-hydrogen-20261217': imgModelWatchDocCover,
+          'model-doc-selection-guide-202612': imgSelectionGuideDocCover,
         }
       ),
     []
@@ -1311,15 +1313,35 @@ export function ModelsView({
         );
       })()}
 
-      {channelLinks.length > 0 && (
-        <WeChatLinkGrid
-          id="section-curated-models"
-          title="我的公众号 · 免费模型实测与踩坑文章"
-          links={channelLinks}
-          searchQuery={searchQuery}
-          onOpenPoolManager={onOpenPoolManager}
-        />
-      )}
+      <section id="section-curated-models" className="scroll-mt-24">
+        {channelLinks.length > 0 ? (
+          <WeChatLinkGrid
+            title="精选参考与免费模型实测文章"
+            subtitle="收录已核验可访问的中文模型选型、国内免梯直连 API 与编程工具对比参考"
+            links={channelLinks}
+            searchQuery={searchQuery}
+            onOpenPoolManager={onOpenPoolManager}
+          />
+        ) : (
+          <div className="rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-headline text-base text-light-on-surface">
+                国内免梯直连 API 与精选选型指南（DOC-12）
+              </h2>
+              <p className="font-body text-xs text-light-on-surface-variant mt-1">
+                精选外链池正在加载或暂无本地匹配条目，可直接阅读站内「30 秒按场景+预算+网络+隐私选模型」完整文档。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveDocId('model-doc-selection-guide-202612')}
+              className="px-4 py-2 rounded-lg bg-light-primary text-white font-label text-xs whitespace-nowrap shrink-0 hover:bg-light-primary-container transition-colors"
+            >
+              打开 DOC-12 选型指南
+            </button>
+          </div>
+        )}
+      </section>
 
       <ModelDocReaderModal
         doc={activeDoc}

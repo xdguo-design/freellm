@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
 import { SARAH_MEDIA, WEDDING_MEDIA } from './DynamicCardCover';
 import {
@@ -420,7 +421,7 @@ function EventInviteDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
             <span className="font-mono text-[10px] text-slate-500">#HS-1116</span>
           </div>
           <div className="flex-1 rounded-lg bg-[#F4F2EC] border border-dashed border-[#C7BFAF] flex items-center justify-center py-4">
-            <span className="material-symbols-outlined text-[42px] text-[#1D2340]">qr_code_2</span>
+            <AppIcon name="qr_code_2" className="text-[42px] text-[#1D2340]" />
           </div>
           <button
             type="button"
@@ -715,12 +716,12 @@ function KidsDesktopDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center shadow-sm">
-            <span className="material-symbols-outlined text-[16px]">wb_sunny</span>
+            <AppIcon name="wb_sunny" className="text-[16px]" />
           </span>
           <span className="font-bold text-sm sm:text-base text-amber-950">宝宝专属游戏桌面</span>
         </div>
         <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-amber-200 text-xs font-semibold text-amber-700 shadow-sm">
-          <span className="material-symbols-outlined text-[14px] text-amber-500">star</span>
+          <AppIcon name="star" className="text-[14px] text-amber-500" />
           <span className="tabular-nums">{stars}</span>
         </div>
       </div>
@@ -745,7 +746,7 @@ function KidsDesktopDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
             <span
               className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${app.bg} text-white flex items-center justify-center shadow-inner group-hover:rotate-3 transition-transform`}
             >
-              <span className="material-symbols-outlined text-[24px]">{app.icon}</span>
+              <AppIcon name={app.icon} className="text-[24px]" />
             </span>
             <span className="text-xs sm:text-sm font-bold text-slate-700">{app.label}</span>
           </button>
@@ -835,7 +836,7 @@ function EnglishReaderDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' })
           } h-full rounded-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-emerald-50 border border-amber-200/70 p-4 flex flex-col items-center justify-center text-center gap-2`}
         >
           <span className="w-16 h-16 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-amber-600">
-            <span className="material-symbols-outlined text-[34px]">menu_book</span>
+            <AppIcon name="menu_book" className="text-[34px]" />
           </span>
           <p className="text-xs font-semibold text-amber-900">{page.title}</p>
           <p className="text-[11px] text-amber-700/80">点右侧任意英文单词可查音标与朗读</p>
@@ -878,7 +879,7 @@ function EnglishReaderDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' })
                 className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 hover:bg-blue-700"
                 title="朗读整句"
               >
-                <span className="material-symbols-outlined text-[15px]">volume_up</span>
+                <AppIcon name="volume_up" className="text-[15px]" />
               </button>
             </div>
 
@@ -1045,7 +1046,7 @@ function KidsQuizDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
           第 {idx + 1} / {qs.length} 题
         </span>
         <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 inline-flex items-center gap-1">
-          <span className="material-symbols-outlined text-[14px]">star</span>
+          <AppIcon name="star" className="text-[14px]" />
           {stars}
         </span>
       </div>
@@ -1077,7 +1078,7 @@ function KidsQuizDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
                 <span>
                   {String.fromCharCode(65 + i)}. {opt}
                 </span>
-                {isCorrect && <span className="material-symbols-outlined text-[18px]">check_circle</span>}
+                {isCorrect && <AppIcon name="check_circle" className="text-[18px]" />}
               </button>
             );
           })}
@@ -1163,9 +1164,7 @@ function StudyPlannerDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) 
                           : 'bg-emerald-50/40 border-emerald-200 text-emerald-300 hover:border-emerald-400'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">
-                        {on ? 'star' : 'radio_button_unchecked'}
-                      </span>
+                      <AppIcon name={on ? 'star' : 'radio_button_unchecked'} className="text-[15px]" />
                     </button>
                   );
                 })}
@@ -1233,7 +1232,7 @@ function ScienceLabDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
                 boxShadow: `0 0 ${Math.round(glow * 26)}px rgba(250, 204, 21, ${glow * 0.8})`,
               }}
             >
-              <span className="material-symbols-outlined text-amber-800 text-[24px]">lightbulb</span>
+              <AppIcon name="lightbulb" className="text-amber-800 text-[24px]" />
             </div>
           </div>
           <label className="text-[11px] text-slate-600 flex flex-col gap-1">
@@ -1345,7 +1344,7 @@ function DrinkMenuDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
           style={{ transform: `perspective(600px) rotateY(${tilt}deg)` }}
         >
           <span className="w-11 h-11 rounded-full bg-amber-100/90 flex items-center justify-center text-amber-800">
-            <span className="material-symbols-outlined text-[24px]">local_bar</span>
+            <AppIcon name="local_bar" className="text-[24px]" />
           </span>
           <div>
             <p className="font-serif text-sm italic">A little holiday spirit.</p>
@@ -1403,10 +1402,10 @@ function QrTreeDemo() {
     <div className="w-full h-full bg-[#090E18] text-white p-4 sm:p-5 flex items-center justify-between gap-4 overflow-hidden">
       <div className="flex-1 flex flex-col items-center justify-center gap-1.5">
         <span
-          className="material-symbols-outlined text-amber-300 text-[24px] anim-fairy-star"
+          className="inline-flex text-amber-300 text-[24px] anim-fairy-star"
           style={{ filter: 'drop-shadow(0 0 10px rgba(251,191,36,0.9))' }}
         >
-          star
+          <AppIcon name="star" className="fill-amber-300" />
         </span>
         {rows.map((count, rIdx) => (
           <div key={rIdx} className="flex gap-1.5">
@@ -1822,7 +1821,7 @@ function DeviceInspectDemo({ deviceMode, accent }: { deviceMode: 'desktop' | 'mo
             <div className="flex items-center gap-2 shrink-0">
               {deviceMode === 'desktop' && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 inline-flex items-center gap-0.5">
-                  <span className="material-symbols-outlined text-[12px]">qr_code_scanner</span>
+                  <AppIcon name="qr_code_scanner" className="text-[12px]" />
                   扫码
                 </span>
               )}
@@ -2064,7 +2063,7 @@ function CorvidCameraDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) 
           onClick={triggerShutter}
           className="px-4 py-1.5 rounded-full bg-white text-slate-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 hover:bg-amber-300 transition-colors"
         >
-          <span className="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>
+          <AppIcon name="photo_camera" className="text-[15px]" />
           <span>咔嚓拍摄（闪光）</span>
         </button>
       </div>

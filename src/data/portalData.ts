@@ -76,7 +76,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     title: 'Agent 编排平台算力包与 12 套生产级工作流模板拆解',
     summary:
       '将代码审查、自动提 PR 与定时情报抓取沉淀为声明式 YAML 节点，支持可视化调试与标准 JSON 导出。',
-    cmd: 'npx @ainexus/agent-cli init --template pr-review',
+    cmd: 'npx -y @google/gemini-cli -p "按 PR 审查清单分析当前 git diff 的风险与测试缺口"',
     points: [
       '每个任务节点支持绑定独立免费模型路由，主推理与轻量摘要分流降低 65% Token 成本。',
       '高风险写入动作内置人工审批断点，防止自主代理误操作生产分支。',
@@ -88,10 +88,10 @@ export const BRIEFS: Record<string, BriefItem> = {
     code: '04',
     cat: 'MCP Server',
     meta: '★ 4.8k · 评测 9.4/10',
-    title: 'mcp-git-graph-analyzer：跨文件依赖图谱与影响面分析',
+    title: 'mcp-server-git：官方 Git 仓库历史与差异分析 MCP Server',
     summary:
-      '在 Claude Desktop 与 Cursor 中直接解析 Git 提交历史与符号依赖图谱，重构前自动输出高风险影响面清单。',
-    cmd: 'npx -y @ainexus/mcp-git-graph-analyzer --repo .',
+      '来自 modelcontextprotocol/servers 官方仓库：在 Claude Desktop、Cursor 与终端 Agent 中直接读取 Git 状态、提交历史与 Diff 上下文。',
+    cmd: 'uvx mcp-server-git --repository .',
     points: [
       '单命令零配置启动，无需额外搭建 Python 虚拟环境即可分析 TypeScript / Python / Go 仓库。',
       '采用最小权限只读 Stdio 传输，杜绝 Agent 在未授权目录下执行写操作。',
@@ -106,7 +106,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     title: 'skill-rdf-sparql-builder：消除本体查询幻觉的工程技能包',
     summary:
       '为编码助手注入标准 SPARQL 1.1 查询校验与 Turtle 语法检查能力，实测将本体查询幻觉率降低 68%。',
-    cmd: 'git clone https://github.com/ainexus-lab/skill-rdf-sparql',
+    cmd: 'Prompt 触发：将 SPARQL 1.1 命名空间约束与 SHACL 校验规则写入项目 .claude/rules/sparql.md',
     points: [
       '内置 W3C 标准命名空间校验与前缀自动补全，避免 AI 捏造不存在的 RDF 属性 URI。',
       '支持将自然语言多跳问题拆解为可验证的子图模式（Graph Pattern）。',
@@ -121,7 +121,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     title: 'awesome-mcp-skills：可版本化管理的工程技能包合集',
     summary:
       '把团队代码审查、设计规范与发布检查单沉淀为 SKILL.md 目录，随仓库演进。',
-    cmd: 'npx @ainexus/skill-sync pull awesome-mcp-skills',
+    cmd: 'npx skills add anthropics/skills --skill frontend-design',
     points: [
       '包含 180+ 经过真实项目验证的声明式 Skill 模板。',
       '支持按需加载参考文档的分层模式，避免上下文窗口膨胀。',
@@ -133,9 +133,9 @@ export const BRIEFS: Record<string, BriefItem> = {
     code: '04',
     cat: 'MCP Server',
     meta: '★ 3.5k · 评测 9.2/10',
-    title: 'mcp-headless-dom-snapshot：低开销无头浏览器代理',
-    summary: '基于结构化无障碍树快照定位页面元素，大幅节省多模态 Token 成本。',
-    cmd: 'npx -y @ainexus/mcp-headless-dom-snapshot',
+    title: 'playwright-mcp（@playwright/mcp）：低开销无障碍树浏览器代理',
+    summary: '基于 Playwright 结构化无障碍树快照定位页面元素，大幅节省多模态 Token 成本。',
+    cmd: 'npx -y @playwright/mcp@latest',
     points: [
       '对比纯截图循环，Token 消耗降低 72%，操作延迟缩短一半。',
       '内置弹窗检测与确定性子任务封装，防止死循环。',
@@ -150,7 +150,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     title: '东京 CN2 GIA 2C4G 轻量节点实测：MCP 网关与知识库部署',
     summary:
       '晚高峰丢包率仅 0.1%，预装 Docker 与 WireGuard，适合个人开发者搭建低延迟模型聚合路由与私有检索节点。',
-    cmd: 'docker compose up -d vps-ai-gateway',
+    cmd: 'docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest',
     points: [
       '三网直连 CN2 GIA 路由，晚高峰至华东/华南平均 RTT 稳定在 35–42ms 之间。',
       '4GB 内存可同时常驻轻量化 API 聚合网关、SQLite-vec 向量库与单容器 MCP Server。',
@@ -179,7 +179,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     meta: '142ms · $39/年',
     title: '美西 AS9929 4C8G 节点：OpenHands 远端沙箱实战',
     summary: '8GB 大内存直接跑完整 Docker 沙箱，直连北美模型 API 零中转延迟。',
-    cmd: 'docker compose up -d openhands-remote',
+    cmd: 'docker run -it --rm --name openhands-app -p 3000:3000 -v /var/run/docker.sock:/var/run/docker.sock docker.all-hands.dev/all-hands-ai/openhands:latest',
     points: [
       '联通/电信去程回程均走 9929 精品网，SSH 交互跟手不卡顿。',
       '8GB 内存可流畅编译大型 TypeScript / Rust 项目并运行无头浏览器。',
@@ -193,7 +193,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     meta: 'Docker · WireGuard',
     title: '如何用 $29.9/年 VPS 搭建私人多模型聚合网关',
     summary: '将云端免费 API 密钥统一托管在私有网关容器中，本地 IDE 仅通过加密隧道调用。',
-    cmd: 'docker compose up -d vps-ai-gateway',
+    cmd: 'docker run -d --name new-api --restart unless-stopped -p 3000:3000 -e TZ=Asia/Shanghai -v new-api-data:/data calciumion/new-api:latest',
     points: [
       '支持统一 OpenAI 兼容格式，自动在 DeepSeek / Qwen / Gemini 免费节点间故障切换。',
       '配合 WireGuard 或 Tailscale，无需将网关端口暴露到公网。',
@@ -338,7 +338,7 @@ export const BRIEFS: Record<string, BriefItem> = {
     title: 'Orca：多 Agent 协同调度与算力成本优化',
     summary:
       '面向长程任务的轻量级编排与调度框架，把复杂需求拆解为有向无环图节点并按难度路由不同模型。',
-    cmd: 'npx @ainexus/orca-cli run --graph workflow.yaml',
+    cmd: 'git worktree add ../wt-agent -b feat/agent-task && cd ../wt-agent && npx -y @google/gemini-cli',
     points: [
       '使用方式：使用 workflow.yaml 定义规划、编码、测试节点及重试策略，通过 orca-cli 一键拉起并监控状态。',
       '成本优化：顶层规划节点绑定强推理模型，子任务代码生成与单测修复路由至免费或轻量模型，综合成本直降 75%。',
@@ -473,7 +473,7 @@ export const AGENT_TEMPLATES = {
     key: 'review' as const,
     label: '代码审查',
     badge: '代码审查模板',
-    cmd: '$ npx @ainexus/agent-cli init --template pr-review',
+    cmd: 'git diff origin/main...HEAD | npx -y @google/gemini-cli -p "审查本次 PR 安全与类型边界"',
     cost: '¥0.00 (免费节点)',
     guard: '只读沙箱 + 人工断点',
     yaml: `name: pr-security-reviewer
@@ -489,7 +489,7 @@ steps:
     key: 'intel' as const,
     label: '情报抓取',
     badge: '定时情报模板',
-    cmd: '$ npx @ainexus/agent-cli init --template tech-digest',
+    cmd: 'npx -y @google/gemini-cli -p "汇总今日模型与开源情报为 Markdown 简报"',
     cost: '¥0.00 (Gemini 免费层)',
     guard: '域名白名单 + 摘要去重',
     yaml: `name: daily-ai-intel-bot
@@ -504,7 +504,7 @@ steps:
     key: 'refactor' as const,
     label: '多库重构',
     badge: '多库重构模板',
-    cmd: '$ npx @ainexus/agent-cli init --template multi-repo',
+    cmd: 'git worktree add ../wt-refactor -b feat/multi-repo && cd ../wt-refactor && npx -y @google/gemini-cli',
     cost: '¥0.00 (Qwen3-Coder 免费)',
     guard: 'Git 检查点秒级回滚',
     yaml: `name: cross-repo-refactor
@@ -599,8 +599,8 @@ export const CLI_AGENTS = [
     metaColor: 'text-light-primary',
     title: 'Orca 调度与编排框架',
     desc: '面向长程复杂任务的轻量级多 Agent 调度器，支持把规划、编码、测试拆给不同价位模型并自动重试恢复。',
-    cmd: 'npx @ainexus/orca-cli run --graph workflow.yaml',
-    copyCmd: 'npx @ainexus/orca-cli run --graph workflow.yaml',
+    cmd: 'git worktree add ../wt-agent -b feat/agent-task && cd ../wt-agent && npx -y @google/gemini-cli',
+    copyCmd: 'git worktree add ../wt-agent -b feat/agent-task && cd ../wt-agent && npx -y @google/gemini-cli',
     copyLabel: '复制命令',
     tipPrefix: '采用「强模型规划 + 免费小模型并发执行」混合路由策略，复杂任务成本可直降 75% 以上。',
     tipCode1: '',
@@ -783,8 +783,8 @@ export const ONTO_TOOLS = [
     highlight: '利用大模型自动提议新概念并生成等价类对齐补丁，支持时间切片回滚',
     license: 'MIT',
     mobileBadge: 'MIT',
-    cmd: 'npx -y @ainexus/owl-llm-aligner --watch',
-    btnLabel: 'npx run',
+    cmd: 'Prompt 触发：提供两版 Turtle 本体并要求输出 owl:equivalentClass 对齐补丁，再用 pyshacl 校验',
+    btnLabel: '复制 Prompt',
   },
 ];
 
@@ -796,9 +796,9 @@ export const SKILLS_MCP_ITEMS = [
     badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
     scoreText: '★ 4.8k · 评测 9.4/10',
     scoreColor: 'text-light-secondary',
-    title: 'mcp-git-graph-analyzer',
-    desc: '自动解析 Git 提交历史与跨文件符号依赖图谱，重构前直接输出高风险影响面清单。',
-    cmd: 'npx -y @ainexus/mcp-git-graph-analyzer --repo .',
+    title: 'mcp-server-git (官方 Git MCP)',
+    desc: '来自 modelcontextprotocol/servers 官方仓库：让 Agent 直接安全读取 Git 状态、提交历史与跨文件 Diff。',
+    cmd: 'uvx mcp-server-git --repository .',
     image: IMAGES.mcpGit,
     alt: 'mcp-git-graph-analyzer 封面',
   },
@@ -811,7 +811,7 @@ export const SKILLS_MCP_ITEMS = [
     scoreColor: 'text-light-secondary',
     title: 'skill-rdf-sparql-builder',
     desc: '为编码助手注入标准 SPARQL 1.1 查询校验与 Turtle 语法检查，实测将本体查询幻觉率降低 68%。',
-    cmd: 'git clone https://github.com/ainexus-lab/skill-rdf-sparql',
+    cmd: 'Prompt 触发：将 SPARQL 1.1 命名空间约束与 SHACL 校验规则写入项目 .claude/rules/sparql.md',
     image: IMAGES.ontologyRdf,
     alt: 'skill-rdf-sparql-builder 封面',
   },
@@ -824,7 +824,7 @@ export const SKILLS_MCP_ITEMS = [
     scoreColor: 'text-light-primary',
     title: 'awesome-mcp-skills',
     desc: '精选 180+ 可直接加载的声明式 SKILL.md 与跨 IDE 工作流模板，覆盖代码审查、测试与文档。',
-    cmd: 'npx @ainexus/skill-sync pull awesome-mcp-skills',
+    cmd: 'npx skills add anthropics/skills --skill frontend-design',
     image: IMAGES.agentHub,
     alt: 'awesome-mcp-skills 开源合集封面',
   },
@@ -835,9 +835,9 @@ export const SKILLS_MCP_ITEMS = [
     badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
     scoreText: '★ 3.5k · 评测 9.2/10',
     scoreColor: 'text-light-secondary',
-    title: 'mcp-headless-dom-snapshot',
-    desc: '基于无障碍树快照替代纯视觉截图循环，将浏览器自动化 Token 消耗降低 72%。',
-    cmd: 'npx -y @ainexus/mcp-headless-dom-snapshot',
+    title: '@playwright/mcp (官方无头浏览器 MCP)',
+    desc: '微软开源官方 Playwright MCP：基于无障碍树快照替代纯视觉截图循环，大幅降低自动化 Token 消耗。',
+    cmd: 'npx -y @playwright/mcp@latest',
     image: IMAGES.heroOntology,
     alt: 'mcp-headless-browser 无头浏览器服务封面',
   },

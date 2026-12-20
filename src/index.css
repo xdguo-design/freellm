@@ -328,18 +328,6 @@
 .anim-sj-glitch { animation: sjGlitchPulse 2.8s steps(2, end) infinite; }
 .anim-sj-confetti { animation: sjConfettiPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
-}
-
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0);

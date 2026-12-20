@@ -632,7 +632,7 @@ export const MODEL_EVAL_DOCS: ModelEvalDocument[] = [
     date: '2026-12-16',
     readMinutes: 10,
     tags: ['Orca', 'Gemini', '多Agent协作', '工程流水线'],
-    cmd: 'npx @ainexus/orca-cli run --graph orca-gemini-audit.yaml --concurrency 3',
+    cmd: 'git worktree add ../wt-audit -b feat/gemini-audit && cd ../wt-audit && npx -y @google/gemini-cli',
     points: [
       '解决单一终端 Agent 两大死穴：单代理上下文容易撑爆（靠 Gemini 1M 全局吃透），串行改十个模块耗时太久（靠 Orca 舰队并行拆单）。',
       '四阶段黄金流水线：Gemini 全局架构扫描产出依赖 DAG → Orca 自动拉起独立 Git Worktree 沙箱 → 多路免费模型并发改码自测 → Gemini 4 / 3.8 终审 Diff 后合入。',

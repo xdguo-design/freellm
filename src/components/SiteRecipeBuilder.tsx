@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { PageId } from '../data/portalData';
 import {
   CREATION_UNIVERSES,
@@ -142,9 +143,7 @@ export function RecipeOutputConsole({
               aria-label="关闭配方抽屉"
               className="w-7 h-7 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-white hover:bg-white/10"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                close
-              </span>
+              <AppIcon name="close" className="text-title-md" />
             </button>
           )}
         </div>
@@ -217,9 +216,7 @@ export function RecipeOutputConsole({
                 onClick={() => handleCopy(activeText, 'content')}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  {copiedState === 'content' ? 'check' : 'content_copy'}
-                </span>
+                <AppIcon name={copiedState === 'content' ? 'check' : 'content_copy'} className="text-[15px]" />
                 <span>{copiedState === 'content' ? '已复制' : '复制当前件'}</span>
               </button>
               <button
@@ -227,9 +224,7 @@ export function RecipeOutputConsole({
                 onClick={handleDownloadCurrent}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-white/20 text-white hover:bg-white/10 font-label text-label-sm whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  download
-                </span>
+                <AppIcon name="download" className="text-[15px]" />
                 <span>下载本件</span>
               </button>
               <button
@@ -237,9 +232,7 @@ export function RecipeOutputConsole({
                 onClick={handleDownloadFullBundle}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-dark-secondary/50 text-dark-secondary hover:bg-dark-secondary/10 font-label text-label-sm whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  inventory_2
-                </span>
+                <AppIcon name="inventory_2" className="text-[15px]" />
                 <span>打包下载 5 件套</span>
               </button>
             </div>
@@ -255,9 +248,7 @@ export function RecipeOutputConsole({
                 onClick={() => handleCopy(buildShareRecipeUrl(recipe), 'share')}
                 className="inline-flex items-center gap-1 text-dark-secondary hover:underline whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                  {copiedState === 'share' ? 'check' : 'share'}
-                </span>
+                <AppIcon name={copiedState === 'share' ? 'check' : 'share'} className="text-[13px]" />
                 <span>{copiedState === 'share' ? '已复制链接' : '分享配方'}</span>
               </button>
               {onOpenCommunity && (
@@ -304,12 +295,7 @@ export function RecipeOutputConsole({
                   {art.reason}
                 </p>
               </div>
-              <span
-                className="material-symbols-outlined text-title-sm text-light-primary mt-1 shrink-0"
-                aria-hidden="true"
-              >
-                arrow_forward
-              </span>
+              <AppIcon name="arrow_forward" className="text-title-sm text-light-primary mt-1 shrink-0" />
             </button>
           ))}
         </div>
@@ -391,9 +377,7 @@ export function RecipeDrawer({
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-error text-light-on-surface font-mono text-[11px] whitespace-nowrap"
               >
                 <span>{s.name.replace(/ Skill$/i, '')}</span>
-                <span className="material-symbols-outlined text-[12px]" aria-hidden="true">
-                  close
-                </span>
+                <AppIcon name="close" className="text-[12px]" />
               </button>
             ))}
           </div>
@@ -537,10 +521,9 @@ export function SiteRecipeBuilder({
   const currentTheme = getThemeById(recipe.themeId);
 
   return (
-    <section
-      id="section-site-builder"
+    <div
       aria-label="7 步零基础 AI 造物发射台"
-      className="flex flex-col gap-5 scroll-mt-24"
+      className="flex flex-col gap-5"
     >
       {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-3 border-b border-light-outline-variant pb-4">
@@ -590,9 +573,7 @@ export function SiteRecipeBuilder({
                 onClick={handleRandomTheme}
                 className="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  casino
-                </span>
+                <AppIcon name="casino" className="text-[15px]" />
                 <span>随机灵光一现</span>
               </button>
             </div>
@@ -614,14 +595,9 @@ export function SiteRecipeBuilder({
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span
-                        className={`material-symbols-outlined text-[16px] ${
+                      <AppIcon name={u.icon} className={`text-[16px] ${
                           active ? 'text-light-primary' : 'text-light-secondary'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {u.icon}
-                      </span>
+                        }`} />
                       <span className="font-title text-label-lg text-light-on-surface truncate">
                         {u.shortLabel}
                       </span>
@@ -932,7 +908,7 @@ export function SiteRecipeBuilder({
                       }`}
                       aria-hidden="true"
                     >
-                      <span className="material-symbols-outlined text-[14px]">check</span>
+                      <AppIcon name="check" className="text-[14px]" />
                     </span>
                   </button>
                 );
@@ -952,9 +928,7 @@ export function SiteRecipeBuilder({
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-primary/10 border border-light-primary/35 text-light-primary font-mono text-[11px] whitespace-nowrap"
                   >
                     <span>{s.name.replace(/ Skill$/i, '')}</span>
-                    <span className="material-symbols-outlined text-[12px]" aria-hidden="true">
-                      close
-                    </span>
+                    <AppIcon name="close" className="text-[12px]" />
                   </button>
                 ))}
               </div>
@@ -1008,14 +982,9 @@ export function SiteRecipeBuilder({
                         : 'border-light-outline-variant bg-light-surface-container-low/40 hover:border-light-secondary/60'
                     }`}
                   >
-                    <span
-                      className={`material-symbols-outlined text-[18px] mt-0.5 shrink-0 ${
+                    <AppIcon name={b.icon} className={`text-[18px] mt-0.5 shrink-0 ${
                         selected ? 'text-light-secondary' : 'text-light-on-surface-variant'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {b.icon}
-                    </span>
+                      }`} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-title text-[13px] text-light-on-surface truncate">
@@ -1318,6 +1287,6 @@ export function SiteRecipeBuilder({
         onPick={(tId) => applyThemeChoice(tId, 0)}
         onRemove={(tId) => setCompareIds((prev) => prev.filter((id) => id !== tId))}
       />
-    </section>
+    </div>
   );
 }

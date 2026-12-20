@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import { auth } from '../lib/firebase';
 import { getNavConfig } from '../data/navConfig';
 import type { PageId } from '../data/portalData';
@@ -555,9 +556,7 @@ export function WeChatBatchTab({
                 onClick={handleStopBatch}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-error text-white font-label text-label-md hover:opacity-90"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  stop_circle
-                </span>
+                <AppIcon name="stop_circle" className="text-title-sm" />
                 <span>停止批量队列</span>
               </button>
             ) : (
@@ -566,9 +565,7 @@ export function WeChatBatchTab({
                 onClick={handleRunAutoBatch}
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-lg"
               >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  rocket_launch
-                </span>
+                <AppIcon name="rocket_launch" className="text-title-sm" />
                 <span>
                   {pushMode === 'bundle'
                     ? `一键打包自动推送 (${effectiveQueue.length} 篇 → ${plannedBundles.length} 组)`

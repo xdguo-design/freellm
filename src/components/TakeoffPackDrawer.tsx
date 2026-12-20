@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AppIcon } from './AppIcon';
 import type { PageId } from '../data/portalData';
 import { getThemeById } from '../data/themeUniverse';
 import {
@@ -220,9 +221,7 @@ export function TakeoffPackDrawer({
             aria-label="关闭起飞包"
             className="w-9 h-9 rounded hover:bg-sj-surface-low inline-flex items-center justify-center text-light-on-surface-variant shrink-0"
           >
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </header>
 
@@ -310,9 +309,7 @@ export function TakeoffPackDrawer({
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sj-primary-container/60 text-sj-on-primary-container font-label text-label-sm hover:opacity-80"
                     >
                       <span className="max-w-[180px] text-left leading-tight break-words">{sk.name}</span>
-                      <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
-                        close
-                      </span>
+                      <AppIcon name="close" className="text-[13px]" />
                     </button>
                   ))}
                 </div>
@@ -417,9 +414,7 @@ export function TakeoffPackDrawer({
                     onClick={() => copyText(`tweak-${item.label}`, item.text)}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-sj-outline-variant bg-light-surface-container-lowest hover:border-light-primary text-xs text-light-on-surface transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[13px] text-light-primary" aria-hidden="true">
-                      {isCopied ? 'check' : 'content_copy'}
-                    </span>
+                    <AppIcon name={isCopied ? 'check' : 'content_copy'} className="text-[13px] text-light-primary" />
                     <span>{isCopied ? '已复制' : item.label}</span>
                   </button>
                 );
@@ -510,9 +505,7 @@ export function TakeoffPackDrawer({
               onClick={downloadBundle}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-primary text-light-primary bg-white hover:bg-sj-primary-container/30 font-label text-label-md whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                {copiedKey === 'download' ? 'check' : 'download'}
-              </span>
+              <AppIcon name={copiedKey === 'download' ? 'check' : 'download'} className="text-[18px]" />
               <span>{copiedKey === 'download' ? '已下载 .md 文件' : '导出 5 件套文件'}</span>
             </button>
             <button
@@ -520,9 +513,7 @@ export function TakeoffPackDrawer({
               onClick={() => copyText('full', fullBundle)}
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 font-label text-label-md whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                {copiedKey === 'full' ? 'check' : 'content_copy'}
-              </span>
+              <AppIcon name={copiedKey === 'full' ? 'check' : 'content_copy'} className="text-[18px]" />
               <span>{copiedKey === 'full' ? '已复制完整 5 件套' : '一键复制全部 5 件套'}</span>
             </button>
           </div>
