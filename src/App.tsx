@@ -330,6 +330,7 @@ function FreeLLMApp() {
       <TakeoffPackDrawer
         open={recipeDrawerOpen}
         recipe={recipe}
+        onChangeRecipe={setRecipe}
         onClose={() => setRecipeDrawerOpen(false)}
         onNavigate={handleNavigate}
         onRemoveSkill={toggleRecipeSkill}

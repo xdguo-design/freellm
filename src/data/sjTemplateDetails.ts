@@ -1,4 +1,5 @@
 import type { SjTemplate } from './sjGalleryData';
+import { getThemeById } from './themeUniverse';
 
 export interface SjTemplatePalette {
   label: string;
@@ -1018,14 +1019,28 @@ const CURATED_DETAILS: Record<string, Partial<SjTemplateDetail>> = {
 
 export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
   const custom = CURATED_DETAILS[tpl.id];
-  const paletteList: SjTemplatePalette[] = [
-    {
-      label: tpl.defaultColors.label,
-      bg: tpl.defaultColors.bg,
-      accent: tpl.defaultColors.accent,
-    },
-    ...DEFAULT_EXTRA_PALETTES.slice(0, 2),
-  ];
+  // Align modal palettes 1:1 with the template's recipeThemeId palettes so paletteIdx never drifts when entering the Takeoff Pack
+  const themePalettes = getThemeById(tpl.recipeThemeId).palettes;
+  const paletteList: SjTemplatePalette[] =
+    themePalettes.length > 0
+      ? themePalettes.map((p) => ({ label: p.label, bg: p.bg, accent: p.accent }))
+      : [
+          {
+            label: tpl.defaultColors.label,
+            bg: tpl.defaultColors.bg,
+            accent: tpl.defaultColors.accent,
+          },
+          ...DEFAULT_EXTRA_PALETTES.slice(0, 2),
+        ];
+
+  const sanitizeHighlights = (items: SjTemplateHighlight[]): SjTemplateHighlight[] =>
+    items.map((hl) => {
+      if (hl.previewIndex !== undefined && !tpl.secondaryImgs[hl.previewIndex]) {
+        const { previewIndex: _dropIdx, caption: _dropCaption, ...rest } = hl;
+        return rest;
+      }
+      return hl;
+    });
 
   if (custom) {
     return {
@@ -1036,11 +1051,11 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
       headline: custom.headline || tpl.title,
       tagline: custom.tagline || tpl.featureLabel,
       creatorNotes: custom.creatorNotes || [],
-      highlights: custom.highlights || [],
+      highlights: sanitizeHighlights(custom.highlights || []),
       pageModules: custom.pageModules || ['首屏视觉区', '核心内容卡片', '交互筛选', '底部联系'],
       audience: custom.audience || tpl.sceneLabel,
       estimatedTime: custom.estimatedTime || '约 15 分钟出稿',
-      palettes: custom.palettes || paletteList,
+      palettes: paletteList,
     };
   }
 
@@ -1055,7 +1070,7 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
       `这套「${tpl.title}」围绕 ${tpl.sceneLabel} 设计，采用 ${tpl.style} 视觉气质，控制信息密度并放大核心图文比例，打开页面就能立刻看懂主题。`,
       `结构上已经提前预留移动端适配与留白呼吸感，无论发给客户、分享给家人还是自己长期维护，都不需要额外折腾复杂前端框架。`,
     ],
-    highlights: [
+    highlights: sanitizeHighlights([
       {
         heading: '一眼看懂的结构与核心交互',
         body: `围绕「${tpl.featureLabel}」安排首屏重点与交互入口，访客在手机或电脑上都可以 3 秒完成主要浏览与操作。`,
@@ -1068,7 +1083,7 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
         caption: '图：视觉氛围与延展模块参考',
         previewIndex: 1,
       },
-    ],
+    ]),
     pageModules: ['主题首屏视觉', tpl.featureLabel.split('+')[0]?.trim() || '核心内容展厅', tpl.featureLabel.split('+')[1]?.trim() || '互动筛选栏', '隐私与部署指引', '移动端自适应布局'],
     audience: tpl.sceneLabel,
     estimatedTime: '约 15 分钟出稿',

@@ -31,6 +31,25 @@ const QUICK_REWRITE_NOTES = [
   '加一点动效',
 ];
 
+const TARGETED_TWEAK_PROMPTS = [
+  {
+    label: '只改字号留白',
+    text: '请只调整首屏标题字号与模块上下留白，禁止改动配色、组件结构和已有文案，改完后说明改动了哪几行。',
+  },
+  {
+    label: '只换图与文案',
+    text: '请只替换我指定的图片路径和摘要文案，保持原有宽高比、圆角、阴影与响应式布局不变。',
+  },
+  {
+    label: '修手机端横滑',
+    text: '请只针对 390px 手机宽度修复横向溢出或按钮折行，不要改动桌面端（lg 及以上）样式。',
+  },
+  {
+    label: '急救白屏/裂图',
+    text: '当前页面出现白屏或图片裂开，请先排查控制台报错、图片路径大小写与 base 配置，仅做最小修复。',
+  },
+];
+
 export function TakeoffPackDrawer({
   open,
   recipe,
@@ -38,6 +57,7 @@ export function TakeoffPackDrawer({
   onNavigate,
   onRemoveSkill,
   onOpenCommunity,
+  onChangeRecipe,
 }: {
   open: boolean;
   recipe: SiteRecipeState;
@@ -45,6 +65,7 @@ export function TakeoffPackDrawer({
   onNavigate: (page: PageId, subMenu?: string, anchor?: string) => void;
   onRemoveSkill: (slug: string) => void;
   onOpenCommunity: () => void;
+  onChangeRecipe?: (next: SiteRecipeState) => void;
 }) {
   const [activeTab, setActiveTab] = useState<PackTabId>('prompt');
   const [rewriteNotes, setRewriteNotes] = useState<string[]>([]);
@@ -259,6 +280,50 @@ export function TakeoffPackDrawer({
             </div>
           )}
 
+          {/* Beginner Quick-Fill Personalization Card */}
+          {onChangeRecipe && (
+            <div className="rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-title text-title-sm text-light-on-surface">
+                  我的真实信息快速填空（自动写入 PRD 与分步剧本）
+                </span>
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  选填 · 15 秒搞定
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  value={recipe.siteName}
+                  onChange={(e) => onChangeRecipe({ ...recipe, siteName: e.target.value.slice(0, 48) })}
+                  placeholder="网站名称，如：阿木手作咖啡"
+                  className="px-3 py-1.5 rounded-lg border border-sj-outline-variant bg-sj-surface text-xs text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary"
+                />
+                <input
+                  type="text"
+                  value={recipe.creatorName || ''}
+                  onChange={(e) => onChangeRecipe({ ...recipe, creatorName: e.target.value.slice(0, 48) })}
+                  placeholder="我是谁 / 店名 / 品牌署名"
+                  className="px-3 py-1.5 rounded-lg border border-sj-outline-variant bg-sj-surface text-xs text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary"
+                />
+                <input
+                  type="text"
+                  value={recipe.contactInfo || ''}
+                  onChange={(e) => onChangeRecipe({ ...recipe, contactInfo: e.target.value.slice(0, 120) })}
+                  placeholder="联系方式 / 行动按钮（微信号 / 邮箱 / 预约）"
+                  className="px-3 py-1.5 rounded-lg border border-sj-outline-variant bg-sj-surface text-xs text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary"
+                />
+                <input
+                  type="text"
+                  value={recipe.keyHighlights || ''}
+                  onChange={(e) => onChangeRecipe({ ...recipe, keyHighlights: e.target.value.slice(0, 240) })}
+                  placeholder="想放的板块/代表作（如：招牌豆单、价目表、关于我）"
+                  className="px-3 py-1.5 rounded-lg border border-sj-outline-variant bg-sj-surface text-xs text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary"
+                />
+              </div>
+            </div>
+          )}
+
           {/* Quick Tweak Pills */}
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-sm text-light-on-surface-variant">
@@ -279,6 +344,31 @@ export function TakeoffPackDrawer({
                     }`}
                   >
                     {note}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Round-2 Targeted Tweak Prompts */}
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-label-sm text-light-on-surface-variant">
+              第 2 轮防改乱咒语（点一下直接复制局部修改指令）
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {TARGETED_TWEAK_PROMPTS.map((item) => {
+                const isCopied = copiedKey === `tweak-${item.label}`;
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => copyText(`tweak-${item.label}`, item.text)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-sj-outline-variant bg-light-surface-container-lowest hover:border-light-primary text-xs text-light-on-surface transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[13px] text-light-primary" aria-hidden="true">
+                      {isCopied ? 'check' : 'content_copy'}
+                    </span>
+                    <span>{isCopied ? '已复制' : item.label}</span>
                   </button>
                 );
               })}

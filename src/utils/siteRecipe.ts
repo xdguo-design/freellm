@@ -1,4 +1,6 @@
 import type { PageId } from '../data/portalData';
+import { SJ_TEMPLATES } from '../data/sjGalleryData';
+import { getTemplateDetail } from '../data/sjTemplateDetails';
 import {
   TESTED_SKILL_SHOWCASES,
   WATER_RIPPLE_SHOWCASE,
@@ -56,6 +58,10 @@ export interface SiteRecipeState {
   completedWizardSteps: string[];
   selectedTemplateId?: string;
   selectedTemplateTitle?: string;
+  /** Beginner quick-fill personalization fields */
+  creatorName?: string;
+  contactInfo?: string;
+  keyHighlights?: string;
 }
 
 export interface RecipeAgentOption {
@@ -659,6 +665,18 @@ export function normalizeRecipe(input: Partial<SiteRecipeState>): SiteRecipeStat
       typeof input.selectedTemplateTitle === 'string' && input.selectedTemplateTitle.trim()
         ? input.selectedTemplateTitle.slice(0, 48)
         : undefined,
+    creatorName:
+      typeof input.creatorName === 'string' && input.creatorName.trim()
+        ? input.creatorName.slice(0, 48)
+        : undefined,
+    contactInfo:
+      typeof input.contactInfo === 'string' && input.contactInfo.trim()
+        ? input.contactInfo.slice(0, 120)
+        : undefined,
+    keyHighlights:
+      typeof input.keyHighlights === 'string' && input.keyHighlights.trim()
+        ? input.keyHighlights.slice(0, 240)
+        : undefined,
   };
 }
 
@@ -693,19 +711,63 @@ function getActiveContext(recipe: SiteRecipeState) {
   const skills = resolveRecipeSkills(recipe.skillSlugs);
   const blocks = resolveRecipeBlocks(recipe.blockIds);
   const warnings = detectRecipeWarnings(recipe);
-  const name = recipe.siteName.trim() || universe.defaultSiteName;
-  const goal = recipe.siteGoal.trim() || universe.defaultGoal;
-  return { universe, theme, palette, agent, storage, publishMode, deploy, skills, blocks, warnings, name, goal };
+  const selectedTemplate = recipe.selectedTemplateId
+    ? SJ_TEMPLATES.find((t) => t.id === recipe.selectedTemplateId)
+    : undefined;
+  const selectedDetail = selectedTemplate ? getTemplateDetail(selectedTemplate) : undefined;
+  const name = recipe.siteName.trim() || selectedTemplate?.shortTitle || universe.defaultSiteName;
+  const goal = recipe.siteGoal.trim() || selectedTemplate?.prompt || universe.defaultGoal;
+  return {
+    universe,
+    theme,
+    palette,
+    agent,
+    storage,
+    publishMode,
+    deploy,
+    skills,
+    blocks,
+    warnings,
+    selectedTemplate,
+    selectedDetail,
+    name,
+    goal,
+  };
 }
 
 export function buildSitePrd(recipe: SiteRecipeState): string {
-  const { universe, theme, palette, agent, storage, publishMode, deploy, skills, blocks, warnings, name, goal } =
-    getActiveContext(recipe);
+  const {
+    universe,
+    theme,
+    palette,
+    agent,
+    storage,
+    publishMode,
+    deploy,
+    skills,
+    blocks,
+    warnings,
+    selectedTemplate,
+    selectedDetail,
+    name,
+    goal,
+  } = getActiveContext(recipe);
 
   const skillRows =
     skills.length > 0
       ? skills.map((s) => `| \`${s.slug}\` | ${s.categoryLabel} | ${s.tagline} | ${s.pitfallTip} |`).join('\n')
       : '| 默认基础动效 | 排版过渡 | 克制的悬停与滚动切换 | 保持零重排与高可读性 |';
+
+  const templateHeaderLine = selectedTemplate
+    ? `\n> 00 选定模板：**${selectedTemplate.title}**（${selectedTemplate.style} · ${selectedTemplate.sceneLabel}）`
+    : '';
+
+  const templateModuleRows =
+    selectedDetail && selectedDetail.pageModules.length > 0
+      ? `### 选定模板核心页面模块（${selectedTemplate?.shortTitle}）\n${selectedDetail.pageModules
+          .map((mod, idx) => `${idx + 1}. **${mod}**`)
+          .join('\n')}\n\n### 附加功能积木\n`
+      : '';
 
   const blockRows =
     blocks.length > 0
@@ -717,9 +779,17 @@ export function buildSitePrd(recipe: SiteRecipeState): string {
       ? `\n## 7. 组合兼容与隐私提醒\n${warnings.map((w) => `- ${w.level === 'warn' ? '⚠️' : '💡'} ${w.message}`).join('\n')}\n`
       : '';
 
+  const personalLines = [
+    recipe.creatorName ? `- **我是谁 / 店名 / 品牌**：${recipe.creatorName}` : '',
+    recipe.contactInfo ? `- **联系方式 / 行动入口**：${recipe.contactInfo}` : '',
+    recipe.keyHighlights ? `- **核心板块 / 代表作**：${recipe.keyHighlights}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   return `# ${name} — 7 步上线级产品需求文档（PRD）
 
-> 生成于：FreeLLM 7 步 AI 造物发射台（\`freellm.top\`）
+> 生成于：FreeLLM 7 步 AI 造物发射台（\`freellm.top\`）${templateHeaderLine}
 > 01 作品与风格：**${universe.label}** · **${theme.name}**（${theme.styleLabel} · ${palette.label}）
 > 04 AI 搭档：**${agent.name}**（${agent.modelPair}）
 > 05 数据存储：**${storage.name}**（${storage.cost}）
@@ -727,17 +797,17 @@ export function buildSitePrd(recipe: SiteRecipeState): string {
 
 ## 1. 项目定位与目标
 - **项目名称**：${name}
-- **一句话定位**：${goal}
+- **一句话定位**：${goal}${personalLines ? `\n${personalLines}` : ''}
 - **成功标准**：打开 3 秒看懂主题、手机与电脑端都美观流畅、可直接发给朋友/家人/客户一起玩。
 
 ## 2. 视觉与设计系统
 - **美学流派**：${theme.styleLabel}（${theme.tagline}）
 - **版式骨架**：\`${theme.layout}\` · 密度：**${DENSITY_LABELS[recipe.density]}** · 字体性格：**${FONT_LABELS[recipe.fontStyle]}** · 动效强度：**${MOTION_LABELS[recipe.motionLevel]}**
 - **配色板（${palette.label}）**：背景 \`${palette.bg}\` / 卡片 \`${palette.surface}\` / 强调色 \`${palette.accent}\` / 主文字 \`${palette.text}\` / 次文字 \`${palette.muted}\` / 边框 \`${palette.border}\`
-- **硬性审美约束**：大图主视觉 + 卡片摘要最多 2 行 + 点击详情展开；正文对比度 >= 4.5:1；按钮与导航单行不折行。
+- **防翻车审美硬规则**：主标题 / 副标题 / 正文字号至少保持 2.2 : 1.3 : 1 层级；中文正文行高 1.65–1.75；禁用廉价紫蓝渐变与过度霓虹发光；单屏卡片不超过 4 列且摘要最多 2 行（超出省略并支持点击展开）；390px 手机端自动单列并保证按钮不折行、正文对比度 >= 4.5:1。
 
-## 3. 功能积木清单
-${blockRows}
+## 3. 页面模块与功能积木清单
+${templateModuleRows}${blockRows}
 
 ## 4. 选中动效清单（可上线 6 大标准）
 | Skill 标识 | 分类 | 效果说明 | 防翻车红线 |
@@ -760,9 +830,33 @@ ${warningSection}`;
 }
 
 export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
-  const { universe, theme, palette, agent, storage, publishMode, deploy, skills, blocks, name, goal } =
-    getActiveContext(recipe);
+  const {
+    universe,
+    theme,
+    palette,
+    agent,
+    storage,
+    publishMode,
+    deploy,
+    skills,
+    blocks,
+    selectedTemplate,
+    selectedDetail,
+    name,
+    goal,
+  } = getActiveContext(recipe);
   const blockList = blocks.map((b) => `「${b.name}」`).join('、') || '基础导航与展示卡片';
+  const templateModuleLine =
+    selectedTemplate && selectedDetail && selectedDetail.pageModules.length > 0
+      ? `\n- 参考样板：${selectedTemplate.title}（${selectedTemplate.featureLabel}）\n- 必须完整保留的页面模块：${selectedDetail.pageModules.map((m) => `「${m}」`).join('、')}`
+      : '';
+  const personalPromptLine = [
+    recipe.creatorName ? `- 署名 / 品牌：${recipe.creatorName}` : '',
+    recipe.contactInfo ? `- 联系方式 / CTA：${recipe.contactInfo}` : '',
+    recipe.keyHighlights ? `- 优先展示的内容/代表作：${recipe.keyHighlights}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
   const skillList =
     skills.map((s) => `\`${s.slug}\`（${s.tagline}；红线：${s.pitfallTip}）`).join('\n  - ') || '仅使用柔和悬停过渡';
 
@@ -771,9 +865,9 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
 === 第 1 步 / 搭骨架与存储（先保证能跑）===
 你是一位资深全栈前端工程师。我要用 React + TypeScript + Vite + Tailwind CSS 打造一个【${universe.label}】：
 - 项目名称：${name}
-- 目标定位：${goal}
+- 目标定位：${goal}${personalPromptLine ? `\n${personalPromptLine}` : ''}${templateModuleLine}
 - 数据存储方案：${storage.name}（${storage.summary}）
-- 请先规划清晰目录并实现基础页面骨架与真实中文示例内容，确保 \`npm run build\` 通过。
+- 请先规划清晰目录并实现以上页面模块骨架与真实中文示例内容，确保 \`npm run build\` 通过。
 
 === 第 2 步 / 注入主题皮肤与设计规范（定高级颜值）===
 现在严格按「${theme.name} · ${theme.styleLabel}」给整个应用换装：
@@ -782,7 +876,7 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
   - 主强调色：${palette.accent}（柔和底：${palette.accentSoft}）
   - 正文主色：${palette.text} / 辅助字色：${palette.muted} / 细边框：${palette.border}
 - 字体性格：${FONT_LABELS[recipe.fontStyle]}；排版密度：${DENSITY_LABELS[recipe.density]}
-- 要求：主视觉突出、卡片摘要最多 2 行、详情用抽屉/弹窗展示、所有按钮单行不换行。
+- 防翻车审美硬规则：主视觉突出；主标题与正文拉开清晰字号层级，中文行高 1.65–1.75；禁止廉价紫蓝渐变；卡片摘要最多 2 行并支持点击弹窗/抽屉看详情；所有按钮与导航单行不换行；移动端 390px 自动单列。
 
 === 第 3 步 / 装配功能积木与可上线动效（赋予灵魂）===
 在不破坏布局的前提下，实现以下功能积木：${blockList}。
@@ -793,11 +887,16 @@ export function buildStepByStepPrompts(recipe: SiteRecipeState): string {
 === 第 4 步 / 适配、GitHub 上传与上线检查（${publishMode.label} → ${deploy.name}）===
 1. 检查 390px 手机端和 1440px 桌面端，确保无溢出、对比度 >= 4.5:1。
 2. 同步 \`index.html\` 的 \`<title>\`、\`description\` 与分享元数据。
-3. 确认构建零报错，并给我一份「GitHub 推送 + ${deploy.name} 发布」的傻瓜检查步骤（${deploy.cost}）。`;
+3. 确认构建零报错，并给我一份「GitHub 推送 + ${deploy.name} 发布」的傻瓜检查步骤（${deploy.cost}）。
+
+=== 第 5 步 / 第 2~N 轮防改乱微调咒语（需要局部修改时直接复制）===
+- 【只改字号/留白】：「请只调整首屏标题字号与模块上下留白，禁止改动配色、组件结构和已有文案，改完后说明改动了哪几行。」
+- 【只换图片/文案】：「请只替换第 X 张卡片的配图路径和摘要文案，保持原有宽高比、圆角与响应式布局不变。」
+- 【修手机端适配】：「请只针对 390px 宽度修复按钮折行或横向溢出，不要改动桌面端（lg 及以上）样式。」`;
 }
 
 export function buildDesignTokensOutput(recipe: SiteRecipeState): string {
-  const { theme, palette } = getActiveContext(recipe);
+  const { theme, palette, selectedTemplate } = getActiveContext(recipe);
   const fontStack =
     recipe.fontStyle === 'serif'
       ? '"Noto Serif SC", "Songti SC", Georgia, serif'
@@ -813,8 +912,9 @@ export function buildDesignTokensOutput(recipe: SiteRecipeState): string {
         ? '14px'
         : '8px';
   const sectionPad = recipe.density === 'airy' ? '4.5rem' : recipe.density === 'compact' ? '2rem' : '3rem';
+  const tplPrefix = selectedTemplate ? `${selectedTemplate.shortTitle} · ` : '';
 
-  return `/* ${theme.name} · ${palette.label} — 设计 Tokens（可直接放进 src/index.css） */
+  return `/* ${tplPrefix}${theme.name} · ${palette.label} — 设计 Tokens（可直接放进 src/index.css） */
 :root {
   --site-bg: ${palette.bg};
   --site-surface: ${palette.surface};
@@ -903,6 +1003,19 @@ ${ghBlock}${vpsNote}
 - [ ] **手机真机测试**：用微信自带浏览器点开一次，检查文字大小、按钮点击与滚动流畅度。
 - [ ] **分享卡片测试**：发到微信「文件传输助手」，检查标题、简介和封面图是否好看。
 - [ ] **动效护栏测试**：系统开启「减弱动态效果」时，页面是否依然完整美观。${privacyExtra}
+
+## 零帧起手必备素材包（除了提示词，提前备好这 5 样）
+- [ ] **真实文案**：1 句抬头简介 + 3~5 条核心卖点/作品说明 + 联系方式（避免上线后还留着 AI 示例字）。
+- [ ] **高清无水印图片**：头像 / 门头 / 产品图建议先用 TinyPNG 压缩到 300KB 以内，统一放在 \`images/\` 目录。
+- [ ] **图标与分享图**：1 张方形头像/Logo 作为 \`favicon\`，1 张 \`1200×630\` 横图作为 \`og:image\` 微信分享卡片。
+- [ ] **运行骨架二选一**：完全不想装环境 → 让 AI 输出「单文件 \`index.html\`」双击即可打开；准备长期迭代 → 用 Trae / Cursor 建 Vite 工程。
+- [ ] **轻量免运维后端（如需收表单/预约/RSVP）**：纯静态页面存不了提交数据，推荐免费方案：Netlify Forms（\`data-netlify="true"\`）、Formspree、Cloudflare Workers 或直接贴飞书多维表格表单链接。
+
+## 常见报错排障急救卡（直接复制发给 AI）
+- **页面白屏**：「双击打开或部署后页面白屏，请检查相对路径、控制台报错与 \`base\` 配置，只修复导致白屏的最小改动。」
+- **图片裂开**：「部分图片显示失败，请统一检查图片路径是否大小写一致，并给出本地 \`./images/\` 放置规范。」
+- **手机端横向溢出**：「390px 宽度出现左右晃动/按钮换行，请找出超宽元素并加上响应式折行，不要改桌面端。」
+- **以后只想改一句话/换图**：「请只替换指定文案或图片路径，禁止重新生成整页、禁止改动配色与布局结构。」
 
 ## 07 邀请朋友一起玩
 - 欢迎关注公众号：**${COMMUNITY_CONTACT.wechatAccountName}**

@@ -153,6 +153,11 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   'b2b-quote-deal',
   'christmas-qr-tree',
   'advent-calendar',
+  // Also hidden until bespoke unique covers replace reused skill/site artwork
+  'smart-factory-iot',
+  'alpine-camp-booking',
+  'keynote-event-page',
+  'pc-tower-launch',
 ]);
 
 const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.id));
@@ -355,7 +360,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             先喜欢上一个样子，再把它变成你的。
           </h1>
           <p className="text-sm text-slate-500">
-            精选 12 套高频可交互样板，按分类浏览共 {SJ_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
+            精选 12 套高频可交互样板，按分类浏览共 {VETTED_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
           </p>
         </div>
 
