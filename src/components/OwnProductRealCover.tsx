@@ -216,59 +216,62 @@ function AppointmentReal() {
 
 function IhReal() {
   return (
-    <div className="own-anim-pan flex flex-col w-full h-full bg-[#F4F9FC] text-slate-800">
-      <div className={`flex items-center gap-[2cqw] px-[3cqw] py-[1.6cqw] pr-[30cqw] bg-white border-b border-slate-200 whitespace-nowrap ${S}`}>
-        <span className={`font-bold text-sky-700 ${T}`}>云杉市第一人民医院 · 互联网医院</span>
-        {['在线挂号', '智能导诊', '科室介绍', '专家团队', '陪诊预约', '报告查询'].map((m, i) => (
-          <span key={m} className={i === 0 ? 'text-sky-700 font-semibold' : 'text-slate-500'}>{m}</span>
-        ))}
-        <span className="ml-auto text-slate-400">服务热线 0571-8800-1234</span>
+    <div className="own-anim-pan flex flex-col w-full h-full bg-[#F7FAFC] text-slate-800">
+      <div className={`flex items-center px-[2.5cqw] py-[0.9cqw] pr-[30cqw] bg-slate-50 border-b border-slate-200 text-slate-500 whitespace-nowrap ${S}`}>
+        <span>云杉智慧医院互联网门户 · 门诊时间 08:00 - 17:30</span>
+        <span className="ml-auto">24小时急诊急救：010-8800-9120</span>
       </div>
-      <main className="flex-1 px-[3.5cqw] py-[2.6cqw] flex flex-col">
-        <div className="flex items-start gap-[2.5cqw]">
-          <div className="own-anim-in" style={d(0)}>
-            <div className={`text-sky-600 font-medium whitespace-nowrap ${S}`}>云杉市第一人民医院 · 互联网医院</div>
-            <div className={`mt-[0.6cqw] font-bold text-slate-900 whitespace-nowrap text-[4.6cqw] leading-tight`}>足不出户 看名医</div>
-            <div className={`mt-[0.8cqw] text-slate-500 whitespace-nowrap ${S}`}>在线挂号、视频问诊、慢病续方、报告查询——与院内 HIS 实时同步</div>
-            <div className="mt-[1.6cqw] flex gap-[1.2cqw]">
-              <span className={`rounded-full bg-sky-600 text-white px-[2.2cqw] py-[0.8cqw] font-semibold whitespace-nowrap ${S}`}>立即挂号</span>
-              <span className={`rounded-full bg-white border border-sky-200 text-sky-700 px-[2.2cqw] py-[0.8cqw] font-semibold whitespace-nowrap ${S}`}>症状自查 · 智能导诊</span>
-            </div>
-          </div>
-          <div className="ml-auto grid grid-cols-3 gap-[1.2cqw]">
-            <Stat n="128" label="今日可约号源" color="#0369A1" i={1} />
-            <Stat n="24" label="在线医生" color="#047857" i={2} />
-            <Stat n="6分钟" label="平均接诊等待" color="#EA580C" i={3} />
-          </div>
+      <div className={`flex items-center gap-[1.8cqw] px-[2.5cqw] py-[1.2cqw] bg-white whitespace-nowrap ${S}`}>
+        <span className="flex items-center gap-[0.9cqw]">
+          <span className="w-[3.4cqw] h-[3.4cqw] rounded-[0.9cqw] bg-teal-500 text-white flex items-center justify-center font-bold text-[2.4cqw]">✚</span>
+          <span>
+            <span className={`block font-bold text-slate-900 leading-tight ${T}`}>云杉互联网医院</span>
+            <span className="block text-slate-400 leading-tight">智能预问诊与导诊中心</span>
+          </span>
+        </span>
+        {['门诊首页', '智能预问诊', '科室介绍', '专家医生', '预约挂号', '我的看诊', '陪诊服务'].map((m, i) => (
+          <span key={m} className={i === 0 ? 'text-sky-700 font-semibold border-b-2 border-sky-600 pb-[0.3cqw]' : 'text-slate-600'}>{m}</span>
+        ))}
+        <span className="ml-auto rounded-md border border-slate-300 px-[1.4cqw] py-[0.5cqw] text-slate-600">登录 / 注册</span>
+      </div>
+      <div className="relative overflow-hidden" style={{ height: '38%' }}>
+        <img src="/ih-hero.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(8,47,73,.88) 0%, rgba(8,47,73,.62) 52%, rgba(8,47,73,.05) 100%)' }} />
+        <div className="relative px-[3cqw] pt-[2.4cqw] text-white">
+          <span className={`rounded border border-white/50 px-[1.2cqw] py-[0.4cqw] whitespace-nowrap ${S}`}>云杉智慧医院 · 互联网门诊综合平台</span>
+          <div className="own-anim-in mt-[1.2cqw] font-bold whitespace-nowrap text-[3.9cqw] leading-tight" style={d(0)}>科学分诊导医，让每一次就诊更从容</div>
+          <div className={`own-anim-in mt-[0.8cqw] text-white/85 whitespace-nowrap ${S}`} style={d(1)}>智能预问诊结构化摘要、临床专科精准推荐、在线挂号及电子病历回溯一体化服务</div>
         </div>
-        <div className="mt-[2.2cqw] grid grid-cols-6 gap-[1.3cqw]">
+      </div>
+      <main className="flex-1 px-[2.5cqw] py-[1.6cqw] flex flex-col">
+        <div className="grid grid-cols-4 gap-[1.3cqw]">
           {[
-            ['在线挂号', '选科室·选医生·选时段', '#0284C7'],
-            ['视频问诊', '足不出户面对面', '#059669'],
-            ['慢病续方', '复诊开药配送到家', '#7C3AED'],
-            ['报告查询', '检验检查结果', '#DB2777'],
-            ['陪诊预约', '院内陪诊一对一', '#B45309'],
-            ['我的就诊', '记录·处方·发票', '#0F766E'],
+            ['智能预问诊', '不知道挂什么科？先描述症状', '#0284C7'],
+            ['预约挂号', '按科室或专家在班次号预约', '#0F766E'],
+            ['就医记录', '查看门诊预约、病历与处方', '#7C3AED'],
+            ['健康档案', '就诊史、过敏史与家庭成员', '#B45309'],
           ].map(([h, b, c], i) => (
-            <div key={h} className="own-anim-in own-anim-float rounded-[1.4cqw] bg-white border border-sky-100 px-[1.3cqw] py-[1.6cqw] shadow-sm" style={d(i + 2)}>
+            <div key={h} className="own-anim-in own-anim-float rounded-[1.2cqw] bg-white border border-slate-200 px-[1.5cqw] py-[1.3cqw] shadow-sm" style={d(i + 1)}>
               <div className={`font-semibold whitespace-nowrap ${T}`} style={{ color: c }}>{h}</div>
-              <div className={`mt-[0.6cqw] text-slate-500 whitespace-nowrap ${S}`}>{b}</div>
+              <div className={`mt-[0.5cqw] text-slate-500 whitespace-nowrap ${S}`}>{b}</div>
             </div>
           ))}
         </div>
-        <div className="own-anim-in mt-[2cqw] rounded-[1.5cqw] bg-white border border-slate-200 px-[2cqw] py-[1.4cqw] flex items-center gap-[1.2cqw] shadow-sm" style={d(5)}>
-          <span className={`font-semibold text-slate-800 whitespace-nowrap ${S}`}>不舒服？先查一查</span>
-          <span className={`text-slate-400 whitespace-nowrap ${S}`}>如：头痛、咳嗽、胃痛…</span>
-          {['头痛', '发热', '咳嗽', '胃痛', '失眠'].map((w) => (
-            <span key={w} className={`rounded-full bg-sky-50 text-sky-700 px-[1.2cqw] py-[0.4cqw] whitespace-nowrap ${S}`}>{w}</span>
-          ))}
-          <span className={`ml-auto shrink-0 rounded-full bg-orange-500 text-white px-[2cqw] py-[0.7cqw] font-semibold whitespace-nowrap ${S}`}>智能导诊</span>
+        <div className="own-anim-in mt-[1.5cqw] rounded-[1.2cqw] bg-white border border-slate-200 px-[1.8cqw] py-[1.3cqw] shadow-sm" style={d(4)}>
+          <div className={`font-semibold text-slate-800 whitespace-nowrap ${S}`}>症状自查问诊</div>
+          <div className="mt-[0.9cqw] flex items-center gap-[1cqw]">
+            <span className={`flex-1 rounded-md border border-slate-200 px-[1.4cqw] py-[0.8cqw] text-slate-400 whitespace-nowrap ${S}`}>输入您的不适症状（例如：胸闷气短、胃部反酸），为您匹配就诊科室</span>
+            <span className={`rounded-md bg-sky-700 text-white px-[2cqw] py-[0.8cqw] font-semibold whitespace-nowrap ${S}`}>开始问诊</span>
+            {['咳嗽发热', '感冒发烧', '头晕头痛', '关节疼痛'].map((w) => (
+              <span key={w} className={`rounded-full bg-sky-50 text-sky-700 px-[1.2cqw] py-[0.5cqw] whitespace-nowrap ${S}`}>{w}</span>
+            ))}
+          </div>
         </div>
-        <div className={`mt-[1.9cqw] flex items-center gap-[1cqw] text-slate-600 whitespace-nowrap ${S}`}>
-          {['01 注册绑卡', '02 在线挂号', '03 视频问诊', '04 处方配送'].map((x, i) => (
-            <span key={x} className="own-anim-in rounded-full bg-white border border-slate-200 px-[1.5cqw] py-[0.55cqw]" style={d(i + 6)}>{x}</span>
+        <div className={`mt-auto flex items-center gap-[1cqw] text-slate-600 whitespace-nowrap ${S}`}>
+          {['① 线上预问诊', '② 确认摘要挂号', '③ 线上缴费', '④ 按时到院报到'].map((x, i) => (
+            <span key={x} className="own-anim-in rounded-full bg-white border border-slate-200 px-[1.5cqw] py-[0.55cqw]" style={d(i + 5)}>{x}</span>
           ))}
-          <span className="ml-auto rounded-full bg-emerald-50 text-emerald-700 px-[1.4cqw] py-[0.55cqw]">视频问诊延长至 21:00</span>
+          <span className="ml-auto rounded-full bg-rose-50 text-rose-600 px-[1.4cqw] py-[0.55cqw]">陪诊服务全新上线 NEW</span>
         </div>
       </main>
     </div>
