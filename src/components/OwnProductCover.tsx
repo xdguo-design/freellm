@@ -1,5 +1,6 @@
 import React from 'react';
 import type { SjTemplate } from '../data/sjGalleryData';
+import { OwnProductRealCover } from './OwnProductRealCover';
 
 export type OwnProductIconKind = NonNullable<SjTemplate['ownProductIcon']>;
 
@@ -64,16 +65,8 @@ export function OwnProductIcon({
   );
 }
 
-const ACCENTS: Record<OwnProductIconKind, string> = {
-  'ai-assistant': '#2DD4BF',
-  ehr: '#38BDF8',
-  appointment: '#34D399',
-  'internet-hospital': '#FB923C',
-};
-
 /**
- * 自研产品动态封面：封面图缓推 + 呼吸光晕 + 图标徽章 + 在线状态点，
- * 每类产品叠一层专属微动效（对话点 / 心电线 / 号源格 / 问诊脉冲）。
+ * 自研产品封面：真实页面复刻（OwnProductRealCover）+ 悬停缓推 + 左下角图标徽章。
  */
 export function OwnProductCover({
   template,
@@ -85,118 +78,18 @@ export function OwnProductCover({
   large?: boolean;
 }) {
   const kind = template.ownProductIcon || 'ai-assistant';
-  const accent = ACCENTS[kind];
   return (
-    <div className="relative w-full h-full overflow-hidden bg-slate-950">
-      <img
-        src={template.img}
-        alt={template.title}
-        referrerPolicy="no-referrer"
-        loading={large ? 'eager' : 'lazy'}
-        className={`w-full h-full object-cover transition-transform duration-[1400ms] ease-out motion-reduce:transition-none ${
-          hovered ? 'scale-[1.07]' : 'scale-[1.02]'
-        }`}
-      />
-      {/* 呼吸光晕 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mix-blend-screen anim-aurora-breathe-slow motion-reduce:animate-none"
-        style={{
-          background: `radial-gradient(ellipse 55% 45% at 50% 62%, ${accent}33 0%, transparent 70%)`,
-        }}
-      />
-      {/* 底部渐隐，保证徽章可读 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent"
-      />
-
-      {/* 专属微动效 */}
-      {kind === 'ai-assistant' && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[7%] top-[10%] flex items-center gap-1 rounded-full bg-slate-950/55 px-2.5 py-1.5 backdrop-blur-md"
-        >
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="w-1.5 h-1.5 rounded-full animate-bounce motion-reduce:animate-none"
-              style={{ backgroundColor: accent, animationDelay: `${i * 180}ms` }}
-            />
-          ))}
-        </div>
-      )}
-      {kind === 'ehr' && (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 120 28"
-          className="pointer-events-none absolute right-[5%] top-[8%] w-[34%] max-w-[150px] opacity-90"
-          fill="none"
-        >
-          <path
-            d="M2 16h22l5-9 7 16 5-7h18l5-9 7 16 5-7h42"
-            stroke={accent}
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="220"
-            className="anim-own-ecg motion-reduce:animate-none"
-          />
-        </svg>
-      )}
-      {kind === 'appointment' && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[6%] top-[9%] grid grid-cols-4 gap-1 rounded-lg bg-slate-950/45 p-1.5 backdrop-blur-md"
-        >
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span
-              key={i}
-              className="w-2.5 h-2.5 rounded-[3px] anim-own-slot motion-reduce:animate-none"
-              style={{
-                backgroundColor: i === 5 ? accent : 'rgba(255,255,255,0.28)',
-                animationDelay: `${i * 260}ms`,
-              }}
-            />
-          ))}
-        </div>
-      )}
-      {kind === 'internet-hospital' && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[8%] top-[10%] flex items-center justify-center"
-        >
-          <span
-            className="w-6 h-6 rounded-full animate-ping motion-reduce:animate-none"
-            style={{ backgroundColor: `${accent}55`, animationDuration: '2.4s' }}
-          />
-          <span
-            className="absolute w-2.5 h-2.5 rounded-full ring-2 ring-white/80"
-            style={{ backgroundColor: accent }}
-          />
-        </span>
-      )}
-
-      {/* 图标徽章 + 自研产品标识 */}
-      <div className="pointer-events-none absolute bottom-2.5 left-2.5 flex items-center gap-2">
-        <span
-          className={`inline-flex items-center justify-center rounded-xl bg-white/92 text-slate-900 shadow-lg ring-1 ring-black/5 backdrop-blur-md ${
-            large ? 'w-12 h-12' : 'w-9 h-9'
-          }`}
-          style={{ color: template.defaultColors.accent }}
-        >
-          <OwnProductIcon kind={kind} className={large ? 'w-7 h-7' : 'w-5 h-5'} />
-        </span>
-        <span className="flex flex-col leading-tight">
-          <span className={`font-semibold text-white drop-shadow ${large ? 'text-base' : 'text-[12px]'}`}>
-            {template.shortTitle}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-white/85">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
-            自研产品
-          </span>
-        </span>
+    <div className="relative w-full h-full overflow-hidden bg-white">
+      <div className={`absolute inset-0 transition-transform duration-[1400ms] ease-out motion-reduce:transition-none ${hovered ? 'scale-[1.03]' : 'scale-100'}`}>
+        <OwnProductRealCover kind={kind} large={large} />
       </div>
+      {/* 左下角精致图标徽章（不遮挡真实界面主体） */}
+      <span
+        className={`pointer-events-none absolute bottom-2 left-2 inline-flex items-center justify-center rounded-lg bg-white/92 shadow-md ring-1 ring-black/5 backdrop-blur-md ${large ? 'w-10 h-10' : 'w-7 h-7'}`}
+        style={{ color: template.defaultColors.accent }}
+      >
+        <OwnProductIcon kind={kind} className={large ? 'w-6 h-6' : 'w-4 h-4'} />
+      </span>
     </div>
   );
 }
