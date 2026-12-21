@@ -1313,7 +1313,7 @@
 
 /* 自研产品真实页面封面动效 */
 @keyframes ownFadeUp { from { opacity: 0; transform: translateY(1.2cqw); } to { opacity: 1; transform: translateY(0); } }
-@keyframes ownPan { 0%,100% { transform: scale(1.005) translateX(0); } 50% { transform: scale(1.02) translateX(-0.4%); } }
+@keyframes ownPan { 0%,100% { transform: scale(1.0) translateX(0); } 50% { transform: scale(1.01) translateX(-0.25%); } }
 @keyframes ownBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes ownBlockPop { 0% { opacity: .25; transform: scale(.92); } 55% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes ownFloatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.7cqw); } }
