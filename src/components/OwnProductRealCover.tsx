@@ -78,79 +78,61 @@ function LyraReal() {
 }
 
 function EhrReal() {
+  const cards: Array<[string, string, string]> = [
+    ['医生站', '进入门诊医生站', '#059669'],
+    ['门诊医生站', '接诊、开立医嘱与处方', '#7C3AED'],
+    ['挂号分诊台', '分诊叫号与候诊队列', '#0F766E'],
+    ['收费工作台', '门诊收费业务处理', '#D97706'],
+    ['退费工作台', '门诊退费业务处理', '#EA580C'],
+    ['科室维护', '管理医院科室信息', '#0369A1'],
+    ['人员维护', '管理系统人员信息', '#DB2777'],
+    ['角色维护', '管理系统角色权限', '#DC2626'],
+    ['工作组维护', '管理工作组配置', '#4F46E5'],
+  ];
   return (
-    <div className="own-anim-pan flex w-full h-full bg-[#F5F8FA] text-slate-800">
-      <aside className="w-[23%] shrink-0 bg-[#0B3B54] text-slate-300 px-[2.2cqw] py-[3cqw] flex flex-col gap-[1.3cqw]">
-        <div className={`text-white font-bold whitespace-nowrap ${T}`}>HIS 医院信息系统</div>
-        <div className={`rounded-[1cqw] bg-white/10 px-[1.4cqw] py-[1cqw] ${S}`}>
-          <div className="text-white font-semibold whitespace-nowrap">陈立峰 · D001</div>
-          <div className="text-slate-300 whitespace-nowrap mt-[0.3cqw]">呼吸内科 · 门诊组</div>
+    <div className="own-anim-pan flex w-full h-full bg-[#F6F8FB] text-slate-800">
+      <aside className="w-[21%] shrink-0 bg-white border-r border-slate-200 px-[2cqw] py-[2.6cqw] flex flex-col gap-[1.2cqw]">
+        <div>
+          <div className={`font-bold text-slate-900 whitespace-nowrap ${T}`}><span className="text-emerald-600">✚</span> HIS</div>
+          <div className={`text-slate-400 whitespace-nowrap ${S}`}>医院信息系统</div>
         </div>
-        {['医生站', '门诊医生站', '门诊检查预约', '通知'].map((m, i) => (
-          <div key={m} className={`px-[1cqw] py-[0.6cqw] rounded-md whitespace-nowrap ${S} ${i === 1 ? 'bg-white/15 text-white font-semibold' : ''}`}>{m}</div>
+        <div className={`rounded-[1cqw] bg-slate-50 px-[1.3cqw] py-[1cqw] ${S}`}>
+          <div className="font-semibold text-slate-900 whitespace-nowrap">巴拉巴拉</div>
+          <div className="text-sky-600 whitespace-nowrap mt-[0.3cqw]">系统管理员</div>
+          <div className="mt-[0.7cqw] rounded-md border border-slate-200 bg-white px-[1cqw] py-[0.5cqw] text-slate-600 whitespace-nowrap">● 心血管内科门诊组</div>
+        </div>
+        <div className={`text-slate-500 whitespace-nowrap ${S}`}>☆ 常用菜单</div>
+        {['医技预约', '医技排班', '医生站'].map((m, i) => (
+          <div key={m} className={`px-[1cqw] py-[0.55cqw] rounded-md whitespace-nowrap ${S} ${i === 2 ? 'bg-amber-50 text-amber-800 font-semibold' : 'text-slate-600'}`}>医&nbsp;&nbsp;{m}</div>
         ))}
-        <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>内网部署 · 全程留痕</div>
+        <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>🔔 通知</div>
       </aside>
-      <main className="flex-1 px-[3cqw] py-[2.8cqw] flex flex-col min-w-0">
-        <div className="flex items-center gap-[1.2cqw] pr-[30cqw]">
-          <span className={`font-bold text-slate-900 whitespace-nowrap text-[2.8cqw]`}>门诊医生站</span>
-          <span className={`text-slate-500 whitespace-nowrap ${S}`}>接诊 · 开立医嘱与处方</span>
-          <span className={`ml-auto inline-flex items-center gap-[0.6cqw] rounded-full bg-emerald-50 text-emerald-700 px-[1.4cqw] py-[0.5cqw] whitespace-nowrap ${S}`}>
-            <span className="w-[1cqw] h-[1cqw] rounded-full bg-emerald-500 animate-pulse" />系统在线
-          </span>
+      <main className="flex-1 px-[2.8cqw] py-[2.4cqw] flex flex-col min-w-0">
+        <div className="own-anim-in rounded-[1.5cqw] border border-sky-100 p-[2cqw] shadow-sm" style={{ ...d(0), background: 'linear-gradient(115deg,#EFF6FF,#F0FDF9 55%,#ECFDF5)' }}>
+          <div className="flex items-start gap-[1.2cqw] pr-[28cqw]">
+            <div>
+              <div className={`text-sky-700 whitespace-nowrap ${S}`}>医院信息系统 · 工作台</div>
+              <div className={`mt-[0.5cqw] font-bold text-slate-900 whitespace-nowrap text-[3.4cqw] leading-tight`}>下午好，管理员 ☕</div>
+              <div className={`mt-[0.6cqw] text-slate-500 whitespace-nowrap ${S}`}>累了就歇一歇，效率从来不是熬出来的。· 今日晴</div>
+            </div>
+            <div className="ml-auto flex gap-[1cqw]">
+              <span className={`rounded-[1cqw] bg-white/80 border border-sky-100 px-[1.4cqw] py-[0.8cqw] whitespace-nowrap ${S}`}><b className="text-sky-700 text-[2.4cqw]">55</b> 可用入口</span>
+              <span className={`rounded-[1cqw] bg-white/80 border border-emerald-100 px-[1.4cqw] py-[0.8cqw] whitespace-nowrap ${S}`}><b className="text-emerald-600 text-[2.4cqw]">5</b> 授权分组</span>
+            </div>
+          </div>
+          <div className={`mt-[1.4cqw] rounded-full bg-white border border-slate-200 px-[1.6cqw] py-[0.8cqw] text-slate-400 whitespace-nowrap ${S}`}>🔍 搜索功能、菜单或关键字…<span className="float-right">全部授权页面</span></div>
         </div>
-        <div className="mt-[1.8cqw] grid grid-cols-[1fr_1.6fr] gap-[1.5cqw] flex-1">
-          <section className="own-anim-in rounded-[1.3cqw] bg-white border border-slate-200 p-[1.8cqw] shadow-sm" style={d(0)}>
-            <div className="flex items-center gap-[1cqw]">
-              <span className={`font-semibold text-slate-900 whitespace-nowrap ${T}`}>接诊队列</span>
-              <span className={`ml-auto text-slate-400 whitespace-nowrap ${S}`}>2026-12-21</span>
+        <div className="mt-[1.7cqw] flex items-center gap-[1cqw]">
+          <span className={`font-bold text-slate-900 whitespace-nowrap ${T}`}>常用功能</span>
+          <span className={`text-slate-400 whitespace-nowrap ${S}`}>按当前账号角色展示已授权入口 · 系统管理员</span>
+        </div>
+        <div className="mt-[1.2cqw] grid grid-cols-3 gap-[1.2cqw]">
+          {cards.map(([h, b, c], i) => (
+            <div key={h} className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 px-[1.5cqw] py-[1.2cqw] shadow-sm" style={d(i + 1)}>
+              <div className={`font-semibold whitespace-nowrap ${T}`} style={{ color: c }}>{h}</div>
+              <div className={`mt-[0.45cqw] text-slate-500 whitespace-nowrap ${S}`}>{b}</div>
             </div>
-            <div className="mt-[1.2cqw] grid grid-cols-3 gap-[1cqw] text-center">
-              {[['待诊', '0', '#B45309'], ['诊中', '0', '#0369A1'], ['已诊', '0', '#047857']].map(([k, v, c]) => (
-                <div key={k} className="rounded-[1cqw] bg-slate-50 py-[1cqw]">
-                  <div className="font-bold text-[2.6cqw] leading-none" style={{ color: c }}>{v}</div>
-                  <div className={`mt-[0.4cqw] text-slate-500 ${S}`}>{k}</div>
-                </div>
-              ))}
-            </div>
-            <div className={`mt-[1.2cqw] rounded-[1cqw] border border-slate-200 px-[1.4cqw] py-[0.9cqw] text-slate-400 whitespace-nowrap ${S}`}>搜索姓名 / 挂号单号</div>
-            <div className="mt-[1.4cqw] flex flex-col gap-[0.9cqw]">
-              {['挂号分诊 → 医生站接诊', '医嘱闭环 → 药房审方发药', '检查预约 → 独立预约平台'].map((x, i) => (
-                <div key={x} className="own-anim-in flex items-center gap-[0.8cqw] rounded-[1cqw] bg-sky-50 px-[1.3cqw] py-[0.9cqw]" style={d(i + 2)}>
-                  <span className="w-[1cqw] h-[1cqw] rounded-full bg-sky-500 animate-pulse shrink-0" />
-                  <span className={`text-sky-900 whitespace-nowrap ${S}`}>{x}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section className="flex flex-col gap-[1.5cqw]">
-            <div className="own-anim-in rounded-[1.3cqw] text-white p-[2cqw] shadow-sm" style={{ ...d(1), background: 'linear-gradient(120deg,#0B4F6C,#0E7C86 60%,#12A594)' }}>
-              <div className={`font-bold whitespace-nowrap ${H}`}>下午好，陈立峰</div>
-              <div className={`mt-[0.7cqw] text-white/85 whitespace-nowrap ${S}`}>一个入口，贯通门诊、住院与结算 · 数据不出院区</div>
-              <div className={`mt-[1.3cqw] flex gap-[1cqw] whitespace-nowrap ${S}`}>
-                <span className="rounded-full bg-white/15 px-[1.4cqw] py-[0.5cqw]">3 可用入口</span>
-                <span className="rounded-full bg-white/15 px-[1.4cqw] py-[0.5cqw]">1 授权分组</span>
-                <span className="rounded-full bg-white/15 px-[1.4cqw] py-[0.5cqw]">患者主索引</span>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-[1.3cqw]">
-              {[
-                ['医生站', '进入门诊医生站', '#0369A1'],
-                ['门诊医生站', '接诊 · 医嘱 · 处方', '#0F766E'],
-                ['门诊检查预约', '已迁移独立预约平台', '#7C3AED'],
-              ].map(([h, b, c], i) => (
-                <div key={h} className="own-anim-in own-anim-float rounded-[1.3cqw] bg-white border border-slate-200 p-[1.6cqw] shadow-sm" style={d(i + 3)}>
-                  <div className={`font-semibold whitespace-nowrap ${T}`} style={{ color: c }}>{h}</div>
-                  <div className={`mt-[0.6cqw] text-slate-500 whitespace-nowrap ${S}`}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <div className={`mt-auto flex gap-[1cqw] text-slate-500 whitespace-nowrap ${S}`}>
-              {['门诊与临床', '住院与药事', '权限与治理', '收费结算'].map((x) => (
-                <span key={x} className="rounded-full bg-white border border-slate-200 px-[1.4cqw] py-[0.5cqw]">{x}</span>
-              ))}
-            </div>
-          </section>
+          ))}
         </div>
       </main>
     </div>
