@@ -434,7 +434,7 @@
     "accessRegion": "domestic",
     "accessEndpoint": "https://developer.amd.com.cn/radeon/api/v1",
     "sourceUrl": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
-    "note": "AMD Radeon Cloud Public Free Model API. Official model overview lists DeepSeek-V4-Flash-Vision-Exp in the current shared catalog; verified 2026-10-12. MiniCPM5-1B is explicitly retired from the current published list.",
+    "note": "AMD Radeon Cloud Public Free Model API. Official model overview lists DeepSeek-V4-Flash-Vision-Exp in the current shared catalog; verified 2026-09-22. MiniCPM5-1B is explicitly retired from the current published list.",
     "lastVerifiedAt": "2026-10-12"
   }
 ]
