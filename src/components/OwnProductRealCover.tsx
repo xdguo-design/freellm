@@ -140,56 +140,100 @@ function EhrReal() {
 }
 
 function AppointmentReal() {
-  const days = ['周一 12-21', '周二 12-22', '周三 12-23', '周四 12-24', '周五 12-25', '周六 12-26', '周日 12-27'];
-  const blocks: number[][] = [
-    [1, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 0, 1, 0], [0, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 0, 0, 1],
+  const days: Array<[string, string, string, string]> = [
+    ['12-13', '周日 今天', '无排班', '#94A3B8'],
+    ['12-14', '周一 明天', '有号·不足', '#D97706'],
+    ['12-15', '周二', '✓2段满足', '#059669'],
+    ['12-16', '周三', '✓4段满足', '#059669'],
+    ['12-17', '周四', '✓9段满足', '#059669'],
+    ['12-18', '周五', '✓8段满足', '#059669'],
+    ['12-19', '周六', '无排班', '#94A3B8'],
   ];
-  const groups = ['3.0T磁共振预约组', '螺旋CT预约组', '常规彩超预约组', '心脏彩超预约组'];
   return (
-    <div className="own-anim-pan flex w-full h-full bg-[#F5F7FA] text-slate-800">
-      <aside className="w-[23%] shrink-0 bg-[#14213D] text-slate-300 px-[2.2cqw] py-[3cqw] flex flex-col gap-[1.05cqw]">
-        <div className={`text-white font-bold whitespace-nowrap ${T}`}>统一预约平台</div>
-        <div className={`text-slate-400 whitespace-nowrap ${S}`}>独立产品 · Appointment</div>
-        {['统一预约中心', '预约服务组维护', '医技排班管理台', '医技集中预约工作站', '医技二次分诊台', '住院床位预约', '陪诊预约与派单'].map((m, i) => (
-          <div key={m} className={`px-[1cqw] py-[0.55cqw] rounded-md whitespace-nowrap ${S} ${i === 2 ? 'bg-white/15 text-white font-semibold' : ''}`}>{m}</div>
+    <div className="own-anim-pan flex w-full h-full bg-[#F4F6FA] text-slate-800">
+      <aside className="w-[7%] shrink-0 bg-[#0A1628] text-slate-300 py-[2.4cqw] flex flex-col items-center gap-[1.15cqw]">
+        <span className="w-[3.6cqw] h-[3.6cqw] rounded-[1cqw] bg-blue-600 text-white flex items-center justify-center font-bold text-[2.2cqw]">预</span>
+        {['中', '典', '组', '排', '集', '门', '住', '护', '分', '床', '陪'].map((m) => (
+          <span key={m} className={`w-[3.4cqw] h-[3.4cqw] rounded-full flex items-center justify-center ${S} ${m === '集' ? 'bg-blue-600 text-white font-bold' : ''}`}>{m}</span>
         ))}
-        <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>本地演示模式</div>
+        <span className={`mt-auto text-emerald-400 ${S}`}>●演示</span>
       </aside>
-      <main className="flex-1 px-[3cqw] py-[2.8cqw] flex flex-col min-w-0">
-        <div className="flex items-center gap-[1.2cqw] pr-[30cqw]">
-          <span className={`font-bold text-slate-900 whitespace-nowrap text-[2.8cqw]`}>医技排班管理台</span>
-          <span className={`text-slate-500 whitespace-nowrap ${S}`}>2026-12-21 至 12-27 周视图</span>
-          <span className={`ml-auto rounded-[1cqw] bg-emerald-600 text-white px-[1.5cqw] py-[0.6cqw] whitespace-nowrap ${S}`}>＋ 新增排班</span>
+      <main className="flex-1 px-[2.2cqw] py-[2cqw] flex flex-col min-w-0">
+        <div className="flex items-center gap-[1.2cqw] pr-[28cqw] whitespace-nowrap">
+          <span className={`font-bold text-slate-900 text-[2.9cqw]`}>医技集中预约工作站</span>
+          <span className={`rounded-full bg-blue-50 text-blue-700 px-[1.3cqw] py-[0.45cqw] ${S}`}>全院患者 · 同设备多单合并 · 改约/加号/取消</span>
         </div>
-        <div className="mt-[1.6cqw] grid grid-cols-4 gap-[1.3cqw]">
-          <Stat n="4" label="启用服务组" color="#047857" i={0} />
-          <Stat n="8" label="预约服务组总数" color="#0369A1" i={1} />
-          <Stat n="65" label="未来7天排班" color="#7C3AED" i={2} />
-          <Stat n="15" label="菜单 · 五组全域" color="#B45309" i={3} />
+        <div className={`own-anim-in mt-[1.3cqw] flex items-center gap-[1.2cqw] rounded-[1.2cqw] bg-white border border-slate-200 px-[1.6cqw] py-[1.1cqw] shadow-sm whitespace-nowrap ${S}`} style={d(0)}>
+          <span className="w-[3.2cqw] h-[3.2cqw] rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shrink-0">张</span>
+          <span className={`font-semibold text-slate-900 ${T}`}>张**</span>
+          <span className="text-slate-500">男 / 48岁</span>
+          <span className="rounded-full bg-blue-50 text-blue-700 px-[1.2cqw] py-[0.4cqw]">门诊 · 神经内科门诊</span>
+          <span className="text-slate-500">申请单：8份（待约 <b className="text-orange-500">7</b> 份）</span>
+          <span className="ml-auto rounded-md bg-blue-600 text-white px-[1.6cqw] py-[0.6cqw] font-semibold">查询患者</span>
         </div>
-        <div className="own-anim-in mt-[1.6cqw] rounded-[1.3cqw] bg-white border border-slate-200 p-[1.8cqw] shadow-sm" style={d(2)}>
-          <div className="grid grid-cols-[1.5fr_repeat(7,1fr)] gap-[0.8cqw] items-center">
-            <span className={`text-slate-400 whitespace-nowrap ${S}`}>服务组 / 日期</span>
-            {days.map((x) => <span key={x} className={`text-center text-slate-500 whitespace-nowrap ${S}`}>{x}</span>)}
-            {groups.map((g, r) => (
-              <React.Fragment key={g}>
-                <span className={`font-medium text-slate-800 whitespace-nowrap ${S}`}>{g}</span>
-                {blocks[r].map((on, c) => (
-                  <span
-                    key={c}
-                    className={`own-anim-pop h-[2.6cqw] rounded-[0.7cqw] ${on ? 'bg-emerald-500/85' : 'bg-slate-100'}`}
-                    style={{ animationDelay: `${(r * 7 + c) * 70}ms` }}
-                  />
-                ))}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-        <div className={`mt-auto flex items-center gap-[1cqw] text-slate-500 whitespace-nowrap ${S}`}>
-          <span className="rounded-full bg-white border border-slate-200 px-[1.4cqw] py-[0.5cqw]">设备字典 MR/CT/US/ECG</span>
-          <span className="rounded-full bg-white border border-slate-200 px-[1.4cqw] py-[0.5cqw]">容量池 · 单人限额</span>
-          <span className="rounded-full bg-white border border-slate-200 px-[1.4cqw] py-[0.5cqw]">停诊标注原因</span>
-          <span className="rounded-full bg-emerald-50 text-emerald-700 px-[1.4cqw] py-[0.5cqw]">● 排班实时生效</span>
+        <div className="mt-[1.4cqw] grid grid-cols-[1.15fr_1.35fr_0.85fr] gap-[1.3cqw] flex-1">
+          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(1)}>
+            <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>患者申请单 <span className="text-emerald-600">7</span> <span className="text-slate-400 font-normal">按执行科室分组</span></div>
+            <div className={`mt-[1cqw] flex gap-[0.8cqw] whitespace-nowrap ${S}`}>
+              <span className="rounded-full bg-blue-50 text-blue-700 px-[1.2cqw] py-[0.4cqw] font-semibold">待预约 (7)</span>
+              <span className="rounded-full bg-slate-100 text-slate-500 px-[1.2cqw] py-[0.4cqw]">已预约 (1)</span>
+            </div>
+            <div className={`mt-[1.1cqw] rounded-md bg-slate-50 px-[1.1cqw] py-[0.7cqw] whitespace-nowrap ${S}`}>▾ 放射科（医学影像中心）<span className="float-right text-slate-400">5 单</span></div>
+            <div className="mt-[1cqw] grid grid-cols-2 gap-[0.9cqw]">
+              <div className={`rounded-[1cqw] border-2 border-emerald-500 bg-emerald-50 px-[1.1cqw] py-[0.9cqw] ${S}`}>
+                <div className="font-semibold whitespace-nowrap">3.0T 磁共振预约组</div>
+                <div className="text-slate-500 whitespace-nowrap mt-[0.3cqw]">西门子 3.0T 数量池 · 3单</div>
+              </div>
+              <div className={`rounded-[1cqw] border border-slate-200 px-[1.1cqw] py-[0.9cqw] ${S}`}>
+                <div className="font-semibold whitespace-nowrap">1.5T/2.0T 磁共振组</div>
+                <div className="text-slate-500 whitespace-nowrap mt-[0.3cqw]">常规磁共振 数量池 · 2单</div>
+              </div>
+            </div>
+            <div className={`mt-[1cqw] rounded-[1cqw] border-2 border-emerald-500 bg-white px-[1.2cqw] py-[1cqw] ${S}`}>
+              <div className="flex whitespace-nowrap"><span className="font-semibold">✓ 头颅MRI平扫 + MRA血管成像</span><span className="ml-auto rounded-full bg-amber-100 text-amber-700 px-[0.9cqw] py-[0.2cqw]">待预约</span></div>
+              <div className="text-slate-500 whitespace-nowrap mt-[0.5cqw]">神经内科门诊 · 共占 2 号</div>
+              <div className="text-slate-500 whitespace-nowrap mt-[0.3cqw]">• 头颅磁共振平扫　• 颅脑MRA血管成像</div>
+            </div>
+          </section>
+          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(2)}>
+            <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>排班号源与时段预约 <span className="rounded-full bg-blue-50 text-blue-700 px-[1cqw] py-[0.3cqw] font-normal">3.0T 磁共振预约组</span></div>
+            <div className={`mt-[1cqw] rounded-md bg-orange-50 text-orange-700 px-[1.1cqw] py-[0.7cqw] whitespace-nowrap ${S}`}>3.0T高场强：金属植入物/起搏器者严禁进入；增强需空腹4小时</div>
+            <div className={`mt-[1.2cqw] flex items-center whitespace-nowrap ${S}`}>
+              <span className="font-semibold">2026年12月</span>
+              <span className="ml-auto rounded-md border border-slate-200 px-[1.1cqw] py-[0.4cqw] text-slate-500">« 最近可约 »</span>
+            </div>
+            <div className="mt-[0.9cqw] grid grid-cols-7 gap-[0.7cqw]">
+              {days.map(([date, wk, st, c], i) => (
+                <div key={date} className={`own-anim-pop rounded-[0.9cqw] border px-[0.4cqw] py-[0.9cqw] text-center ${i === 0 ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-200 bg-white'}`} style={{ animationDelay: `${i * 110}ms` }}>
+                  <div className={`font-bold whitespace-nowrap ${S}`}>{date}</div>
+                  <div className={`whitespace-nowrap mt-[0.3cqw] ${S} ${i === 0 ? 'text-white/80' : 'text-slate-400'}`}>{wk}</div>
+                  <div className={`whitespace-nowrap mt-[0.4cqw] font-medium ${S}`} style={{ color: i === 0 ? '#fff' : c }}>{st}</div>
+                </div>
+              ))}
+            </div>
+            <div className={`mt-[1.2cqw] flex items-center gap-[1cqw] whitespace-nowrap ${S}`}>
+              <span className="text-slate-500">☑ 仅显示可约时段 · 全天时段</span>
+              <span className="ml-auto text-slate-400">本次需占 2 个号源</span>
+            </div>
+            <div className={`mt-[1.1cqw] flex items-center gap-[1cqw] whitespace-nowrap ${S}`}>
+              <span className="text-slate-500">已选 1 张申请单，请选择预约时段</span>
+              <span className="ml-auto rounded-md bg-blue-600 text-white px-[1.6cqw] py-[0.6cqw] font-semibold">确认预约</span>
+            </div>
+          </section>
+          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(3)}>
+            <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>预约结果 <span className="text-emerald-600">1</span></div>
+            <div className={`mt-[1.1cqw] rounded-[1cqw] border border-slate-200 px-[1.2cqw] py-[1.1cqw] ${S}`}>
+              <div className="flex whitespace-nowrap"><span className="font-semibold">24小时动态心电图</span><span className="ml-auto rounded-full bg-emerald-100 text-emerald-700 px-[0.9cqw] py-[0.2cqw]">已预约</span></div>
+              <div className="text-slate-500 whitespace-nowrap mt-[0.6cqw]">心电功能科 · 占 1 号</div>
+              <div className="text-blue-700 font-semibold whitespace-nowrap mt-[0.5cqw]">2026-12-14 08:30-09:00</div>
+              <div className="text-slate-500 whitespace-nowrap mt-[0.5cqw]">门诊楼3层 心电功能科 2号诊室</div>
+              <div className="mt-[0.9cqw] flex gap-[0.8cqw] justify-end whitespace-nowrap">
+                <span className="rounded-md border border-slate-200 px-[1.1cqw] py-[0.4cqw]">打印</span>
+                <span className="rounded-md border border-rose-200 text-rose-600 px-[1.1cqw] py-[0.4cqw]">快速退号</span>
+              </div>
+            </div>
+            <div className={`mt-[1.2cqw] rounded-[1cqw] bg-slate-50 px-[1.2cqw] py-[1cqw] text-slate-500 whitespace-nowrap ${S}`}>同设备多单合并 · 改约/加号/取消</div>
+          </section>
         </div>
       </main>
     </div>
