@@ -43,7 +43,7 @@ function LyraReal() {
         <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>私有云部署</div>
       </aside>
       <main className="flex-1 px-[3cqw] py-[2.8cqw] flex flex-col min-w-0">
-        <div className="flex items-center gap-[1.2cqw] pr-[15cqw]">
+        <div className="flex items-center gap-[1.2cqw] pr-[30cqw]">
           <span className={`font-bold text-slate-900 whitespace-nowrap ${H}`}>Agent</span>
           <span className={`rounded-full bg-teal-50 text-teal-700 px-[1.4cqw] py-[0.5cqw] whitespace-nowrap ${S}`}>全部 10 · 启用中 9</span>
           <span className={`ml-auto rounded-[1cqw] bg-slate-900 text-white px-[1.6cqw] py-[0.7cqw] whitespace-nowrap ${S}`}>创建 Agent</span>
@@ -92,7 +92,7 @@ function EhrReal() {
         <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>内网部署 · 全程留痕</div>
       </aside>
       <main className="flex-1 px-[3cqw] py-[2.8cqw] flex flex-col min-w-0">
-        <div className="flex items-center gap-[1.2cqw] pr-[15cqw]">
+        <div className="flex items-center gap-[1.2cqw] pr-[30cqw]">
           <span className={`font-bold text-slate-900 whitespace-nowrap text-[2.8cqw]`}>门诊医生站</span>
           <span className={`text-slate-500 whitespace-nowrap ${S}`}>接诊 · 开立医嘱与处方</span>
           <span className={`ml-auto inline-flex items-center gap-[0.6cqw] rounded-full bg-emerald-50 text-emerald-700 px-[1.4cqw] py-[0.5cqw] whitespace-nowrap ${S}`}>
@@ -174,7 +174,7 @@ function AppointmentReal() {
         <div className={`mt-auto pl-[4.5cqw] text-slate-400 whitespace-nowrap ${S}`}>本地演示模式</div>
       </aside>
       <main className="flex-1 px-[3cqw] py-[2.8cqw] flex flex-col min-w-0">
-        <div className="flex items-center gap-[1.2cqw] pr-[15cqw]">
+        <div className="flex items-center gap-[1.2cqw] pr-[30cqw]">
           <span className={`font-bold text-slate-900 whitespace-nowrap text-[2.8cqw]`}>医技排班管理台</span>
           <span className={`text-slate-500 whitespace-nowrap ${S}`}>2026-12-21 至 12-27 周视图</span>
           <span className={`ml-auto rounded-[1cqw] bg-emerald-600 text-white px-[1.5cqw] py-[0.6cqw] whitespace-nowrap ${S}`}>＋ 新增排班</span>
@@ -217,7 +217,7 @@ function AppointmentReal() {
 function IhReal() {
   return (
     <div className="own-anim-pan flex flex-col w-full h-full bg-[#F4F9FC] text-slate-800">
-      <div className={`flex items-center gap-[2cqw] px-[3cqw] py-[1.6cqw] pr-[15cqw] bg-white border-b border-slate-200 whitespace-nowrap ${S}`}>
+      <div className={`flex items-center gap-[2cqw] px-[3cqw] py-[1.6cqw] pr-[30cqw] bg-white border-b border-slate-200 whitespace-nowrap ${S}`}>
         <span className={`font-bold text-sky-700 ${T}`}>云杉市第一人民医院 · 互联网医院</span>
         {['在线挂号', '智能导诊', '科室介绍', '专家团队', '陪诊预约', '报告查询'].map((m, i) => (
           <span key={m} className={i === 0 ? 'text-sky-700 font-semibold' : 'text-slate-500'}>{m}</span>
