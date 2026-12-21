@@ -1310,3 +1310,20 @@
     animation: none !important;
   }
 }
+
+/* 自研产品真实页面封面动效 */
+@keyframes ownFadeUp { from { opacity: 0; transform: translateY(1.2cqw); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ownPan { 0%,100% { transform: scale(1.0) translateX(0); } 50% { transform: scale(1.01) translateX(-0.25%); } }
+@keyframes ownBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ownBlockPop { 0% { opacity: .25; transform: scale(.92); } 55% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ownFloatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.7cqw); } }
+@keyframes ownShine { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(240%) skewX(-18deg); } }
+.own-anim-pan { animation: ownPan 9s ease-in-out infinite; }
+.own-anim-in { opacity: 0; animation: ownFadeUp .7s ease-out forwards; }
+.own-anim-pop { animation: ownBlockPop .8s ease-out both; }
+.own-anim-in.own-anim-float { animation: ownFadeUp .7s ease-out forwards, ownFloatY 3.6s ease-in-out .8s infinite; }
+.own-anim-float { animation: ownFloatY 3.6s ease-in-out infinite; }
+.own-anim-bar { transform-origin: left; animation: ownBarGrow 1.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .own-anim-pan,.own-anim-in,.own-anim-pop,.own-anim-float,.own-anim-bar { animation: none; opacity: 1; }
+}
