@@ -52,32 +52,69 @@ function LyraReal() {
 
 function EhrReal() {
   return (
-    <div className="flex w-full h-full text-white" style={{ background: 'linear-gradient(120deg,#0B4F6C 0%,#0E7C86 55%,#12A594 100%)' }}>
-      <section className="w-[57%] px-[3.5cqw] py-[3.5cqw] flex flex-col">
-        <div className={`font-bold whitespace-nowrap ${H}`}>HIS 医院信息系统</div>
-        <div className={`mt-[0.6cqw] text-white/80 whitespace-nowrap ${T}`}>全院业务一体化工作台</div>
-        <div className="mt-[2.6cqw] flex flex-col gap-[1.4cqw]">
-          {[
-            ['门诊与临床', '挂号分诊 · 门诊输液 · 医生站 · 患者主索引'],
-            ['住院与药事', '住院登记 · 床位预约 · 医嘱闭环 · 药房审方'],
-            ['权限与治理', '组织机构 · 角色 · 数据权限 · 留痕'],
-          ].map(([h, b]) => (
-            <div key={h} className="rounded-[1.2cqw] bg-white/12 border border-white/20 px-[2cqw] py-[1.2cqw]">
-              <div className={`font-semibold whitespace-nowrap ${T}`}>{h}</div>
-              <div className={`text-white/75 mt-[0.3cqw] whitespace-nowrap ${S}`}>{b}</div>
+    <div className="flex w-full h-full bg-[#F5F7FA] text-slate-800">
+      <aside className="w-[23%] shrink-0 bg-white border-r border-slate-200 px-[2cqw] py-[2.4cqw] flex flex-col gap-[1.4cqw]">
+        <div className={`flex items-center gap-[1cqw] whitespace-nowrap`}>
+          <span className="inline-flex items-center justify-center w-[3.4cqw] h-[3.4cqw] rounded-[0.8cqw] bg-[#1677DC] text-white font-bold text-[1.8cqw]">＋</span>
+          <span className={`font-bold ${T}`}>HIS <span className="text-slate-400 font-medium text-[1.7cqw]">医院信息系统</span></span>
+        </div>
+        <div className="mt-[0.6cqw] flex items-center gap-[1cqw] rounded-[1cqw] bg-slate-50 px-[1.2cqw] py-[0.9cqw]">
+          <span className="w-[2.6cqw] h-[2.6cqw] rounded-full bg-slate-300 shrink-0" />
+          <span className="flex flex-col leading-tight min-w-0">
+            <span className={`font-semibold whitespace-nowrap ${S}`}>巴拉巴拉</span>
+            <span className="text-[1.4cqw] text-blue-600 whitespace-nowrap">系统管理员</span>
+          </span>
+        </div>
+        <div className={`rounded-[0.8cqw] border border-slate-200 px-[1.2cqw] py-[0.7cqw] text-slate-600 whitespace-nowrap ${S}`}>● 心血管内科门诊组 ▾</div>
+        <div className={`mt-[0.8cqw] font-semibold text-slate-700 whitespace-nowrap ${S}`}>☆ 常用菜单</div>
+        {['医技预约', '医生站', '医技排班'].map((m) => (
+          <div key={m} className={`flex items-center gap-[0.8cqw] text-slate-600 whitespace-nowrap ${S}`}>
+            <span className="inline-flex items-center justify-center w-[2.2cqw] h-[2.2cqw] rounded-[0.5cqw] bg-blue-50 text-blue-600 text-[1.4cqw]">医</span>
+            {m}
+          </div>
+        ))}
+        <div className={`mt-auto text-slate-400 whitespace-nowrap ${S}`}>🔔 通知</div>
+      </aside>
+      <main className="flex-1 min-w-0 px-[2.6cqw] py-[2.2cqw] flex flex-col">
+        <div className={`inline-flex w-fit items-center rounded-t-[0.8cqw] bg-white border border-b-0 border-slate-200 px-[2cqw] py-[0.7cqw] text-blue-600 font-medium whitespace-nowrap ${S}`}>工作台</div>
+        <div className="rounded-[1.2cqw] bg-white border border-slate-200 px-[2.4cqw] py-[2cqw] flex flex-col">
+          <div className="flex items-start gap-[1.4cqw]">
+            <div className="flex flex-col min-w-0">
+              <div className={`text-slate-500 whitespace-nowrap ${S}`}>H 医院信息系统 · 工作台</div>
+              <div className={`mt-[0.6cqw] font-bold text-slate-900 whitespace-nowrap text-[3.2cqw]`}>中午好，管理员</div>
+              <div className={`mt-[0.6cqw] text-slate-400 whitespace-nowrap ${S}`}>累了就歇一歇，效率从来不是熬出来的。</div>
             </div>
-          ))}
+            <div className="ml-auto flex items-center gap-[1cqw] pr-[12cqw]">
+              <span className={`rounded-[0.8cqw] border border-blue-200 bg-blue-50 text-blue-700 px-[1.2cqw] py-[0.6cqw] whitespace-nowrap ${S}`}>55 可用入口</span>
+              <span className={`rounded-[0.8cqw] border border-emerald-200 bg-emerald-50 text-emerald-700 px-[1.2cqw] py-[0.6cqw] whitespace-nowrap ${S}`}>5 授权分组</span>
+            </div>
+          </div>
+          <div className={`mt-[1.6cqw] flex items-center rounded-[0.9cqw] border border-slate-200 bg-slate-50 px-[1.4cqw] py-[0.8cqw] text-slate-400 whitespace-nowrap ${S}`}>
+            🔍 搜索功能、菜单或关键字…
+            <span className="ml-auto">全部授权页面</span>
+          </div>
         </div>
-      </section>
-      <section className="flex-1 flex items-center justify-center pr-[3.5cqw] pt-[4cqw]">
-        <div className="w-full rounded-[1.8cqw] bg-white text-slate-800 p-[2.6cqw] shadow-xl">
-          <div className={`font-semibold whitespace-nowrap text-[2.6cqw]`}>欢迎登录</div>
-          <div className={`mt-[1.8cqw] rounded-[1cqw] border border-slate-200 px-[1.6cqw] py-[1.1cqw] text-slate-400 whitespace-nowrap ${S}`}>请输入账号（如工号）</div>
-          <div className={`mt-[1.2cqw] rounded-[1cqw] border border-slate-200 px-[1.6cqw] py-[1.1cqw] text-slate-400 whitespace-nowrap ${S}`}>请输入密码</div>
-          <div className={`mt-[1.2cqw] flex justify-between text-slate-500 whitespace-nowrap ${S}`}><span>☑ 记住我</span><span>忘记密码？</span></div>
-          <div className={`mt-[1.6cqw] rounded-[1cqw] bg-[#0E7C86] text-white text-center py-[1.1cqw] font-semibold whitespace-nowrap ${T}`}>登 录</div>
+        <div className="mt-[1.4cqw] rounded-[1.2cqw] bg-white border border-slate-200 px-[2.4cqw] py-[1.8cqw] flex-1 min-h-0">
+          <div className={`font-semibold text-slate-900 whitespace-nowrap ${T}`}>常用功能</div>
+          <div className={`mt-[0.4cqw] text-slate-400 whitespace-nowrap ${S}`}>按当前账号角色展示已授权入口。</div>
+          <div className={`mt-[1.2cqw] flex items-center gap-[0.6cqw] text-slate-700 whitespace-nowrap ${S}`}><span className="w-[0.7cqw] h-[0.7cqw] rounded-full bg-blue-600" />系统管理员</div>
+          <div className="mt-[1cqw] grid grid-cols-3 gap-[1cqw]">
+            {[
+              ['院区维护', '维护院区与地理信息'], ['收费工作台', '门诊收费业务处理'], ['科室维护', '管理医院科室信息'],
+              ['医生站', '进入门诊医生站'], ['收费查询', '查询门诊收费记录'], ['人员维护', '管理系统人员信息'],
+              ['挂号分诊台', '分诊叫号与候诊队列'], ['退费工作台', '门诊退费业务处理'], ['工作组维护', '管理工作组配置'],
+            ].map(([h, b]) => (
+              <div key={h} className="rounded-[1cqw] border border-slate-200 bg-white px-[1.2cqw] py-[1cqw] flex items-center gap-[0.8cqw]">
+                <span className="inline-flex items-center justify-center w-[2.4cqw] h-[2.4cqw] rounded-[0.6cqw] bg-blue-50 text-blue-600 text-[1.4cqw] shrink-0">▦</span>
+                <span className="flex flex-col leading-tight min-w-0">
+                  <span className={`font-semibold text-slate-800 whitespace-nowrap ${S}`}>{h}</span>
+                  <span className="text-[1.3cqw] text-slate-400 whitespace-nowrap">{b}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
+      </main>
     </div>
   );
 }
