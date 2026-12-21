@@ -161,7 +161,7 @@ function AppointmentReal() {
       <main className="flex-1 px-[2.2cqw] py-[2cqw] flex flex-col min-w-0">
         <div className="flex items-center gap-[1.2cqw] pr-[28cqw] whitespace-nowrap">
           <span className={`font-bold text-slate-900 text-[2.9cqw]`}>医技集中预约工作站</span>
-          <span className={`rounded-full bg-blue-50 text-blue-700 px-[1.3cqw] py-[0.45cqw] ${S}`}>全院患者 · 同设备多单合并 · 改约/加号/取消</span>
+          <span className={`rounded-full bg-blue-50 text-blue-700 px-[1.3cqw] py-[0.45cqw] ${S}`}>同设备多单合并 · 改约/加号/取消</span>
         </div>
         <div className={`own-anim-in mt-[1.3cqw] flex items-center gap-[1.2cqw] rounded-[1.2cqw] bg-white border border-slate-200 px-[1.6cqw] py-[1.1cqw] shadow-sm whitespace-nowrap ${S}`} style={d(0)}>
           <span className="w-[3.2cqw] h-[3.2cqw] rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shrink-0">张</span>
@@ -171,8 +171,8 @@ function AppointmentReal() {
           <span className="text-slate-500">申请单：8份（待约 <b className="text-orange-500">7</b> 份）</span>
           <span className="ml-auto rounded-md bg-blue-600 text-white px-[1.6cqw] py-[0.6cqw] font-semibold">查询患者</span>
         </div>
-        <div className="mt-[1.4cqw] grid grid-cols-[1.15fr_1.35fr_0.85fr] gap-[1.3cqw] flex-1">
-          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(1)}>
+        <div className="mt-[1.4cqw] grid grid-cols-[minmax(0,1.05fr)_minmax(0,1.25fr)_minmax(0,0.8fr)] gap-[1.3cqw] flex-1">
+          <section className="own-anim-in min-w-0 overflow-hidden rounded-[1.2cqw] bg-white border border-slate-200 p-[1.4cqw] shadow-sm" style={d(1)}>
             <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>患者申请单 <span className="text-emerald-600">7</span> <span className="text-slate-400 font-normal">按执行科室分组</span></div>
             <div className={`mt-[1cqw] flex gap-[0.8cqw] whitespace-nowrap ${S}`}>
               <span className="rounded-full bg-blue-50 text-blue-700 px-[1.2cqw] py-[0.4cqw] font-semibold">待预约 (7)</span>
@@ -195,9 +195,9 @@ function AppointmentReal() {
               <div className="text-slate-500 whitespace-nowrap mt-[0.3cqw]">• 头颅磁共振平扫　• 颅脑MRA血管成像</div>
             </div>
           </section>
-          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(2)}>
+          <section className="own-anim-in min-w-0 overflow-hidden rounded-[1.2cqw] bg-white border border-slate-200 p-[1.4cqw] shadow-sm" style={d(2)}>
             <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>排班号源与时段预约 <span className="rounded-full bg-blue-50 text-blue-700 px-[1cqw] py-[0.3cqw] font-normal">3.0T 磁共振预约组</span></div>
-            <div className={`mt-[1cqw] rounded-md bg-orange-50 text-orange-700 px-[1.1cqw] py-[0.7cqw] whitespace-nowrap ${S}`}>3.0T高场强：金属植入物/起搏器者严禁进入；增强需空腹4小时</div>
+            <div className={`mt-[1cqw] rounded-md bg-orange-50 text-orange-700 px-[1.1cqw] py-[0.7cqw] whitespace-nowrap ${S}`}>3.0T高场强：金属植入物者严禁进入</div>
             <div className={`mt-[1.2cqw] flex items-center whitespace-nowrap ${S}`}>
               <span className="font-semibold">2026年12月</span>
               <span className="ml-auto rounded-md border border-slate-200 px-[1.1cqw] py-[0.4cqw] text-slate-500">« 最近可约 »</span>
@@ -220,7 +220,7 @@ function AppointmentReal() {
               <span className="ml-auto rounded-md bg-blue-600 text-white px-[1.6cqw] py-[0.6cqw] font-semibold">确认预约</span>
             </div>
           </section>
-          <section className="own-anim-in rounded-[1.2cqw] bg-white border border-slate-200 p-[1.5cqw] shadow-sm" style={d(3)}>
+          <section className="own-anim-in min-w-0 overflow-hidden rounded-[1.2cqw] bg-white border border-slate-200 p-[1.4cqw] shadow-sm" style={d(3)}>
             <div className={`font-semibold text-slate-900 whitespace-nowrap ${S}`}>预约结果 <span className="text-emerald-600">1</span></div>
             <div className={`mt-[1.1cqw] rounded-[1cqw] border border-slate-200 px-[1.2cqw] py-[1.1cqw] ${S}`}>
               <div className="flex whitespace-nowrap"><span className="font-semibold">24小时动态心电图</span><span className="ml-auto rounded-full bg-emerald-100 text-emerald-700 px-[0.9cqw] py-[0.2cqw]">已预约</span></div>
@@ -232,7 +232,7 @@ function AppointmentReal() {
                 <span className="rounded-md border border-rose-200 text-rose-600 px-[1.1cqw] py-[0.4cqw]">快速退号</span>
               </div>
             </div>
-            <div className={`mt-[1.2cqw] rounded-[1cqw] bg-slate-50 px-[1.2cqw] py-[1cqw] text-slate-500 whitespace-nowrap ${S}`}>同设备多单合并 · 改约/加号/取消</div>
+            <div className={`mt-[1.2cqw] rounded-[1cqw] bg-slate-50 px-[1.2cqw] py-[1cqw] text-slate-500 whitespace-nowrap ${S}`}>改约 / 加号 / 取消</div>
           </section>
         </div>
       </main>
