@@ -16,6 +16,7 @@ import { CommunityInviteModal } from './components/CommunityInviteModal';
 import { WeChatPoolModal } from './components/WeChatPoolModal';
 import { WeChatStudioModal } from './components/WeChatStudioModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SecurityAlertBanner } from './components/SecurityAlertBanner';
 import { HomeView } from './views/HomeView';
 import { ModelsView } from './views/ModelsView';
 import { AgentsView } from './views/AgentsView';
@@ -256,6 +257,9 @@ function FreeLLMApp() {
             知道了
           </button>
         </div>
+      )}
+      {(activePage === 'models' || activePage === 'agents') && (
+        <SecurityAlertBanner page={activePage} />
       )}
       {activePage === 'home' && (
         <HomeView
