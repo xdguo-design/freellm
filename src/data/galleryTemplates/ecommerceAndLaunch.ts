@@ -1,5 +1,5 @@
 import type { SjTemplate } from './types';
-import imgDarkAiSaas from '../../assets/images/tpl_dark_ai_saas_1797675812561.jpg';
+import imgDarkAiSaas from '../../assets/images/dark_ai_saas_v3_1797819626444.jpg';
 import img3dClothingRack from '../../assets/images/skill_crystal_refraction_1797580475065.jpg';
 import imgChristmasQrTree from '../../assets/images/skill_winter_ice_frost_1797580582273.jpg';
 import imgCorvidCamera from '../../assets/images/tpl_corvid_camera_uniq.jpg';
@@ -83,7 +83,7 @@ export const TPL_ECOMMERCE_AND_LAUNCH: SjTemplate[] = [
     sceneLabel: '原创街头潮牌、球鞋买手店、滑板品牌与限量 Drop',
     featureLabel: '喷漆涂鸦飞溅 + 撕边拼贴画册 + 贴纸限购角标',
     prompt: '做一个野性大胆的涂鸦街头潮牌 Drop 发售网页，粗粝水泥纸底色搭配电光酸绿、玫红与纯黑喷漆飞溅效果，超大粗黑海报字体，三栏撕纸锯齿边缘卫衣球鞋画册卡片与圆贴纸角标',
-    recommendedSkills: ['kinetic-text-scramble', 'magnetic-cta-button'],
+    recommendedSkills: ['decrypted-text-scramble', 'magnetic-cta-button'],
     defaultColors: { bg: '#ECEAE4', surface: '#FFFFFF', accent: '#E11D84', label: '街头酸莓' },
   },
   {

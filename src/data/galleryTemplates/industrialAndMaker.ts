@@ -81,7 +81,7 @@ export const TPL_INDUSTRIAL_AND_MAKER: SjTemplate[] = [
     sceneLabel: '商业航天、卫星遥感数据、高校实验室与硬核科技展厅',
     featureLabel: '地球地平线轨道弧 + 扫描波束动画 + 过境倒计时',
     prompt: '做一个电影级商业航天卫星遥感展厅网页，深空黑底展示日照地球弧线与青色卫星轨道扫掠光束，左侧显示卫星高度/速度/倾角与下次过境倒计时，右侧显示地面轨迹图与最新高分遥感影像卡片',
-    recommendedSkills: ['magnetic-constellation', 'aurora-backdrop'],
+    recommendedSkills: ['magnetic-constellation', 'aurora-mesh-stage'],
     defaultColors: { bg: '#050A12', surface: '#0C1726', accent: '#38BDF8', label: '深空天青' },
   },
   {
@@ -239,7 +239,7 @@ export const TPL_INDUSTRIAL_AND_MAKER: SjTemplate[] = [
     sceneLabel: '个人车库工坊、洞洞板工具墙、迷你车床与开源图纸玩家',
     featureLabel: '粗黑边框拼贴 + 难易度工时贴纸 + 右侧创客动态流',
     prompt: '做一个充满青春反叛能量的年轻创客家庭车库工作台与 STL 图纸社区，粗粝水泥灰底色配酸荧光黄、电光蓝与纯黑粗边框模块，展示洞洞板工具墙、橘黑 3D 打印机和迷你车床照片，带难度贴纸与下载图纸按钮',
-    recommendedSkills: ['kinetic-text-scramble', 'sticky-card-stack'],
+    recommendedSkills: ['decrypted-text-scramble', 'sticky-card-stack'],
     defaultColors: { bg: '#E3DFD6', surface: '#FFFFFF', accent: '#EAB308', label: '车库酸黄' },
   },
   {

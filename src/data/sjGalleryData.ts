@@ -41,6 +41,12 @@ export {
 } from './galleryTemplates/deployAndKb';
 
 const SJ_TEMPLATES_ORDER = [
+  'ws-business-ai-desk',
+  'ws-office-daily-hub',
+  'ws-teacher-ai-bench',
+  'ws-dev-cyber-cockpit',
+  'ws-creator-brutalist-os',
+  'hp-graffiti-resume',
   'wedding-invite',
   'restaurant-order',
   'food-breakfast-shop',

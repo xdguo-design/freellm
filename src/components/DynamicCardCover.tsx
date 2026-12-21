@@ -663,6 +663,41 @@ export function DynamicCardCover({
     );
   }
 
+  // 28) Batch 7 Personal AI Workstations & Graffiti Homepage (crisp flat UI covers)
+  if (
+    template.id === 'ws-business-ai-desk' ||
+    template.id === 'ws-office-daily-hub' ||
+    template.id === 'ws-teacher-ai-bench' ||
+    template.id === 'ws-dev-cyber-cockpit' ||
+    template.id === 'ws-creator-brutalist-os' ||
+    template.id === 'hp-graffiti-resume'
+  ) {
+    const bgClass =
+      template.id === 'ws-business-ai-desk'
+        ? 'bg-[#121316]'
+        : template.id === 'ws-dev-cyber-cockpit'
+        ? 'bg-[#0D1117]'
+        : template.id === 'ws-teacher-ai-bench'
+        ? 'bg-[#FAF9F5]'
+        : template.id === 'ws-creator-brutalist-os'
+        ? 'bg-[#FFFDF7]'
+        : 'bg-[#F6F8FB]';
+
+    return (
+      <div className={`relative w-full h-full overflow-hidden ${bgClass}`}>
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          fetchPriority={eager ? 'high' : undefined}
+          className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+        />
+      </div>
+    );
+  }
+
   // Default: calm, Manus-grade crisp cover (responds cleanly to hover without distracting generic glows)
   return (
     <div className="relative w-full h-full overflow-hidden bg-slate-100">
