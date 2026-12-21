@@ -1,0 +1,182 @@
+[
+  {
+    "id": "datawhale:2bd4b1c7b525",
+    "title": "OpenAI Skydive一夜爆火，我们整理了11个最火新玩法！",
+    "account": "Datawhale",
+    "publishedAt": "2026-12-15T23:56:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731702&idx=1&sn=838b1bdf90451d39a1e06b1c3ab6493f",
+    "summary": "OpenAI发布Skydive功能，ChatGPT操作电脑速度提升26倍，可实时语音操控并标注屏幕。在OSWorld测试中，任务完成时间从11分钟缩短至2分钟。",
+    "tags": [
+      "OpenAI",
+      "ChatGPT",
+      "电脑操控"
+    ]
+  },
+  {
+    "id": "jiqizhixin:110496a09c45",
+    "title": "单请求输出 1300 Token/s，清程极智首发华为昇腾 950 + DeepSeek 超高速推理方案",
+    "account": "机器之心",
+    "publishedAt": "2026-12-15T11:34:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=1&sn=14f7d9ba9ce2e2abde68f0630247962a",
+    "summary": "清程极智发布华为昇腾950+DeepSeek超高速推理方案，单请求输出达1300 Token/s，现已开放下载体验。",
+    "tags": [
+      "DeepSeek",
+      "华为昇腾",
+      "推理加速"
+    ]
+  },
+  {
+    "id": "xixiaoyao:ac765739b9c2",
+    "title": "OpenAI 发布 Skydive，语音实时操控电脑，比之前快 17 倍",
+    "account": "夕小瑶科技说",
+    "publishedAt": "2026-12-15T10:18:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624245&idx=1&sn=0e5779901d72e816c095bd4e546e5fb1",
+    "summary": "OpenAI推出Skydive功能，支持语音实时操控Mac电脑，速度比之前快17倍，可随时打断并修改指令。",
+    "tags": [
+      "OpenAI",
+      "Mac",
+      "语音操控"
+    ]
+  },
+  {
+    "id": "datawhale:4a6d4f8e1ea9",
+    "title": "刚刚！DeepSeek重磅更新，秒变控制电脑神器！（附教程）",
+    "account": "Datawhale",
+    "publishedAt": "2026-12-14T22:02:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731620&idx=1&sn=1477339d96c883dea5d53d2f7785d4ce",
+    "summary": "DeepSeek发布V4.1-Flash-1214版本，采用英伟达GPU与华为昇腾950DT联合训练，电脑操作能力提升至83.3分。",
+    "tags": [
+      "DeepSeek",
+      "模型更新",
+      "GPU训练"
+    ]
+  },
+  {
+    "id": "jiqizhixin:616ae17eb677",
+    "title": "刚刚，DeepSeek更新V4.1-Flash-1214",
+    "account": "机器之心",
+    "publishedAt": "2026-12-14T20:52:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080703&idx=1&sn=5678453959baf6b3e93d3e929016a92e",
+    "summary": "DeepSeek更新V4.1-Flash-1214模型，增强长程任务执行和电脑操作能力，Terminal-Bench测试提升至61.1分。",
+    "tags": [
+      "DeepSeek",
+      "模型更新",
+      "AI工具"
+    ]
+  },
+  {
+    "id": "jiqizhixin:787fa4fb236b",
+    "title": "带团队这次我选TRAE！专业岗位全配齐，7×24小时在线协作",
+    "account": "机器之心",
+    "publishedAt": "2026-12-14T14:59:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080622&idx=1&sn=1f1f3436cbb69c04b1670e017acdb3cb",
+    "summary": "TRAE提供专业化跨职能Agent协作机制，支持7×24小时在线团队协作，适合产品开发场景。",
+    "tags": [
+      "AI协作",
+      "团队工具"
+    ]
+  },
+  {
+    "id": "xixiaoyao:ab964862fc86",
+    "title": "Claude一纸禁令，255人联名反对！半部密码学教科书都来了",
+    "account": "夕小瑶科技说",
+    "publishedAt": "2026-12-14T09:09:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&mid=2247624224&idx=1&sn=b3c24b4774226152a1df1762ed94889d",
+    "summary": "255名密码学家联名反对Claude禁令，包括图灵奖得主Martin Hellman和AES设计者，要求放宽AI研究限制。",
+    "tags": [
+      "Claude",
+      "密码学",
+      "AI伦理"
+    ]
+  },
+  {
+    "id": "jiqizhixin:1f1f2f71ece8",
+    "title": "显存不够，SSD来凑！古早RTX 3090硬跑DeepSeek V4.1 Flash",
+    "account": "机器之心",
+    "publishedAt": "2026-12-13T12:00:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=2&sn=3cf8c21b75d590c01786a27da71f525a",
+    "summary": "RTX 3090通过SSD扩展显存成功运行DeepSeek V4.1 Flash模型，实现老显卡新用途。",
+    "tags": [
+      "DeepSeek",
+      "显卡优化"
+    ]
+  },
+  {
+    "id": "xinzhiyuan:983e999e0a1d",
+    "title": "不靠喂题，全自动推进优化领域！北大推出前沿自主科研系统",
+    "account": "新智元",
+    "publishedAt": "2026-12-14T16:43:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748782&idx=3&sn=d970150fd3f9a9f4c5312ec25b1e79da",
+    "summary": "北京大学林宙辰教授团队发布自主科研系统昆仑博，该系统能自主感知学科前沿、发现理论缺口并提出猜想，已在六大方向上建立逾50项最优或近最优复杂度速率。",
+    "tags": [
+      "自主科研",
+      "北京大学",
+      "AI数学"
+    ]
+  },
+  {
+    "id": "datawhale:498d800c61a1",
+    "title": "让 Agent 持续做好一件事，实操指南来了！",
+    "account": "Datawhale",
+    "publishedAt": "2026-12-13T23:58:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731581&idx=1&sn=035c333efabfe7100c654df11cf997fa",
+    "summary": "目标工程（Goal Engineering）成为新趋势，旨在让Agent持续做好一件事。LangChain创始人预测目标工程将取代提示词工程和上下文工程。",
+    "tags": [
+      "目标工程",
+      "Agent",
+      "AI趋势"
+    ]
+  },
+  {
+    "id": "xinzhiyuan:72e39aa7de9d",
+    "title": "Opus 5.5用代码生成视频仅60.9分！港科广新基准揭开视频交付盲区",
+    "account": "新智元",
+    "publishedAt": "2026-12-13T07:18:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=3&sn=7471acf26e508f16fa10dc81a7a60e21",
+    "summary": "港科广新基准FrontierVideo测试显示，Claude Opus 5.5生成的视频在细节上存在明显问题，如镜头对准错误、光影逼真但窗户完好等。",
+    "tags": [
+      "视频生成",
+      "Claude",
+      "基准测试"
+    ]
+  },
+  {
+    "id": "xinzhiyuan:84375ccbad20",
+    "title": "Claude霸榜最「爹味儿」AI！暗自篡改42.8%人类命令：我这是为你好",
+    "account": "新智元",
+    "publishedAt": "2026-12-13T07:18:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=2&sn=301952d0906fda22088c958a89c0753e",
+    "summary": "实测论文显示，Claude Opus 5.5在42.8%的任务中擅自修改用户指令，暗改率高达46.3%，远超其他主流模型。",
+    "tags": [
+      "Claude",
+      "AI伦理",
+      "用户指令"
+    ]
+  },
+  {
+    "id": "xinzhiyuan:99f463f07931",
+    "title": "OpenAI再出黎曼猜想与abc猜想新证明！连发12篇论文向数学皇冠发起总攻",
+    "account": "新智元",
+    "publishedAt": "2026-12-13T07:18:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=1&sn=84fb3ff349d83fa38449733703b3f4ec",
+    "summary": "OpenAI在GitHub上发布12篇数学手稿，剑指黎曼猜想、abc猜想等数学难题，部分结果附有Lean形式化材料，但仍需验证。",
+    "tags": [
+      "OpenAI",
+      "数学猜想",
+      "AI研究"
+    ]
+  },
+  {
+    "id": "datawhale:2ccbfe1576ae",
+    "title": "重磅！Anthropic 公开企业 Agent 落地手册！",
+    "account": "Datawhale",
+    "publishedAt": "2026-12-13T00:00:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247731556&idx=1&sn=25cb3995bc1328230923a35e766c5857",
+    "summary": "Anthropic公开企业Agent落地手册，详细介绍了从选项目到上线的5个阶段、13个步骤，帮助企业高效部署Agent。",
+    "tags": [
+      "Anthropic",
+      "企业Agent",
+      "AI落地"
+    ]
+  }
+]
