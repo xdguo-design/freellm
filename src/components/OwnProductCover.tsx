@@ -79,7 +79,7 @@ export function OwnProductCover({
 }) {
   const kind = template.ownProductIcon || 'ai-assistant';
   return (
-    <div className="relative w-full h-full overflow-hidden bg-white">
+    <div className="relative w-full h-full overflow-hidden bg-white [container-type:size]">
       <div className={`absolute inset-0 transition-transform duration-[1400ms] ease-out motion-reduce:transition-none ${hovered ? 'scale-[1.03]' : 'scale-100'}`}>
         <OwnProductRealCover kind={kind} large={large} />
       </div>
