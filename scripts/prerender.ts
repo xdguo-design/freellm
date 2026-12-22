@@ -20,6 +20,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/meta.json'), 'utf8'));
 const offersPart1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/offersPart1.json'), 'utf8'));
 const offersPart2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/offersPart2.json'), 'utf8'));
+const wechatNews = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/wechatNews.json'), 'utf8'));
 const synced = { ...meta, offers: [...offersPart1, ...offersPart2] };
 const offers: any[] = synced.offers;
 const skills: any[] = [WATER_RIPPLE_SHOWCASE, ...TESTED_SKILL_SHOWCASES];
@@ -331,6 +332,25 @@ ${MEDICAL_SEMANTIC_ARTICLES.map((m) => `- [${m.title}](${SITE}${m.htmlPath}): ${
 - 最近更新: ${TODAY}
 `;
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
+
+
+// ---- RSS feed (daily headline + news pool + latest offers) ----
+const rfc822 = (d: string) => new Date(d).toUTCString();
+const rssItems: Array<{title:string;link:string;desc:string;date:string;guid:string}> = [];
+if (meta.dailyHeadline) rssItems.push({ title: meta.dailyHeadline.titleZh, link: `${SITE}/#models`, desc: meta.dailyHeadline.summaryZh || '', date: meta.dailyHeadline.date, guid: `headline-${meta.dailyHeadline.date}` });
+for (const n of [...wechatNews].sort((a:any,b:any)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,20))
+  rssItems.push({ title: n.title, link: n.url || `${SITE}/#models`, desc: n.summary || '', date: n.publishedAt, guid: n.id });
+for (const o of [...offers].sort((a:any,b:any)=>String(b.lastVerifiedAt||'').localeCompare(String(a.lastVerifiedAt||''))).slice(0,20))
+  rssItems.push({ title: `免费资源：${o.name}`, link: `${SITE}/offers/${o.id}/`, desc: o.freeSummary || o.why || '', date: o.lastVerifiedAt || TODAY, guid: `offer-${o.id}-${o.lastVerifiedAt||''}` });
+const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>FreeLLM 每日免费模型与资讯</title>\n<link>${SITE}/</link>\n<description>每日核查官方页更新的免费大模型、限时优惠与 AI 资讯</description>\n<language>zh-CN</language>\n<atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />\n<lastBuildDate>${rfc822(TODAY)}</lastBuildDate>\n${rssItems.map(i=>`  <item><title>${esc(i.title)}</title><link>${esc(i.link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid><pubDate>${rfc822(i.date)}</pubDate><description>${esc(i.desc)}</description></item>`).join('\n')}\n</channel>\n</rss>\n`;
+fs.writeFileSync(path.join(DIST, 'rss.xml'), rss);
+
+// ---- llms-full.txt: refresh date + offers count from data ----
+const llmsFullSrc = fs.readFileSync(path.join(ROOT, 'public/llms-full.txt'), 'utf8');
+const llmsFull = llmsFullSrc
+  .replace(/更新日期：\d{4}-\d{2}-\d{2}/, `更新日期：${TODAY}`)
+  .replace(/> 定位：/, `> 免费资源条目：${offers.length} 条（数据同步于 ${meta.syncedAt || TODAY}，每日核查更新）\n> 定位：`);
+fs.writeFileSync(path.join(DIST, 'llms-full.txt'), llmsFull);
 
 console.log(
   `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agent-tools ${AGENT_PLAYBOOKS.length}, agents ${articles.length}+1, skills ${skills.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
