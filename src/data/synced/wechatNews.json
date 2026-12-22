@@ -1,5 +1,44 @@
 [
   {
+    "id": "ifanr:20261222-gpt-ada",
+    "title": "早报｜GPT-Ada和Claude 5.6同日放大招，曝DeepSeek将首次向用户收费",
+    "account": "爱范儿",
+    "publishedAt": "2026-12-22T08:00:00+08:00",
+    "url": "https://www.ifanr.com/1703418",
+    "summary": "OpenAI发布内部前沿模型GPT-Ada并启动Voyager计划；Claude Opus 5.6与Sonnet 5.6同日发布，Sonnet 5.6成为免费版默认模型；DeepSeek被曝将首次向普通用户提供按量付费。",
+    "tags": [
+      "OpenAI",
+      "Claude",
+      "DeepSeek"
+    ]
+  },
+  {
+    "id": "mydrivers:20261221-hy41",
+    "title": "腾讯混元新模型Hy4.1 flash开放公测！成本仅为Hy4的1/12",
+    "account": "快科技",
+    "publishedAt": "2026-12-21T12:00:00+08:00",
+    "url": "https://news.mydrivers.com/1/1175/1175011.htm",
+    "summary": "腾讯混元Hy4.1 flash开放公测申请，官方称日常办公任务以Hy4的1/12成本略优于Hy4；通过WorkBuddy白名单体验，报名截止12月22日12时。",
+    "tags": [
+      "腾讯混元",
+      "公测",
+      "WorkBuddy"
+    ]
+  },
+  {
+    "id": "lininn:20261222-daily",
+    "title": "OpenAI GPT-Ada 发布：70 个智能体两天写完 37.5 万行代码【AI 早报 2026-12-22】",
+    "account": "AI早报",
+    "publishedAt": "2026-12-22T07:00:00+08:00",
+    "url": "https://lininn.cn/page/ai-daily-2026-12-22-morning",
+    "summary": "OpenAI发布GPT-Ada并启动Voyager计划，Claude 5.6系列同期登场；Mistral 5与Voxtral 3.1、紫东太初4B具身模型同日更新。",
+    "tags": [
+      "OpenAI",
+      "Claude",
+      "Mistral"
+    ]
+  },
+  {
     "id": "datawhale:2bd4b1c7b525",
     "title": "OpenAI Skydive一夜爆火，我们整理了11个最火新玩法！",
     "account": "Datawhale",
