@@ -42,7 +42,10 @@ export type LiveDemoKind =
   | 'zine-cv'
   | 'creator-presskit'
   | 'bento-product-hall'
-  | 'cad-3d-viewer';
+  | 'cad-3d-viewer'
+  | '3d-fashion'
+  | '3d-car'
+  | '3d-house';
 
 export interface SjTemplate {
   id: string;

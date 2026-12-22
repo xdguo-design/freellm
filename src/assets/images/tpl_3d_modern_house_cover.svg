@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="52%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect width="1376" height="768" fill="url(#sky)"/>
+  <!-- Perspective architectural grid -->
+  <g stroke="#e2e8f0" stroke-opacity="0.14" stroke-width="1.2">
+    <line x1="0" y1="640" x2="1376" y2="640"/>
+    <line x1="0" y1="690" x2="1376" y2="690"/>
+    <line x1="200" y1="560" x2="80" y2="768"/>
+    <line x1="480" y1="560" x2="410" y2="768"/>
+    <line x1="880" y1="560" x2="960" y2="768"/>
+    <line x1="1180" y1="560" x2="1300" y2="768"/>
+  </g>
+  <!-- Courtyard plinth -->
+  <polygon points="210,555 690,445 1170,560 720,700" fill="#6b8f5e"/>
+  <polygon points="210,555 720,700 720,730 210,585" fill="#475569"/>
+  <polygon points="720,700 1170,560 1170,590 720,730" fill="#334155"/>
+  <!-- Swimming pool -->
+  <polygon points="760,575 960,520 1075,555 875,622" fill="#e2e8f0"/>
+  <polygon points="776,577 956,527 1058,556 876,614" fill="url(#pool)"/>
+  <!-- 1F Main modern villa volume -->
+  <polygon points="340,415 730,330 730,520 340,590" fill="#f1efe9"/>
+  <polygon points="730,330 930,385 930,548 730,520" fill="#d6d3cb"/>
+  <!-- 1F floor-to-ceiling warm lit windows -->
+  <polygon points="445,425 690,374 690,510 445,558" fill="url(#glow)"/>
+  <polygon points="755,365 895,402 895,522 755,498" fill="url(#glow)"/>
+  <!-- Timber accent wall -->
+  <polygon points="365,430 420,418 420,562 365,574" fill="#a16c42"/>
+  <!-- 2F cantilevered volume -->
+  <polygon points="315,245 795,165 795,328 315,405" fill="#faf9f6"/>
+  <polygon points="795,165 985,222 985,375 795,328" fill="#cbd5e1"/>
+  <!-- Roof overhang slab -->
+  <polygon points="275,232 805,140 1030,205 510,295" fill="#e2e8f0"/>
+  <polygon points="275,232 510,295 510,318 275,254" fill="#94a3b8"/>
+  <!-- 2F bedroom glazing -->
+  <polygon points="370,275 710,218 710,320 370,375" fill="url(#glow)"/>
+  <!-- Glass balcony rail -->
+  <polygon points="745,325 940,372 940,412 745,364" fill="#93c5fd" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>
+  <!-- Minimalist trees -->
+  <rect x="255" y="458" width="16" height="90" fill="#5b4330"/>
+  <polygon points="263,365 215,470 311,470" fill="#3f6212"/>
+  <polygon points="263,320 226,410 300,410" fill="#4d7c0f"/>
+  <rect x="1085" y="472" width="16" height="82" fill="#5b4330"/>
+  <polygon points="1093,388 1050,482 1136,482" fill="#3f6212"/>
+  <!-- HUD badge -->
+  <rect x="64" y="54" width="236" height="44" rx="22" fill="#0f172a" fill-opacity="0.65" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="182" y="83" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#fde68a">3D 交互 · 室内剖视</text>
+  <text x="68" y="156" font-family="PingFang SC, sans-serif" font-size="52" font-weight="800" fill="#ffffff">云栖墅 · 现代独栋别墅</text>
+  <text x="68" y="200" font-family="PingFang SC, sans-serif" font-size="24" fill="#e2e8f0" opacity="0.9">360° 绕房旋转 · 掀开屋顶看户型 · 昼暮夜灯光切换</text>
+</svg>

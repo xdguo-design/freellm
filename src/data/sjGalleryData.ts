@@ -147,6 +147,7 @@ const SJ_TEMPLATES_ORDER = [
   'advent-calendar',
   'corvid-m1',
   'keynote-event-page',
+  '3d-modern-house',
   'pc-tower-launch',
   'dark-ai-saas',
   'retro-pixel-arcade',
