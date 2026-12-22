@@ -7,6 +7,7 @@ export type SjAisleKey =
   | 'medical'
   | 'dashboard'
   | 'industrial'
+  | 'northeast-agri'
   | '3d-event';
 
 export type LiveDemoKind =
