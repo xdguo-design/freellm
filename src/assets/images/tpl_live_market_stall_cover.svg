@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgMkt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF8EE"/>
+      <stop offset="55%" stop-color="#F7E8CD"/>
+      <stop offset="100%" stop-color="#EBD0A4"/>
+    </linearGradient>
+    <filter id="shMkt" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#533714" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgMkt)"/>
+  <g transform="translate(975 190)">
+    <!-- Striped market awning -->
+    <polygon points="30,150 70,70 290,70 330,150" fill="#C94E28"/>
+    <polygon points="90,70 140,70 120,150 65,150" fill="#FFF7EC"/>
+    <polygon points="200,70 250,70 265,150 210,150" fill="#FFF7EC"/>
+    <rect x="52" y="150" width="256" height="190" rx="14" fill="#FFFDF8" stroke="#8E6129" stroke-width="6"/>
+    <rect x="78" y="215" width="204" height="96" rx="12" fill="#F2DEC1"/>
+    <circle cx="132" cy="260" r="24" fill="#C94E28"/>
+    <circle cx="182" cy="252" r="22" fill="#638C3B"/>
+    <circle cx="228" cy="264" r="24" fill="#E39D2E"/>
+  </g>
+  <g filter="url(#shMkt)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF8" stroke="#E2CCA8" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#F7EAD4"/>
+    <rect x="82" y="126" width="800" height="22" fill="#F7EAD4"/>
+    <circle cx="120" cy="122" r="7" fill="#C94E28"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D8C3F"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#6B461B">集市出摊时间卡 · 土特产代购服务页</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#B54622"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFF6E8">赶大集 · 摊位好找</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#2E1C0B">集市出摊与代购</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#6A4824">农历逢集日期 · 摊位方位 · 顺手代购土特产</text>
+  <rect x="124" y="374" width="224" height="114" rx="16" fill="#FFF3E6" stroke="#E8C6A2" stroke-width="2"/>
+  <text x="148" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B54622">周二 / 周五</text>
+  <text x="148" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4725">[填集市名] 东门</text>
+  <rect x="370" y="374" width="224" height="114" rx="16" fill="#FFF3E6" stroke="#E8C6A2" stroke-width="2"/>
+  <text x="394" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B54622">周日早市</text>
+  <text x="394" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4725">[填集市名] 南口</text>
+  <rect x="616" y="374" width="224" height="114" rx="16" fill="#FFF3E6" stroke="#E8C6A2" stroke-width="2"/>
+  <text x="640" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B54622">帮您代购</text>
+  <text x="640" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4725">跑腿费 ¥[填标准]</text>
+  <rect x="124" y="522" width="350" height="72" rx="16" fill="#B54622"/>
+  <text x="299" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话确认今天出不出摊</text>
+  <rect x="494" y="522" width="346" height="72" rx="16" fill="#FFFDF8" stroke="#B54622" stroke-width="2.5"/>
+  <text x="667" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#B54622">看常见代购土特产</text>
+</svg>

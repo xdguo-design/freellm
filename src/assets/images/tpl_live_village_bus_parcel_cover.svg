@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgBus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F6FC"/>
+      <stop offset="55%" stop-color="#DCE6F5"/>
+      <stop offset="100%" stop-color="#C0D2ED"/>
+    </linearGradient>
+    <filter id="shBus" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#1E355B" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgBus)"/>
+  <g transform="translate(965 200)">
+    <!-- Rural bus card -->
+    <rect x="40" y="75" width="270" height="150" rx="28" fill="#285999"/>
+    <rect x="64" y="102" width="96" height="62" rx="10" fill="#DCE9FA"/>
+    <rect x="174" y="102" width="110" height="62" rx="10" fill="#DCE9FA"/>
+    <circle cx="96" cy="225" r="28" fill="#1D2B40"/>
+    <circle cx="254" cy="225" r="28" fill="#1D2B40"/>
+    <!-- Parcel box -->
+    <rect x="125" y="285" width="150" height="106" rx="12" fill="#D59A54" stroke="#8F5E24" stroke-width="6"/>
+    <line x1="125" y1="322" x2="275" y2="322" stroke="#8F5E24" stroke-width="5"/>
+    <rect x="182" y="285" width="36" height="37" fill="#F2DEC1"/>
+  </g>
+  <g filter="url(#shBus)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFFFF" stroke="#C0D1E8" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#E6EEF9"/>
+    <rect x="82" y="126" width="800" height="22" fill="#E6EEF9"/>
+    <circle cx="120" cy="122" r="7" fill="#D96B52"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#285999"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#1F4478">乡镇客运班车时刻表 · 快递代收点</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#285999"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#EEF4FF">村镇出行 · 取件不跑空</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#142B4F">班车时刻与快递</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#3E5B85">发车时间 · 沿途站点 · 票价 · 代收点营业时间</text>
+  <rect x="124" y="374" width="340" height="68" rx="14" fill="#F0F5FC" stroke="#C4D4EB" stroke-width="2"/>
+  <text x="148" y="416" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1B3E6E">早班发车  [填 06:30]</text>
+  <rect x="492" y="374" width="348" height="68" rx="14" fill="#F0F5FC" stroke="#C4D4EB" stroke-width="2"/>
+  <text x="516" y="416" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1B3E6E">午班发车  [填 12:20]</text>
+  <rect x="124" y="454" width="340" height="68" rx="14" fill="#FFF7EB" stroke="#E8CCA2" stroke-width="2"/>
+  <text x="148" y="496" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#8A561B">支持快递  [填品牌]</text>
+  <rect x="492" y="454" width="348" height="68" rx="14" fill="#FFF7EB" stroke="#E8CCA2" stroke-width="2"/>
+  <text x="516" y="496" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#8A561B">代收时间  08:00-19:00</text>
+  <rect x="124" y="544" width="350" height="68" rx="16" fill="#285999"/>
+  <text x="299" y="586" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话问发车或查件</text>
+  <rect x="494" y="544" width="346" height="68" rx="16" fill="#FFFFFF" stroke="#285999" stroke-width="2.5"/>
+  <text x="667" y="586" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#285999">看停靠站点与寄件价</text>
+</svg>
