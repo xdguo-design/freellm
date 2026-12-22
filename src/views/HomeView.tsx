@@ -20,6 +20,7 @@ import {
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { SiteRecipeBuilder } from '../components/SiteRecipeBuilder';
 import { AdSenseSlot } from '../components/AdSenseSlot';
+import { HomeFreeModelsLayer } from '../components/HomeFreeModelsLayer';
 import { CopyButton } from '../components/PortalUI';
 import { TemplateDetailModal } from '../components/TemplateDetailModal';
 import { DynamicCardCover } from '../components/DynamicCardCover';
@@ -407,6 +408,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           </button>
         </div>
       </section>
+
+      {/* 第二层：今日免费模型（现在）——画廊门面（未来）下方、模板网格上方 */}
+      <HomeFreeModelsLayer onNavigate={onNavigate} />
 
       {/* Clean category bar matching reference screenshot */}
       <section
