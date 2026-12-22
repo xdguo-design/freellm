@@ -155,8 +155,7 @@
 
 ---
 
-## 执行状态（当前总量：85 / 100 套 · 含 12 套待重绘替换为 73 套线上可见）
-- **今日生图日配额提示**：`gemini-3.1-flash-image` 已达单日上限（25 张/天），约 **5.5 小时后重置**。第 6 批已成功入库 5/6 套，剩余 `maker-pcb-bench`、个人工作台/主页核心批、低空经济、东北特产与重绘替换批已全部排队就绪。
+## 执行状态（当前总量：91 / 100 套基础模板 + 4 套自研产品 = 95 套）
 - **上线规则已升级**：仅 `publishedAt` 距今 **≤ 7 天** 的模板自动显示红色 `NEW` 角标，超时自动下线角标。
 - **已完成并上线（第 1 批，6 套 · 餐饮与花艺小店）**：
   - `food-breakfast-shop`, `food-flower-boutique`, `food-bakery-cake`, `food-western-bistro`, `food-hotpot-night`, `food-bbq-skewers`
@@ -174,8 +173,14 @@
   - `maker-laser-engraver`（桌面激光雕刻工坊 · 工业机能）
   - `maker-robot-arm`（桌面六轴机械臂 · 赛博高科）
   - `maker-garage-lab`（年轻创客车库社 · 野性新野兽派）
-- **配额恢复后冲刺 100 套顺序**：
-  1. **个人主页 & 个人工作台核心批**（6 张：`ws-daily-focus`, `ws-dev-cockpit`, `ws-creator-os`, `hp-graffiti-me`, `hp-cyber-card`, `maker-pcb-bench`）→ 总量 **91**
-  2. **低空经济 + 东北特产专题批**（先上 6–8 张核心代表）→ 总量 **97–99**
-  3. **先锋涂鸦与重绘替换 12 套**（持续补齐并替换隐藏的旧模板）→ 突破 **100+**！
-
+- **已完成并上线（第 7 批，6 套 · 个人 AI 工作站 & 涂鸦个人主页/简历核心主线）**：
+  - `ws-business-ai-desk`（商务 AI 工作站 · 苹果 Bento / 深蓝鎏金）
+  - `ws-office-daily-hub`（日常办公工作台 · 瑞士极简 / 晴空日光）
+  - `ws-teacher-ai-bench`（教师 AI 备课站 · 暖调杂志 / 暖木青苔）
+  - `ws-dev-cyber-cockpit`（开发者 AI 座舱 · 赛博高科 / 曜石青锋）
+  - `ws-creator-brutalist-os`（创作者野性工作台 · 野性新野兽派 / 酸性撞色）
+  - `hp-graffiti-resume`（涂鸦街头简历主页 · 涂鸦街头 / 水泥喷漆）
+- **后续冲刺 100+ 顺序**：
+  1. **补齐 `maker-pcb-bench` + 医生/律师/学生/财务等垂直个人 AI 工作站** + `hp-cyber-card` → 总量 **97**
+  2. **低空经济 + 东北特产专题批**（核心 6 套）→ 突破 **103+**
+  3. **先锋涂鸦与重绘替换剩余隐藏旧模板**。

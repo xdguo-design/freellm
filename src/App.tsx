@@ -16,6 +16,8 @@ import { CommunityInviteModal } from './components/CommunityInviteModal';
 import { WeChatPoolModal } from './components/WeChatPoolModal';
 import { WeChatStudioModal } from './components/WeChatStudioModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SecurityAlertBanner } from './components/SecurityAlertBanner';
+import { I18nProvider, useI18n } from './contexts/I18nContext';
 import { HomeView } from './views/HomeView';
 import { ModelsView } from './views/ModelsView';
 import { AgentsView } from './views/AgentsView';
@@ -55,6 +57,7 @@ function isAdminRouteTrigger(): boolean {
 }
 
 function FreeLLMApp() {
+  const { t } = useI18n();
   const initial = parseHashRoute();
   const [activePage, setActivePage] = useState<PageId>(initial.page);
   const [activeSubMenu, setActiveSubMenu] = useState<string>(initial.subMenu);
@@ -259,15 +262,23 @@ function FreeLLMApp() {
           role="status"
           className="px-4 py-2.5 rounded-md bg-light-primary/10 border border-light-primary/35 text-light-primary font-label text-label-md flex items-center justify-between gap-2"
         >
-          <span>已为你加载好友分享的 7 步建站方案，可直接修改或一键复制起飞包。</span>
+          <span>
+            {t(
+              '已为你加载好友分享的 7 步建站方案，可直接修改或一键复制起飞包。',
+              'Loaded a shared 7-step site recipe. Customize it freely or copy the starter pack.'
+            )}
+          </span>
           <button
             type="button"
             onClick={() => setRecipeRestoredNotice(false)}
             className="font-mono text-[11px] hover:underline whitespace-nowrap"
           >
-            知道了
+            {t('知道了', 'Got it')}
           </button>
         </div>
+      )}
+      {(activePage === 'models' || activePage === 'agents') && (
+        <SecurityAlertBanner page={activePage} />
       )}
       {activePage === 'home' && (
         <HomeView
@@ -396,7 +407,9 @@ function FreeLLMApp() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <FreeLLMApp />
+      <I18nProvider>
+        <FreeLLMApp />
+      </I18nProvider>
     </ErrorBoundary>
   );
 }

@@ -1,0 +1,512 @@
+[
+  {
+    "id": "anthropics-docx",
+    "name": "docx",
+    "category": "documents",
+    "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional docume",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-pdf",
+    "name": "pdf",
+    "category": "documents",
+    "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PD",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-doc-coauthoring",
+    "name": "doc-coauthoring",
+    "category": "documents",
+    "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine conte",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-xlsx",
+    "name": "xlsx",
+    "category": "data-office",
+    "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-pptx",
+    "name": "pptx",
+    "category": "presentations",
+    "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted conte",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-frontend-design",
+    "name": "frontend-design",
+    "category": "product-design",
+    "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-canvas-design",
+    "name": "canvas-design",
+    "category": "product-design",
+    "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work t",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-brand-guidelines",
+    "name": "brand-guidelines",
+    "category": "product-design",
+    "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-theme-factory",
+    "name": "theme-factory",
+    "category": "product-design",
+    "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fl",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-algorithmic-art",
+    "name": "algorithmic-art",
+    "category": "product-design",
+    "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather th",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-internal-comms",
+    "name": "internal-comms",
+    "category": "email-office",
+    "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates,",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-mcp-builder",
+    "name": "mcp-builder",
+    "category": "development",
+    "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/Type",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-skill-creator",
+    "name": "skill-creator",
+    "category": "development",
+    "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or opt",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-web-artifacts-builder",
+    "name": "web-artifacts-builder",
+    "category": "development",
+    "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple sin",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "anthropics-webapp-testing",
+    "name": "webapp-testing",
+    "category": "development",
+    "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "githubUrl": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+    "cloneCommand": "git clone https://github.com/anthropics/skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 176459,
+    "forks": 20888,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-brainstorming",
+    "name": "brainstorming",
+    "category": "planning-office",
+    "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-writing-plans",
+    "name": "writing-plans",
+    "category": "planning-office",
+    "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/writing-plans",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-executing-plans",
+    "name": "executing-plans",
+    "category": "planning-office",
+    "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/executing-plans",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-systematic-debugging",
+    "name": "systematic-debugging",
+    "category": "planning-office",
+    "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-test-driven-development",
+    "name": "test-driven-development",
+    "category": "planning-office",
+    "description": "Use when implementing any feature or bugfix, before writing implementation code",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-requesting-code-review",
+    "name": "requesting-code-review",
+    "category": "planning-office",
+    "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-receiving-code-review",
+    "name": "receiving-code-review",
+    "category": "planning-office",
+    "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/receiving-code-review",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-verification-before-completion",
+    "name": "verification-before-completion",
+    "category": "planning-office",
+    "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-subagent-driven-development",
+    "name": "subagent-driven-development",
+    "category": "planning-office",
+    "description": "Use when executing implementation plans with independent tasks in the current session",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "obra-writing-skills",
+    "name": "writing-skills",
+    "category": "development",
+    "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+    "githubUrl": "https://github.com/obra/superpowers/tree/main/skills/writing-skills",
+    "cloneCommand": "git clone https://github.com/obra/superpowers.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 287049,
+    "forks": 25670,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "vercel-labs-composition-patterns",
+    "name": "vercel-composition-patterns",
+    "category": "development",
+    "description": "React composition patterns that scale. Use when refactoring components with",
+    "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+    "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 31221,
+    "forks": 2753,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "vercel-labs-react-best-practices",
+    "name": "vercel-react-best-practices",
+    "category": "development",
+    "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pa",
+    "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+    "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 31221,
+    "forks": 2753,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "vercel-labs-react-native-skills",
+    "name": "vercel-react-native-skills",
+    "category": "development",
+    "description": "React Native and Expo best practices for building performant mobile apps. Use",
+    "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
+    "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 31221,
+    "forks": 2753,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "vercel-labs-web-design-guidelines",
+    "name": "web-design-guidelines",
+    "category": "product-design",
+    "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+    "githubUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+    "cloneCommand": "git clone https://github.com/vercel-labs/agent-skills.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 31221,
+    "forks": 2753,
+    "lastCheckedAt": "2026-09-15"
+  },
+  {
+    "id": "blader-humanizer",
+    "name": "humanizer",
+    "category": "writing",
+    "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, st",
+    "githubUrl": "https://github.com/blader/humanizer/tree/main",
+    "cloneCommand": "git clone https://github.com/blader/humanizer.git",
+    "compatibility": [
+      "Claude Code",
+      "OpenCode",
+      "Codex"
+    ],
+    "status": "verified",
+    "stars": 48424,
+    "forks": 3935,
+    "lastCheckedAt": "2026-09-15"
+  }
+]

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgKimchi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF4F0"/>
+      <stop offset="55%" stop-color="#F7DDD1"/>
+      <stop offset="100%" stop-color="#E7B39F"/>
+    </linearGradient>
+    <linearGradient id="jarGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A2D23"/>
+      <stop offset="45%" stop-color="#714635"/>
+      <stop offset="100%" stop-color="#3B2118"/>
+    </linearGradient>
+    <filter id="shKm" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#4B1D13" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgKimchi)"/>
+  <g transform="translate(970 190)">
+    <rect x="74" y="34" width="212" height="32" rx="14" fill="#3B2118"/>
+    <path d="M90 66 Q18 205 64 385 Q180 432 296 385 Q342 205 270 66 Z" fill="url(#jarGrad)"/>
+    <ellipse cx="180" cy="240" rx="88" ry="60" fill="#B92D1F" stroke="#F8E1D4" stroke-width="4"/>
+    <text x="180" y="232" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="800" fill="#FFF7F2">手工</text>
+    <text x="180" y="268" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="800" fill="#FFF7F2">辣菜</text>
+  </g>
+  <circle cx="965" cy="540" r="24" fill="#C4281C"/>
+  <circle cx="1015" cy="575" r="18" fill="#DC472E"/>
+  <circle cx="1290" cy="560" r="22" fill="#B82319"/>
+  <g filter="url(#shKm)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFCFA" stroke="#E5C0B0" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#FBE8DF"/>
+    <rect x="82" y="126" width="800" height="22" fill="#FBE8DF"/>
+    <circle cx="120" cy="122" r="7" fill="#C4281C"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#6E2219">延边手工酱菜 · 辣白菜作坊页</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#B92D1F"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFF5EE">现拌现发 · 延边风味</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800" fill="#32110E">朝鲜族手工酱菜</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#6E342A">辣白菜 · 桔梗 · 苏子叶 · 萝卜块 · 三档辣度可选</text>
+  <rect x="124" y="378" width="218" height="98" rx="16" fill="#FFF2EC" stroke="#E5B9A7" stroke-width="2"/>
+  <text x="233" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#9A2D1E">微辣 · 清脆</text>
+  <text x="233" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6E3D34">老人孩子都能吃</text>
+  <rect x="372" y="378" width="218" height="98" rx="16" fill="#FDE4DA" stroke="#D15A42" stroke-width="2.5"/>
+  <text x="481" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#B92D1F">中辣 · 经典</text>
+  <text x="481" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6E3D34">延边老味下饭菜</text>
+  <rect x="620" y="378" width="218" height="98" rx="16" fill="#FCE0D7" stroke="#A61D15" stroke-width="2"/>
+  <text x="729" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#8C1810">特辣 · 过瘾</text>
+  <text x="729" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#6E3D34">烤肉火锅绝配</text>
+  <rect x="124" y="518" width="350" height="72" rx="16" fill="#B92D1F"/>
+  <text x="299" y="563" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话订购手工酱菜</text>
+  <rect x="494" y="518" width="346" height="72" rx="16" fill="#FFFCFA" stroke="#B92D1F" stroke-width="2.5"/>
+  <text x="667" y="563" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#B92D1F">看配料表与冷藏保存</text>
+</svg>

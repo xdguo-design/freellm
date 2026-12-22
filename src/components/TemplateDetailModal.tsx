@@ -3,6 +3,7 @@ import { AppIcon } from './AppIcon';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { getTemplateDetail } from '../data/sjTemplateDetails';
 import { LiveTemplateStage } from './LiveTemplateStage';
+import { OwnProductCover, OwnProductIcon } from './OwnProductCover';
 import { CopyButton } from './PortalUI';
 
 export function TemplateDetailModal({
@@ -30,7 +31,7 @@ export function TemplateDetailModal({
     if (!template) return;
     setDeviceMode('desktop');
     setPaletteIdx(0);
-    setStageTab(template.liveDemoKind ? 'live' : 'cover');
+    setStageTab(template.liveDemoKind || template.ownProductIcon ? 'live' : 'cover');
   }, [template]);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function TemplateDetailModal({
           {/* Top view switcher */}
           <div className="flex items-center justify-between gap-2 z-10">
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/85 backdrop-blur-md border border-black/5 shadow-sm">
-              {template.liveDemoKind && (
+              {(template.liveDemoKind || template.ownProductIcon) && (
                 <button
                   type="button"
                   onClick={() => setStageTab('live')}
@@ -93,7 +94,7 @@ export function TemplateDetailModal({
                   }`}
                 >
                   <AppIcon name="play_circle" className="text-[13px]" />
-                  <span>动态演示</span>
+                  <span>{template.ownProductIcon ? '产品动态' : '动态演示'}</span>
                 </button>
               )}
               <button
@@ -171,7 +172,9 @@ export function TemplateDetailModal({
                 </div>
               )}
               <div className={`w-full ${deviceMode === 'mobile' ? 'h-[calc(100%-20px)]' : 'h-full'}`}>
-                {stageTab === 'live' && template.liveDemoKind ? (
+                {stageTab === 'live' && template.ownProductIcon ? (
+                  <OwnProductCover template={template} hovered large />
+                ) : stageTab === 'live' && template.liveDemoKind ? (
                   <LiveTemplateStage
                     template={template}
                     deviceMode={deviceMode}
@@ -196,7 +199,9 @@ export function TemplateDetailModal({
                 isDarkStage ? 'text-white/70' : 'text-slate-600'
               }`}
             >
-              {stageTab === 'live' && template.liveDemoKind
+              {template.ownProductIcon
+                ? '站长自研产品 · 右侧有功能说明与核心模块'
+                : stageTab === 'live' && template.liveDemoKind
                 ? '可直接在左侧点击、滑动体验交互效果'
                 : `${template.style} · ${template.privacy}`}
             </span>
@@ -285,9 +290,36 @@ export function TemplateDetailModal({
               </div>
             </div>
 
+            {/* 自研产品说明 */}
+            {template.ownProductIcon && (
+              <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 flex flex-col gap-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white shadow-sm ring-1 ring-black/5"
+                    style={{ color: template.defaultColors.accent }}
+                  >
+                    <OwnProductIcon kind={template.ownProductIcon || 'ai-assistant'} className="w-6 h-6" />
+                  </span>
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-sm font-bold text-slate-900">站长自研产品</span>
+                    <span className="text-[11px] text-slate-500">多年 HIS / 医疗信息化实战沉淀</span>
+                  </div>
+                  <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                    自研
+                  </span>
+                </div>
+                <p className="text-[13px] leading-relaxed text-slate-600">
+                  这是站长多年 HIS / 医疗信息化经验沉淀下来的自研产品之一。下方是它的功能说明、核心模块与适用场景。
+                </p>
+              </section>
+            )}
+
             {/* 创作者手记 */}
             <section className="flex flex-col gap-2">
-              <h3 className="text-[15px] font-bold text-slate-900">创作者手记</h3>
+              <h3 className="text-[15px] font-bold text-slate-900">
+                {template.ownProductIcon ? '产品说明' : '创作者手记'}
+              </h3>
               {detail.creatorNotes.map((note, idx) => (
                 <p key={idx} className="text-[13.5px] leading-[1.72] text-slate-600">
                   {note}
@@ -397,8 +429,12 @@ export function TemplateDetailModal({
                 <span className="text-slate-700 text-right">{detail.audience}</span>
               </div>
               <div className="py-2 flex items-center justify-between gap-3">
-                <span className="text-slate-400 shrink-0">预计出稿</span>
-                <span className="text-slate-700">{detail.estimatedTime}</span>
+                <span className="text-slate-400 shrink-0">
+                  {template.ownProductIcon ? '产品状态' : '预计出稿'}
+                </span>
+                <span className="text-slate-700">
+                  {template.ownProductIcon ? '自研产品 · 私有化部署' : detail.estimatedTime}
+                </span>
               </div>
               <div className="py-2 flex items-center justify-between gap-3">
                 <span className="text-slate-400 shrink-0">隐私与托管</span>
@@ -436,16 +472,16 @@ export function TemplateDetailModal({
               <span>仅加入本地清单</span>
               <span className="text-[10px] font-normal text-slate-400">不会公开发布</span>
             </button>
-            <button
-              type="button"
-              onClick={() => onOpenTakeoffPack(template, paletteIdx)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shadow-sm"
-            >
-              <span>打开起飞包</span>
-              <span className="px-1.5 py-0.5 rounded bg-blue-500/90 text-white text-[10px] font-bold">
-                免费
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => onOpenTakeoffPack(template, paletteIdx)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shadow-sm"
+              >
+                <span>打开起飞包</span>
+                <span className="px-1.5 py-0.5 rounded bg-blue-500/90 text-white text-[10px] font-bold">
+                  免费
+                </span>
+              </button>
           </footer>
         </div>
       </div>

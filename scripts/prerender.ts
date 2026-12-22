@@ -17,7 +17,10 @@ const SITE = 'https://freellm.top';
 const ADSENSE = 'ca-pub-2461062743308239';
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const synced = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/freellmSyncedData.json'), 'utf8'));
+const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/meta.json'), 'utf8'));
+const offersPart1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/offersPart1.json'), 'utf8'));
+const offersPart2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/synced/offersPart2.json'), 'utf8'));
+const synced = { ...meta, offers: [...offersPart1, ...offersPart2] };
 const offers: any[] = synced.offers;
 const skills: any[] = [WATER_RIPPLE_SHOWCASE, ...TESTED_SKILL_SHOWCASES];
 const articles = AGENT_SERIES.flatMap((s) => s.articles.map((a) => ({ ...a, seriesName: s.name })));

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { CrystalCube3D } from './CrystalCube3D';
+import { OwnProductCover } from './OwnProductCover';
 import imgWeddingSunset from '../assets/images/wedding_seaside_sunset_1797692641661.jpg';
 import imgWeddingCeremony from '../assets/images/wedding_coastal_ceremony_1797692646025.jpg';
 import imgWeddingRings from '../assets/images/wedding_wave_rings_1797692639903.jpg';
@@ -70,6 +71,11 @@ export function DynamicCardCover({
   hovered: boolean;
   eager?: boolean;
 }) {
+  // 0) 站长自研在线产品：专属图标徽章 + 微动效动态封面
+  if (template.ownProductIcon) {
+    return <OwnProductCover template={template} hovered={hovered} />;
+  }
+
   // 1) Romantic seaside wedding photo slideshow with rolling ocean waves & golden sparkles
   if (template.id === 'wedding-invite') {
     return <SeasideWeddingCover hovered={hovered} />;
@@ -727,6 +733,41 @@ export function DynamicCardCover({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 mix-blend-screen anim-aurora-breathe-slow motion-reduce:animate-none"
           style={{ background: glow }}
+        />
+      </div>
+    );
+  }
+
+  // 28) Batch 7 Personal AI Workstations & Graffiti Homepage (crisp flat UI covers)
+  if (
+    template.id === 'ws-business-ai-desk' ||
+    template.id === 'ws-office-daily-hub' ||
+    template.id === 'ws-teacher-ai-bench' ||
+    template.id === 'ws-dev-cyber-cockpit' ||
+    template.id === 'ws-creator-brutalist-os' ||
+    template.id === 'hp-graffiti-resume'
+  ) {
+    const bgClass =
+      template.id === 'ws-business-ai-desk'
+        ? 'bg-[#121316]'
+        : template.id === 'ws-dev-cyber-cockpit'
+        ? 'bg-[#0D1117]'
+        : template.id === 'ws-teacher-ai-bench'
+        ? 'bg-[#FAF9F5]'
+        : template.id === 'ws-creator-brutalist-os'
+        ? 'bg-[#FFFDF7]'
+        : 'bg-[#F6F8FB]';
+
+    return (
+      <div className={`relative w-full h-full overflow-hidden ${bgClass}`}>
+        <img
+          src={template.img}
+          alt={template.title}
+          referrerPolicy="no-referrer"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          fetchPriority={eager ? 'high' : undefined}
+          className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
         />
       </div>
     );

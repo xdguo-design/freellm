@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgCan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="55%" stop-color="#FBE6CC"/>
+      <stop offset="100%" stop-color="#F2CFA8"/>
+    </linearGradient>
+    <filter id="shCan" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#5B3314" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgCan)"/>
+  <g transform="translate(970 195)">
+    <!-- Steaming bowl of hot meal -->
+    <path d="M55 215 Q175 355 295 215 Z" fill="#C44C27"/>
+    <ellipse cx="175" cy="215" rx="120" ry="30" fill="#FFF4E0" stroke="#C44C27" stroke-width="6"/>
+    <rect x="132" y="302" width="86" height="22" rx="10" fill="#8C3318"/>
+    <path d="M135 160 Q120 120 142 92" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.82"/>
+    <path d="M178 152 Q165 110 185 80" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.88"/>
+    <path d="M220 164 Q208 124 226 98" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.78"/>
+    <text x="175" y="376" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#7D3217">热乎饭菜 · 适老助餐</text>
+  </g>
+  <g filter="url(#shCan)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF9" stroke="#EBCBB0" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#FCEAD8"/>
+    <rect x="82" y="126" width="800" height="22" fill="#FCEAD8"/>
+    <circle cx="120" cy="122" r="7" fill="#C44C27"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#7A3418">社区食堂 · 今日菜单与助老订餐页</text>
+  </g>
+  <rect x="124" y="182" width="218" height="38" rx="19" fill="#B5411D"/>
+  <text x="233" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFF7EE">超大字适老 · 48px+ 按钮</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800" fill="#32170C">社区食堂今日菜</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#6E3E26">早午晚三餐 · 两荤一素助老套餐 · 电话留餐送餐</text>
+  <rect x="124" y="376" width="342" height="96" rx="16" fill="#FFF3E5" stroke="#EBC5A2" stroke-width="2.5"/>
+  <text x="150" y="420" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="#9E3716">午餐开饭 11:00</text>
+  <text x="150" y="454" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E442A">两荤一素 ¥[填价]</text>
+  <rect x="494" y="376" width="342" height="96" rx="16" fill="#FFF3E5" stroke="#EBC5A2" stroke-width="2.5"/>
+  <text x="520" y="420" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="#9E3716">长者优待说明</text>
+  <text x="520" y="454" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E442A">60岁+ 按社区标准减免</text>
+  <rect x="124" y="512" width="352" height="78" rx="18" fill="#B5411D"/>
+  <text x="300" y="560" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">一键打电话订餐/送餐</text>
+  <rect x="494" y="512" width="342" height="78" rx="18" fill="#FFFDF9" stroke="#B5411D" stroke-width="3"/>
+  <text x="665" y="560" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#B5411D">看今日完整菜谱</text>
+</svg>

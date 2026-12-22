@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgFix" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF4FA"/>
+      <stop offset="55%" stop-color="#DAE7F5"/>
+      <stop offset="100%" stop-color="#C0D5EC"/>
+    </linearGradient>
+    <filter id="shFix" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#1A3554" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgFix)"/>
+  <g transform="translate(990 190)">
+    <!-- Wrench icon -->
+    <rect x="115" y="135" width="44" height="230" rx="18" fill="#1F5185" transform="rotate(-32 137 250)"/>
+    <circle cx="88" cy="145" r="56" fill="#1F5185"/>
+    <circle cx="72" cy="128" r="24" fill="#DAE7F5"/>
+    <!-- Bolt/price badge -->
+    <rect x="148" y="255" width="170" height="110" rx="22" fill="#E36E24"/>
+    <text x="233" y="302" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">透明报价</text>
+    <text x="233" y="338" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#FFF3E0">不乱加价</text>
+  </g>
+  <g filter="url(#shFix)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFFFF" stroke="#C0D4EA" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#E5EFFA"/>
+    <rect x="82" y="126" width="800" height="22" fill="#E5EFFA"/>
+    <circle cx="120" cy="122" r="7" fill="#D96B52"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#3B82C4"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#1D436B">水电暖与家电上门维修 · 透明报价单</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#1F5185"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#EEF6FF">本地师傅 · 先报价再修</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#122B46">水电暖家电维修</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#3A5B7D">漏水疏通 · 电路检修 · 暖气排气 · 空调洗衣机</text>
+  <rect x="124" y="374" width="340" height="68" rx="14" fill="#F2F7FC" stroke="#C5D9EE" stroke-width="2"/>
+  <text x="148" y="416" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#163759">上门检测费  ¥[填单价]</text>
+  <rect x="492" y="374" width="348" height="68" rx="14" fill="#F2F7FC" stroke="#C5D9EE" stroke-width="2"/>
+  <text x="516" y="416" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#163759">管道疏通    ¥[填单价]</text>
+  <rect x="124" y="454" width="340" height="68" rx="14" fill="#F2F7FC" stroke="#C5D9EE" stroke-width="2"/>
+  <text x="148" y="496" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#163759">水电开关更换 ¥[填单价]</text>
+  <rect x="492" y="454" width="348" height="68" rx="14" fill="#F2F7FC" stroke="#C5D9EE" stroke-width="2"/>
+  <text x="516" y="496" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#163759">家电清检修  ¥[填单价]</text>
+  <rect x="124" y="544" width="350" height="68" rx="16" fill="#E36E24"/>
+  <text x="299" y="586" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">急修一键打电话</text>
+  <rect x="494" y="544" width="346" height="68" rx="16" fill="#FFFFFF" stroke="#1F5185" stroke-width="2.5"/>
+  <text x="667" y="586" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1F5185">看服务小区与保修说明</text>
+</svg>

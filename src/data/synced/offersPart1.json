@@ -1,0 +1,590 @@
+[
+  {
+    "id": "google-ai-studio-free",
+    "name": "Google AI Studio / Gemini API 永久免费层",
+    "provider": "Google AI Studio",
+    "providerMark": "GM",
+    "model": "Gemini 3.8 Flash (gemini-3.8-flash) · 1M 上下文免费层",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "免费层（免绑卡）：Flash / Flash-Lite 等模型输入输出免费，具体 RPM/RPD 以 AI Studio 控制台为准（官方不公布文本模型数字）",
+    "why": "Google Gemini API 官方价格页将免费层的输入、输出和上下文缓存价格列为免费，免海外信用卡即可在 AI Studio 创建 Key。该免费层仍有 RPM/RPD 速率限制，且数据可能用于改进产品。",
+    "validity": "长期永久免费层 · 限速规则以官方控制台为准",
+    "access": "Google 账号（免信用卡）；需稳定海外网络出口",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://aistudio.google.com/",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    "curlExample": "curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent --header \"x-goog-api-key: $GEMINI_API_KEY\" --header 'Content-Type: application/json' -X POST --data '{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}]}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 53.5,
+    "badges": [
+      "永久免费层",
+      "1M 上下文",
+      "免信用卡"
+    ]
+  },
+  {
+    "id": "claude-sonnet-5-6-free",
+    "name": "Claude 免费版 · Sonnet 5.6 默认模型",
+    "provider": "Anthropic",
+    "providerMark": "CL",
+    "model": "Claude Sonnet 5.6（1M 上下文）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "free"
+    ],
+    "freeSummary": "2026-12-21 起 claude.ai 免费版默认模型即 Sonnet 5.6，无需设置；受免费版用量上限约束（5 小时窗口+周限额）",
+    "why": "Anthropic 2026-12-21 发布 Claude Opus 5.6 与 Sonnet 5.6，Sonnet 5.6 成为免费版默认模型，API 价 $2/$10 每百万 tokens 与上一代持平；免费版不含 Opus 5.6 与 Claude Code。",
+    "validity": "免费版默认模型（用量限额以官方为准）",
+    "access": "Claude 账号（免费注册）；部分地区需稳定海外网络",
+    "originCountry": "International",
+    "availability": "Global; availability may vary by region",
+    "registerUrl": "https://claude.ai/",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 52.0,
+    "badges": [
+      "新免费模型",
+      "免费版默认"
+    ]
+  },
+  {
+    "id": "tencent-hy41-flash-beta",
+    "name": "腾讯混元 Hy4.1 flash 公测（WorkBuddy）",
+    "provider": "腾讯混元",
+    "providerMark": "HY",
+    "model": "Hy4.1 flash（公测显示名 Hy4 flash dev）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "free"
+    ],
+    "freeSummary": "限时公测：官方称日常办公任务以 Hy4 的 1/12 成本略优于 Hy4；报名截止 2026-12-22 12:00，白名单分批开放",
+    "why": "腾讯混元 2026-12-21 宣布 Hy4.1 flash 完成研发并开放公测申请，需提供 WorkBuddy ID，获批后在 WorkBuddy 内选 Hy4 flash dev 体验；暂无公开 API 与定价。",
+    "validity": "限时公测报名（截止 2026-12-22 12:00）",
+    "access": "WorkBuddy 账号 + 报名问卷",
+    "originCountry": "China",
+    "availability": "中国大陆",
+    "registerUrl": "https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJEA_wYsACkCNGyNazEgSf",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 48.0,
+    "badges": [
+      "限时公测",
+      "国内直连"
+    ]
+  },
+  {
+    "id": "aliyun-bailian-dashscope-free",
+    "name": "阿里云百炼 DashScope · Qwen3 / Qwen3-Coder-Plus 免费额度",
+    "provider": "阿里云百炼 / DashScope",
+    "providerMark": "百炼",
+    "model": "qwen3-coder-plus · qwen3-235b-a22b · qwen-plus · qwen-turbo",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open",
+      "coding"
+    ],
+    "freeSummary": "新开通百炼及新发布模型均赠 100 万免费 Tokens（90 天有效）· 国内直连 OpenAI 兼容",
+    "why": "阿里云百炼为新模型与新账号提供百万 Token 免费体验额度（90 天有效期），全面兼容 OpenAI 协议，国内免梯直连低延迟，非常适合 Cline / Codex / OpenCode 仓库级重构。注意区分 90 天赠金与永久免费，赠金用完前可在控制台开启「免费额度用完即停」。",
+    "validity": "新模型 90 天百万 Token 赠金（可在控制台开启超额停用）",
+    "access": "中国大陆阿里云实名账号 + 百炼 API Key（免梯直连）",
+    "originCountry": "China",
+    "availability": "中国大陆直连（免费额度仅限北京地域）",
+    "registerUrl": "https://bailian.console.aliyun.com/",
+    "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "curlExample": "curl https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"qwen3-coder-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 52.4,
+    "badges": [
+      "国内直连",
+      "90天百万Token赠金",
+      "OPENAI 兼容"
+    ]
+  },
+  {
+    "id": "cloudflare-workers-ai-free",
+    "name": "Cloudflare Workers AI · 每日 10,000 Neurons 永久免费层",
+    "provider": "Cloudflare",
+    "providerMark": "CF",
+    "model": "Llama-4-Scout-17B · Qwen3 · BGE-M3 Embedding · Whisper",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "永久免费层：每日自动刷新 10,000 Neurons 推理额度，提供 OpenAI 兼容接口与全球边缘节点",
+    "why": "Cloudflare Workers AI 为所有免费账号提供每日 10,000 Neurons 永久刷新额度，零信用卡起步，覆盖开源对话模型、中文向量化 Embedding 与语音转写，非常适合个人项目轻量路由与 RAG 向量化。",
+    "validity": "长期永久免费层 · 每日 UTC 0 点自动刷新额度",
+    "access": "Cloudflare 免费账号 + Account ID / API Token",
+    "originCountry": "International",
+    "availability": "全球边缘节点（部分地区直连可达）",
+    "registerUrl": "https://developers.cloudflare.com/workers-ai/",
+    "endpoint": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1/chat/completions",
+    "curlExample": "curl https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/ai/v1/chat/completions -H \"Authorization: Bearer $CF_API_TOKEN\" -H \"Content-Type: application/json\" -d '{\"model\":\"@cf/meta/llama-4-scout-17b-16e-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 51.9,
+    "badges": [
+      "永久免费层",
+      "每日刷新 10K NEURONS",
+      "OPENAI 兼容"
+    ]
+  },
+  {
+    "id": "nvidia-nim-free-credits",
+    "name": "NVIDIA NIM Build API · 免费开发者推理额度",
+    "provider": "NVIDIA NIM",
+    "providerMark": "NV",
+    "model": "DeepSeek-V4.1 · Llama-4-Maverick / Scout · Nemotron-3 · Qwen3",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "免费开发者测试额度（OpenAI 兼容，约 40 RPM 限流），支持百余款开源旗舰模型高速 GPU 推理",
+    "why": "NVIDIA Build (build.nvidia.com) 为开发者账号提供免费推理测试额度与标准 OpenAI 兼容端点，支持 DeepSeek、Llama-4、Nemotron-3 与 Qwen3 等主流开源权重，适合原型验证与低频个人 Agent 调用。",
+    "validity": "开发者免费原型测试额度（限 40 RPM，生产需企业 NIM 授权）",
+    "access": "NVIDIA 开发者账号 + nvapi- Key（免绑卡）",
+    "originCountry": "International",
+    "availability": "Global API access",
+    "registerUrl": "https://build.nvidia.com/",
+    "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "curlExample": "curl https://integrate.api.nvidia.com/v1/chat/completions -H \"Authorization: Bearer $NVIDIA_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"meta/llama-4-scout-17b-16e-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 51.6,
+    "badges": [
+      "免费测试额度",
+      "40 RPM",
+      "开源旗舰全集"
+    ]
+  },
+  {
+    "id": "trae",
+    "name": "TRAE TraeCode China AI IDE",
+    "provider": "TraeCode CN",
+    "providerMark": "T",
+    "model": "Personal plan",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free"
+    ],
+    "freeSummary": "免费版每月 500 积分，所有功能均可免费使用",
+    "why": "TRAE 中国版官方定价页列出 ¥0 的个人计划。具体功能额度应以当前产品模式和官方规则为准，本站不猜测固定 Token 数量。",
+    "validity": "Ongoing / subject to limits",
+    "access": "China account",
+    "originCountry": "China",
+    "availability": "China account",
+    "registerUrl": "https://www.trae.cn/",
+    "endpoint": "",
+    "curlExample": "Open the official download center and choose your Windows or macOS installer.",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 51.31,
+    "badges": [
+      "¥0 PLAN",
+      "IDE / CLI"
+    ]
+  },
+  {
+    "id": "github-copilot-free",
+    "name": "GitHub Copilot Free",
+    "provider": "GitHub Copilot",
+    "providerMark": "GH",
+    "model": "Copilot Free models",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free",
+      "coding",
+      "student"
+    ],
+    "freeSummary": "每月 2,000 次代码补全 · 聊天和 Agent 用量受限",
+    "why": "GitHub Copilot Free 为支持的编辑器、GitHub 和 Copilot CLI 提供每月代码补全额度，并限制聊天及 Agent 使用量。它是有额度限制的开发者免费计划，不是不限量模型访问。",
+    "validity": "Monthly / recurring free plan",
+    "access": "Global GitHub personal account",
+    "originCountry": "International",
+    "availability": "Global; supported editor and account availability applies",
+    "registerUrl": "https://github.com/features/copilot",
+    "endpoint": "",
+    "curlExample": "code --install-extension GitHub.copilot\ncode --install-extension GitHub.copilot-chat",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 50.96,
+    "badges": [
+      "FREE IDE",
+      "2,000 COMPLETIONS / MONTH"
+    ]
+  },
+  {
+    "id": "cursor-hobby",
+    "name": "Cursor Hobby",
+    "provider": "Cursor",
+    "providerMark": "CU",
+    "model": "Cursor Auto / Composer",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free",
+      "coding",
+      "student"
+    ],
+    "freeSummary": "Hobby 免费计划 · Agent、Chat 与 Tab 用量有限",
+    "why": "Cursor 官方定价和计划文档列出价格为 $0 的 Hobby 计划，包含有限的 Agent 请求、Chat 和 Tab 补全。官方没有稳定公布固定数值上限，因此这里不编造具体次数。",
+    "validity": "Recurring free plan / limited usage",
+    "access": "Global Cursor account",
+    "originCountry": "International",
+    "availability": "Global; account and regional availability may vary",
+    "registerUrl": "https://cursor.com/",
+    "endpoint": "",
+    "curlExample": "Download the official Cursor desktop app from the Cursor downloads page.",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 50.36,
+    "badges": [
+      "FREE IDE",
+      "LIMITED USAGE"
+    ]
+  },
+  {
+    "id": "groq-free",
+    "name": "Groq LPU 永久免费层",
+    "provider": "Groq",
+    "providerMark": "GQ",
+    "model": "gpt-oss-120b / 20b · Qwen 3.8 27B · Whisper",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "免费层（免绑卡）：主力模型 10 RPM · 100 次/日 · 8K TPM · 200K tokens/日（2026年12月官方下调，原 30 RPM · 1,000 次/日）",
+    "why": "Groq 官方限流文档（2026-12-22 核查）显示免费计划主力对话模型为 10 RPM、100 RPD、8K TPM、200K TPD，较此前 30 RPM、1,000 RPD 大幅收紧；免信用卡，适合原型与轻量自动化，不再适合当生产后端。Llama 3.1/3.3 已于 2026 年 8 月下线。",
+    "validity": "长期永久免费层 · 按模型限流，免信用卡",
+    "access": "Groq 账号（免绑卡）；组织级限流",
+    "originCountry": "International",
+    "availability": "Global; model availability may vary by region",
+    "registerUrl": "https://groq.com/",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "curlExample": "curl https://api.groq.com/openai/v1/chat/completions --header \"Authorization: Bearer $GROQ_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 51.1,
+    "badges": [
+      "永久免费层",
+      "285 TOK/S 极速"
+    ]
+  },
+  {
+    "id": "siliconflow-free-models",
+    "name": "硅基流动 SiliconFlow · ¥0 免费模型池与新客赠金",
+    "provider": "SiliconFlow",
+    "providerMark": "SF",
+    "model": "DeepSeek-V4.1-Flash · Qwen3-8B / 30B · GLM-4.7-Flash · BAAI BGE-M3 / Reranker (¥0 标价)",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "国内免梯直连：官方常驻多款 ¥0 标价推理、OCR、Embedding 与 Reranker 模型，新账号另赠初始额度",
+    "why": "硅基流动官方广场长期提供多款输入/输出均为 ¥0 的免费模型（覆盖对话、中文向量化 BGE-M3、重排 Reranker 与图像生成），国内直连且完全兼容 OpenAI 协议，是最稳妥的国产免费聚合入口之一。",
+    "validity": "长期 ¥0 模型池（具体免费名单随官方价格页动态微调）",
+    "access": "国内手机号注册硅基流动账号（免海外卡）",
+    "originCountry": "China",
+    "availability": "China platform; API reachable globally",
+    "registerUrl": "https://cloud.siliconflow.cn/",
+    "endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+    "curlExample": "curl https://api.siliconflow.cn/v1/chat/completions --header \"Authorization: Bearer $SILICONFLOW_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"Qwen/Qwen3-8B\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 51.5,
+    "badges": [
+      "长期 ¥0 模型池",
+      "国内免梯直连"
+    ]
+  },
+  {
+    "id": "mistral-free-mode",
+    "name": "Mistral La Plateforme free mode",
+    "provider": "Mistral AI",
+    "providerMark": "MI",
+    "model": "Mistral API models (direct free tier deprecated / scaled back)",
+    "productType": "api",
+    "types": [
+      "api"
+    ],
+    "freeSummary": "已取消：Mistral 已于 2026 年 11 月移除免费计划的 API 访问，不再提供直连免费 API；改用 OpenRouter :free 等渠道调用其开源权重",
+    "why": "Mistral 直连开放平台免费档已大幅缩减并要求手机/计费验证，不再作为推荐主力免费直连 API。",
+    "validity": "免费 API 已移除（2026年11月）",
+    "access": "Mistral account",
+    "originCountry": "International",
+    "availability": "Global; availability may vary by region",
+    "registerUrl": "https://mistral.ai/",
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "curlExample": "curl https://api.mistral.ai/v1/chat/completions --header \"Authorization: Bearer $MISTRAL_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"mistral-small-latest\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 40.0,
+    "badges": [
+      "已缩减免费层"
+    ]
+  },
+  {
+    "id": "openrouter-free",
+    "name": "OpenRouter :free 免费模型聚合变体",
+    "provider": "OpenRouter",
+    "providerMark": "OR",
+    "model": "20+ 款轮换 :free 模型变体（DeepSeek / Qwen3 / Llama-4 / Gemma 等）",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "永久免费变体：20 RPM · 零充值账号每日 50 次，累计充值 ≥$10 解锁每日 1,000 次免费调用",
+    "why": "OpenRouter 官方聚合 20+ 款模型 ID 以 :free 结尾的免费变体，统一 OpenAI 协议且支持自动容灾路由；免绑卡即可享 50 RPD，一次性充过 $10 余额后可长期解锁 1,000 RPD（不扣免费模型余额）。",
+    "validity": "长期免费机制 · 具体 :free 模型名单动态轮换",
+    "access": "OpenRouter 账号（免绑卡可起步 50 次/日）",
+    "originCountry": "International",
+    "availability": "Global; :free variant catalog changes frequently",
+    "registerUrl": "https://openrouter.ai/",
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "curlExample": "curl https://openrouter.ai/api/v1/chat/completions --header \"Authorization: Bearer $OPENROUTER_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openrouter/free\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 50.8,
+    "badges": [
+      "20+ :FREE 模型",
+      "50-1000 次/日"
+    ]
+  },
+  {
+    "id": "requesty-free",
+    "name": "Requesty · 13 个免费模型 API",
+    "provider": "Requesty",
+    "providerMark": "RY",
+    "model": "Nemotron 3 / Gemma 4 / Muse Glimmer / Ling 3.1 Flash 等 13 个 $0 模型",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "官方公开：13 个 $0 模型；新组织合并 200 次/天、20 次/分钟；无需信用卡",
+    "why": "Requesty 官方免费模型文档列出 13 个输入输出均免费的模型，公布新组织 200 次/日、20 次/分钟的跨模型共享配额，定价页明确免费档无需信用卡。",
+    "validity": "持续免费档（模型名单、额度及价格可变；官方不承诺永久）",
+    "access": "注册账号并建 Key（免信用卡）",
+    "originCountry": "International",
+    "availability": "国际服务；中国大陆注册及网络可达性视节点而定",
+    "registerUrl": "https://www.requesty.ai/",
+    "endpoint": "https://router.requesty.ai/v1/chat/completions",
+    "curlExample": "curl https://router.requesty.ai/v1/chat/completions -H \"Authorization: Bearer $REQUESTY_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"nvidia/nemotron-3-super-120b-a12b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 49.13,
+    "badges": [
+      "13 FREE MODELS",
+      "200 / DAY",
+      "NO CARD (OFFICIAL)"
+    ]
+  },
+  {
+    "id": "zhipu-glm-4-7-flash-free-api",
+    "name": "智谱 BigModel · GLM-4.7-Flash 官方永久免费 API",
+    "provider": "Zhipu BigModel",
+    "providerMark": "GLM",
+    "model": "GLM-4.7-Flash (30B-A3B · 202K 上下文)",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "官方永久免费模型（¥0 余额扣费 · 202K 原生上下文 · 仅限并发速率）· 国内免梯直连",
+    "why": "智谱官方发布公告明确 GLM-4.7-Flash 在 BigModel.cn 长期免费调用且权重开源，原生上下文 202,752 tokens，国内直连无需海外卡，是最稳妥的国产永久免费兜底模型之一。",
+    "validity": "官方永久免费模型（不扣账户余额，限并发）",
+    "access": "国内手机号注册 BigModel 账号 + API Key",
+    "originCountry": "China",
+    "availability": "BigModel China platform",
+    "registerUrl": "https://open.bigmodel.cn/",
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "curlExample": "curl https://open.bigmodel.cn/api/paas/v4/chat/completions -H \"Authorization: Bearer ${ZHIPU_API_KEY}\" -H \"Content-Type: application/json\" -d '{\"model\":\"glm-4.7-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 51.2,
+    "badges": [
+      "官方永久免费",
+      "202K 上下文",
+      "国内直连"
+    ]
+  },
+  {
+    "id": "amd-radeon-cloud-free",
+    "name": "AMD Radeon Cloud Token Factory",
+    "provider": "AMD Radeon Cloud",
+    "providerMark": "AMD",
+    "model": "DeepSeek V4 / V4.1 · Qwen3.8 · MiniCPM5",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "6 个当前共享聊天模型 · 无需创建实例 · 不消耗 credits · 最高 1,048,576 tokens 上下文",
+    "why": "AMD Radeon Cloud 官方文档将 Public Free Model APIs 定义为常驻共享端点：无需创建 Dedicated 实例、不消耗 credits；一个 Token Factory API Key 可访问当前共享模型目录。官方模型概览当前列出 6 个聊天模型，最高 1,048,576 tokens 上下文。",
+    "validity": "Always-on shared tier; AMD may add or retire models at any time",
+    "access": "Radeon Cloud account verification + rc- API key; shared rate limits apply",
+    "originCountry": "United States",
+    "availability": "China-facing Radeon Cloud developer platform; account verification and network availability may vary by user",
+    "registerUrl": "https://developer.amd.com.cn/radeon/tokenfactory",
+    "endpoint": "https://developer.amd.com.cn/radeon/api/v1/chat/completions",
+    "curlExample": "curl https://developer.amd.com.cn/radeon/api/v1/chat/completions --header \"Authorization: Bearer $RADEON_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"DeepSeek-V4-Flash\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 48.51,
+    "badges": [
+      "FREE SHARED API",
+      "UP TO 1M CONTEXT",
+      "OPENAI + ANTHROPIC"
+    ]
+  },
+  {
+    "id": "hf-inference-free",
+    "name": "Hugging Face Inference Providers free tier",
+    "provider": "Hugging Face",
+    "providerMark": "HF",
+    "model": "Open models served via multi-provider inference (chat, embeddings, image and more)",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "包含免费推理额度；PRO 和组织计划另有额外额度",
+    "why": "Hugging Face 官方 Inference Providers 文档提供免费层，并为 PRO 用户及 Team / Enterprise 组织提供额外额度。",
+    "validity": "Monthly included credits; unused quota does not roll over",
+    "access": "Hugging Face account",
+    "originCountry": "International",
+    "availability": "Global; provider routing may vary by region",
+    "registerUrl": "https://huggingface.co/",
+    "endpoint": "https://router.huggingface.co/v1/chat/completions",
+    "curlExample": "curl https://router.huggingface.co/v1/chat/completions --header \"Authorization: Bearer $HF_TOKEN\" --header 'Content-Type: application/json' --data '{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 47.36,
+    "badges": [
+      "FREE TIER",
+      "MONTHLY CREDITS"
+    ]
+  },
+  {
+    "id": "intern-inkstone-token-plan-free",
+    "name": "书生·端砚 Intern InkStone 每月免费墨点 API",
+    "provider": "Intern InkStone",
+    "providerMark": "书",
+    "model": "书生 Intern-S2 (397B) / Atria-Dawn-Preview + 第三方模型（按墨点抵扣）",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "测试期每月发放免费墨点，支持 Intern-S2 (397B) 等旗舰模型与 OpenAI/Anthropic 双协议 · 国内直连",
+    "why": "上海人工智能实验室官方推出书生·端砚「墨点计划」（Token Plan），测试期间每位用户每月可获免费 Token，提供 OpenAI 与 Anthropic 双协议地址，国内免梯直连。",
+    "validity": "测试期按月发放 · 结束时间未公布",
+    "access": "书生·端砚账号 + Token Plan API Key",
+    "originCountry": "China",
+    "availability": "中国大陆书生·端砚平台；账号与测试期规则以控制台为准",
+    "registerUrl": "https://internlm.intern-ai.org.cn/",
+    "endpoint": "https://discovery-api.intern-ai.org.cn/v1/models",
+    "curlExample": "curl https://discovery-api.intern-ai.org.cn/v1/models -H \"Authorization: Bearer $INTERN_API_KEY\"",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 49.4,
+    "badges": [
+      "测试期每月免费",
+      "OPENAI / ANTHROPIC 兼容",
+      "397B 开源旗舰"
+    ]
+  },
+  {
+    "id": "agnes-ai-free",
+    "name": "Agnes AI Free/default API",
+    "provider": "Agnes AI",
+    "providerMark": "AG",
+    "model": "agnes-3.0-flash · agnes-2.5-flash · agnes-image-2.5-flash · agnes-image-2.1-flash · agnes-image-2.0-flash · agnes-video-2.5-flash",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "部分 Agnes 模型提供免费 / 默认 API 访问，按接口与模型限流",
+    "why": "Agnes AI 官方文档提供 OpenAI 兼容 API，官方定价页逐项列出中国站模型的刊例价与现价，其中 agnes-3.0-flash、agnes-2.5-flash、agnes-image-2.0/2.1/2.5-flash与 agnes-video-2.5-flash 现价均为 ¥0（agnes-video-v2.0 已于 2026-09-25 下线）；官方同时运营国内站（api.agnes-ai.cn）与国际站（apihub.agnes-ai.com）两套入口，国内站可在大陆直连。适合作为可直接试用的多模态 API 入口，但不是无限免费承诺：限速、优惠期与模型可用性都可能调整。",
+    "validity": "Ongoing while the official free/default program is available; limits can change",
+    "access": "Agnes AI 账号 + API Key；国内站与国际站任一注册即可，两站 Key 通用",
+    "originCountry": "Global",
+    "availability": "Global; mainland China and other regions use separate official entry points (api.agnes-ai.cn / apihub.agnes-ai.com); account, model and regional availability may vary",
+    "registerUrl": "https://agnes-ai.com/",
+    "endpoint": "https://api.agnes-ai.cn/v1/chat/completions",
+    "curlExample": "curl https://api.agnes-ai.cn/v1/chat/completions --header \"Authorization: Bearer $AGNES_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"agnes-2.5-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 45.71,
+    "badges": [
+      "FREE / DEFAULT",
+      "TEXT · IMAGE · VIDEO",
+      "CN + GLOBAL ENDPOINTS"
+    ]
+  },
+  {
+    "id": "cnb-ai",
+    "name": "CNB Cloud Native Build AI",
+    "provider": "CNB",
+    "providerMark": "CNB",
+    "model": "CodeBuddy NPC + CodeBuddy Web",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "web",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "CNB 平台内置 CodeBuddy Web、CodeBuddy NPC、AI 问答及代码分析能力",
+    "why": "CNB 不仅是代码托管和 DevOps 平台，还把 CodeBuddy NPC、WebIDE、AI 问答、问题分析和变更分析集成到仓库协作流程中，适合作为独立的 AI 代码协作入口收录。",
+    "validity": "平台功能；额度、模型和工作模式以官方账号与平台政策为准",
+    "access": "CNB 账号；仓库、Issue、PR 和 Workspaces 权限可能影响功能",
+    "originCountry": "China",
+    "availability": "CNB account and repository access; China-focused platform",
+    "registerUrl": "https://cnb.cool/",
+    "endpoint": "",
+    "curlExample": "Open CNB, select a repository, then use @CodeBuddy in an Issue/PR or launch CodeBuddy Web from Workspaces.",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 45.41,
+    "badges": [
+      "CODE HOSTING",
+      "CODEBUDDY NPC",
+      "WEBIDE"
+    ]
+  },
+  {
+    "id": "comate",
+    "name": "Baidu Comate AI coding assistant",
+    "provider": "Baidu Comate",
+    "providerMark": "BC",
+    "model": "Personal free mode",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free"
+    ],
+    "freeSummary": "Auto-Free 兜底模式每小时 15 万 Token",
+    "why": "百度 Comate 官方定价页列有 Auto-Free 免费兜底模式，可在常规模型额度不足时继续使用，但该模式有单独的每小时额度限制。",
+    "validity": "Ongoing / limited mode",
+    "access": "China account",
+    "originCountry": "China",
+    "availability": "China account",
+    "registerUrl": "https://comate.baidu.com/zh",
+    "endpoint": "",
+    "curlExample": "Install the standalone IDE or the VS Code / JetBrains extension from the official page.",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 45.41,
+    "badges": [
+      "AUTO-FREE",
+      "150k tokens / hour"
+    ]
+  }
+]

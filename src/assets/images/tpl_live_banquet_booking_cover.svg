@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgBan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5EE"/>
+      <stop offset="55%" stop-color="#F7DFD0"/>
+      <stop offset="100%" stop-color="#E7BFA9"/>
+    </linearGradient>
+    <filter id="shBan" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#5B1F16" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgBan)"/>
+  <g transform="translate(970 205)">
+    <!-- Big banquet round table motif -->
+    <circle cx="170" cy="180" r="150" fill="#B63022" stroke="#E5B650" stroke-width="10"/>
+    <circle cx="170" cy="180" r="88" fill="#FFF4E5" stroke="#E5B650" stroke-width="4"/>
+    <circle cx="170" cy="180" r="42" fill="#E39B35"/>
+    <circle cx="170" cy="70" r="24" fill="#FFF9F0"/>
+    <circle cx="275" cy="145" r="24" fill="#FFF9F0"/>
+    <circle cx="240" cy="272" r="24" fill="#FFF9F0"/>
+    <circle cx="100" cy="272" r="24" fill="#FFF9F0"/>
+    <circle cx="65" cy="145" r="24" fill="#FFF9F0"/>
+    <text x="170" y="188" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">大席</text>
+  </g>
+  <g filter="url(#shBan)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDFB" stroke="#E8C6B4" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#FCEBE1"/>
+    <rect x="82" y="126" width="800" height="22" fill="#FCEBE1"/>
+    <circle cx="120" cy="122" r="7" fill="#B63022"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#7A2A1E">乡村红白喜事大席 · 菜单与档期页</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#9E2A1E"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFF6DE">流动大灶 · 整桌包办</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#32120E">乡村喜事大席</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#6F372E">婚宴 · 满月 · 寿宴 · 白事素席 · 自带棚桌灶具</text>
+  <rect x="124" y="374" width="224" height="114" rx="16" fill="#FFF4EC" stroke="#EBC4B2" stroke-width="2"/>
+  <text x="148" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#9E2A1E">实惠标准席</text>
+  <text x="148" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E3B33">8凉10热 · ¥[填每桌]</text>
+  <rect x="370" y="374" width="224" height="114" rx="16" fill="#FFF4EC" stroke="#EBC4B2" stroke-width="2"/>
+  <text x="394" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#9E2A1E">丰盛硬菜席</text>
+  <text x="394" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E3B33">10凉12热 · ¥[填每桌]</text>
+  <rect x="616" y="374" width="224" height="114" rx="16" fill="#FFF4EC" stroke="#EBC4B2" stroke-width="2"/>
+  <text x="640" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#9E2A1E">档期排班表</text>
+  <text x="640" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E3B33">提前电话锁日期</text>
+  <rect x="124" y="522" width="350" height="72" rx="16" fill="#9E2A1E"/>
+  <text x="299" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话联系主厨问档期</text>
+  <rect x="494" y="522" width="346" height="72" rx="16" fill="#FFFDFB" stroke="#9E2A1E" stroke-width="2.5"/>
+  <text x="667" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#9E2A1E">看完整菜单与桌椅配备</text>
+</svg>

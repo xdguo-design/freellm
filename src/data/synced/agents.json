@@ -1,0 +1,210 @@
+[
+  {
+    "id": "manus",
+    "nameZh": "Manus AI · 免费 Agent 计划",
+    "provider": "Manus AI",
+    "kindZh": "免费资源",
+    "descriptionZh": "面向研究、规划与任务执行的通用 AI Agent。",
+    "tagsZh": [
+      "任务执行",
+      "研究"
+    ],
+    "url": "https://manus.im/",
+    "mark": "MA"
+  },
+  {
+    "id": "xiaomi-mimo-desktop",
+    "nameZh": "Xiaomi MiMo Desktop · 邀请制 Beta",
+    "provider": "Xiaomi MiMo",
+    "kindZh": "免费资源",
+    "descriptionZh": "小米 MiMo 桌面 AI 助手，申请邀请后可体验 Preview 模型。",
+    "tagsZh": [
+      "桌面助手",
+      "邀请制"
+    ],
+    "url": "https://mimo.xiaomimimo.com/desktop/invite/",
+    "mark": "米"
+  },
+  {
+    "id": "cnb",
+    "nameZh": "CNB · 云原生构建 AI",
+    "provider": "CNB",
+    "kindZh": "免费资源",
+    "descriptionZh": "在 CNB 仓库、Issue 和开发工作区中使用 AI 编程助手。",
+    "tagsZh": [
+      "编程",
+      "开发工作区"
+    ],
+    "url": "https://cnb.cool/",
+    "mark": "CN"
+  },
+  {
+    "id": "astudio",
+    "nameZh": "讯飞 AStudio · 桌面 AI 工作台",
+    "provider": "iFlytek AStudio",
+    "kindZh": "免费资源",
+    "descriptionZh": "通过自然语言规划任务，并生成文档、网页和代码等成果。",
+    "tagsZh": [
+      "桌面工作台",
+      "内容创作"
+    ],
+    "url": "https://agent.xfyun.cn/",
+    "mark": "讯"
+  },
+  {
+    "id": "workbuddy",
+    "nameZh": "腾讯 WorkBuddy · 办公 AI 智能体",
+    "provider": "WorkBuddy",
+    "kindZh": "免费资源",
+    "descriptionZh": "用自然语言完成文档、表格、演示和数据分析等办公任务。",
+    "tagsZh": [
+      "办公",
+      "文档与数据"
+    ],
+    "url": "https://www.codebuddy.ai/docs/workbuddy/",
+    "mark": "WB"
+  },
+  {
+    "id": "pi",
+    "nameZh": "Pi",
+    "provider": "Inflection AI",
+    "kindZh": "通用助手",
+    "descriptionZh": "注重自然对话与个人陪伴的 AI 助手，也支持语音交流。",
+    "tagsZh": [
+      "对话",
+      "语音"
+    ],
+    "url": "https://pi.ai/",
+    "mark": "Pi"
+  },
+  {
+    "id": "hermes",
+    "nameZh": "Hermes Agent",
+    "provider": "Nous Research",
+    "kindZh": "通用 Agent",
+    "descriptionZh": "可连接多种消息渠道、使用工具并从任务经验中持续积累能力的开源 Agent。",
+    "tagsZh": [
+      "开源",
+      "多渠道"
+    ],
+    "url": "https://hermes-agent.nousresearch.com/docs/",
+    "mark": "He"
+  },
+  {
+    "id": "chatgpt",
+    "nameZh": "ChatGPT",
+    "provider": "OpenAI",
+    "kindZh": "通用助手",
+    "descriptionZh": "用于写作、学习、规划、编程，以及分析图片和文件的对话式 AI 助手。",
+    "tagsZh": [
+      "对话",
+      "多模态"
+    ],
+    "url": "https://chatgpt.com/",
+    "mark": "GPT"
+  },
+  {
+    "id": "grok",
+    "nameZh": "Grok",
+    "provider": "xAI",
+    "kindZh": "通用助手",
+    "descriptionZh": "xAI 的 AI 助手，支持问答、搜索、语音、图像与文件分析。",
+    "tagsZh": [
+      "搜索",
+      "多模态"
+    ],
+    "url": "https://grok.com/",
+    "mark": "G"
+  },
+  {
+    "id": "meta-muse",
+    "nameZh": "Meta Muse",
+    "provider": "Meta Muse",
+    "kindZh": "通用 Agent",
+    "descriptionZh": "可围绕目标持续执行任务，并在关键操作前交由用户确认的个人 AI Agent。",
+    "tagsZh": [
+      "任务执行",
+      "个人助手"
+    ],
+    "url": "https://muse.ai/",
+    "mark": "Mu"
+  },
+  {
+    "id": "agent-space",
+    "nameZh": "Agent.Space",
+    "provider": "Agent.Space",
+    "kindZh": "Agent 平台",
+    "descriptionZh": "在同一云端工作空间中运行多个 Agent，并共享会话、文件与协作上下文。",
+    "tagsZh": [
+      "云端工作空间",
+      "多 Agent"
+    ],
+    "url": "https://agent.space/agents",
+    "mark": "AS"
+  },
+  {
+    "id": "claude-code",
+    "nameZh": "Claude Code",
+    "provider": "Anthropic",
+    "kindZh": "编程 Agent",
+    "descriptionZh": "Anthropic 的终端编程 Agent，可理解代码库并协助完成开发任务。",
+    "tagsZh": [
+      "编程",
+      "终端"
+    ],
+    "url": "https://claude.ai/code",
+    "mark": "CC"
+  },
+  {
+    "id": "opencode",
+    "nameZh": "OpenCode",
+    "provider": "OpenCode",
+    "kindZh": "编程 Agent",
+    "descriptionZh": "开源编程 Agent，可在终端、IDE 或桌面应用中使用并连接多家模型。",
+    "tagsZh": [
+      "开源",
+      "终端与 IDE"
+    ],
+    "url": "https://opencode.ai/",
+    "mark": "OC"
+  },
+  {
+    "id": "hark",
+    "nameZh": "Hark · 个人 AI 助理",
+    "provider": "Hark",
+    "kindZh": "个人 Agent",
+    "descriptionZh": "可用自带云端浏览器（Handoff）替你订餐、订票、填表下单，并管理邮件、日历与定时任务的个人 AI；官方免费版提供完整功能，付费档仅增加用量。",
+    "tagsZh": [
+      "免费可用",
+      "浏览器代办"
+    ],
+    "url": "https://hark.com/",
+    "mark": "Hk"
+  },
+  {
+    "id": "gemini-cli",
+    "nameZh": "Gemini CLI",
+    "provider": "Google",
+    "kindZh": "编程 Agent",
+    "descriptionZh": "Google 开源的终端 AI Agent；用个人 Google 账号登录即可免费使用，官方 README 标注每分钟 60 次、每天 1,000 次请求。",
+    "tagsZh": [
+      "开源",
+      "免费额度"
+    ],
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "mark": "GC"
+  },
+  {
+    "id": "momo-code",
+    "nameZh": "MOMO CODE（momo-code）",
+    "provider": "momozi1996 · GitHub",
+    "kindZh": "编程 Agent",
+    "descriptionZh": "MIT 开源的命令行 AI 编程 Agent（TypeScript，基于 opencode，并以依赖接入 Pi 框架）；免费使用，但需自备模型服务商 API Key。README 标注实验阶段，作者说明 v2 不少模块仍是框架加占位实现，FreeLLM 未实测。",
+    "tagsZh": [
+      "开源",
+      "实验阶段"
+    ],
+    "url": "https://github.com/momozi1996/momo-code",
+    "mark": "MO"
+  }
+]

@@ -24,10 +24,18 @@ import { AdSenseSlot } from '../components/AdSenseSlot';
 import { CopyButton } from '../components/PortalUI';
 import { TemplateDetailModal } from '../components/TemplateDetailModal';
 import { DynamicCardCover } from '../components/DynamicCardCover';
+import {
+  AISLE_LABELS_EN,
+  K9_STAGE_LABELS_EN,
+  STYLE_LABELS_EN,
+  useI18n,
+} from '../contexts/I18nContext';
 import type { WeChatLinkEntry } from '../lib/firebase';
 
 const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: 'featured', label: '精选' },
+  { key: 'northeast-agri', label: '东北助农' },
+  { key: 'local-livelihood', label: '便民民生' },
   { key: 'life-personal', label: '个人主页·工作台' },
   { key: 'family-k9', label: '家庭·K-9' },
   { key: 'business', label: '商业·餐饮' },
@@ -106,6 +114,7 @@ export function HomeView({
   onOpenCommunity?: () => void;
   expandBuilderSignal?: number;
 }) {
+  const { lang, t } = useI18n();
   const [activeAisle, setActiveAisle] = useState<SjAisleKey>('featured');
   const [activeStage, setActiveStage] = useState<string>('all');
   const [activeStyle, setActiveStyle] = useState<string>('all');
@@ -184,6 +193,11 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
     }
     return map;
   }, []);
+
+  const liveDemoCount = useMemo(
+    () => VETTED_TEMPLATES.filter((t) => Boolean(t.liveDemoKind)).length,
+    []
+  );
 
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -372,10 +386,12 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
         <div className="flex flex-col gap-1 min-w-0">
           <h1 className="font-headline text-[26px] leading-[1.2] md:text-[34px] font-semibold text-slate-900 tracking-tight text-balance">
-            先喜欢上一个样子，再把它变成你的。
+            {t('先喜欢上一个样子，再把它变成你的。', 'Pick a look you love, then make it yours.')}
           </h1>
           <p className="text-sm text-slate-500">
-            精选 12 套高频可交互样板，按分类浏览共 {VETTED_TEMPLATES.length} 套图文逐一核验模板，点开即可在线体验并复制同款提示词。
+            {lang === 'en'
+              ? `${VETTED_TEMPLATES.length} verified templates (${liveDemoCount} with live interactive demos). Click any card to preview palettes and copy prompts.`
+              : `共 ${VETTED_TEMPLATES.length} 套图文核验卡片（含 ${liveDemoCount} 套可在线互动样板），点开即可查看详情、试穿配色并复制同款提示词。`}
           </p>
         </div>
 
@@ -389,7 +405,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors whitespace-nowrap"
           >
             <AppIcon name="help_outline" className="text-[15px]" />
-            <span>帮我挑</span>
+            <span>{t('帮我挑', 'Pick for me')}</span>
           </button>
           <button
             type="button"
@@ -397,7 +413,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors whitespace-nowrap"
           >
             <AppIcon name="shuffle" className="text-[15px]" />
-            <span>随便看看</span>
+            <span>{t('随便看看', 'Surprise me')}</span>
           </button>
         </div>
       </section>
@@ -406,7 +422,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       <section
         id="gallery"
         aria-label="灵感分类筛选"
-        className="flex flex-col gap-2.5 scroll-mt-20"
+        className="sticky top-[60px] md:top-[64px] z-30 flex flex-col gap-2.5 scroll-mt-20 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/92 backdrop-blur-md shadow-sm px-3 py-2.5"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
@@ -426,7 +442,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                       : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80'
                   }`}
                 >
-                  {tab.label}
+                  {lang === 'en' ? AISLE_LABELS_EN[tab.key] || tab.label : tab.label}
                 </button>
               );
             })}
@@ -449,19 +465,24 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   onlySaved ? 'text-amber-500 fill-amber-400' : 'text-slate-400'
                 }`}
               />
-              <span>收藏{savedIds.length > 0 ? ` (${savedIds.length})` : ''}</span>
+              <span>
+                {t('收藏', 'Saved')}
+                {savedIds.length > 0 ? ` (${savedIds.length})` : ''}
+              </span>
             </button>
 
             <select
-              aria-label="按审美流派筛选"
+              aria-label={t('按审美流派筛选', 'Filter by visual style')}
               value={activeStyle}
               onChange={(e) => setActiveStyle(e.target.value)}
               className="w-fit px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-medium text-slate-700 focus:border-slate-400 focus:ring-0 shrink-0 tabular-nums"
             >
-              <option value="all">全部风格 ({VETTED_TEMPLATES.length})</option>
+              <option value="all">
+                {t('全部风格', 'All styles')} ({VETTED_TEMPLATES.length})
+              </option>
               {SJ_STYLE_OPTIONS.map((style) => (
                 <option key={style} value={style}>
-                  {style} ({styleCounts[style] || 0})
+                  {lang === 'en' ? STYLE_LABELS_EN[style] || style : style} ({styleCounts[style] || 0})
                 </option>
               ))}
             </select>
@@ -471,14 +492,22 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
         {searchQuery.trim() && (
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-primary/5 border border-light-primary/20 text-xs text-slate-700">
             <span className="tabular-nums">
-              当前搜索：<strong className="font-semibold text-light-primary">「{searchQuery.trim()}」</strong> · 共匹配 {filteredTemplates.length} 套模板
+              {lang === 'en' ? (
+                <>
+                  Search: <strong className="font-semibold text-light-primary">"{searchQuery.trim()}"</strong> · {filteredTemplates.length} matches
+                </>
+              ) : (
+                <>
+                  当前搜索：<strong className="font-semibold text-light-primary">「{searchQuery.trim()}」</strong> · 共匹配 {filteredTemplates.length} 套模板
+                </>
+              )}
             </span>
             <button
               type="button"
               onClick={() => onClearSearch?.()}
               className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 hover:border-light-primary text-slate-700 hover:text-light-primary font-medium whitespace-nowrap"
             >
-              <span>清除搜索</span>
+              <span>{t('清除搜索', 'Clear search')}</span>
               <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -487,7 +516,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
         {activeStyle !== 'all' && !searchQuery.trim() && (
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
             <span className="tabular-nums">
-              {activeAisle === 'featured'
+              {lang === 'en'
+                ? `Filtered by "${STYLE_LABELS_EN[activeStyle] || activeStyle}" · ${filteredTemplates.length} shown (${styleCounts[activeStyle] || 0} total)`
+                : activeAisle === 'featured'
                 ? `已跨全部分类筛选「${activeStyle}」风格 · 共 ${filteredTemplates.length} 套`
                 : `当前分类下「${activeStyle}」风格 · 共 ${filteredTemplates.length} 套（全部共 ${styleCounts[activeStyle] || 0} 套）`}
             </span>
@@ -496,7 +527,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               onClick={() => setActiveStyle('all')}
               className="text-slate-700 underline underline-offset-4 hover:text-slate-950 font-medium whitespace-nowrap"
             >
-              清除风格筛选
+              {t('清除风格筛选', 'Clear style filter')}
             </button>
           </div>
         )}
@@ -517,7 +548,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-light-primary/60'
                   }`}
                 >
-                  {st.label}
+                  {lang === 'en' ? K9_STAGE_LABELS_EN[st.key] || st.label : st.label}
                 </button>
               );
             })}
@@ -531,7 +562,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           const isPicked = selectedTemplate?.id === tpl.id;
           const isNew = idx < 6 && isTemplateNew(tpl);
           const isSaved = savedSet.has(tpl.id);
-          const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew;
+          const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew && !tpl.ownProductIcon;
           return (
             <article
               key={tpl.id}
@@ -591,7 +622,17 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   </svg>
                 </button>
 
-                {isNew && (
+                {tpl.ownProductIcon && (
+                  <span
+                    title={t('站长自研在线产品，点开详情可直达演示站', 'Live in-house product — click for details')}
+                    className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-950/70 text-white text-[10px] font-bold tracking-wide leading-none shadow-sm backdrop-blur-md"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                    {t('自研产品', 'In-House')}
+                  </span>
+                )}
+
+                {isNew && !tpl.ownProductIcon && (
                   <span
                     title={tpl.publishedAt ? `上线日期：${tpl.publishedAt}（7 天内自动标记）` : '本周新上线'}
                     className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold tracking-wider leading-none shadow-sm"
@@ -641,8 +682,10 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           <div className="col-span-full py-12 rounded-xl border border-dashed border-slate-300 text-center flex flex-col items-center gap-3">
             <p className="text-sm text-slate-500">
               {activeStyle !== 'all' && (styleCounts[activeStyle] || 0) > 0
-                ? `当前分类下暂无「${activeStyle}」风格模板，其他分类中共有 ${styleCounts[activeStyle]} 套。`
-                : '没有找到匹配当前筛选条件的模板。'}
+                ? lang === 'en'
+                  ? `No "${STYLE_LABELS_EN[activeStyle] || activeStyle}" templates in this category (${styleCounts[activeStyle]} available across all categories).`
+                  : `当前分类下暂无「${activeStyle}」风格模板，其他分类中共有 ${styleCounts[activeStyle]} 套。`
+                : t('没有找到匹配当前筛选条件的模板。', 'No templates match your current filters.')}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {activeStyle !== 'all' && (styleCounts[activeStyle] || 0) > 0 && (
@@ -651,7 +694,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   onClick={() => setActiveAisle('featured')}
                   className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
                 >
-                  查看全部 {styleCounts[activeStyle]} 套「{activeStyle}」模板
+                  {lang === 'en'
+                    ? `Show all ${styleCounts[activeStyle]} "${STYLE_LABELS_EN[activeStyle] || activeStyle}" templates`
+                    : `查看全部 ${styleCounts[activeStyle]} 套「${activeStyle}」模板`}
                 </button>
               )}
               <button
@@ -663,7 +708,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 }}
                 className="px-4 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:border-slate-500 transition-colors"
               >
-                重置筛选
+                {t('重置筛选', 'Reset filters')}
               </button>
             </div>
           </div>
@@ -681,7 +726,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               <div className="inline-flex items-center gap-2 text-xs text-slate-500">
                 <span className="w-2 h-2 rounded-full bg-light-primary/70 animate-pulse" aria-hidden="true" />
                 <span>
-                  正在展示 {visibleTemplates.length} / {filteredTemplates.length} 套模板 · 可点击下方按钮或下拉继续加载
+                  {lang === 'en'
+                    ? `Showing ${visibleTemplates.length} / ${filteredTemplates.length} templates · scroll or tap below for more`
+                    : `正在展示 ${visibleTemplates.length} / ${filteredTemplates.length} 套模板 · 可点击下方按钮或下拉继续加载`}
                 </span>
               </div>
               <button
@@ -689,12 +736,16 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 onClick={() => setVisibleCount((prev) => Math.min(prev + 12, filteredTemplates.length))}
                 className="px-5 py-2 rounded-full border border-sj-outline-variant bg-white text-xs font-semibold text-slate-700 hover:border-light-primary hover:text-light-primary transition-colors shadow-sm"
               >
-                立即加载更多（剩余 {filteredTemplates.length - visibleTemplates.length} 套）
+                {lang === 'en'
+                  ? `Load more (${filteredTemplates.length - visibleTemplates.length} left)`
+                  : `立即加载更多（剩余 ${filteredTemplates.length - visibleTemplates.length} 套）`}
               </button>
             </>
           ) : (
             <p className="text-xs text-slate-500">
-              已加载全部 {filteredTemplates.length} 套创意网页模板 · 点击任意卡片即可实时互动体验
+              {lang === 'en'
+                ? `All ${filteredTemplates.length} cards loaded · Click any card for details, palettes & interactive demos`
+                : `已加载全部 ${filteredTemplates.length} 套卡片 · 点开查看详情与配色，其中带动态演示页签的可直接互动体验`}
             </p>
           )}
         </div>
@@ -708,10 +759,13 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-headline text-headline-md text-light-on-surface">
-              想精细定制？展开完整 7 步建站选配台
+              {t('想精细定制？展开完整 7 步建站选配台', 'Want fine control? Open the 7-step Site Builder')}
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-              包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与右上角「我的起飞包」实时同步。
+              {t(
+                '包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与右上角「我的起飞包」实时同步。',
+                'Switch palettes, pick feature blocks, AI copilot, and storage — synced live with My Pack in the header.'
+              )}
             </p>
           </div>
           <button
@@ -719,7 +773,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             onClick={() => setShowBuilder((v) => !v)}
             className="px-4 py-2 rounded-lg border border-light-primary text-light-primary font-label text-label-md hover:bg-sj-primary-container/40 whitespace-nowrap shrink-0"
           >
-            {showBuilder ? '收起完整选配台' : '展开完整选配台'}
+            {showBuilder ? t('收起完整选配台', 'Collapse Builder') : t('展开完整选配台', 'Open Full Builder')}
           </button>
         </div>
 
@@ -742,8 +796,8 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           <WeChatLinkGrid
             links={homeWeChatLinks.slice(0, 6)}
             searchQuery={searchQuery}
-            title="主页综合公众号更新"
-            subtitle="仅展示标记为「主页」频道的公众号文章"
+            title={t('主页综合公众号更新', 'Featured WeChat Articles')}
+            subtitle={t('仅展示标记为「主页」频道的公众号文章', 'Showing articles tagged for the Home channel')}
             onOpenPoolManager={onOpenPoolManager}
           />
         </section>
@@ -785,11 +839,11 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 id="assembly-dialog-title"
                 className="font-headline text-headline-sm text-light-on-surface"
               >
-                实时拼装预览
+                {t('实时拼装预览', 'Live Prompt Preview')}
               </h2>
               <button
                 type="button"
-                aria-label="关闭拼装预览"
+                aria-label={t('关闭拼装预览', 'Close preview')}
                 onClick={() => setAssemblyOpen(false)}
                 className="w-9 h-9 rounded hover:bg-sj-surface-low inline-flex items-center justify-center text-light-on-surface-variant"
               >
@@ -803,8 +857,8 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <CopyButton
                   text={livePromptPreview}
-                  label="复制拼装提示词"
-                  copiedLabel="已复制提示词"
+                  label={t('复制拼装提示词', 'Copy prompt')}
+                  copiedLabel={t('已复制提示词', 'Copied')}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-92"
                 />
                 <button
@@ -815,7 +869,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   }}
                   className="px-4 py-2 rounded-lg border border-sj-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md"
                 >
-                  打开完整 5 件套
+                  {t('打开完整 5 件套', 'Open full pack')}
                 </button>
               </div>
             </div>
@@ -837,7 +891,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           <div className="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
             <header className="px-6 py-4 border-b border-sj-outline-variant flex items-center justify-between gap-4">
               <h2 id="quiz-dialog-title" className="font-headline text-headline-sm text-light-on-surface">
-                不知道怎么说？反向问我 3 题
+                {t('不知道怎么说？反向问我 3 题', 'Not sure where to start? Quick 3-step match')}
               </h2>
               <button
                 type="button"

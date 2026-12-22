@@ -1,0 +1,579 @@
+[
+  {
+    "id": "modelscope-api-inference-free",
+    "name": "魔搭 ModelScope API-Inference 免费推理",
+    "provider": "ModelScope",
+    "providerMark": "MS",
+    "model": "Qwen3-Coder / Qwen3 / DeepSeek / 多模态开源托管模型（带 API-Inference 标识）",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "面向注册用户免费提供开源模型 API 推理（每日免费魔粒额度 · 国内免梯直连 · OpenAI 兼容）",
+    "why": "魔搭社区官方 API-Inference 面向绑定阿里云实名的注册用户免费开放，依托阿里云算力，适合国内免梯免费调用 Qwen3 / DeepSeek 等最新开源权重。",
+    "validity": "长期免费推理服务 · 按模型尺寸动态限流",
+    "access": "ModelScope 账号 + 绑定阿里云实名账号",
+    "originCountry": "China",
+    "availability": "Requires China Aliyun account with real-name verification",
+    "registerUrl": "https://modelscope.cn/docs/model-service/API-Inference/intro",
+    "endpoint": "https://api-inference.modelscope.cn/v1/chat/completions",
+    "curlExample": "curl https://api-inference.modelscope.cn/v1/chat/completions --header \"Authorization: Bearer $MODELSCOPE_TOKEN\" --header 'Content-Type: application/json' --data '{\"model\":\"Qwen/Qwen3-Coder-30B-A3B-Instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-16",
+    "rankingScore": 49.6,
+    "badges": [
+      "国内免梯免费推理",
+      "开源权重全集"
+    ]
+  },
+  {
+    "id": "baichuan-m3-plus-medical-free",
+    "name": "Baichuan M3 Plus medical public-interest API",
+    "provider": "Baichuan AI",
+    "providerMark": "百",
+    "model": "Baichuan-M3 Plus",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "百川“海纳百川计划”对符合准入条件的医疗服务机构提供 Baichuan-M3 Plus API 永久免费调用。",
+    "why": "百川智能官网“海纳百川计划”明确写明核心权益为“永久免费调用 Baichuan-M3 Plus API”，但同时给出严格准入范围：适用对象为为医务工作者提供服务的机构，场景仅限临床辅助决策和医学教育，仅用于真实服务场景，不得用于数据生产，并要求产品展示 Powered by 百川。普通开放平台价格页仍对 Baichuan-M3 Plus 按 Token 收费，因此这不是面向所有开发者的通用免费 API。",
+    "validity": "长期计划 · 需申请并通过准入审核",
+    "access": "仅限指定机构/场景；普通开放平台调用仍按官方价格计费",
+    "originCountry": "China",
+    "availability": "China; eligibility restricted to approved organizations serving medical workers and specified healthcare scenarios",
+    "registerUrl": "https://www.baichuan-ai.com/",
+    "endpoint": "https://api.baichuan-ai.com/v1/chat/completions",
+    "curlExample": "curl https://api.baichuan-ai.com/v1/chat/completions -H \"Authorization: Bearer $BAICHUAN_API_KEY\" -H 'Content-Type: application/json' -d '{\"model\":\"Baichuan-M3-Plus\",\"messages\":[{\"role\":\"user\",\"content\":\"请总结以下临床教育材料的关键点\"}]}'",
+    "lastVerifiedAt": "2026-09-29",
+    "rankingScore": 44.51,
+    "badges": [
+      "MEDICAL",
+      "PERMANENT FREE",
+      "APPLICATION REQUIRED"
+    ]
+  },
+  {
+    "id": "claude-max-team-api-credits",
+    "name": "Claude Max / Team subscriber API credits",
+    "provider": "Anthropic",
+    "providerMark": "CL",
+    "model": "Claude API models on Claude Platform (Console)",
+    "productType": "api",
+    "types": [
+      "api"
+    ],
+    "freeSummary": "付费 Claude Max / Team 订阅每月附送 Claude API 额度：Max 5x $100、Max 20x $200、Team 按席位汇总（Standard $20 / Premium $100 每席）上限 $500；不能用于 Claude Code，不结转",
+    "why": "Claude Platform 文档说明，Max 与 Team 付费计划包含每月 Claude API 额度：Max 5x 为 100 美元、Max 20x 为 200 美元，Team 共享额度最高 500 美元。额度可用于 Claude API、Managed Agents、Agent SDK 和 Playground，不适用于 Claude Code；每个账期结束清零，不结转。Free、Pro 和 Enterprise 不符合资格，因此这不是免费档。",
+    "validity": "每个账单周期发放、周期末过期，不结转；新订阅满 7 天后可领取",
+    "access": "需要付费 Max 5x / Max 20x / Team 订阅，并把一个 Claude Console 组织关联到订阅（Platform 无需另绑付款方式）",
+    "originCountry": "International",
+    "availability": "Claude Platform (Console) only; not usable on Bedrock, Vertex AI, Microsoft Foundry or Claude Platform on AWS",
+    "registerUrl": "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers",
+    "endpoint": "https://api.anthropic.com/v1/messages",
+    "curlExample": "claude.ai → Settings > Billing (Max) or Organization settings > Billing (Team) → API credits → link a Console organization",
+    "lastVerifiedAt": "2026-10-10",
+    "rankingScore": 44.32,
+    "badges": [
+      "订阅附送",
+      "需付费 Max / Team",
+      "每月刷新 · 不结转"
+    ]
+  },
+  {
+    "id": "aliyun-decision-model-preview-free",
+    "name": "Alibaba Cloud decision-model-preview limited-free API",
+    "provider": "Alibaba Cloud Model Studio / 阿里云百炼",
+    "providerMark": "阿里",
+    "model": "decision-model-preview",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "百炼官方模型页当前将 decision-model-preview 在北京和新加坡的调用价格都标为“限时免费”。",
+    "why": "阿里云百炼官方 decision-model-preview 模型页在 2026-09-24 更新后明确显示：华北2（北京）和新加坡两地当前均“限时免费”，且限流为 1,200 RPM / 2,000,000 TPM。它不是文本生成模型，而是一次前向返回分类、是非判断、评分及概率/置信度的结构化决策 API，适合 Agent 路由、审核、工单分流和结果校验。",
+    "validity": "限时免费 · 官方未公布统一结束日期",
+    "access": "Model Studio API Key + Workspace ID · Beijing / Singapore",
+    "originCountry": "China",
+    "availability": "North China 2 (Beijing) and Singapore",
+    "registerUrl": "https://bailian.console.aliyun.com/",
+    "endpoint": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/systemone",
+    "curlExample": "Use the official Decision Model API example and replace {WorkspaceId} with your Model Studio workspace ID.",
+    "lastVerifiedAt": "2026-09-29",
+    "rankingScore": 44.16,
+    "badges": [
+      "BEIJING + SINGAPORE",
+      "1200 RPM",
+      "2M TPM"
+    ]
+  },
+  {
+    "id": "astudio",
+    "name": "iFlytek AStudio desktop AI workbench",
+    "provider": "iFlytek AStudio",
+    "providerMark": "讯",
+    "model": "Spark X2.5（星火 X2.5）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "desktop",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "新用户登录客户端领 1,000 积分（3 个月有效）；体验版每日登录免费领 100 积分",
+    "why": "科大讯飞 2026-09-15 正式发布 AStudio 桌面 AI 生产力工作台，基于星火 X2.5 与 ACode Harness 智能体内核，围绕目标自主规划任务并交付文档、网页、代码等成果；官方文档明确新用户赠送 1,000 积分、体验版每日登录领 100 积分，是 Manus 类通用 Agent 的国产桌面替代入口。",
+    "validity": "积分规则与套餐以官方价格页为准；发布初期规则可能调整",
+    "access": "Windows 10/11 64 位或 macOS M 系列芯片；需登录账号",
+    "originCountry": "China",
+    "availability": "China-focused; Windows 10/11 64-bit and macOS Apple silicon clients",
+    "registerUrl": "https://agent.xfyun.cn/",
+    "endpoint": "",
+    "curlExample": "Download the AStudio client from agent.xfyun.cn, sign in to claim signup credits, then create a task and iterate on the delivered result.",
+    "lastVerifiedAt": "2026-09-15",
+    "rankingScore": 43.76,
+    "badges": [
+      "1,000 SIGNUP CREDITS",
+      "100 DAILY CREDITS",
+      "SPARK X2.5"
+    ]
+  },
+  {
+    "id": "manus-free-agent",
+    "name": "Manus AI free plan",
+    "provider": "Manus AI",
+    "providerMark": "MA",
+    "model": "Manus 1.6 Lite（Agent Mode）· Chat Mode",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "新用户注册赠送 1,000 credits；免费计划每天刷新 300 credits",
+    "why": "Manus 官方帮助中心说明免费用户可获得注册赠送 credits 与每日刷新 credits；官方注册页提供 Google、Microsoft、Apple 与邮箱登录，适合作为 AI Agent、网页构建和自动化任务入口。需注意官方口径是免费用户在 Agent Mode 下只能使用 Manus 1.6 Lite，不是完整 Agent 能力。",
+    "validity": "免费计划持续提供；额度、模型和计划内容可能调整",
+    "access": "浏览器访问；支持 Google、Microsoft、Apple 或邮箱登录",
+    "originCountry": "International",
+    "availability": "Global web access; login and feature availability may vary by region",
+    "registerUrl": "https://manus.im/",
+    "endpoint": "https://api.manus.ai",
+    "curlExample": "Open the Manus web app, sign up, and start a Chat Mode or Agent task within the free credit allowance.",
+    "lastVerifiedAt": "2026-09-19",
+    "rankingScore": 43.46,
+    "badges": [
+      "1,000 SIGNUP CREDITS",
+      "300 DAILY CREDITS",
+      "AGENT"
+    ]
+  },
+  {
+    "id": "you-web-free-tier",
+    "name": "You.com Web APIs",
+    "provider": "You.com",
+    "providerMark": "YO",
+    "model": "Search + Contents",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "search",
+      "fetch",
+      "free"
+    ],
+    "freeSummary": "每日 100 次 Search 查询 · 另有 $100 API 赠送额度",
+    "why": "You.com 同时提供无需 API Key 的每日 Search 免费额度，以及按美元计价的 API 赠送额度和低成本 Contents 提取服务。这是两种不同的访问路径。",
+    "validity": "Daily free tier; PAYG API prices",
+    "access": "Global · API key or keyless tier",
+    "originCountry": "International",
+    "availability": "Global API access",
+    "registerUrl": "https://you.com/",
+    "endpoint": "https://api.you.com/v1/search",
+    "curlExample": "curl --request POST https://api.you.com/v1/search --header \"Authorization: Bearer $YOU_API_KEY\" --header 'Content-Type: application/json' --data '{\"query\":\"latest AI news\"}'",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 43.16,
+    "badges": [
+      "100 QUERIES / DAY",
+      "$100 CREDITS"
+    ]
+  },
+  {
+    "id": "huawei-codearts-daily-token",
+    "name": "Huawei Cloud CodeArts Agent daily free tokens",
+    "provider": "Huawei Cloud CodeArts",
+    "providerMark": "HW",
+    "model": "Daily welfare model pool",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free",
+      "coding",
+      "promo"
+    ],
+    "freeSummary": "每日 1,000 万免费 Token；当日有效，0 点清零，不累计",
+    "why": "华为云官方活动页明确提供每日 1,000 万免费 Token：登录码道即可使用，当日有效、0 点清零不累计，仅限华为云码道内使用。当前福利模型包括 GLM-5.3-flash、DeepSeek V4 Pro、DeepSeek V4 Flash 等，具体可选模型会持续调整，以码道 IDE / 插件内显示为准。",
+    "validity": "限时福利；每日额度仅当日有效；官方注明先到先得并可调整或终止活动",
+    "access": "仅限华为云码道内使用；支持码道 IDE、VS Code 与 JetBrains 插件；不能作为外部 API 额度",
+    "originCountry": "China",
+    "availability": "华为云中国站账号；在华为云码道 CodeArts 代码智能体内使用",
+    "registerUrl": "https://activity.huaweicloud.com/codearts_agent.html",
+    "endpoint": "",
+    "curlExample": "Open https://activity.huaweicloud.com/codearts_agent.html, activate CodeArts Agent, install the IDE or plugin, then sign in to receive the daily quota.",
+    "lastVerifiedAt": "2026-09-20",
+    "rankingScore": 42.86,
+    "badges": [
+      "10M TOKENS / DAY",
+      "DAILY RESET",
+      "CODEARTS ONLY"
+    ]
+  },
+  {
+    "id": "keenable-search-free",
+    "name": "Keenable Search API",
+    "provider": "Keenable",
+    "providerMark": "KE",
+    "model": "Search + Fetch",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "search",
+      "fetch",
+      "free"
+    ],
+    "freeSummary": "每月 100,000 次请求免费 · 无需绑卡",
+    "why": "Keenable 公布每月免费请求额度，并说明免费额度用完后按请求计费。",
+    "validity": "Monthly quota; overage metered",
+    "access": "Global · cloud only",
+    "originCountry": "International",
+    "availability": "Global; cloud-only free tier",
+    "registerUrl": "https://keenable.ai/",
+    "endpoint": "https://api.keenable.ai/mcp",
+    "curlExample": "Install the official CLI or call the MCP endpoint with the optional API key.",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 42.56,
+    "badges": [
+      "100K FREE / MONTH",
+      "$4 / 1K REQUESTS"
+    ]
+  },
+  {
+    "id": "tavily-web-free-credits",
+    "name": "Tavily Web APIs",
+    "provider": "Tavily",
+    "providerMark": "TA",
+    "model": "Search / Extract / Crawl / Map",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "search",
+      "extract",
+      "crawl",
+      "map",
+      "free"
+    ],
+    "freeSummary": "每月 1,000 API 积分",
+    "why": "Tavily 使用统一的积分体系覆盖 Search、Extract、Crawl 和 Map，并提供无需绑卡的每月免费额度；不同接口的积分消耗不同。",
+    "validity": "Monthly credits; advanced calls cost more",
+    "access": "Global · API key",
+    "originCountry": "International",
+    "availability": "Global API access",
+    "registerUrl": "https://tavily.com/",
+    "endpoint": "https://api.tavily.com/search",
+    "curlExample": "curl --request POST https://api.tavily.com/search --header 'Content-Type: application/json' --header \"Authorization: Bearer $TAVILY_API_KEY\" --data '{\"query\":\"latest AI news\",\"search_depth\":\"basic\",\"max_results\":5}'",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 42.56,
+    "badges": [
+      "1,000 CREDITS / MONTH",
+      "NO CARD"
+    ]
+  },
+  {
+    "id": "exa-web-free-credits",
+    "name": "Exa Search + Agent APIs",
+    "provider": "Exa",
+    "providerMark": "EX",
+    "model": "Search / Contents / Agent",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "search",
+      "extract",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "每月 $10 额度 · 注册赠送 $20",
+    "why": "Exa 提供按美元计价的注册赠送额度和每月额度，支持 Search、Contents 与 Agent 接口，并分别公布请求速率和单价。",
+    "validity": "Monthly credits; PAYG after upgrade",
+    "access": "Global · no payment method",
+    "originCountry": "International",
+    "availability": "Global API access",
+    "registerUrl": "https://exa.ai/",
+    "endpoint": "https://api.exa.ai/search",
+    "curlExample": "curl --request POST https://api.exa.ai/search --header \"x-api-key: $EXA_API_KEY\" --header 'Content-Type: application/json' --data '{\"query\":\"latest AI news\",\"type\":\"auto\",\"numResults\":5}'",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 42.56,
+    "badges": [
+      "$10 / MONTH",
+      "10 SEARCH QPS"
+    ]
+  },
+  {
+    "id": "firecrawl-web-free-credits",
+    "name": "Firecrawl Web APIs",
+    "provider": "Firecrawl",
+    "providerMark": "FC",
+    "model": "Search / Scrape / Crawl / Agent",
+    "productType": "web_infrastructure",
+    "types": [
+      "web",
+      "search",
+      "fetch",
+      "extract",
+      "crawl",
+      "map",
+      "browser",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "每月 1,000 积分 · 约 500 次搜索或 1,000 个页面",
+    "why": "Firecrawl 用统一积分余额覆盖 Search、Scrape、Crawl、Map 等能力，并公布免费额度、并发数和速率限制。Agent 的预览额度应与 Search 积分分开理解。",
+    "validity": "Monthly free credits",
+    "access": "Global · no card",
+    "originCountry": "International",
+    "availability": "Global API access",
+    "registerUrl": "https://www.firecrawl.dev/",
+    "endpoint": "https://api.firecrawl.dev/v2/search",
+    "curlExample": "curl --request POST https://api.firecrawl.dev/v2/search --header \"Authorization: Bearer $FIRECRAWL_API_KEY\" --header 'Content-Type: application/json' --data '{\"query\":\"latest AI news\",\"limit\":5}'",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 42.56,
+    "badges": [
+      "1,000 CREDITS / MONTH",
+      "10 RPM"
+    ]
+  },
+  {
+    "id": "google-antigravity-free",
+    "name": "Google Antigravity Individual",
+    "provider": "Google Antigravity",
+    "providerMark": "GA",
+    "model": "Gemini / selected agent models",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free",
+      "coding"
+    ],
+    "freeSummary": "个人计划 ¥0 · Tab 补全和命令请求不单独计次，但受每周速率限制",
+    "why": "Google Antigravity 官方定价页列出每月 $0 的个人计划，提供 Tab 补全和命令请求，并受基础每周速率限制约束。Google 将其作为原消费者版 Gemini Code Assist 与 Gemini CLI 用户的迁移路径。",
+    "validity": "Free individual plan / weekly rate limits",
+    "access": "Personal Google account",
+    "originCountry": "International",
+    "availability": "Global subject to product availability and Google account region",
+    "registerUrl": "https://antigravity.google/",
+    "endpoint": "",
+    "curlExample": "Download Google Antigravity from the official product page and sign in with a personal Google account.",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 42.41,
+    "badges": [
+      "$0 / MONTH",
+      "WEEKLY RATE LIMITS"
+    ]
+  },
+  {
+    "id": "joycode",
+    "name": "京东云 JoyCode AI 编程工具",
+    "provider": "京东云 JoyCode",
+    "providerMark": "JD",
+    "model": "团队版限时免费",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free"
+    ],
+    "freeSummary": "官方定价页显示团队版限时免费，10,000 积分/席位；积分刷新周期和具体消耗规则待核验。",
+    "why": "JoyCode 是京东云推出的 AI 编程工具，提供 IDE 内的智能编码与智能体辅助开发能力。官方定价页显示团队版限时免费，席位额度为 10,000 积分；这属于编程工具权益，不是可直接调用的通用免费 API。",
+    "validity": "限时免费；活动结束时间待官方确认",
+    "access": "注册并登录 JoyCode；具体地区、账号及团队资格待核验",
+    "originCountry": "China",
+    "availability": "中国地区优先；具体地区及账号限制待核验",
+    "registerUrl": "https://joycode.jd.com/",
+    "endpoint": "",
+    "curlExample": "打开 JoyCode 官网下载客户端，登录后选择模型并在账户页面查看积分额度。",
+    "lastVerifiedAt": "2026-10-11",
+    "rankingScore": 42.23,
+    "badges": [
+      "限时免费",
+      "10,000 积分/席位"
+    ]
+  },
+  {
+    "id": "stepfun-step-5-preview-free-week",
+    "name": "StepFun Step 5 Preview · one-week free access (OpenCode Zen and partner tools)",
+    "provider": "OpenCode Zen",
+    "providerMark": "阶跃",
+    "model": "Step 5 Preview · 600B 总参数 / 27B 激活 · 1M 上下文",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "阶跃星辰旗舰 Step 5 Preview 自 2026-10-08 起在 OpenCode Zen（step-5-preview-free）等合作工具限时免费约一周",
+    "why": "FreeLLM 评估：Step 5 Preview 是阶跃星辰 2026-10 发布的旗舰 Agent / 编程模型，官方称 600B 总参数、27B 激活、1M 上下文并支持图像输入，计划 10 月 15 日开放权重。一周免费窗口适合用来对比它在代码修复和长任务上的表现；窗口很短且无精确截止时间，不建议在生产中依赖免费 ID。",
+    "validity": "官方公告：自 2026-10-08 起约一周 · 未公布精确结束时间；到期日 2026-10-15 为按“一周”推算",
+    "access": "需要 OpenCode Zen 账号与 API Key（或在 Cline / Kilo Code / Nous Portal 等合作工具内选择免费模型）",
+    "originCountry": "",
+    "availability": "OpenCode Zen (models hosted in US/EU); partner tools per their own access rules.",
+    "registerUrl": "https://opencode.ai/",
+    "endpoint": "https://opencode.ai/zen/v1/chat/completions",
+    "curlExample": "curl https://opencode.ai/zen/v1/chat/completions --header \"Authorization: Bearer ${OPENCODE_API_KEY}\" --header \"Content-Type: application/json\" --data '{\"model\":\"step-5-preview-free\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
+    "lastVerifiedAt": "2026-10-10",
+    "rankingScore": 42.23,
+    "badges": [
+      "限时免费",
+      "1M 上下文",
+      "AGENT / CODING"
+    ]
+  },
+  {
+    "id": "unisound-u2-flash-free-month",
+    "name": "Unisound U2 Flash free month",
+    "provider": "Unisound MaaS",
+    "providerMark": "云",
+    "model": "U2 Flash (u2-flash)",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "云知声官方价格页：U2 Flash 活动时间 2026-09-30 至 2026-10-31，输入、缓存命中、输出价格均为 0 元/百万 Tokens；官网横幅写明“限时免费无限量调用”。",
+    "why": "云知声 MaaS 官方价格页在 U2 Flash 下标注“限时免费，活动时间：2026.09.30-2026.10.31。活动期间输入、缓存命中、输出价格均为 0 元/百万 tokens”，官网顶部横幅写明“限时免费无限量调用”。U2 Flash 面向 Agent 与 Coding 场景，官方文档给出 OpenAI 兼容 base_url https://maas-api.unisound.com/v1 与模型 ID u2-flash。官方未公布活动期内的具体速率限制，FreeLLM 不作推测。",
+    "validity": "限时免费至 2026-10-31",
+    "access": "云知声 MaaS 账号 + API Key",
+    "originCountry": "China",
+    "availability": "中国大陆云知声 MaaS 平台；账号与网络可用性以官方为准",
+    "registerUrl": "https://maas.unisound.com/",
+    "endpoint": "https://maas-api.unisound.com/v1/chat/completions",
+    "curlExample": "curl https://maas-api.unisound.com/v1/chat/completions -H \"Authorization: Bearer $UNISOUND_API_KEY\" -H 'Content-Type: application/json' -d '{\"model\":\"u2-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
+    "lastVerifiedAt": "2026-10-10",
+    "rankingScore": 42.23,
+    "badges": [
+      "限时免费",
+      "不限 Token",
+      "OPENAI 兼容"
+    ]
+  },
+  {
+    "id": "autoclaw-glm-5-3-flash-oct-2026",
+    "name": "AutoClaw GLM-5.3-Flash October free-token event",
+    "provider": "Z.ai · AutoClaw",
+    "providerMark": "A",
+    "model": "GLM-5.3-Flash",
+    "productType": "desktop_ai_app",
+    "types": [
+      "agent",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "AutoClaw 首页当前展示新用户注册登录送 200M Tokens；10 月 4–11 日 UTC 另有每日登录 Credits 活动。",
+    "why": "官方 AutoClaw 活动页给出 2026-10-04 16:00 UTC 至 2026-10-11 16:00 UTC 的每日 Credits 活动，并按 GLM-5.3-Flash 折算为 100M+ Tokens；AutoClaw 首页同时展示新用户注册登录送 200M Tokens。",
+    "validity": "Daily Credits event ends 2026-10-11 16:00 UTC (2026-10-12 00:00 UTC+8)",
+    "access": "AutoClaw / Z.ai account",
+    "originCountry": "International",
+    "availability": "AutoClaw account; regional access may vary",
+    "registerUrl": "https://autoclaw.z.ai/",
+    "endpoint": "",
+    "curlExample": "Open https://autoclaw.z.ai/ and sign in; check Credits and expiry in the account before use.",
+    "lastVerifiedAt": "2026-10-10",
+    "rankingScore": 42.23,
+    "badges": [
+      "LIMITED EVENT",
+      "NEW USER",
+      "GLM-5.3-FLASH"
+    ]
+  },
+  {
+    "id": "workbuddy",
+    "name": "Tencent WorkBuddy office AI agent",
+    "provider": "WorkBuddy",
+    "providerMark": "WB",
+    "model": "Buddy AI shared credits（与 CodeBuddy 同账号积分共享）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "desktop",
+      "agent",
+      "free"
+    ],
+    "freeSummary": "个人免费版每月 500 积分，与 CodeBuddy 同账号积分共享，可直接用于 WorkBuddy 办公任务",
+    "why": "WorkBuddy 是腾讯 Buddy AI 家族面向日常办公的全场景 AI 智能体桌面工作站，官方文档描述其支持一句话下达任务、自主规划执行、处理文档/表格/演示/数据分析并批量操作本地文件；官方定价页明确 CodeBuddy 与 WorkBuddy 同一账号积分共享，个人免费版每月 500 积分可直接用于 WorkBuddy，无需单独订阅。",
+    "validity": "积分每月刷新；套餐与积分规则以官方价格页为准",
+    "access": "桌面端（Windows / macOS）为主，另有小程序、移动端与企业版；需登录腾讯账号",
+    "originCountry": "China",
+    "availability": "China-focused; Windows / macOS desktop clients with mini program, mobile and enterprise editions",
+    "registerUrl": "https://www.codebuddy.ai/",
+    "endpoint": "",
+    "curlExample": "Install the WorkBuddy desktop client from codebuddy.ai, sign in with a Tencent account, then run office tasks with the monthly credits shared with CodeBuddy.",
+    "lastVerifiedAt": "2026-09-16",
+    "rankingScore": 41.66,
+    "badges": [
+      "500 SHARED CREDITS / MONTH",
+      "TENCENT BUDDY AI",
+      "WINDOWS / MACOS"
+    ]
+  },
+  {
+    "id": "amazon-q-free",
+    "name": "Amazon Q Developer Free",
+    "provider": "Amazon Q Developer",
+    "providerMark": "AQ",
+    "model": "Amazon Q Developer",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free",
+      "coding"
+    ],
+    "freeSummary": "每月 50 次 Agentic 请求",
+    "why": "AWS 提供持续可用的 Amazon Q Developer Free 层，包含 IDE 和 CLI 使用额度。官方定价页列出每月 50 次 Agentic 请求，以及 Java 升级每月 1,000 行代码的额度。",
+    "validity": "Perpetual free tier / monthly limits",
+    "access": "Global where AWS Q is supported",
+    "originCountry": "International",
+    "availability": "Supported AWS regions; Builder ID is required for personal IDE/CLI free access",
+    "registerUrl": "https://aws.amazon.com/q/developer/getting-started/",
+    "endpoint": "",
+    "curlExample": "Install Amazon Q Developer from the official AWS getting-started page, then sign in with an AWS Builder ID.",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 41.66,
+    "badges": [
+      "FREE TIER",
+      "50 AGENTIC REQUESTS / MONTH"
+    ]
+  },
+  {
+    "id": "codebuddy",
+    "name": "CodeBuddy Tencent Cloud CodeBuddy",
+    "provider": "CodeBuddy",
+    "providerMark": "CB",
+    "model": "Personal trial",
+    "productType": "free_ide",
+    "types": [
+      "ide",
+      "free"
+    ],
+    "freeSummary": "每月 500 积分 · 5,000 次代码补全",
+    "why": "腾讯云 CodeBuddy 个人体验计划价格为 ¥0，包含每月积分和代码补全次数。它属于 IDE 产品订阅，不是不限量的通用 API Key。",
+    "validity": "Monthly / free plan",
+    "access": "China account",
+    "originCountry": "China",
+    "availability": "China account",
+    "registerUrl": "https://www.codebuddy.cn/",
+    "endpoint": "",
+    "curlExample": "Download the CodeBuddy IDE from the official product page.",
+    "lastVerifiedAt": "2026-09-17",
+    "rankingScore": 41.66,
+    "badges": [
+      "FREE IDE",
+      "500 credits / month"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgHoney" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F3FB"/>
+      <stop offset="50%" stop-color="#E7DEF4"/>
+      <stop offset="100%" stop-color="#F5DFB0"/>
+    </linearGradient>
+    <linearGradient id="honeyJar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2B83C"/>
+      <stop offset="100%" stop-color="#B96F12"/>
+    </linearGradient>
+    <filter id="shBh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#3A2853" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgHoney)"/>
+  <g transform="translate(1000 185)">
+    <rect x="58" y="65" width="190" height="44" rx="14" fill="#6F4C1E"/>
+    <rect x="34" y="109" width="238" height="255" rx="44" fill="url(#honeyJar)" stroke="#8F550F" stroke-width="5"/>
+    <rect x="58" y="182" width="190" height="106" rx="18" fill="#FFF8EA" opacity="0.95"/>
+    <text x="153" y="230" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="800" fill="#7D4A0A">椴树</text>
+    <text x="153" y="268" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="800" fill="#7D4A0A">农家蜜</text>
+  </g>
+  <g>
+    <circle cx="980" cy="540" r="46" fill="#463D7F"/>
+    <circle cx="965" cy="524" r="10" fill="#7D73C1" opacity="0.5"/>
+    <circle cx="1048" cy="585" r="38" fill="#3B3270"/>
+    <circle cx="1008" cy="610" r="32" fill="#5A4FA0"/>
+    <circle cx="1290" cy="555" r="34" fill="#E38B1D"/>
+    <circle cx="1325" cy="520" r="24" fill="#F0AA36"/>
+  </g>
+  <g filter="url(#shBh)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFFFF" stroke="#D5C8E4" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#EFEAF6"/>
+    <rect x="82" y="126" width="800" height="22" fill="#EFEAF6"/>
+    <circle cx="120" cy="122" r="7" fill="#D96B52"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#47386E">大兴安岭果园 · 蓝莓沙棘蜂蜜站</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#4A3B7A"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#F5E9C8">林区直产 · 营养果蜜</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#231B3E">蓝莓沙棘农家蜜</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#534675">野生蓝莓原浆 · 沙棘汁 · 长白山椴树蜜家庭装</text>
+  <rect x="124" y="378" width="218" height="98" rx="16" fill="#F4EFFA" stroke="#D3C4E8" stroke-width="2"/>
+  <text x="233" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#4A3B7A">野生蓝莓</text>
+  <text x="233" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#5B4D80">果干 / 原浆</text>
+  <rect x="372" y="378" width="218" height="98" rx="16" fill="#FFF4E0" stroke="#EBC475" stroke-width="2"/>
+  <text x="481" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#A6620C">沙棘原浆</text>
+  <text x="481" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#825314">酸甜维C · 小瓶</text>
+  <rect x="620" y="378" width="218" height="98" rx="16" fill="#FDF3DC" stroke="#DFB14B" stroke-width="2"/>
+  <text x="729" y="420" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#8F550F">椴树蜂蜜</text>
+  <text x="729" y="454" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#734812">自然结晶 · 醇香</text>
+  <rect x="124" y="518" width="350" height="72" rx="16" fill="#4A3B7A"/>
+  <text x="299" y="563" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话咨询果园直发</text>
+  <rect x="494" y="518" width="346" height="72" rx="16" fill="#FFFFFF" stroke="#4A3B7A" stroke-width="2.5"/>
+  <text x="667" y="563" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4A3B7A">看冲泡饮用与存放</text>
+</svg>
