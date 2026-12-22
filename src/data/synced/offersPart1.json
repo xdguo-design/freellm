@@ -10,7 +10,7 @@
       "api",
       "free"
     ],
-    "freeSummary": "永久免费层（免绑卡）：输入、输出和上下文缓存标价免费，约 15 RPM / 1M 原生多模态窗口",
+    "freeSummary": "免费层（免绑卡）：Flash / Flash-Lite 等模型输入输出免费，具体 RPM/RPD 以 AI Studio 控制台为准（官方不公布文本模型数字）",
     "why": "Google Gemini API 官方价格页将免费层的输入、输出和上下文缓存价格列为免费，免海外信用卡即可在 AI Studio 创建 Key。该免费层仍有 RPM/RPD 速率限制，且数据可能用于改进产品。",
     "validity": "长期永久免费层 · 限速规则以官方控制台为准",
     "access": "Google 账号（免信用卡）；需稳定海外网络出口",
@@ -19,12 +19,64 @@
     "registerUrl": "https://aistudio.google.com/",
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
     "curlExample": "curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent --header \"x-goog-api-key: $GEMINI_API_KEY\" --header 'Content-Type: application/json' -X POST --data '{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}]}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 53.5,
     "badges": [
       "永久免费层",
       "1M 上下文",
       "免信用卡"
+    ]
+  },
+  {
+    "id": "claude-sonnet-5-6-free",
+    "name": "Claude 免费版 · Sonnet 5.6 默认模型",
+    "provider": "Anthropic",
+    "providerMark": "CL",
+    "model": "Claude Sonnet 5.6（1M 上下文）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "free"
+    ],
+    "freeSummary": "2026-12-21 起 claude.ai 免费版默认模型即 Sonnet 5.6，无需设置；受免费版用量上限约束（5 小时窗口+周限额）",
+    "why": "Anthropic 2026-12-21 发布 Claude Opus 5.6 与 Sonnet 5.6，Sonnet 5.6 成为免费版默认模型，API 价 $2/$10 每百万 tokens 与上一代持平；免费版不含 Opus 5.6 与 Claude Code。",
+    "validity": "免费版默认模型（用量限额以官方为准）",
+    "access": "Claude 账号（免费注册）；部分地区需稳定海外网络",
+    "originCountry": "International",
+    "availability": "Global; availability may vary by region",
+    "registerUrl": "https://claude.ai/",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 52.0,
+    "badges": [
+      "新免费模型",
+      "免费版默认"
+    ]
+  },
+  {
+    "id": "tencent-hy41-flash-beta",
+    "name": "腾讯混元 Hy4.1 flash 公测（WorkBuddy）",
+    "provider": "腾讯混元",
+    "providerMark": "HY",
+    "model": "Hy4.1 flash（公测显示名 Hy4 flash dev）",
+    "productType": "desktop_ai_app",
+    "types": [
+      "free"
+    ],
+    "freeSummary": "限时公测：官方称日常办公任务以 Hy4 的 1/12 成本略优于 Hy4；报名截止 2026-12-22 12:00，白名单分批开放",
+    "why": "腾讯混元 2026-12-21 宣布 Hy4.1 flash 完成研发并开放公测申请，需提供 WorkBuddy ID，获批后在 WorkBuddy 内选 Hy4 flash dev 体验；暂无公开 API 与定价。",
+    "validity": "限时公测报名（截止 2026-12-22 12:00）",
+    "access": "WorkBuddy 账号 + 报名问卷",
+    "originCountry": "China",
+    "availability": "中国大陆",
+    "registerUrl": "https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJEA_wYsACkCNGyNazEgSf",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-22",
+    "rankingScore": 48.0,
+    "badges": [
+      "限时公测",
+      "国内直连"
     ]
   },
   {
@@ -45,11 +97,11 @@
     "validity": "新模型 90 天百万 Token 赠金（可在控制台开启超额停用）",
     "access": "中国大陆阿里云实名账号 + 百炼 API Key（免梯直连）",
     "originCountry": "China",
-    "availability": "中国大陆直连（北京/新加坡节点）",
+    "availability": "中国大陆直连（免费额度仅限北京地域）",
     "registerUrl": "https://bailian.console.aliyun.com/",
     "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
     "curlExample": "curl https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"qwen3-coder-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 52.4,
     "badges": [
       "国内直连",
@@ -78,7 +130,7 @@
     "registerUrl": "https://developers.cloudflare.com/workers-ai/",
     "endpoint": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1/chat/completions",
     "curlExample": "curl https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/ai/v1/chat/completions -H \"Authorization: Bearer $CF_API_TOKEN\" -H \"Content-Type: application/json\" -d '{\"model\":\"@cf/meta/llama-4-scout-17b-16e-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 51.9,
     "badges": [
       "永久免费层",
@@ -205,23 +257,23 @@
     "name": "Groq LPU 永久免费层",
     "provider": "Groq",
     "providerMark": "GQ",
-    "model": "Llama-4-Scout-17B · gpt-oss-120b / 20b · Qwen3 · Whisper-Large-V3",
+    "model": "gpt-oss-120b / 20b · Qwen 3.8 27B · Whisper",
     "productType": "api",
     "types": [
       "api",
       "free",
       "open"
     ],
-    "freeSummary": "永久免费层（硬件级 LPU 极速推理）：按模型限流 RPM / RPD / TPD（如 30 RPM · 1K–14.4K RPD）",
-    "why": "Groq 官方限流文档公布了免费计划按模型区分的 RPM、RPD 和 TPD 上限，免信用卡即可调用 Llama-4-Scout、gpt-oss 与 Qwen3 等极速模型，是做多 Agent 路由分流与实时语音转写的首选。",
+    "freeSummary": "免费层（免绑卡）：主力模型 10 RPM · 100 次/日 · 8K TPM · 200K tokens/日（2026年12月官方下调，原 30 RPM · 1,000 次/日）",
+    "why": "Groq 官方限流文档（2026-12-22 核查）显示免费计划主力对话模型为 10 RPM、100 RPD、8K TPM、200K TPD，较此前 30 RPM、1,000 RPD 大幅收紧；免信用卡，适合原型与轻量自动化，不再适合当生产后端。Llama 3.1/3.3 已于 2026 年 8 月下线。",
     "validity": "长期永久免费层 · 按模型限流，免信用卡",
     "access": "Groq 账号（免绑卡）；组织级限流",
     "originCountry": "International",
     "availability": "Global; model availability may vary by region",
     "registerUrl": "https://groq.com/",
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
-    "curlExample": "curl https://api.groq.com/openai/v1/chat/completions --header \"Authorization: Bearer $GROQ_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"meta-llama/llama-4-scout-17b-16e-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "curlExample": "curl https://api.groq.com/openai/v1/chat/completions --header \"Authorization: Bearer $GROQ_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 51.1,
     "badges": [
       "永久免费层",
@@ -266,16 +318,16 @@
     "types": [
       "api"
     ],
-    "freeSummary": "已缩减免费层：直连程序化免费 API 额度大幅收紧，建议改用 OpenRouter :free 或 NVIDIA NIM 调用 Mistral 开源权重",
+    "freeSummary": "已取消：Mistral 已于 2026 年 11 月移除免费计划的 API 访问，不再提供直连免费 API；改用 OpenRouter :free 等渠道调用其开源权重",
     "why": "Mistral 直连开放平台免费档已大幅缩减并要求手机/计费验证，不再作为推荐主力免费直连 API。",
-    "validity": "已缩减免费层（deprecated）",
+    "validity": "免费 API 已移除（2026年11月）",
     "access": "Mistral account",
     "originCountry": "International",
     "availability": "Global; availability may vary by region",
     "registerUrl": "https://mistral.ai/",
     "endpoint": "https://api.mistral.ai/v1/chat/completions",
     "curlExample": "curl https://api.mistral.ai/v1/chat/completions --header \"Authorization: Bearer $MISTRAL_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"mistral-small-latest\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 40.0,
     "badges": [
       "已缩减免费层"
@@ -302,7 +354,7 @@
     "registerUrl": "https://openrouter.ai/",
     "endpoint": "https://openrouter.ai/api/v1/chat/completions",
     "curlExample": "curl https://openrouter.ai/api/v1/chat/completions --header \"Authorization: Bearer $OPENROUTER_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openrouter/free\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-22",
     "rankingScore": 50.8,
     "badges": [
       "20+ :FREE 模型",
