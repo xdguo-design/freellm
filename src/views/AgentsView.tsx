@@ -19,6 +19,7 @@ import { AgentDagCanvas } from '../components/InteractiveCanvases';
 import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
+import { SectionNav } from '../components/SectionNav';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import {
   assignUniqueCovers,
@@ -428,6 +429,7 @@ export function AgentsView({
       </section>
 
       {/* Active Agent Dedicated 5-Step Illustrated Onboarding Column */}
+      <SectionNav ariaLabel="Agent 板块目录" items={[{id:'active-playbook-column',label:'工具开荒专栏',hot:true},{id:'section-relay-bar',label:'接力首句',hot:true},{id:'section-featured-agents',label:'更多免费平台',hot:true},{id:'section-workflow-lab',label:'工作流实验室'}]} />
       <article
         id="active-playbook-column"
         className="scroll-mt-24 rounded-2xl bg-light-surface-container-lowest/95 border border-sj-outline-variant shadow-sm overflow-hidden flex flex-col"

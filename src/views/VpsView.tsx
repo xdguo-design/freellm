@@ -13,6 +13,7 @@ import { VpsRouteCanvas } from '../components/InteractiveCanvases';
 import { CopyButton } from '../components/PortalUI';
 import { EditorialCover } from '../components/EditorialCover';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
+import { SectionNav } from '../components/SectionNav';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import {
   assignUniqueCovers,
@@ -256,7 +257,8 @@ export function VpsView({
       </section>
 
       {/* 6 Free Hosting Platform Cards */}
-      <section aria-label="6 大免费托管与本地部署方案" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+      <SectionNav ariaLabel="部署板块目录" items={[{id:'section-free-hosting',label:'免费托管方案',hot:true},{id:'section-deploy-security',label:'选出口与安全自检'},{id:'section-endpoint-latency',label:'延迟实测',hot:true},{id:'section-vps-hardware',label:'VPS 硬件评测'},{id:'section-route-lab',label:'路由实验室'}]} />
+      <section id="section-free-hosting" aria-label="6 大免费托管与本地部署方案" className="scroll-mt-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
         {filteredHosts.map((host) => (
           <article
             key={host.id}
@@ -422,7 +424,7 @@ export function VpsView({
       <section
         id="section-route-lab"
         aria-label="全球 AI 网关路由与延迟拓扑"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24"
+        className="order-[2] grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-24"
       >
         <article className="lg:col-span-7 relative flex flex-col justify-between rounded-xl bg-dark-surface-container-lowest text-dark-on-surface border border-dark-primary/40 overflow-hidden min-h-[380px]">
           <VpsRouteCanvas activeRoute={activeRoute} />

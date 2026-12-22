@@ -45,6 +45,8 @@ import { AdSenseSlot } from '../components/AdSenseSlot';
 import { EditorialCover } from '../components/EditorialCover';
 import { ModelProviderIcon } from '../components/ModelProviderIcon';
 import { ModelDocReaderModal } from '../components/ModelDocReaderModal';
+import { ModelsDailyUpdate } from '../components/ModelsDailyUpdate';
+import { SectionNav } from '../components/SectionNav';
 import {
   SJ_HERO_IMAGES,
   SJ_MODEL_VOICES,
@@ -461,7 +463,8 @@ export function ModelsView({
   return (
     <>
       {/* Dual-Column Hero with Provider Logo Wall */}
-      <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <section className="order-[-5] rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="order-[-4]"><SectionNav ariaLabel="免费模型板块目录" items={[{id:'section-daily-update',label:'今日更新',hot:true},{id:'section-offers-table',label:'免费额度目录',hot:true},{id:'section-radar',label:'五维雷达与榜单'},{id:'section-benchmark-lab',label:'场景评测'},{id:'section-model-arena',label:'双模型实测'},{id:'section-model-docs',label:'评测文章'},{id:'section-curated-models',label:'公众号实测'}]} /></div>
         <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-light-secondary">
@@ -574,7 +577,15 @@ export function ModelsView({
       </section>
 
       {/* Interactive 5-Axis SVG Radar Chart + Authoritative Benchmark Table */}
-      <section aria-label="五维雷达图与权威榜单对比" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {/* 今日更新：每日头条 + top 免费 offers（属于免费模型板块） */}
+      <div id="section-daily-update" className="order-[-3] scroll-mt-32">
+        <ModelsDailyUpdate
+          onJumpToOffer={handleJumpToProvider}
+          onJumpToOffers={() => scrollTo('section-offers-table')}
+        />
+      </div>
+
+      <section id="section-radar" aria-label="五维雷达图与权威榜单对比" className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -1256,7 +1267,7 @@ export function ModelsView({
       <section
         id="section-offers-table"
         aria-label="最新核验免费模型与 API 列表"
-        className="flex flex-col gap-4 scroll-mt-24 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
+        className="order-[-2] flex flex-col gap-4 scroll-mt-32 rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant p-5 lg:p-6 shadow-sm"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
           <div>

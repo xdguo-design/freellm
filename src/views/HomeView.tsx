@@ -20,7 +20,6 @@ import {
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { SiteRecipeBuilder } from '../components/SiteRecipeBuilder';
 import { AdSenseSlot } from '../components/AdSenseSlot';
-import { HomeFreeModelsLayer } from '../components/HomeFreeModelsLayer';
 import { CopyButton } from '../components/PortalUI';
 import { TemplateDetailModal } from '../components/TemplateDetailModal';
 import { DynamicCardCover } from '../components/DynamicCardCover';
@@ -410,14 +409,11 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
         </div>
       </section>
 
-      {/* 第二层：今日免费模型（现在）——画廊门面（未来）下方、模板网格上方 */}
-      <HomeFreeModelsLayer onNavigate={onNavigate} />
-
       {/* Clean category bar matching reference screenshot */}
       <section
         id="gallery"
         aria-label="灵感分类筛选"
-        className="flex flex-col gap-2.5 scroll-mt-20"
+        className="sticky top-[60px] md:top-[64px] z-30 flex flex-col gap-2.5 scroll-mt-20 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/92 backdrop-blur-md shadow-sm px-3 py-2.5"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 no-scrollbar">

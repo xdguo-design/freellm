@@ -90,6 +90,7 @@ import {
 } from '../data/skillShowcases';
 import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
+import { SectionNav } from '../components/SectionNav';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { AiCodingPlayground } from '../components/AiCodingPlayground';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
@@ -504,7 +505,8 @@ export function SkillsView({
       </section>
 
       {/* Section 1: 12 Premium Optical & Canvas Interactive Effect Artworks */}
-      <section aria-label="12 款精选可交互网页特效" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <SectionNav ariaLabel="Skills 板块目录" items={[{id:'section-featured-effects',label:'精选特效',hot:true},{id:'section-all-effects',label:'全部特效与积木'},{id:'section-vibe-playground',label:'交互实验室'},{id:'section-mcp-config',label:'MCP 配置'},{id:'section-github-radar',label:'开源雷达'},{id:'section-skill-articles',label:'实测长文'}]} />
+      <section id="section-featured-effects" aria-label="12 款精选可交互网页特效" className="scroll-mt-32 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredSjEffects.map((eff) => {
           const isFocused = focusedItem.id === eff.id;
           const inPack = selectedSkillSlugs.includes(eff.mappedSkillSlug);
