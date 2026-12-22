@@ -464,7 +464,7 @@ export function ModelsView({
     <>
       {/* Dual-Column Hero with Provider Logo Wall */}
       <section className="order-[-5] rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
-      <div className="order-[-4]"><SectionNav ariaLabel="免费模型板块目录" items={[{id:'section-daily-update',label:'今日更新',hot:true},{id:'section-offers-table',label:'免费额度目录',hot:true},{id:'section-radar',label:'五维雷达与榜单'},{id:'section-benchmark-lab',label:'场景评测'},{id:'section-model-arena',label:'双模型实测'},{id:'section-model-docs',label:'评测文章'},{id:'section-curated-models',label:'公众号实测'}]} /></div>
+      <div className="order-[-4] sticky top-[60px] md:top-[64px] z-40"><SectionNav ariaLabel="免费模型板块目录" items={[{id:'section-daily-update',label:'今日更新',hot:true},{id:'section-offers-table',label:'免费额度目录',hot:true},{id:'section-radar',label:'五维雷达与榜单'},{id:'section-benchmark-lab',label:'场景评测'},{id:'section-model-arena',label:'双模型实测'},{id:'section-model-docs',label:'评测文章'},{id:'section-curated-models',label:'公众号实测'}]} /></div>
         <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-light-secondary">

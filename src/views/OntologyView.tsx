@@ -336,7 +336,7 @@ export function OntologyView({
       </section>
 
       {/* Plain-Language Dictionary Grid */}
-      <SectionNav ariaLabel="本体知识库目录" items={[{id:'section-glossary',label:'术语大白话',hot:true},{id:'section-kb-columns',label:'知识库实验室'},{id:'section-rag-graphrag',label:'RAG 实战'},{id:'section-semantic-stack',label:'语义技术栈'},{id:'section-prompt-library',label:'Prompt 库'},{id:'section-medical-semantics',label:'医疗语义连载'}]} />
+      <div className="sticky top-[60px] md:top-[64px] z-40"><SectionNav ariaLabel="本体知识库目录" items={[{id:'section-glossary',label:'术语大白话',hot:true},{id:'section-kb-columns',label:'知识库实验室'},{id:'section-rag-graphrag',label:'RAG 实战'},{id:'section-semantic-stack',label:'语义技术栈'},{id:'section-prompt-library',label:'Prompt 库'},{id:'section-medical-semantics',label:'医疗语义连载'}]} /></div>
       <section id="section-glossary" aria-label="AI 术语大白话词典" className="scroll-mt-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
         {filteredTerms.map((term) => (
           <article
