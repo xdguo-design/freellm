@@ -19,6 +19,7 @@ import { DETAILS_NORTHEAST_AGRI } from './templateDetails/northeastAgri';
 import { DETAILS_NORTHEAST_AGRI_EXTRA } from './templateDetails/northeastAgriExtra';
 import { DETAILS_LOCAL_LIVELIHOOD } from './templateDetails/localLivelihood';
 import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from './templateDetails/localLivelihoodExtra';
+import { DETAILS_ICE_SNOW } from './templateDetails/iceSnow';
 
 export type { SjTemplateDetail, SjTemplateHighlight, SjTemplatePalette };
 
@@ -36,6 +37,7 @@ export const CURATED_DETAILS: Record<string, Partial<SjTemplateDetail>> = {
   ...DETAILS_NORTHEAST_AGRI_EXTRA,
   ...DETAILS_LOCAL_LIVELIHOOD,
   ...DETAILS_LOCAL_LIVELIHOOD_EXTRA,
+  ...DETAILS_ICE_SNOW,
 };
 
 export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
