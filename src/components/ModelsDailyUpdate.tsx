@@ -1,16 +1,18 @@
 import React from 'react';
 import { freellmSyncedData } from '../data/freellmSyncedData';
-import type { PageId } from '../data/portalData';
 
 /**
- * 首页第二层「今日免费模型」——Cindy 2026-12-22 定位：
- * 画廊做门面（未来），免费模型第二层（现在），承担当下流量与每日回访。
+ * 免费模型板块顶部「今日更新」——Cindy 2026-12-22：「该是哪个板块就放到哪个板块去」
+ * 每日头条与 top offers 属于 #models 板块，不放首页画廊门面。
  * 数据全部来自 synced 每日更新（dailyHeadline + offers），不写死文案。
+ * 卡片点击在模型页内定位到 offers 表对应渠道，不跳回自己。
  */
-export function HomeFreeModelsLayer({
-  onNavigate,
+export function ModelsDailyUpdate({
+  onJumpToOffer,
+  onJumpToOffers,
 }: {
-  onNavigate: (page: PageId, subMenu?: string, anchor?: string) => void;
+  onJumpToOffer: (query: string) => void;
+  onJumpToOffers: () => void;
 }) {
   const headline = freellmSyncedData.dailyHeadline;
   const today = headline?.date || freellmSyncedData.syncedAt;
@@ -26,11 +28,10 @@ export function HomeFreeModelsLayer({
 
   if (!headline && offers.length === 0) return null;
 
-  const goModels = () => onNavigate('models');
 
   return (
     <section
-      aria-label="今日免费模型"
+      aria-label="今日免费模型更新"
       className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-lg"
     >
       <div
@@ -54,7 +55,7 @@ export function HomeFreeModelsLayer({
           <span className="text-xs text-slate-400">免费模型与优惠 · 每日核查官方页更新</span>
           <button
             type="button"
-            onClick={goModels}
+            onClick={onJumpToOffers}
             className="ml-auto inline-flex items-center gap-1 rounded-lg bg-white px-3.5 py-1.5 text-xs font-bold text-slate-950 transition-colors hover:bg-teal-100"
           >
             全部免费模型
@@ -64,7 +65,7 @@ export function HomeFreeModelsLayer({
           </button>
         </div>
 
-        <button type="button" onClick={goModels} className="group text-left">
+        <button type="button" onClick={onJumpToOffers} className="group text-left">
           <h2 className="font-headline text-xl font-semibold leading-snug tracking-tight text-balance group-hover:text-teal-100 sm:text-2xl">
             {headline.titleZh}
           </h2>
@@ -78,7 +79,7 @@ export function HomeFreeModelsLayer({
             <button
               key={offer.id}
               type="button"
-              onClick={goModels}
+              onClick={() => onJumpToOffer(offer.provider || offer.name)}
               className="group flex min-w-0 flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-4 text-left transition-colors hover:border-teal-300/40 hover:bg-white/[0.1]"
             >
               <div className="flex flex-wrap gap-1.5">
