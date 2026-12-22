@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgCb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F6F1"/>
+      <stop offset="55%" stop-color="#DFEADF"/>
+      <stop offset="100%" stop-color="#C8DCCB"/>
+    </linearGradient>
+    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D4A36"/>
+      <stop offset="100%" stop-color="#192D20"/>
+    </linearGradient>
+    <filter id="shCb" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#1D2F22" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgCb)"/>
+  <path d="M0 440 L210 265 L400 365 L640 210 L890 350 L1140 190 L1376 340 L1376 768 L0 768 Z" fill="#9EB9A4" opacity="0.5"/>
+  <path d="M1070 230 L1140 190 L1210 235 L1170 250 L1135 235 L1100 252 Z" fill="#FFFFFF" opacity="0.72"/>
+  <path d="M0 535 Q360 475 720 530 T1376 495 L1376 768 L0 768 Z" fill="url(#pineDark)" opacity="0.92"/>
+  <g transform="translate(1010 340)">
+    <path d="M110 155 Q110 92 178 92 Q246 92 246 155 Z" fill="#7D4F30"/>
+    <path d="M126 152 Q178 140 230 152" fill="none" stroke="#EED8BA" stroke-width="4" opacity="0.7"/>
+    <rect x="160" y="152" width="36" height="72" rx="14" fill="#EFE0C6"/>
+    <path d="M40 185 Q40 135 90 135 Q140 135 140 185 Z" fill="#9C653D"/>
+    <rect x="76" y="182" width="28" height="52" rx="10" fill="#F3E6CE"/>
+  </g>
+  <g fill="#23422E">
+    <polygon points="940,560 978,445 1016,560"/>
+    <polygon points="952,505 978,415 1004,505"/>
+    <polygon points="1240,560 1290,415 1340,560"/>
+    <polygon points="1256,490 1290,375 1324,490"/>
+  </g>
+  <g filter="url(#shCb)">
+    <rect x="84" y="96" width="790" height="552" rx="28" fill="#FCFDFB" stroke="#C9DACB" stroke-width="2"/>
+    <rect x="84" y="96" width="790" height="52" rx="28" fill="#EAF1EB"/>
+    <rect x="84" y="126" width="790" height="22" fill="#EAF1EB"/>
+    <circle cx="122" cy="122" r="7" fill="#C9644A"/>
+    <circle cx="148" cy="122" r="7" fill="#D9A441"/>
+    <circle cx="174" cy="122" r="7" fill="#3D7A52"/>
+    <text x="210" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#2F4A36">长白山山珍特产 · 干货礼盒馆</text>
+  </g>
+  <rect x="126" y="184" width="176" height="38" rx="19" fill="#2D4A36"/>
+  <text x="214" y="209" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#F6E6C6">深山秋采 · 礼盒直发</text>
+  <text x="126" y="284" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800" fill="#1A2C1F">东北山珍干货馆</text>
+  <text x="126" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#46614D">榛蘑 · 黑木耳 · 松子 · 蓝莓干 · 礼盒送长辈</text>
+  <rect x="126" y="374" width="340" height="72" rx="14" fill="#F3F7F2" stroke="#D1DFD2" stroke-width="2"/>
+  <text x="150" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#213828">野生榛蘑干货  [按半斤/一斤]</text>
+  <rect x="490" y="374" width="340" height="72" rx="14" fill="#F3F7F2" stroke="#D1DFD2" stroke-width="2"/>
+  <text x="514" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#213828">小碗耳秋木耳  [泡发率清晰]</text>
+  <rect x="126" y="460" width="340" height="72" rx="14" fill="#F3F7F2" stroke="#D1DFD2" stroke-width="2"/>
+  <text x="150" y="504" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#213828">开口红松子  [当年新炒]</text>
+  <rect x="490" y="460" width="340" height="72" rx="14" fill="#F3F7F2" stroke="#D1DFD2" stroke-width="2"/>
+  <text x="514" y="504" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#213828">长白山礼盒  [可搭配混装]</text>
+  <rect x="126" y="556" width="350" height="66" rx="16" fill="#2D4A36"/>
+  <text x="301" y="598" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">电话咨询礼盒配货</text>
+  <rect x="496" y="556" width="334" height="66" rx="16" fill="#FCFDFB" stroke="#2D4A36" stroke-width="2.5"/>
+  <text x="663" y="598" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#2D4A36">看泡发做法与储存</text>
+</svg>

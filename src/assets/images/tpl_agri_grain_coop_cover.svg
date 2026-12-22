@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgGrain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF4E8"/>
+      <stop offset="100%" stop-color="#EAD8BA"/>
+    </linearGradient>
+    <filter id="shGr" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#4B341C" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgGrain)"/>
+  <path d="M0 580 Q400 500 840 570 T1376 520 L1376 768 L0 768 Z" fill="#C99A55" opacity="0.32"/>
+  <path d="M0 640 Q460 580 920 650 T1376 600 L1376 768 L0 768 Z" fill="#9A6B32" opacity="0.38"/>
+  <g transform="translate(970 150)">
+    <circle cx="140" cy="95" r="76" fill="#D9A842" stroke="#6E4E27" stroke-width="8"/>
+    <circle cx="140" cy="95" r="56" fill="#E8BE5E"/>
+    <text x="140" y="103" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#4E3518">小米</text>
+    <circle cx="255" cy="240" r="72" fill="#8C3D2B" stroke="#5A281D" stroke-width="8"/>
+    <text x="255" y="248" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#FDECE6">红豆</text>
+    <circle cx="80" cy="260" r="70" fill="#5D7E42" stroke="#3D522B" stroke-width="8"/>
+    <text x="80" y="268" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#EFF7E7">绿豆</text>
+    <circle cx="185" cy="405" r="74" fill="#3E3631" stroke="#231D1A" stroke-width="8"/>
+    <text x="185" y="413" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#F2ECE4">黑豆</text>
+  </g>
+  <g filter="url(#shGr)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF9" stroke="#DECBB0" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#F3E8D4"/>
+    <rect x="82" y="126" width="800" height="22" fill="#F3E8D4"/>
+    <circle cx="120" cy="122" r="7" fill="#C9644A"/>
+    <circle cx="146" cy="122" r="7" fill="#D9A441"/>
+    <circle cx="172" cy="122" r="7" fill="#5B8C4F"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#634828">东北杂粮合作社 · 产地溯源主页</text>
+  </g>
+  <rect x="124" y="182" width="188" height="38" rx="19" fill="#6D4B26"/>
+  <text x="218" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FBEBC8">合作社直供 · 一批一查</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800" fill="#2A1D10">五谷杂粮合作社</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#664C2F">建社背景 · 地块种植记录 · 质检报告与农户名单</text>
+  <line x1="176" y1="408" x2="788" y2="408" stroke="#D5BFA0" stroke-width="5"/>
+  <circle cx="176" cy="408" r="20" fill="#8C5F2B"/>
+  <text x="176" y="415" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#FFF">春</text>
+  <text x="176" y="458" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#3A2815">整地播种</text>
+  <circle cx="380" cy="408" r="20" fill="#5D7E42"/>
+  <text x="380" y="415" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#FFF">夏</text>
+  <text x="380" y="458" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#3A2815">田间管护</text>
+  <circle cx="584" cy="408" r="20" fill="#C98A2B"/>
+  <text x="584" y="415" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#FFF">秋</text>
+  <text x="584" y="458" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#3A2815">收割晾晒</text>
+  <circle cx="788" cy="408" r="20" fill="#6D4B26"/>
+  <text x="788" y="415" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#FFF">冬</text>
+  <text x="788" y="458" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#3A2815">现磨装箱</text>
+  <rect x="124" y="510" width="356" height="84" rx="16" fill="#F8F0DF" stroke="#DECBB0" stroke-width="2"/>
+  <text x="148" y="546" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#5A4024">团购 / 食堂批发</text>
+  <text x="148" y="576" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#8C5F2B">支持开票 · 整袋直发</text>
+  <rect x="502" y="518" width="336" height="68" rx="16" fill="#6D4B26"/>
+  <text x="670" y="560" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">拨打合作社理事长电话</text>
+</svg>

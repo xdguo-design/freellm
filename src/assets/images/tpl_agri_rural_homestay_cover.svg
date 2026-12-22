@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgHome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F5EE"/>
+      <stop offset="55%" stop-color="#E7E9D5"/>
+      <stop offset="100%" stop-color="#CFDAAD"/>
+    </linearGradient>
+    <filter id="shHm" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#2B3A1E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgHome)"/>
+  <path d="M0 520 Q360 440 760 525 T1376 470 L1376 768 L0 768 Z" fill="#6F8C48" opacity="0.65"/>
+  <path d="M0 605 Q460 545 920 620 T1376 575 L1376 768 L0 768 Z" fill="#4B662B" opacity="0.85"/>
+  <g transform="translate(965 250)">
+    <polygon points="180,35 30,155 330,155" fill="#9E4A32"/>
+    <rect x="65" y="152" width="230" height="165" rx="8" fill="#FAF0DD" stroke="#7A4C2C" stroke-width="5"/>
+    <rect x="148" y="218" width="64" height="99" rx="6" fill="#7A4C2C"/>
+    <rect x="88" y="182" width="44" height="44" rx="4" fill="#F0B94D"/>
+    <rect x="228" y="182" width="44" height="44" rx="4" fill="#F0B94D"/>
+    <rect x="255" y="55" width="32" height="72" rx="4" fill="#6E3A28"/>
+    <circle cx="278" cy="24" r="14" fill="#FFFFFF" opacity="0.72"/>
+    <circle cx="300" cy="4" r="18" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+  <g filter="url(#shHm)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF8" stroke="#C9D3B0" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#ECF0E0"/>
+    <rect x="82" y="126" width="800" height="22" fill="#ECF0E0"/>
+    <circle cx="120" cy="122" r="7" fill="#C9644A"/>
+    <circle cx="146" cy="122" r="7" fill="#D9A441"/>
+    <circle cx="172" cy="122" r="7" fill="#5D8C3F"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#3F5426">东北农家乐 · 采摘与农机互助主页</text>
+  </g>
+  <rect x="124" y="182" width="212" height="38" rx="19" fill="#4B662B"/>
+  <text x="230" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#F6F9EC">大字好点 · 村口直达</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#233015">东北农家乐小院</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#4F6337">铁锅炖大鹅 · 果园采摘 · 农忙农机互助调度</text>
+  <rect x="124" y="376" width="342" height="96" rx="16" fill="#F2F6E8" stroke="#C5D4A5" stroke-width="2.5"/>
+  <text x="150" y="420" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="#2F4619">周末果园采摘</text>
+  <text x="150" y="454" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#4F6337">蓝莓 / 草莓 / 玉米地</text>
+  <rect x="494" y="376" width="342" height="96" rx="16" fill="#FFF3E5" stroke="#DFB889" stroke-width="2.5"/>
+  <text x="520" y="420" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="#7D411E">农忙农机互助</text>
+  <text x="520" y="454" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#7D5438">收割机 · 拖拉机排班</text>
+  <rect x="124" y="512" width="352" height="78" rx="18" fill="#4B662B"/>
+  <text x="300" y="560" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">一键打电话订餐/约机</text>
+  <rect x="494" y="512" width="342" height="78" rx="18" fill="#FFFDF8" stroke="#4B662B" stroke-width="3"/>
+  <text x="665" y="560" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#4B662B">导航到村口小院</text>
+</svg>
