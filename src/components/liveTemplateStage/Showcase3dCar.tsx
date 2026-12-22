@@ -1,409 +1,600 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Moon, RotateCw, Sun } from 'lucide-react';
+import {
+  RGB,
+  Vec3,
+  clamp,
+  faceNormal,
+  lerp,
+  makeProjector,
+  norm3,
+  rotYawPitch,
+  shadePbr,
+  traceQuad,
+} from './showcase3dMath';
 
-type Vec3 = [number, number, number];
-type Face3 = { pts: [Vec3, Vec3, Vec3, Vec3]; part: string; ds?: boolean };
-type ViewKey = 'hero' | 'side' | 'rear' | 'top';
-
-const PAINTS = [
-  { name: '星际钛灰', body: [110, 118, 128], spec: [215, 228, 240], swatch: '#6e7680' },
-  { name: '冰川裂蓝', body: [78, 138, 178], spec: [195, 236, 255], swatch: '#4e8ab2' },
-  { name: '深林暗绿', body: [42, 86, 74], spec: [165, 222, 200], swatch: '#2a564a' },
-  { name: '陶瓷暖白', body: [224, 222, 214], spec: [255, 255, 255], swatch: '#e0ded6' },
-];
-
-const VIEWS: Record<ViewKey, { yaw: number; pitch: number; zoom: number; label: string }> = {
-  hero: { yaw: 0.68, pitch: 0.24, zoom: 1.04, label: '前 45°' },
-  side: { yaw: Math.PI * 0.5, pitch: 0.14, zoom: 1.08, label: '正侧' },
-  rear: { yaw: Math.PI - 0.52, pitch: 0.22, zoom: 1.04, label: '车尾' },
-  top: { yaw: 0.42, pitch: 1.12, zoom: 0.94, label: '俯视' },
-};
-
-const WHEEL_POS: Array<[number, number, number, number]> = [
-  [-0.86, 0.34, 1.32, -1],
-  [0.86, 0.34, 1.32, 1],
-  [-0.86, 0.34, -1.32, -1],
-  [0.86, 0.34, -1.32, 1],
-];
-
-function buildCarFaces(): Face3[] {
-  const faces: Face3[] = [];
-  const addQuad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, part: string, ds = false) => {
-    faces.push({ pts: [a, b, c, d], part, ds });
-  };
-  const addLoft = (rings: Vec3[][], closed: boolean, part: string) => {
-    for (let i = 0; i < rings.length - 1; i++) {
-      const r0 = rings[i], r1 = rings[i + 1];
-      const n = r0.length, lim = closed ? n : n - 1;
-      for (let j = 0; j < lim; j++) {
-        const jn = (j + 1) % n;
-        addQuad(r0[j], r0[jn], r1[jn], r1[j], part);
-      }
-    }
-  };
-  const addBox = (cx: number, cy: number, cz: number, sx: number, sy: number, sz: number, part: string) => {
-    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
-    const v: Vec3[] = [
-      [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
-      [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
-      [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
-      [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
-    ];
-    addQuad(v[0], v[3], v[2], v[1], part);
-    addQuad(v[4], v[5], v[6], v[7], part);
-    addQuad(v[0], v[1], v[5], v[4], part);
-    addQuad(v[2], v[3], v[7], v[6], part);
-    addQuad(v[1], v[2], v[6], v[5], part);
-    addQuad(v[3], v[0], v[4], v[7], part);
-  };
-
-  const stations = [
-    { z: -2.05, y0: 0.28, y1: 0.62, w0: 0.72, w1: 0.66 },
-    { z: -1.85, y0: 0.20, y1: 0.78, w0: 0.86, w1: 0.78 },
-    { z: -1.35, y0: 0.19, y1: 0.84, w0: 0.92, w1: 0.86 },
-    { z: -0.75, y0: 0.18, y1: 0.80, w0: 0.91, w1: 0.85 },
-    { z: 0.0, y0: 0.18, y1: 0.77, w0: 0.89, w1: 0.83 },
-    { z: 0.72, y0: 0.18, y1: 0.78, w0: 0.91, w1: 0.85 },
-    { z: 1.32, y0: 0.19, y1: 0.74, w0: 0.92, w1: 0.84 },
-    { z: 1.86, y0: 0.20, y1: 0.58, w0: 0.84, w1: 0.72 },
-    { z: 2.14, y0: 0.24, y1: 0.44, w0: 0.64, w1: 0.52 },
-  ];
-  const bodyRings: Vec3[][] = stations.map((s) => {
-    const ym = (s.y0 + s.y1) * 0.52;
-    return [
-      [-s.w0 * 0.82, s.y0, s.z], [s.w0 * 0.82, s.y0, s.z],
-      [s.w0, ym, s.z], [s.w1, s.y1, s.z],
-      [s.w1 * 0.42, s.y1 + 0.04, s.z], [-s.w1 * 0.42, s.y1 + 0.04, s.z],
-      [-s.w1, s.y1, s.z], [-s.w0, ym, s.z],
-    ];
-  });
-  addLoft(bodyRings, true, 'paint');
-
-  const capRing = (ring: Vec3[], part: string, flip: boolean) => {
-    const c: Vec3 = [
-      ring.reduce((s, p) => s + p[0], 0) / ring.length,
-      ring.reduce((s, p) => s + p[1], 0) / ring.length,
-      ring.reduce((s, p) => s + p[2], 0) / ring.length,
-    ];
-    for (let j = 0; j < ring.length; j++) {
-      const jn = (j + 1) % ring.length;
-      if (flip) addQuad(ring[jn], ring[j], c, c, part);
-      else addQuad(ring[j], ring[jn], c, c, part);
-    }
-  };
-  capRing(bodyRings[0], 'trim', false);
-  capRing(bodyRings[bodyRings.length - 1], 'trim', true);
-
-  const cabStations = [
-    { z: -1.48, y: 0.82, w: 0.72 },
-    { z: -0.95, y: 1.07, w: 0.68 },
-    { z: -0.25, y: 1.19, w: 0.66 },
-    { z: 0.34, y: 1.16, w: 0.66 },
-    { z: 0.95, y: 0.79, w: 0.72 },
-  ];
-  const cabRings: Vec3[][] = cabStations.map((s) => [
-    [-s.w, 0.77, s.z], [s.w, 0.77, s.z],
-    [s.w * 0.86, s.y, s.z], [0, s.y + 0.035, s.z], [-s.w * 0.86, s.y, s.z],
-  ]);
-  addLoft(cabRings, true, 'glass');
-  addQuad(cabRings[1][2], cabRings[1][3], cabRings[2][3], cabRings[2][2], 'paint', true);
-  addQuad(cabRings[1][3], cabRings[1][4], cabRings[2][4], cabRings[2][3], 'paint', true);
-  addQuad(cabRings[2][2], cabRings[2][3], cabRings[3][3], cabRings[3][2], 'paint', true);
-  addQuad(cabRings[2][3], cabRings[2][4], cabRings[3][4], cabRings[3][3], 'paint', true);
-
-  addBox(-0.96, 0.83, 0.64, 0.16, 0.07, 0.14, 'paint');
-  addBox(0.96, 0.83, 0.64, 0.16, 0.07, 0.14, 'paint');
-  addBox(0, 0.44, 2.13, 1.24, 0.048, 0.06, 'drl');
-  addBox(0, 0.66, -1.96, 1.38, 0.048, 0.06, 'taillight');
-  addBox(0, 0.22, -2.02, 1.46, 0.08, 0.16, 'trim');
-  addBox(0, 0.21, 2.10, 1.38, 0.05, 0.14, 'trim');
-  addBox(-0.91, 0.19, 0.0, 0.06, 0.05, 2.15, 'trim');
-  addBox(0.91, 0.19, 0.0, 0.06, 0.05, 2.15, 'trim');
-  return faces;
+interface PaintDef {
+  name: string;
+  swatch: string;
+  body: RGB;
+  caliper: RGB;
+  clearcoat: number;
+  roughness: number;
 }
 
-const CAR_FACES = buildCarFaces();
+const PAINTS: PaintDef[] = [
+  { name: '钛金属灰', swatch: '#5f6770', body: [98, 108, 118], caliper: [220, 48, 42], clearcoat: 0.78, roughness: 0.24 },
+  { name: '冰川量子蓝', swatch: '#3e7ea6', body: [62, 128, 172], caliper: [232, 184, 52], clearcoat: 0.82, roughness: 0.22 },
+  { name: '暗夜祖母绿', swatch: '#234a3e', body: [36, 78, 64], caliper: [228, 172, 68], clearcoat: 0.8, roughness: 0.24 },
+  { name: '极光瓷白', swatch: '#e2e5e8', body: [224, 228, 232], caliper: [215, 46, 46], clearcoat: 0.85, roughness: 0.2 },
+];
 
-function rotPt(v: Vec3, cy: number, sy: number, cp: number, sp: number): Vec3 {
-  const x1 = v[0] * cy + v[2] * sy;
-  const z1 = -v[0] * sy + v[2] * cy;
-  return [x1, v[1] * cp - z1 * sp, v[1] * sp + z1 * cp];
+const VIEWS = [
+  { label: '前 45°', yaw: -0.62, pitch: 0.22, zoom: 1.05 },
+  { label: '正侧', yaw: 0.0, pitch: 0.08, zoom: 1.05 },
+  { label: '车尾', yaw: Math.PI - 0.56, pitch: 0.22, zoom: 1.05 },
+  { label: '俯视', yaw: -0.48, pitch: 0.78, zoom: 0.96 },
+];
+
+type FaceItem = { pts: Vec3[]; z: number; fill: string; stroke?: string; lineWidth?: number; glow?: string };
+type LineItem = { pts: Vec3[]; z: number; color: string; width: number; glow?: string };
+
+interface Station {
+  x: number;
+  wBot: number;
+  wMid: number;
+  wTop: number;
+  yBot: number;
+  yMid: number;
+  yTop: number;
+  isGlass?: boolean;
 }
 
-export function Showcase3dCar({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+// Fastback GT coupe longitudinal cross-sections (x: -2.28 front nose to +2.24 rear tail)
+const STATIONS: Station[] = [
+  { x: -2.26, wBot: 0.62, wMid: 0.68, wTop: 0.56, yBot: 0.17, yMid: 0.34, yTop: 0.44 },
+  { x: -1.96, wBot: 0.86, wMid: 0.93, wTop: 0.76, yBot: 0.15, yMid: 0.42, yTop: 0.58 },
+  { x: -1.52, wBot: 0.94, wMid: 1.0, wTop: 0.84, yBot: 0.15, yMid: 0.52, yTop: 0.71 },
+  { x: -1.04, wBot: 0.95, wMid: 0.99, wTop: 0.83, yBot: 0.15, yMid: 0.55, yTop: 0.77 },
+  { x: -0.62, wBot: 0.93, wMid: 0.98, wTop: 0.75, yBot: 0.15, yMid: 0.57, yTop: 0.82 },
+  { x: -0.18, wBot: 0.93, wMid: 0.97, wTop: 0.72, yBot: 0.15, yMid: 0.58, yTop: 1.15, isGlass: true },
+  { x: 0.35, wBot: 0.93, wMid: 0.99, wTop: 0.7, yBot: 0.15, yMid: 0.6, yTop: 1.24, isGlass: true },
+  { x: 0.92, wBot: 0.96, wMid: 1.03, wTop: 0.7, yBot: 0.15, yMid: 0.64, yTop: 1.17, isGlass: true },
+  { x: 1.44, wBot: 0.96, wMid: 1.04, wTop: 0.76, yBot: 0.16, yMid: 0.68, yTop: 0.96, isGlass: true },
+  { x: 1.88, wBot: 0.9, wMid: 0.96, wTop: 0.78, yBot: 0.2, yMid: 0.66, yTop: 0.88 },
+  { x: 2.22, wBot: 0.78, wMid: 0.84, wTop: 0.72, yBot: 0.26, yMid: 0.58, yTop: 0.78 },
+];
+
+export function Showcase3dCar() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [paintIdx, setPaintIdx] = useState(0);
-  const [nightMode, setNightMode] = useState(true);
+  const [night, setNight] = useState(true);
   const [spinWheels, setSpinWheels] = useState(true);
-  const [view, setView] = useState<ViewKey>('hero');
+  const [autoSpin, setAutoSpin] = useState(true);
+  const [activeView, setActiveView] = useState(0);
 
-  const stRef = useRef({
-    yaw: 0.68, pitch: 0.24, zoom: 1.04, tYaw: 0.68, tPitch: 0.24, tZoom: 1.04,
-    wheelAngle: 0, dragging: false, lastX: 0, lastY: 0, velYaw: 0,
-    paintIdx, nightMode, spinWheels,
+  const camRef = useRef({
+    yaw: -0.62,
+    pitch: 0.22,
+    zoom: 1.05,
+    tYaw: -0.62,
+    tPitch: 0.22,
+    tZoom: 1.05,
+    dragging: false,
+    lx: 0,
+    ly: 0,
+    wheelAngle: 0,
   });
 
-  useEffect(() => {
-    stRef.current.paintIdx = paintIdx;
-    stRef.current.nightMode = nightMode;
-    stRef.current.spinWheels = spinWheels;
-  }, [paintIdx, nightMode, spinWheels]);
-
-  useEffect(() => {
-    const v = VIEWS[view];
-    stRef.current.tYaw = v.yaw;
-    stRef.current.tPitch = v.pitch;
-    stRef.current.tZoom = v.zoom;
-  }, [view]);
+  const paint = PAINTS[paintIdx] ?? PAINTS[0];
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    let raf = 0;
 
     const resize = () => {
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = canvas.clientWidth * dpr;
-      canvas.height = canvas.clientHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    let raf = 0;
-    const render = () => {
-      const st = stRef.current;
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
+    const draw = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      if (st.spinWheels) st.wheelAngle += 0.085;
-      if (!st.dragging && Math.abs(st.velYaw) > 0.0001) {
-        st.tYaw += st.velYaw;
-        st.velYaw *= 0.92;
+      const cam = camRef.current;
+      if (autoSpin && !cam.dragging) cam.tYaw += 0.0042;
+      if (spinWheels) cam.wheelAngle += 0.055;
+      cam.yaw = lerp(cam.yaw, cam.tYaw, 0.14);
+      cam.pitch = lerp(cam.pitch, cam.tPitch, 0.14);
+      cam.zoom = lerp(cam.zoom, cam.tZoom, 0.14);
+
+      const cy = Math.cos(cam.yaw);
+      const sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch);
+      const sp = Math.sin(cam.pitch);
+
+      // Showroom backdrop
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.22, w * 0.05, w * 0.5, h * 0.52, Math.max(w, h) * 0.85);
+      if (night) {
+        bg.addColorStop(0, '#1e2733');
+        bg.addColorStop(0.5, '#0f141c');
+        bg.addColorStop(1, '#070a0f');
+      } else {
+        bg.addColorStop(0, '#f4f6f9');
+        bg.addColorStop(0.55, '#dde3ea');
+        bg.addColorStop(1, '#c3ccd6');
       }
-      st.yaw += (st.tYaw - st.yaw) * 0.13;
-      st.pitch += (st.tPitch - st.pitch) * 0.13;
-      st.zoom += (st.tZoom - st.zoom) * 0.13;
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
 
-      const scale = Math.min(w, h) * 0.23 * st.zoom;
-      const ox = w * 0.5, oy = h * 0.56;
-      const camZ = 6.2;
-      const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw);
-      const cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
-      const project = (p: Vec3): Vec3 => {
-        const s = camZ / (camZ - p[2]);
-        return [ox + p[0] * s * scale, oy - p[1] * s * scale, p[2]];
+      // Overhead showroom light strip
+      const stripGrad = ctx.createLinearGradient(w * 0.2, h * 0.12, w * 0.8, h * 0.12);
+      stripGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      stripGrad.addColorStop(0.5, night ? 'rgba(190,224,255,0.22)' : 'rgba(255,255,255,0.75)');
+      stripGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = stripGrad;
+      ctx.fillRect(w * 0.18, h * 0.1, w * 0.64, night ? 4 : 8);
+
+      const unitScale = Math.min(w, h) * 0.165 * cam.zoom;
+      const proj = makeProjector(w * 0.5, h * 0.56, unitScale, 7.6);
+      const xf = (p: Vec3): Vec3 => rotYawPitch([p[0], p[1] - 0.36, p[2]], cy, sy, cp, sp);
+
+      const keyDir = norm3(0.36, 0.72, 0.6);
+      const rimDir = night ? norm3(-0.7, 0.42, -0.58) : norm3(-0.65, 0.5, -0.55);
+
+      const faces: FaceItem[] = [];
+      const lines: LineItem[] = [];
+
+      // Floor reflection ellipse & chassis contact shadow
+      const centerBot = proj(xf([0, 0, 0]));
+      const shGrad = ctx.createRadialGradient(centerBot[0], centerBot[1], unitScale * 0.3, centerBot[0], centerBot[1], unitScale * 2.75);
+      shGrad.addColorStop(0, night ? 'rgba(0,0,0,0.78)' : 'rgba(25,35,48,0.42)');
+      shGrad.addColorStop(0.55, night ? 'rgba(0,0,0,0.34)' : 'rgba(25,35,48,0.14)');
+      shGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(centerBot[0], centerBot[1], unitScale * 2.75, unitScale * 0.92, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle showroom light ring on floor
+      const ringPts: Vec3[] = [];
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        ringPts.push(proj(xf([Math.cos(a) * 3.1, 0, Math.sin(a) * 2.25])));
+      }
+      ctx.beginPath();
+      ringPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+      ctx.closePath();
+      ctx.strokeStyle = night ? 'rgba(84,186,255,0.22)' : 'rgba(60,80,104,0.18)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      const pushQuad = (
+        pts3: [Vec3, Vec3, Vec3, Vec3],
+        base: RGB,
+        opts: { roughness?: number; clearcoat?: number; stroke?: string; zBias?: number; doubleSided?: boolean; glow?: string; unlit?: boolean; alpha?: number } = {}
+      ) => {
+        const rp = pts3.map(xf) as [Vec3, Vec3, Vec3, Vec3];
+        const n = faceNormal(rp[0], rp[1], rp[2]);
+        if (!opts.doubleSided && n[2] < -0.22) return;
+        const nn: Vec3 = n[2] < 0 ? [-n[0], -n[1], -n[2]] : n;
+        const pp = rp.map(proj);
+        const z = (rp[0][2] + rp[1][2] + rp[2][2] + rp[3][2]) * 0.25 + (opts.zBias ?? 0);
+        let fill: string;
+        if (opts.unlit) {
+          fill = opts.alpha !== undefined ? `rgba(${base[0]},${base[1]},${base[2]},${opts.alpha})` : `rgb(${base[0]},${base[1]},${base[2]})`;
+        } else {
+          fill = shadePbr(nn, base, {
+            keyDir,
+            rimDir,
+            ambient: night ? 0.22 : 0.34,
+            keyStrength: night ? 0.78 : 0.68,
+            rimStrength: night ? 0.56 : 0.28,
+            rimColor: night ? [116, 200, 255] : [255, 255, 255],
+            roughness: opts.roughness ?? paint.roughness,
+            clearcoat: opts.clearcoat ?? paint.clearcoat,
+            hemiSky: night ? [58, 92, 134] : [236, 242, 250],
+            hemiGround: night ? [18, 22, 28] : [132, 138, 146],
+            hemiStrength: 0.22,
+          });
+        }
+        faces.push({ pts: pp, z, fill, stroke: opts.stroke, lineWidth: 0.45, glow: opts.glow });
       };
 
-      for (const rad of [2.5, 3.05]) {
-        ctx.beginPath();
-        for (let j = 0; j <= 48; j++) {
-          const a = (j / 48) * Math.PI * 2;
-          const p = project(rotPt([Math.cos(a) * rad, 0, Math.sin(a) * rad], cy, sy, cp, sp));
-          j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+      const pushLine = (pts3: Vec3[], color: string, width: number, glow?: string, zBias = 0.04) => {
+        const rp = pts3.map(xf);
+        const avgZ = rp.reduce((s, p) => s + p[2], 0) / rp.length + zBias;
+        lines.push({ pts: rp.map(proj), z: avgZ, color, width, glow });
+      };
+
+      // ---- 1. Sculpted Fastback Body Loft ----
+      const bodyDark: RGB = [26, 30, 36];
+      const glassCol: RGB = night ? [22, 34, 48] : [62, 82, 102];
+
+      for (let i = 0; i < STATIONS.length - 1; i++) {
+        const a = STATIONS[i];
+        const b = STATIONS[i + 1];
+        const glassSpan = a.isGlass && b.isGlass;
+
+        for (const side of [-1, 1]) {
+          // Lower rocker/door panel
+          pushQuad(
+            [
+              [a.x, a.yBot, side * a.wBot],
+              [b.x, b.yBot, side * b.wBot],
+              [b.x, b.yMid, side * b.wMid],
+              [a.x, a.yMid, side * a.wMid],
+            ],
+            paint.body,
+            { doubleSided: true }
+          );
+          // Shoulder/window beltline panel
+          pushQuad(
+            [
+              [a.x, a.yMid, side * a.wMid],
+              [b.x, b.yMid, side * b.wMid],
+              [b.x, b.yTop, side * b.wTop],
+              [a.x, a.yTop, side * a.wTop],
+            ],
+            glassSpan && i >= 5 && i <= 7 ? glassCol : paint.body,
+            {
+              roughness: glassSpan ? 0.08 : paint.roughness,
+              clearcoat: glassSpan ? 0.95 : paint.clearcoat,
+              doubleSided: true,
+            }
+          );
+          // Subtle crisp beltline crease line
+          pushLine(
+            [
+              [a.x, a.yMid, side * (a.wMid + 0.008)],
+              [b.x, b.yMid, side * (b.wMid + 0.008)],
+            ],
+            night ? 'rgba(200,225,255,0.28)' : 'rgba(255,255,255,0.45)',
+            1.1,
+            undefined,
+            0.03
+          );
         }
-        ctx.strokeStyle = st.nightMode ? 'rgba(103,232,249,0.22)' : 'rgba(15,23,42,0.16)';
-        ctx.lineWidth = rad === 2.5 ? 1.4 : 0.8;
+
+        // Top deck (hood / windshield / panoramic roof / fastback hatch / trunk)
+        pushQuad(
+          [
+            [a.x, a.yTop, -a.wTop],
+            [b.x, b.yTop, -b.wTop],
+            [b.x, b.yTop, b.wTop],
+            [a.x, a.yTop, a.wTop],
+          ],
+          glassSpan ? glassCol : paint.body,
+          {
+            roughness: glassSpan ? 0.06 : paint.roughness,
+            clearcoat: glassSpan ? 1.0 : paint.clearcoat,
+            doubleSided: true,
+          }
+        );
+
+        // Underbody tray
+        pushQuad(
+          [
+            [a.x, a.yBot, a.wBot],
+            [b.x, b.yBot, b.wBot],
+            [b.x, b.yBot, -b.wBot],
+            [a.x, a.yBot, -a.wBot],
+          ],
+          bodyDark,
+          { roughness: 0.9, zBias: -0.05 }
+        );
+      }
+
+      // Front bumper nose & aero splitter
+      const st0 = STATIONS[0];
+      pushQuad([[st0.x, st0.yBot, -st0.wBot], [st0.x, st0.yBot, st0.wBot], [st0.x, st0.yMid, st0.wMid], [st0.x, st0.yMid, -st0.wMid]], bodyDark, { roughness: 0.4 });
+      pushQuad([[st0.x, st0.yMid, -st0.wMid], [st0.x, st0.yMid, st0.wMid], [st0.x, st0.yTop, st0.wTop], [st0.x, st0.yTop, -st0.wTop]], paint.body);
+      // Carbon front splitter lip
+      pushQuad([[st0.x - 0.08, 0.14, -0.76], [st0.x - 0.08, 0.14, 0.76], [st0.x + 0.18, 0.14, 0.86], [st0.x + 0.18, 0.14, -0.86]], [24, 28, 34], { roughness: 0.35, clearcoat: 0.45 });
+
+      // Rear fascia & ducktail spoiler + diffuser fins
+      const stN = STATIONS[STATIONS.length - 1];
+      pushQuad([[stN.x, stN.yBot, stN.wBot], [stN.x, stN.yBot, -stN.wBot], [stN.x, stN.yMid, -stN.wMid], [stN.x, stN.yMid, stN.wMid]], bodyDark, { roughness: 0.42 });
+      pushQuad([[stN.x, stN.yMid, stN.wMid], [stN.x, stN.yMid, -stN.wMid], [stN.x, stN.yTop, -stN.wTop], [stN.x, stN.yTop, stN.wTop]], paint.body);
+      // Sculpted ducktail wing
+      pushQuad([[stN.x - 0.12, stN.yTop + 0.02, -0.68], [stN.x + 0.06, stN.yTop + 0.1, -0.64], [stN.x + 0.06, stN.yTop + 0.1, 0.64], [stN.x - 0.12, stN.yTop + 0.02, 0.68]], [22, 26, 30], { roughness: 0.25, clearcoat: 0.75, doubleSided: true });
+
+      // Full-width glowing Front LED DRL & Rear OLED Taillight bar
+      const drlColor = night ? '#d9f6ff' : '#38bdf8';
+      pushLine(
+        [
+          [st0.x - 0.02, st0.yTop - 0.02, -0.58],
+          [st0.x - 0.04, st0.yTop - 0.04, 0],
+          [st0.x - 0.02, st0.yTop - 0.02, 0.58],
+        ],
+        drlColor,
+        night ? 3.2 : 2.2,
+        night ? '#38bdf8' : undefined,
+        0.08
+      );
+      const tailColor = night ? '#ff4d4d' : '#dc2626';
+      pushLine(
+        [
+          [stN.x + 0.02, stN.yTop - 0.05, -0.68],
+          [stN.x + 0.03, stN.yTop - 0.05, 0],
+          [stN.x + 0.02, stN.yTop - 0.05, 0.68],
+        ],
+        tailColor,
+        night ? 3.6 : 2.4,
+        night ? '#ff2a2a' : undefined,
+        0.08
+      );
+
+      // Subtle interior cockpit seats visible inside glass cabin
+      for (const sz of [-0.28, 0.28]) {
+        pushQuad([[0.05, 0.58, sz - 0.12], [0.22, 0.58, sz - 0.12], [0.34, 0.94, sz - 0.12], [0.18, 0.94, sz - 0.12]], [32, 36, 42], { roughness: 0.8, zBias: -0.04 });
+      }
+
+      // Aerodynamic Side Mirrors
+      for (const side of [-1, 1]) {
+        pushQuad(
+          [
+            [-0.56, 0.82, side * 0.82],
+            [-0.44, 0.82, side * 1.08],
+            [-0.42, 0.9, side * 1.06],
+            [-0.54, 0.9, side * 0.82],
+          ],
+          paint.body,
+          { doubleSided: true, zBias: 0.04 }
+        );
+      }
+
+      // ---- 2. Four Detailed 3D Wheels (Beveled Tires + 10-Spoke Alloy Rims + Brake Calipers) ----
+      const wheelCoords: [number, number][] = [
+        [-1.36, -0.96],
+        [-1.36, 0.96],
+        [1.34, -0.99],
+        [1.34, 0.99],
+      ];
+      const wRad = 0.36;
+      const wThick = 0.24;
+      const wSegs = 20;
+
+      for (const [wx, wz] of wheelCoords) {
+        const side = wz > 0 ? 1 : -1;
+        const zOut = wz + side * (wThick * 0.5);
+        const zIn = wz - side * (wThick * 0.5);
+
+        // Tire tread barrel
+        for (let i = 0; i < wSegs; i++) {
+          const a1 = (i / wSegs) * Math.PI * 2 + cam.wheelAngle;
+          const a2 = ((i + 1) / wSegs) * Math.PI * 2 + cam.wheelAngle;
+          const p1: Vec3 = [wx + Math.cos(a1) * wRad, wRad + Math.sin(a1) * wRad, zIn];
+          const p2: Vec3 = [wx + Math.cos(a1) * wRad, wRad + Math.sin(a1) * wRad, zOut];
+          const p3: Vec3 = [wx + Math.cos(a2) * wRad, wRad + Math.sin(a2) * wRad, zOut];
+          const p4: Vec3 = [wx + Math.cos(a2) * wRad, wRad + Math.sin(a2) * wRad, zIn];
+          pushQuad([p1, p2, p3, p4], [24, 26, 28], { roughness: 0.78, doubleSided: true });
+        }
+
+        // Alloy rim face & 10 crisp spokes
+        const hubPts: Vec3[] = [];
+        for (let i = 0; i < wSegs; i++) {
+          const a = (i / wSegs) * Math.PI * 2 + cam.wheelAngle;
+          hubPts.push([wx + Math.cos(a) * (wRad * 0.76), wRad + Math.sin(a) * (wRad * 0.76), zOut + side * 0.004]);
+        }
+        // Dark brake drum backing
+        for (let i = 0; i < 10; i++) {
+          const a1 = (i / 10) * Math.PI * 2;
+          const a2 = ((i + 1) / 10) * Math.PI * 2;
+          pushQuad(
+            [
+              [wx, wRad, zOut - side * 0.01],
+              [wx + Math.cos(a1) * (wRad * 0.72), wRad + Math.sin(a1) * (wRad * 0.72), zOut - side * 0.01],
+              [wx + Math.cos(a2) * (wRad * 0.72), wRad + Math.sin(a2) * (wRad * 0.72), zOut - side * 0.01],
+              [wx, wRad, zOut - side * 0.01],
+            ],
+            [42, 46, 52],
+            { roughness: 0.35, clearcoat: 0.4, doubleSided: true, zBias: 0.02 }
+          );
+        }
+        // Stationary performance brake caliper
+        pushQuad(
+          [
+            [wx - 0.14, wRad + 0.06, zOut + side * 0.003],
+            [wx - 0.04, wRad + 0.16, zOut + side * 0.003],
+            [wx + 0.06, wRad + 0.1, zOut + side * 0.003],
+            [wx - 0.04, wRad + 0.0, zOut + side * 0.003],
+          ],
+          paint.caliper,
+          { roughness: 0.25, clearcoat: 0.7, doubleSided: true, zBias: 0.03 }
+        );
+        // 10 machined alloy spokes
+        for (let s = 0; s < 10; s++) {
+          const a = (s / 10) * Math.PI * 2 + cam.wheelAngle;
+          pushLine(
+            [
+              [wx, wRad, zOut + side * 0.015],
+              [wx + Math.cos(a) * (wRad * 0.75), wRad + Math.sin(a) * (wRad * 0.75), zOut + side * 0.01],
+            ],
+            '#d8dee6',
+            2.1,
+            undefined,
+            0.05
+          );
+        }
+        pushLine([...hubPts, hubPts[0]], '#e2e8f0', 1.4, undefined, 0.045);
+      }
+
+      // ---- Depth Sort & Draw ----
+      faces.sort((a, b) => a.z - b.z);
+      lines.sort((a, b) => a.z - b.z);
+
+      for (const f of faces) {
+        if (f.glow) {
+          ctx.save();
+          ctx.shadowColor = f.glow;
+          ctx.shadowBlur = 14;
+        }
+        traceQuad(ctx, f.pts);
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        if (f.stroke) {
+          ctx.strokeStyle = f.stroke;
+          ctx.lineWidth = f.lineWidth ?? 0.5;
+          ctx.stroke();
+        }
+        if (f.glow) ctx.restore();
+      }
+
+      for (const l of lines) {
+        ctx.save();
+        if (l.glow) {
+          ctx.shadowColor = l.glow;
+          ctx.shadowBlur = 14;
+        }
+        ctx.beginPath();
+        l.pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+        ctx.strokeStyle = l.color;
+        ctx.lineWidth = l.width;
+        ctx.lineCap = 'round';
         ctx.stroke();
+        ctx.restore();
       }
 
-      const sc = project(rotPt([0, 0.01, 0], cy, sy, cp, sp));
-      const sg = ctx.createRadialGradient(sc[0], sc[1], scale * 0.25, sc[0], sc[1], scale * 2.0);
-      sg.addColorStop(0, st.nightMode ? 'rgba(0,0,0,0.82)' : 'rgba(15,23,42,0.34)');
-      sg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = sg;
-      ctx.beginPath(); ctx.ellipse(sc[0], sc[1], scale * 2.0, scale * 0.7, 0, 0, Math.PI * 2); ctx.fill();
-
-      const allFaces: Face3[] = CAR_FACES.slice();
-      const spokeLines: Array<{ a: Vec3; b: Vec3 }> = [];
-      for (const [wx, wy, wz, side] of WHEEL_POS) {
-        const WSEG = 14, rOuter = 0.34, halfW = 0.13;
-        const inRing: Vec3[] = [], outRing: Vec3[] = [];
-        for (let j = 0; j < WSEG; j++) {
-          const a = (j / WSEG) * Math.PI * 2 + st.wheelAngle;
-          const dy = Math.sin(a) * rOuter, dz = Math.cos(a) * rOuter;
-          inRing.push([wx - side * halfW, wy + dy, wz + dz]);
-          outRing.push([wx + side * halfW, wy + dy, wz + dz]);
-        }
-        for (let j = 0; j < WSEG; j++) {
-          const jn = (j + 1) % WSEG;
-          allFaces.push({ pts: [inRing[j], inRing[jn], outRing[jn], outRing[j]], part: 'tire', ds: true });
-        }
-        const centerOut: Vec3 = [wx + side * (halfW + 0.015), wy, wz];
-        for (let j = 0; j < WSEG; j++) {
-          const jn = (j + 1) % WSEG;
-          allFaces.push({ pts: [outRing[j], outRing[jn], centerOut, centerOut], part: 'rim', ds: true });
-        }
-        for (let k = 0; k < 5; k++) {
-          const a = (k / 5) * Math.PI * 2 + st.wheelAngle;
-          spokeLines.push({ a: centerOut, b: [wx + side * (halfW + 0.02), wy + Math.sin(a) * 0.25, wz + Math.cos(a) * 0.25] });
-        }
-      }
-
-      const paint = PAINTS[st.paintIdx];
-      const ld: Vec3 = st.nightMode ? [0.42, 0.85, 0.45] : [0.55, 0.82, 0.58];
-      const lLen = Math.hypot(ld[0], ld[1], ld[2]);
-      const lx = ld[0] / lLen, ly = ld[1] / lLen, lz = ld[2] / lLen;
-
-      const list: Array<{ p: Vec3[]; depth: number; nx: number; ny: number; nz: number; part: string }> = [];
-      for (const f of allFaces) {
-        const r0 = rotPt(f.pts[0], cy, sy, cp, sp);
-        const r1 = rotPt(f.pts[1], cy, sy, cp, sp);
-        const r2 = rotPt(f.pts[2], cy, sy, cp, sp);
-        const r3 = rotPt(f.pts[3], cy, sy, cp, sp);
-        const ux = r1[0] - r0[0], uy = r1[1] - r0[1], uz = r1[2] - r0[2];
-        const vx = r2[0] - r0[0], vy = r2[1] - r0[1], vz = r2[2] - r0[2];
-        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-        const nLen = Math.hypot(nx, ny, nz) || 1;
-        nx /= nLen; ny /= nLen; nz /= nLen;
-        if (f.ds && nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
-        list.push({ p: [project(r0), project(r1), project(r2), project(r3)], depth: (r0[2] + r1[2] + r2[2] + r3[2]) * 0.25, nx, ny, nz, part: f.part });
-      }
-      list.sort((a, b) => a.depth - b.depth);
-
-      for (const d of list) {
-        const diff = Math.max(0, d.nx * lx + d.ny * ly + d.nz * lz);
-        const spec = Math.pow(Math.max(0, d.ny * 0.7 + d.nz * 0.5), 14) * (st.nightMode ? 0.52 : 0.35);
-        const rim = Math.pow(1 - Math.abs(d.nz), 2.5) * 0.28;
-        let fill = '';
-        if (d.part === 'drl') fill = st.nightMode ? '#7df9ff' : '#e0f2fe';
-        else if (d.part === 'taillight') fill = st.nightMode ? '#ff3b5c' : '#be123c';
-        else if (d.part === 'glass') {
-          const g = st.nightMode ? 18 + diff * 38 + spec * 90 : 52 + diff * 65 + spec * 110;
-          fill = `rgba(${Math.round(g * 0.8)},${Math.round(g * 1.05)},${Math.round(g * 1.35)},0.9)`;
-        } else if (d.part === 'tire') {
-          const t = Math.round(24 + diff * 26);
-          fill = `rgb(${t},${t + 2},${t + 5})`;
-        } else if (d.part === 'rim') {
-          const m = Math.round(58 + diff * 80 + spec * 70);
-          fill = `rgb(${m},${m + 4},${m + 10})`;
-        } else if (d.part === 'trim') {
-          const tr = Math.round(28 + diff * 34);
-          fill = `rgb(${tr},${tr + 2},${tr + 6})`;
-        } else {
-          const k = (st.nightMode ? 0.34 : 0.52) + diff * 0.62 + rim;
-          fill = `rgb(${Math.min(255, Math.round(paint.body[0] * k + paint.spec[0] * spec))},${Math.min(255, Math.round(paint.body[1] * k + paint.spec[1] * spec))},${Math.min(255, Math.round(paint.body[2] * k + paint.spec[2] * spec))})`;
-        }
-        ctx.beginPath();
-        ctx.moveTo(d.p[0][0], d.p[0][1]); ctx.lineTo(d.p[1][0], d.p[1][1]);
-        ctx.lineTo(d.p[2][0], d.p[2][1]); ctx.lineTo(d.p[3][0], d.p[3][1]);
-        ctx.closePath(); ctx.fillStyle = fill;
-        if (d.part === 'drl' && st.nightMode) { ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 14; }
-        else if (d.part === 'taillight' && st.nightMode) { ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 14; }
-        ctx.fill(); ctx.shadowBlur = 0;
-        ctx.strokeStyle = fill; ctx.lineWidth = 0.45; ctx.stroke();
-      }
-
-      ctx.strokeStyle = st.nightMode ? 'rgba(203,213,225,0.72)' : 'rgba(241,245,249,0.88)';
-      ctx.lineWidth = 1.8;
-      for (const s of spokeLines) {
-        const ra = rotPt(s.a, cy, sy, cp, sp);
-        const rb = rotPt(s.b, cy, sy, cp, sp);
-        if (ra[2] < -0.5) continue;
-        const pa = project(ra), pb = project(rb);
-        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
-      }
-      raf = requestAnimationFrame(render);
+      raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(render);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-  }, []);
 
-  const isMob = deviceMode === 'mobile';
+    raf = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [paint, night, spinWheels, autoSpin]);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    camRef.current.dragging = true;
+    camRef.current.lx = e.clientX;
+    camRef.current.ly = e.clientY;
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!camRef.current.dragging) return;
+    const dx = e.clientX - camRef.current.lx;
+    const dy = e.clientY - camRef.current.ly;
+    camRef.current.lx = e.clientX;
+    camRef.current.ly = e.clientY;
+    camRef.current.tYaw += dx * 0.011;
+    camRef.current.tPitch = clamp(camRef.current.tPitch + dy * 0.008, 0.02, 1.05);
+  };
+  const onPointerUp = () => {
+    camRef.current.dragging = false;
+  };
+  const onWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
+    camRef.current.tZoom = clamp(camRef.current.tZoom - e.deltaY * 0.0012, 0.72, 1.85);
+  };
+
   return (
-    <div
-      className={`relative w-full h-full min-h-[340px] overflow-hidden rounded-xl select-none flex flex-col transition-colors duration-300 ${nightMode ? 'text-slate-100' : 'text-slate-900'}`}
-      style={{
-        background: nightMode
-          ? 'radial-gradient(circle at 50% 42%, #132232 0%, #090e18 55%, #04060a 100%)'
-          : 'radial-gradient(circle at 50% 24%, #f4f7fb 0%, #dce4ee 56%, #b8c5d6 100%)',
-      }}
-    >
+    <div className={`relative h-full w-full overflow-hidden select-none ${night ? 'bg-[#0b1017] text-white' : 'bg-[#dde3ea] text-slate-900'}`}>
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-none"
-        onPointerDown={(e) => {
-          stRef.current.dragging = true; stRef.current.lastX = e.clientX; stRef.current.lastY = e.clientY;
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          const st = stRef.current;
-          if (!st.dragging) return;
-          const dx = e.clientX - st.lastX, dy = e.clientY - st.lastY;
-          st.lastX = e.clientX; st.lastY = e.clientY;
-          st.velYaw = dx * 0.008; st.tYaw += st.velYaw;
-          st.tPitch = Math.max(0.04, Math.min(1.32, st.tPitch + dy * 0.006));
-        }}
-        onPointerUp={() => { stRef.current.dragging = false; }}
-        onPointerCancel={() => { stRef.current.dragging = false; }}
-        onWheel={(e) => {
-          e.preventDefault();
-          stRef.current.tZoom = Math.max(0.7, Math.min(1.85, stRef.current.tZoom - e.deltaY * 0.0009));
-        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onWheel={onWheel}
+        className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
       />
-      <div className="relative z-10 pointer-events-none flex justify-between items-start px-3.5 py-2.5">
-        <div>
-          <div className={`text-[9px] tracking-[0.2em] uppercase font-semibold ${nightMode ? 'text-cyan-300' : 'text-sky-700'}`}>GLOBAL PREMIERE · 2026</div>
-          <div className="text-[14px] font-extrabold">AURA GT-1 纯电轿跑</div>
-        </div>
-        <span className={`text-[10px] px-2 py-0.5 rounded-full border backdrop-blur-sm ${nightMode ? 'bg-cyan-400/15 border-cyan-300/30 text-cyan-100' : 'bg-slate-900/10 border-slate-900/15'}`}>
-          3D 绕车
-        </span>
+
+      {/* Top Left Title */}
+      <div className={`pointer-events-none absolute top-3 left-3 rounded-xl border px-3 py-2 backdrop-blur-md ${night ? 'border-white/15 bg-slate-950/60 text-white' : 'border-white/80 bg-white/75 text-slate-900'}`}>
+        <div className="text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">AURA · GT-1</div>
+        <div className="text-xs font-bold sm:text-sm">纯电溜背轿跑 · 3D 展厅</div>
+        <div className={`text-[10px] ${night ? 'text-slate-300' : 'text-slate-500'}`}>0-100 2.7s · 820km CLTC · 800V</div>
       </div>
 
-      <div className={`relative z-10 mt-auto px-3 pb-2.5 pt-4 flex flex-col gap-1.5 ${nightMode ? 'bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent' : 'bg-gradient-to-t from-slate-200/90 via-slate-200/50 to-transparent'}`}>
-        <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <div className="flex flex-wrap gap-1">
-            {(Object.keys(VIEWS) as ViewKey[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setView(k)}
-                className={`px-2 py-1 rounded-full text-[10px] font-medium border transition ${
-                  view === k
-                    ? nightMode ? 'bg-cyan-300 text-slate-950 border-cyan-300' : 'bg-slate-900 text-white border-slate-900'
-                    : nightMode ? 'bg-white/10 text-slate-200 border-white/15' : 'bg-white/70 text-slate-800 border-slate-900/15'
-                }`}
-              >
-                {VIEWS[k].label}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-1.5">
-            {PAINTS.map((p, i) => (
-              <button
-                key={p.name}
-                type="button"
-                title={p.name}
-                onClick={() => setPaintIdx(i)}
-                className={`w-4 h-4 rounded-full border ${paintIdx === i ? 'border-white scale-110 ring-1 ring-cyan-300' : 'border-white/40'}`}
-                style={{ backgroundColor: p.swatch }}
-              />
-            ))}
+      {/* Top Right Lighting & Spin */}
+      <div className="absolute top-3 right-3 flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setNight((v) => !v)}
+          className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md transition ${
+            night ? 'border-white/20 bg-slate-900/70 text-sky-300' : 'border-slate-300 bg-white/80 text-slate-800'
+          }`}
+        >
+          {night ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3 text-amber-500" />}
+          <span className="hidden sm:inline">{night ? '暗夜' : '日间'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSpinWheels((v) => !v)}
+          className={`rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md transition ${
+            spinWheels
+              ? night
+                ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
+                : 'border-slate-900 bg-slate-900 text-white'
+              : night
+                ? 'border-white/15 bg-slate-900/60 text-slate-300'
+                : 'border-slate-300 bg-white/75 text-slate-700'
+          }`}
+        >
+          轮毂{spinWheels ? '转' : '停'}
+        </button>
+        <button
+          type="button"
+          onClick={() => setAutoSpin((v) => !v)}
+          aria-label="自动环绕"
+          className={`rounded-full border p-1.5 backdrop-blur-md transition ${
+            autoSpin ? 'border-sky-400/50 bg-sky-500/20 text-sky-300' : night ? 'border-white/15 bg-slate-900/60 text-slate-300' : 'border-slate-300 bg-white/75 text-slate-700'
+          }`}
+        >
+          <RotateCw className={`h-3.5 w-3.5 ${autoSpin ? 'animate-spin' : ''}`} style={{ animationDuration: '8s' }} />
+        </button>
+      </div>
+
+      {/* Bottom Dock */}
+      <div className={`absolute inset-x-2.5 bottom-2.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-2.5 backdrop-blur-md sm:inset-x-3 sm:bottom-3 sm:p-3 ${night ? 'border-white/15 bg-slate-950/72' : 'border-white/80 bg-white/82'}`}>
+        <div className="flex items-center gap-1.5">
+          {PAINTS.map((p, idx) => (
             <button
+              key={p.name}
               type="button"
-              onClick={() => setNightMode((n) => !n)}
-              className={`px-2 py-0.5 rounded-full text-[10px] border ${nightMode ? 'bg-cyan-300/20 border-cyan-300/40 text-cyan-100' : 'bg-slate-900 text-white border-slate-900'}`}
-            >
-              {nightMode ? '暗夜' : '日间'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSpinWheels((s) => !s)}
-              className={`px-2 py-0.5 rounded-full text-[10px] border ${spinWheels ? (nightMode ? 'bg-cyan-300 text-slate-950 border-cyan-300' : 'bg-slate-900 text-white border-slate-900') : 'bg-white/10 border-white/15'}`}
-            >
-              车轮
-            </button>
-          </div>
+              title={p.name}
+              onClick={() => setPaintIdx(idx)}
+              className={`h-5 w-5 rounded-full border transition ${idx === paintIdx ? 'scale-110 border-sky-400 ring-2 ring-sky-400/35' : 'border-white/60 hover:scale-105'}`}
+              style={{ backgroundColor: p.swatch }}
+            />
+          ))}
+          <span className={`ml-1 text-[11px] font-medium ${night ? 'text-slate-200' : 'text-slate-700'}`}>{paint.name}</span>
         </div>
-        <div className={`grid gap-1.5 px-2.5 py-1.5 rounded-lg border backdrop-blur-md ${isMob ? 'grid-cols-2' : 'grid-cols-4'} ${nightMode ? 'bg-white/5 border-white/10' : 'bg-white/75 border-slate-900/10'}`}>
-          <div><div className="text-[11px] font-bold">2.78 s</div><div className="text-[9px] opacity-65">百公里加速</div></div>
-          <div><div className="text-[11px] font-bold">820 km</div><div className="text-[9px] opacity-65">CLTC 续航</div></div>
-          <div><div className="text-[11px] font-bold">800 V</div><div className="text-[9px] opacity-65">超充平台</div></div>
-          <div><div className="text-[11px] font-bold">0.198 Cd</div><div className="text-[9px] opacity-65">风阻系数</div></div>
+
+        <div className="flex items-center gap-1">
+          {VIEWS.map((v, idx) => (
+            <button
+              key={v.label}
+              type="button"
+              onClick={() => {
+                setActiveView(idx);
+                setAutoSpin(false);
+                camRef.current.tYaw = v.yaw;
+                camRef.current.tPitch = v.pitch;
+                camRef.current.tZoom = v.zoom;
+              }}
+              className={`rounded-md px-2 py-0.5 text-[10px] font-semibold transition ${
+                activeView === idx ? 'bg-sky-500 text-white' : night ? 'bg-white/10 text-slate-300 hover:bg-white/20' : 'bg-slate-200/80 text-slate-700 hover:bg-slate-300'
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
         </div>
       </div>
     </div>
   );
 }
+export default Showcase3dCar;
