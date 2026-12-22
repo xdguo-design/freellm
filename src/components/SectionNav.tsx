@@ -22,7 +22,7 @@ export function SectionNav({ items, ariaLabel = '本页目录' }: { items: Secti
   return (
     <nav
       aria-label={ariaLabel}
-      className="sticky top-[60px] md:top-[64px] z-30 -my-4 rounded-full border border-sj-outline-variant bg-light-surface-container-lowest/92 backdrop-blur-md shadow-sm px-2 py-1.5"
+      className="relative z-40 my-2 rounded-full border border-sj-outline-variant bg-light-surface-container-lowest/92 backdrop-blur-md shadow-sm px-2 py-1.5"
     >
       <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span className="shrink-0 px-2 font-mono text-[11px] font-semibold text-light-secondary">目录</span>
