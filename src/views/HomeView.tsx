@@ -33,6 +33,7 @@ import type { WeChatLinkEntry } from '../lib/firebase';
 
 const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: 'featured', label: '精选' },
+  { key: 'northeast-agri', label: '东北助农' },
   { key: 'life-personal', label: '个人主页·工作台' },
   { key: 'family-k9', label: '家庭·K-9' },
   { key: 'business', label: '商业·餐饮' },

@@ -6,6 +6,8 @@ import { TPL_LOCAL_AND_SMB } from './galleryTemplates/localAndSmb';
 import { TPL_ECOMMERCE_AND_LAUNCH } from './galleryTemplates/ecommerceAndLaunch';
 import { TPL_INDUSTRIAL_AND_MAKER } from './galleryTemplates/industrialAndMaker';
 import { TPL_FAMILY_EDU_MEDICAL } from './galleryTemplates/familyEduMedical';
+import { TPL_NORTHEAST_AGRI } from './galleryTemplates/northeastAgri';
+import { TPL_NORTHEAST_AGRI_EXTRA } from './galleryTemplates/northeastAgriExtra';
 
 export {
   isTemplateNew,
@@ -41,6 +43,14 @@ export {
 } from './galleryTemplates/deployAndKb';
 
 const SJ_TEMPLATES_ORDER = [
+  'agri-northeast-rice',
+  'agri-changbai-specialty',
+  'agri-grain-coop',
+  'agri-winter-harvest',
+  'agri-chagan-fish',
+  'agri-yanbian-pickle',
+  'agri-berry-honey',
+  'agri-rural-homestay',
   'ws-business-ai-desk',
   'ws-office-daily-hub',
   'ws-teacher-ai-bench',
@@ -141,6 +151,8 @@ const SJ_TEMPLATES_UNORDERED: SjTemplate[] = [
   ...TPL_ECOMMERCE_AND_LAUNCH,
   ...TPL_INDUSTRIAL_AND_MAKER,
   ...TPL_FAMILY_EDU_MEDICAL,
+  ...TPL_NORTHEAST_AGRI,
+  ...TPL_NORTHEAST_AGRI_EXTRA,
 ];
 
 const SJ_TEMPLATES_BY_ID = new Map(SJ_TEMPLATES_UNORDERED.map((t) => [t.id, t]));

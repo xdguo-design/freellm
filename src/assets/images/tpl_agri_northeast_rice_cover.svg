@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+<defs>
+<linearGradient id="bgRice" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#FBF6EA"/>
+<stop offset="55%" stop-color="#F3E7C9"/>
+<stop offset="100%" stop-color="#E7D3A3"/>
+</linearGradient>
+<linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#3A2D22"/>
+<stop offset="100%" stop-color="#1E1610"/>
+</linearGradient>
+<linearGradient id="goldGrain" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#E6B64B"/>
+<stop offset="100%" stop-color="#B97B1F"/>
+</linearGradient>
+<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+<feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#2B2118" flood-opacity="0.16"/>
+</filter>
+</defs>
+<rect width="1376" height="768" fill="url(#bgRice)"/>
+<circle cx="1090" cy="180" r="145" fill="#F6CA66" opacity="0.32"/>
+<circle cx="1090" cy="180" r="95" fill="#F3B845" opacity="0.28"/>
+<path d="M0 545 Q280 465 560 535 T1120 510 T1376 540 L1376 768 L0 768 Z" fill="#4A3A2B" opacity="0.88"/>
+<path d="M0 605 Q320 540 680 610 T1376 585 L1376 768 L0 768 Z" fill="url(#soilGrad)"/>
+<path d="M0 650 Q380 595 760 655 T1376 635" fill="none" stroke="#5A4634" stroke-width="3" opacity="0.6"/>
+<path d="M0 695 Q420 645 820 700 T1376 680" fill="none" stroke="#5A4634" stroke-width="3" opacity="0.45"/>
+<path d="M0 735 Q360 700 720 740 T1376 725" fill="none" stroke="#5A4634" stroke-width="2.5" opacity="0.35"/>
+<g stroke="#B87A1E" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M1040 640 Q1055 430 1165 250"/>
+<path d="M1110 645 Q1115 445 1235 280"/>
+<path d="M975 650 Q995 470 1070 305"/>
+</g>
+<g fill="url(#goldGrain)">
+<ellipse cx="1152" cy="272" rx="14" ry="26" transform="rotate(-38 1152 272)"/>
+<ellipse cx="1126" cy="312" rx="14" ry="26" transform="rotate(-44 1126 312)"/>
+<ellipse cx="1102" cy="356" rx="13" ry="24" transform="rotate(-48 1102 356)"/>
+<ellipse cx="1084" cy="402" rx="12" ry="23" transform="rotate(-52 1084 402)"/>
+<ellipse cx="1220" cy="305" rx="14" ry="26" transform="rotate(-34 1220 305)"/>
+<ellipse cx="1194" cy="348" rx="13" ry="25" transform="rotate(-40 1194 348)"/>
+<ellipse cx="1170" cy="392" rx="12" ry="23" transform="rotate(-46 1170 392)"/>
+<ellipse cx="1062" cy="326" rx="13" ry="24" transform="rotate(-35 1062 326)"/>
+<ellipse cx="1038" cy="368" rx="12" ry="22" transform="rotate(-42 1038 368)"/>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="86" y="102" width="760" height="538" rx="28" fill="#FFFDF8" stroke="#E5D6B7" stroke-width="2"/>
+<rect x="86" y="102" width="760" height="52" rx="28" fill="#F6EEDD"/>
+<rect x="86" y="132" width="760" height="22" fill="#F6EEDD"/>
+<circle cx="124" cy="128" r="7" fill="#D97757"/>
+<circle cx="150" cy="128" r="7" fill="#E5AE44"/>
+<circle cx="176" cy="128" r="7" fill="#5D9E6C"/>
+<text x="212" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#6B5335">黑土地新米直发 · 农户产地店</text>
+</g>
+<rect x="128" y="192" width="164" height="38" rx="19" fill="#3B2E22"/>
+<text x="210" y="217" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#F7D98C">秋收新米 · 现磨直发</text>
+<text x="128" y="294" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="52" font-weight="800" fill="#231B13">黑土新米直发</text>
+<text x="128" y="346" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="500" fill="#5E4A35">五常 / 盘锦产地农户直供 · 煮饭满屋清香</text>
+<rect x="128" y="388" width="214" height="106" rx="16" fill="#F8F1E1" stroke="#E0CFA9" stroke-width="2"/>
+<text x="150" y="426" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#35281C">5斤尝鲜装</text>
+<text x="150" y="468" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" fill="#B97B1F">¥[填单价]</text>
+<rect x="358" y="388" width="214" height="106" rx="16" fill="#F8F1E1" stroke="#E0CFA9" stroke-width="2"/>
+<text x="380" y="426" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#35281C">10斤家庭装</text>
+<text x="380" y="468" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" fill="#B97B1F">¥[填单价]</text>
+<rect x="588" y="388" width="214" height="106" rx="16" fill="#F8F1E1" stroke="#E0CFA9" stroke-width="2"/>
+<text x="610" y="426" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#35281C">25斤囤粮装</text>
+<text x="610" y="468" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" fill="#B97B1F">¥[填单价]</text>
+<rect x="128" y="528" width="320" height="70" rx="16" fill="#3B2E22"/>
+<text x="288" y="572" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFDF8">一键拨打农户电话订米</text>
+<rect x="468" y="528" width="334" height="70" rx="16" fill="#FFFDF8" stroke="#3B2E22" stroke-width="2.5"/>
+<text x="635" y="572" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#3B2E22">查看产地与煮饭说明</text>
+<g transform="translate(1070 500)">
+<circle cx="96" cy="96" r="88" fill="#B97B1F" opacity="0.94"/>
+<circle cx="96" cy="96" r="76" fill="none" stroke="#FBF1D6" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="96" y="88" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" fill="#FFFDF8">黑土</text>
+<text x="96" y="128" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" fill="#FFFDF8">新米</text>
+</g>
+</svg>

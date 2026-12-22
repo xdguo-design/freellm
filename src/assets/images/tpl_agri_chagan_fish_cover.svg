@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgIce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAF4FB"/>
+      <stop offset="55%" stop-color="#CBE2F2"/>
+      <stop offset="100%" stop-color="#9BC2DE"/>
+    </linearGradient>
+    <linearGradient id="lakeDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E5F8A"/>
+      <stop offset="100%" stop-color="#0E3350"/>
+    </linearGradient>
+    <filter id="shFish" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0D2F4A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgIce)"/>
+  <path d="M0 510 Q320 460 660 520 T1376 485 L1376 768 L0 768 Z" fill="url(#lakeDeep)"/>
+  <path d="M0 570 Q340 530 700 580 T1376 555" fill="none" stroke="#8CC6EA" stroke-width="4" opacity="0.45"/>
+  <path d="M0 635 Q420 595 820 645 T1376 620" fill="none" stroke="#8CC6EA" stroke-width="3" opacity="0.32"/>
+  <g transform="translate(970 215)">
+    <path d="M35 165 Q125 60 250 130 Q305 165 320 190 Q245 245 140 210 Q85 190 35 165 Z" fill="#F2F8FC" stroke="#1E5F8A" stroke-width="6"/>
+    <path d="M298 182 L365 130 L345 186 L370 238 Z" fill="#5295C2" stroke="#1E5F8A" stroke-width="5"/>
+    <circle cx="96" cy="158" r="9" fill="#0E3350"/>
+    <path d="M135 125 Q165 168 135 202" fill="none" stroke="#5295C2" stroke-width="5"/>
+    <circle cx="48" cy="230" r="10" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="90" cy="252" r="7" fill="#FFFFFF" opacity="0.7"/>
+    <circle cx="205" cy="82" r="8" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <g filter="url(#shFish)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#F9FCFF" stroke="#B7D4E8" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#E3F0F9"/>
+    <rect x="82" y="126" width="800" height="22" fill="#E3F0F9"/>
+    <circle cx="120" cy="122" r="7" fill="#D96B52"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#3B8AC4"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#174566">东北鲜鱼水产 · 冬捕 / 河蟹预售站</text>
+  </g>
+  <rect x="124" y="182" width="204" height="38" rx="19" fill="#16537E"/>
+  <text x="226" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#E6F4FF">时令冰鲜 · 批次预售</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800" fill="#0B2A42">冬捕鲜鱼与河蟹</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#2E5875">查干湖胖头鱼 · 盘锦河蟹 · 冰鲜打包冷链直发</text>
+  <rect x="124" y="374" width="224" height="114" rx="16" fill="#EDF5FB" stroke="#BDD6E8" stroke-width="2"/>
+  <text x="148" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#16537E">4-6斤 鲜鱼</text>
+  <text x="148" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#325C7A">整条冰鲜 · 家庭聚餐</text>
+  <rect x="370" y="374" width="224" height="114" rx="16" fill="#EDF5FB" stroke="#BDD6E8" stroke-width="2"/>
+  <text x="394" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#16537E">8-12斤 大鱼</text>
+  <text x="394" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#325C7A">过年送礼 · 礼箱发货</text>
+  <rect x="616" y="374" width="224" height="114" rx="16" fill="#EDF5FB" stroke="#BDD6E8" stroke-width="2"/>
+  <text x="640" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#16537E">稻田河蟹</text>
+  <text x="640" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#325C7A">金秋蟹肥 · 活蟹充氧</text>
+  <rect x="124" y="524" width="350" height="72" rx="16" fill="#16537E"/>
+  <text x="299" y="569" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话确认捕捞排期</text>
+  <rect x="494" y="524" width="346" height="72" rx="16" fill="#F9FCFF" stroke="#16537E" stroke-width="2.5"/>
+  <text x="667" y="569" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#16537E">看顺丰冷链与售后规则</text>
+</svg>
