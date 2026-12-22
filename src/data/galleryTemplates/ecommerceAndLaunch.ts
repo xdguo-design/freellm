@@ -250,7 +250,7 @@ export const TPL_ECOMMERCE_AND_LAUNCH: SjTemplate[] = [
     shortTitle: 'Corvid M1',
     title: 'Corvid M1 相机新品发布站',
     cat: 'business',
-    aisle: '3d-event',
+    aisle: 'ecommerce',
     featured: true,
     liveDemoKind: 'corvid-camera',
     style: '暗夜电影',
