@@ -489,7 +489,7 @@ export const TPL_PERSONAL_AND_CREATIVE: SjTemplate[] = [
     shortTitle: '像素小游戏厅',
     title: '复古像素小游戏厅',
     cat: 'game',
-    aisle: '3d-event',
+    aisle: 'life-personal',
     style: '复古像素',
     img: imgRetroPixelArcade,
     secondaryImgs: [],
