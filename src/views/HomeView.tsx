@@ -174,7 +174,6 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   '3d-drink-menu',
   'home-renovation',
   'nori-shopify',
-  '3d-loose-thread',
   'b2b-quote-deal',
   'christmas-qr-tree',
   'advent-calendar',

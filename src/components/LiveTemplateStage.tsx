@@ -1,6 +1,9 @@
 import React from 'react';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
 import { Cad3dViewerStage } from './Cad3dViewerStage';
+import { Showcase3dFashion } from './liveTemplateStage/Showcase3dFashion';
+import { Showcase3dCar } from './liveTemplateStage/Showcase3dCar';
+import { Showcase3dHouse } from './liveTemplateStage/Showcase3dHouse';
 import {
   WeddingInviteDemo,
   RestaurantOrderDemo,
@@ -139,6 +142,12 @@ export function LiveTemplateStage({
       return <BentoProductHallDemo deviceMode={deviceMode} />;
     case 'cad-3d-viewer':
       return <Cad3dViewerStage deviceMode={deviceMode} accent={accent} />;
+    case '3d-fashion':
+      return <Showcase3dFashion deviceMode={deviceMode} />;
+    case '3d-car':
+      return <Showcase3dCar deviceMode={deviceMode} />;
+    case '3d-house':
+      return <Showcase3dHouse deviceMode={deviceMode} />;
     default:
       return null;
   }

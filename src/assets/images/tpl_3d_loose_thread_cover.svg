@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3c2f26"/>
+      <stop offset="60%" stop-color="#1e1712"/>
+      <stop offset="100%" stop-color="#0f0b09"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8b992"/>
+      <stop offset="55%" stop-color="#b99368"/>
+      <stop offset="100%" stop-color="#7c5d3f"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b6949"/>
+      <stop offset="100%" stop-color="#5c442f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bg)"/>
+  <!-- Floating turntable ring -->
+  <ellipse cx="760" cy="640" rx="285" ry="62" fill="#d6b892" fill-opacity="0.14" stroke="#d6b892" stroke-opacity="0.45" stroke-width="2"/>
+  <ellipse cx="760" cy="640" rx="190" ry="38" fill="#000" fill-opacity="0.45"/>
+  <!-- Brass hanger -->
+  <path d="M760,126 C760,96 798,96 798,124 C798,144 760,148 760,174" fill="none" stroke="#d4ae6c" stroke-width="10" stroke-linecap="round"/>
+  <line x1="650" y1="196" x2="870" y2="196" stroke="#764e30" stroke-width="16" stroke-linecap="round"/>
+  <!-- 3D Jacket silhouette -->
+  <path d="M620,210 L515,300 L488,520 L562,535 L605,360 L605,585 L915,585 L915,360 L958,535 L1032,520 L1005,300 L900,210 L820,185 L760,218 L700,185 Z" fill="url(#fabric)"/>
+  <!-- Standing collar -->
+  <path d="M696,188 Q760,224 824,188 L814,152 Q760,180 706,152 Z" fill="url(#shade)"/>
+  <!-- Front placket & metallic zipper -->
+  <rect x="744" y="218" width="32" height="367" fill="#6b4e35"/>
+  <line x1="760" y1="218" x2="760" y2="585" stroke="#e4c287" stroke-width="5"/>
+  <!-- Flap pockets -->
+  <rect x="642" y="325" width="76" height="86" rx="6" fill="#a8825a" stroke="#705338" stroke-width="3"/>
+  <rect x="802" y="325" width="76" height="86" rx="6" fill="#a8825a" stroke="#705338" stroke-width="3"/>
+  <!-- Orbit arrow indicator -->
+  <path d="M510,430 A270,74 0 0,0 1010,430" fill="none" stroke="#fde68a" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="10 8"/>
+  <!-- HUD badge -->
+  <rect x="64" y="54" width="232" height="44" rx="22" fill="#d6b892" fill-opacity="0.16" stroke="#d6b892" stroke-opacity="0.5"/>
+  <text x="180" y="83" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f3cfa1">3D 旋转 · 4色面料</text>
+  <text x="68" y="215" font-family="PingFang SC, sans-serif" font-size="48" font-weight="800" fill="#fbf6ef">3D 复古服饰</text>
+  <text x="68" y="268" font-family="PingFang SC, sans-serif" font-size="26" fill="#e8d5bd" opacity="0.88">立体廓形夹克展台</text>
+  <text x="68" y="314" font-family="PingFang SC, sans-serif" font-size="19" fill="#d6b892" opacity="0.78">线框/实体切换 · 领口细节</text>
+</svg>
