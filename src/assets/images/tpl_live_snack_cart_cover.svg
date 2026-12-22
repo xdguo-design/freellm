@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgSnk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6EC"/>
+      <stop offset="55%" stop-color="#FBE3C5"/>
+      <stop offset="100%" stop-color="#F0C596"/>
+    </linearGradient>
+    <filter id="shSnk" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#5B2912" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgSnk)"/>
+  <g transform="translate(970 190)">
+    <!-- Tanghulu + skewer cart motif -->
+    <line x1="120" y1="60" x2="120" y2="345" stroke="#8C5828" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="120" cy="95" r="28" fill="#D13825"/>
+    <circle cx="120" cy="148" r="28" fill="#E34C2C"/>
+    <circle cx="120" cy="201" r="28" fill="#D13825"/>
+    <circle cx="120" cy="254" r="26" fill="#E6642E"/>
+    <line x1="225" y1="90" x2="225" y2="345" stroke="#8C5828" stroke-width="10" stroke-linecap="round"/>
+    <rect x="195" y="110" width="60" height="44" rx="12" fill="#D98A2B"/>
+    <rect x="195" y="168" width="60" height="44" rx="12" fill="#B54926"/>
+    <rect x="195" y="226" width="60" height="44" rx="12" fill="#D98A2B"/>
+    <text x="172" y="392" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#7D3014">今日出摊 · 扫码看价</text>
+  </g>
+  <g filter="url(#shSnk)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF9" stroke="#E9C7A2" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#FCE9D2"/>
+    <rect x="82" y="126" width="800" height="22" fill="#FCE9D2"/>
+    <circle cx="120" cy="122" r="7" fill="#D13825"/>
+    <circle cx="146" cy="122" r="7" fill="#E5AE44"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#7A3615">街头零食小摊 · 今日出摊与口味价目表</text>
+  </g>
+  <rect x="124" y="182" width="212" height="38" rx="19" fill="#C2411D"/>
+  <text x="230" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFF7EC">大字好读 · 适合贴摊前</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#32160A">街头零食小摊</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#6F3D22">卤味 · 炸串 · 冰糖葫芦 · 煎饼 · 雨天收摊公告</text>
+  <rect x="124" y="374" width="224" height="114" rx="16" fill="#FFF3E5" stroke="#EBC49B" stroke-width="2"/>
+  <text x="148" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B53B19">招牌炸串/卤味</text>
+  <text x="148" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4427">¥[填单价] / 份</text>
+  <rect x="370" y="374" width="224" height="114" rx="16" fill="#FFF3E5" stroke="#EBC49B" stroke-width="2"/>
+  <text x="394" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B53B19">冰糖葫芦/煎饼</text>
+  <text x="394" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4427">现做现卖 · 加料</text>
+  <rect x="616" y="374" width="224" height="114" rx="16" fill="#FFF3E5" stroke="#EBC49B" stroke-width="2"/>
+  <text x="640" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#B53B19">出摊时间地点</text>
+  <text x="640" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#6E4427">16:30-21:30 路口</text>
+  <rect x="124" y="522" width="350" height="72" rx="16" fill="#C2411D"/>
+  <text x="299" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">电话或微信提前留货</text>
+  <rect x="494" y="522" width="346" height="72" rx="16" fill="#FFFDF9" stroke="#C2411D" stroke-width="2.5"/>
+  <text x="667" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#C2411D">看今日口味与加料区</text>
+</svg>

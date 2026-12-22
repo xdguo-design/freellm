@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgRep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF5EC"/>
+      <stop offset="55%" stop-color="#EFE2CF"/>
+      <stop offset="100%" stop-color="#DEC6A4"/>
+    </linearGradient>
+    <filter id="shRep" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#3E2B19" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1376" height="768" fill="url(#bgRep)"/>
+  <circle cx="1140" cy="360" r="190" fill="#B57E3F" opacity="0.12"/>
+  <g transform="translate(970 185)">
+    <!-- Brass key motif -->
+    <circle cx="110" cy="110" r="64" fill="none" stroke="#8C5B24" stroke-width="18"/>
+    <circle cx="110" cy="110" r="24" fill="#EFE2CF" stroke="#8C5B24" stroke-width="8"/>
+    <rect x="166" y="96" width="146" height="28" rx="8" fill="#8C5B24"/>
+    <rect x="242" y="122" width="22" height="42" rx="4" fill="#8C5B24"/>
+    <rect x="278" y="122" width="22" height="28" rx="4" fill="#8C5B24"/>
+    <!-- Sewing needle and spool motif -->
+    <rect x="85" y="255" width="126" height="120" rx="18" fill="#3C5E7D"/>
+    <rect x="70" y="242" width="156" height="22" rx="9" fill="#6F4B28"/>
+    <rect x="70" y="366" width="156" height="22" rx="9" fill="#6F4B28"/>
+    <path d="M90 295 H206 M90 322 H206 M90 348 H206" stroke="#7AA1C4" stroke-width="4"/>
+  </g>
+  <g filter="url(#shRep)">
+    <rect x="82" y="96" width="800" height="552" rx="28" fill="#FFFDF9" stroke="#DCC8AC" stroke-width="2"/>
+    <rect x="82" y="96" width="800" height="52" rx="28" fill="#F2E7D5"/>
+    <rect x="82" y="126" width="800" height="22" fill="#F2E7D5"/>
+    <circle cx="120" cy="122" r="7" fill="#C9644A"/>
+    <circle cx="146" cy="122" r="7" fill="#D9A441"/>
+    <circle cx="172" cy="122" r="7" fill="#5D9E6C"/>
+    <text x="208" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#5A4024">社区修鞋配钥匙 · 裁缝改衣名片</text>
+  </g>
+  <rect x="124" y="182" width="196" height="38" rx="19" fill="#6E4720"/>
+  <text x="222" y="207" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FAF0DC">家门口老手艺 · 透明价</text>
+  <text x="124" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="800" fill="#2A1C10">修鞋配钥 · 改衣</text>
+  <text x="124" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#664B30">换拉链 · 裁裤脚 · 配门禁卡 · 修伞补鞋底</text>
+  <rect x="124" y="374" width="224" height="114" rx="16" fill="#FAF2E4" stroke="#E0CAA8" stroke-width="2"/>
+  <text x="148" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#6E4720">修鞋换底</text>
+  <text x="148" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#634B32">参考 ¥[填单价] 起</text>
+  <rect x="370" y="374" width="224" height="114" rx="16" fill="#FAF2E4" stroke="#E0CAA8" stroke-width="2"/>
+  <text x="394" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#6E4720">配钥匙门卡</text>
+  <text x="394" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#634B32">立等可取 · 明码标价</text>
+  <rect x="616" y="374" width="224" height="114" rx="16" fill="#FAF2E4" stroke="#E0CAA8" stroke-width="2"/>
+  <text x="640" y="418" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="800" fill="#6E4720">裁缝改衣</text>
+  <text x="640" y="458" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#634B32">裤边 / 拉链 / 换扣</text>
+  <rect x="124" y="522" width="350" height="72" rx="16" fill="#6E4720"/>
+  <text x="299" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">一键打电话问师傅在不在</text>
+  <rect x="494" y="522" width="346" height="72" rx="16" fill="#FFFDF9" stroke="#6E4720" stroke-width="2.5"/>
+  <text x="667" y="567" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#6E4720">看小摊位置与营业时间</text>
+</svg>

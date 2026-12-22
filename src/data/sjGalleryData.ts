@@ -8,6 +8,8 @@ import { TPL_INDUSTRIAL_AND_MAKER } from './galleryTemplates/industrialAndMaker'
 import { TPL_FAMILY_EDU_MEDICAL } from './galleryTemplates/familyEduMedical';
 import { TPL_NORTHEAST_AGRI } from './galleryTemplates/northeastAgri';
 import { TPL_NORTHEAST_AGRI_EXTRA } from './galleryTemplates/northeastAgriExtra';
+import { TPL_LOCAL_LIVELIHOOD } from './galleryTemplates/localLivelihood';
+import { TPL_LOCAL_LIVELIHOOD_EXTRA } from './galleryTemplates/localLivelihoodExtra';
 
 export {
   isTemplateNew,
@@ -51,6 +53,16 @@ const SJ_TEMPLATES_ORDER = [
   'agri-yanbian-pickle',
   'agri-berry-honey',
   'agri-rural-homestay',
+  'live-repair-craft',
+  'live-home-repair',
+  'live-banquet-booking',
+  'live-afterschool-care',
+  'live-village-bus-parcel',
+  'live-market-stall',
+  'live-community-canteen',
+  'live-car-wash',
+  'live-snack-cart',
+  'live-fried-rice',
   'ws-business-ai-desk',
   'ws-office-daily-hub',
   'ws-teacher-ai-bench',
@@ -153,6 +165,8 @@ const SJ_TEMPLATES_UNORDERED: SjTemplate[] = [
   ...TPL_FAMILY_EDU_MEDICAL,
   ...TPL_NORTHEAST_AGRI,
   ...TPL_NORTHEAST_AGRI_EXTRA,
+  ...TPL_LOCAL_LIVELIHOOD,
+  ...TPL_LOCAL_LIVELIHOOD_EXTRA,
 ];
 
 const SJ_TEMPLATES_BY_ID = new Map(SJ_TEMPLATES_UNORDERED.map((t) => [t.id, t]));
