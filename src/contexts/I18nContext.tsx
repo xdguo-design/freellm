@@ -8,6 +8,7 @@ const STORAGE_KEY = 'freellm_lang_v1';
 export const AISLE_LABELS_EN: Record<SjAisleKey, string> = {
   featured: 'Featured',
   'northeast-agri': 'Northeast Agri',
+  'local-livelihood': 'Local Livelihood',
   'life-personal': 'Personal & Workspaces',
   'family-k9': 'Family & K-9',
   business: 'Business & Dining',

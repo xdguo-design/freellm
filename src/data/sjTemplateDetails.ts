@@ -17,6 +17,8 @@ import { DETAILS_LOCAL_AND_SMB } from './templateDetails/localAndSmb';
 import { DETAILS_MAKER_WORKSHOPS } from './templateDetails/makerWorkshops';
 import { DETAILS_NORTHEAST_AGRI } from './templateDetails/northeastAgri';
 import { DETAILS_NORTHEAST_AGRI_EXTRA } from './templateDetails/northeastAgriExtra';
+import { DETAILS_LOCAL_LIVELIHOOD } from './templateDetails/localLivelihood';
+import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from './templateDetails/localLivelihoodExtra';
 
 export type { SjTemplateDetail, SjTemplateHighlight, SjTemplatePalette };
 
@@ -32,6 +34,8 @@ export const CURATED_DETAILS: Record<string, Partial<SjTemplateDetail>> = {
   ...DETAILS_MAKER_WORKSHOPS,
   ...DETAILS_NORTHEAST_AGRI,
   ...DETAILS_NORTHEAST_AGRI_EXTRA,
+  ...DETAILS_LOCAL_LIVELIHOOD,
+  ...DETAILS_LOCAL_LIVELIHOOD_EXTRA,
 };
 
 export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {

@@ -8,6 +8,7 @@ export type SjAisleKey =
   | 'dashboard'
   | 'industrial'
   | 'northeast-agri'
+  | 'local-livelihood'
   | '3d-event';
 
 export type LiveDemoKind =
