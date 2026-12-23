@@ -1,6 +1,6 @@
 {
   "syncedFrom": "https://github.com/xdguo-design/freellm",
-  "syncedAt": "2026-12-22",
+  "syncedAt": "2026-12-23",
   "stats": {
     "totalOffers": 41,
     "totalCuratedModels": 29,
@@ -9,9 +9,9 @@
     "totalLatencyEndpoints": 20
   },
   "dailyHeadline": {
-    "date": "2026-12-22",
-    "titleZh": "2026年12月22日：OpenAI发布GPT-Ada，Claude Sonnet 5.6成为免费版默认模型",
-    "summaryZh": "今日重点：OpenAI推出Voyager计划与GPT-Ada（先向企业伙伴开放）；Anthropic发布Claude Opus/Sonnet 5.6，Sonnet 5.6已是claude.ai免费版默认模型；腾讯混元Hy4.1 flash开放公测申请（12月22日12时截止）；DeepSeek被曝将首次向普通用户提供按量付费。"
+    "date": "2026-12-23",
+    "titleZh": "2026年12月23日：Kimi K3.2 Flash 上线产品端，免费模型额度与 OpenRouter :free 名单更新",
+    "summaryZh": "今日重点：月之暗面首款 Flash 模型 Kimi K3.2 Flash 已上线 Kimi Work、Kimi Code、kimi.ai 与 Kimi App（1M 上下文、原生图片/视频输入，产品端随免费额度使用；API 暂未上线开放平台，官方定价输入 ¥2/输出 ¥8 每百万 token）；OpenRouter 官方模型目录中 GLM 5.3 与 INTELLECT-4 均有 :free 免费变体（1M 上下文，20 RPM、零充值 50 次/日）；Mistral 成立 Discovery 科研团队并开放权重 Mistral 5 Flash/Nano；腾讯混元 Hy4.1 flash 公测报名已于 12 月 22 日 12 时截止，相关条目已下架。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
