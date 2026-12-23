@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useRafVisibility } from '../../hooks/useRafVisibility';
 import { Moon, RotateCw, Sun } from 'lucide-react';
 import {
   RGB,
@@ -67,6 +68,7 @@ const STATIONS: Station[] = [
 
 export function Showcase3dCar() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { shouldAnimate } = useRafVisibility(canvasRef);
   const [paintIdx, setPaintIdx] = useState(0);
   const [night, setNight] = useState(true);
   const [spinWheels, setSpinWheels] = useState(true);
@@ -466,15 +468,17 @@ export function Showcase3dCar() {
         ctx.restore();
       }
 
-      raf = requestAnimationFrame(draw);
+      if (shouldAnimate) {
+        raf = requestAnimationFrame(draw);
+      }
     };
 
-    raf = requestAnimationFrame(draw);
+    draw();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [paint, night, spinWheels, autoSpin]);
+  }, [paint, night, spinWheels, autoSpin, shouldAnimate]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
