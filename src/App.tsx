@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { BRIEFS, type BriefItem, type PageId } from './data/portalData';
 import { getNavConfig } from './data/navConfig';
@@ -11,19 +11,21 @@ import {
   type WeChatLinkEntry,
 } from './lib/firebase';
 import { BriefDrawer, PortalShell, SubscribeModal } from './components/PortalUI';
-import { TakeoffPackDrawer } from './components/TakeoffPackDrawer';
-import { CommunityInviteModal } from './components/CommunityInviteModal';
-import { WeChatPoolModal } from './components/WeChatPoolModal';
-import { WeChatStudioModal } from './components/WeChatStudioModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SecurityAlertBanner } from './components/SecurityAlertBanner';
 import { I18nProvider, useI18n } from './contexts/I18nContext';
 import { HomeView } from './views/HomeView';
-import { ModelsView } from './views/ModelsView';
-import { AgentsView } from './views/AgentsView';
-import { VpsView } from './views/VpsView';
-import { SkillsView } from './views/SkillsView';
-import { OntologyView } from './views/OntologyView';
+
+const ModelsView = lazy(() => import('./views/ModelsView').then((m) => ({ default: m.ModelsView })));
+const AgentsView = lazy(() => import('./views/AgentsView').then((m) => ({ default: m.AgentsView })));
+const VpsView = lazy(() => import('./views/VpsView').then((m) => ({ default: m.VpsView })));
+const SkillsView = lazy(() => import('./views/SkillsView').then((m) => ({ default: m.SkillsView })));
+const OntologyView = lazy(() => import('./views/OntologyView').then((m) => ({ default: m.OntologyView })));
+
+const TakeoffPackDrawer = lazy(() => import('./components/TakeoffPackDrawer').then((m) => ({ default: m.TakeoffPackDrawer })));
+const CommunityInviteModal = lazy(() => import('./components/CommunityInviteModal').then((m) => ({ default: m.CommunityInviteModal })));
+const WeChatPoolModal = lazy(() => import('./components/WeChatPoolModal').then((m) => ({ default: m.WeChatPoolModal })));
+const WeChatStudioModal = lazy(() => import('./components/WeChatStudioModal').then((m) => ({ default: m.WeChatStudioModal })));
 import { applyRouteSeoGeo } from './utils/seoGeo';
 import {
   loadSavedRecipe,
@@ -299,59 +301,70 @@ function FreeLLMApp() {
           expandBuilderSignal={expandBuilderSignal}
         />
       )}
-      {activePage === 'models' && (
-        <ModelsView
-          searchQuery={deferredSearchQuery}
-          activeSubMenu={activeSubMenu}
-          onOpenCustomBrief={openCustomBrief}
-          wechatLinks={publishedLinks}
-          onOpenPoolManager={adminPoolHandler}
-        />
-      )}
-      {activePage === 'agents' && (
-        <AgentsView
-          searchQuery={deferredSearchQuery}
-          activeSubMenu={activeSubMenu}
-          onOpenBrief={openStaticBrief}
-          onOpenCustomBrief={openCustomBrief}
-          onNavigate={handleNavigate}
-          wechatLinks={publishedLinks}
-          onOpenPoolManager={adminPoolHandler}
-        />
-      )}
-      {activePage === 'vps' && (
-        <VpsView
-          searchQuery={deferredSearchQuery}
-          activeSubMenu={activeSubMenu}
-          onOpenBrief={openStaticBrief}
-          onOpenCustomBrief={openCustomBrief}
-          wechatLinks={publishedLinks}
-          onOpenPoolManager={adminPoolHandler}
-        />
-      )}
-      {activePage === 'skills' && (
-        <SkillsView
-          searchQuery={deferredSearchQuery}
-          activeSubMenu={activeSubMenu}
-          onOpenBrief={openStaticBrief}
-          onOpenCustomBrief={openCustomBrief}
-          wechatLinks={publishedLinks}
-          onOpenPoolManager={adminPoolHandler}
-          selectedSkillSlugs={recipe.skillSlugs}
-          onToggleRecipeSkill={toggleRecipeSkill}
-          onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
-        />
-      )}
-      {activePage === 'ontology' && (
-        <OntologyView
-          searchQuery={deferredSearchQuery}
-          activeSubMenu={activeSubMenu}
-          onOpenBrief={openStaticBrief}
-          onOpenCustomBrief={openCustomBrief}
-          wechatLinks={publishedLinks}
-          onOpenPoolManager={adminPoolHandler}
-        />
-      )}
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            className="py-16 text-center text-sm text-light-on-surface-variant font-label"
+          >
+            {t('正在加载模块…', 'Loading section…')}
+          </div>
+        }
+      >
+        {activePage === 'models' && (
+          <ModelsView
+            searchQuery={deferredSearchQuery}
+            activeSubMenu={activeSubMenu}
+            onOpenCustomBrief={openCustomBrief}
+            wechatLinks={publishedLinks}
+            onOpenPoolManager={adminPoolHandler}
+          />
+        )}
+        {activePage === 'agents' && (
+          <AgentsView
+            searchQuery={deferredSearchQuery}
+            activeSubMenu={activeSubMenu}
+            onOpenBrief={openStaticBrief}
+            onOpenCustomBrief={openCustomBrief}
+            onNavigate={handleNavigate}
+            wechatLinks={publishedLinks}
+            onOpenPoolManager={adminPoolHandler}
+          />
+        )}
+        {activePage === 'vps' && (
+          <VpsView
+            searchQuery={deferredSearchQuery}
+            activeSubMenu={activeSubMenu}
+            onOpenBrief={openStaticBrief}
+            onOpenCustomBrief={openCustomBrief}
+            wechatLinks={publishedLinks}
+            onOpenPoolManager={adminPoolHandler}
+          />
+        )}
+        {activePage === 'skills' && (
+          <SkillsView
+            searchQuery={deferredSearchQuery}
+            activeSubMenu={activeSubMenu}
+            onOpenBrief={openStaticBrief}
+            onOpenCustomBrief={openCustomBrief}
+            wechatLinks={publishedLinks}
+            onOpenPoolManager={adminPoolHandler}
+            selectedSkillSlugs={recipe.skillSlugs}
+            onToggleRecipeSkill={toggleRecipeSkill}
+            onOpenRecipeDrawer={() => setRecipeDrawerOpen(true)}
+          />
+        )}
+        {activePage === 'ontology' && (
+          <OntologyView
+            searchQuery={deferredSearchQuery}
+            activeSubMenu={activeSubMenu}
+            onOpenBrief={openStaticBrief}
+            onOpenCustomBrief={openCustomBrief}
+            wechatLinks={publishedLinks}
+            onOpenPoolManager={adminPoolHandler}
+          />
+        )}
+      </Suspense>
 
       <BriefDrawer
         brief={activeBrief}
@@ -361,46 +374,58 @@ function FreeLLMApp() {
         }}
         onGenerateWeChat={isAdmin ? (b) => openWeChatStudio(b) : undefined}
       />
-      <TakeoffPackDrawer
-        open={recipeDrawerOpen}
-        recipe={recipe}
-        onChangeRecipe={setRecipe}
-        onClose={() => setRecipeDrawerOpen(false)}
-        onNavigate={handleNavigate}
-        onRemoveSkill={toggleRecipeSkill}
-        onOpenCommunity={() => {
-          setRecipeDrawerOpen(false);
-          setCommunityOpen(true);
-        }}
-      />
-      <CommunityInviteModal
-        open={communityOpen}
-        recipe={recipe}
-        onClose={() => setCommunityOpen(false)}
-      />
+      <Suspense fallback={null}>
+        {recipeDrawerOpen && (
+          <TakeoffPackDrawer
+            open={recipeDrawerOpen}
+            recipe={recipe}
+            onChangeRecipe={setRecipe}
+            onClose={() => setRecipeDrawerOpen(false)}
+            onNavigate={handleNavigate}
+            onRemoveSkill={toggleRecipeSkill}
+            onOpenCommunity={() => {
+              setRecipeDrawerOpen(false);
+              setCommunityOpen(true);
+            }}
+          />
+        )}
+        {communityOpen && (
+          <CommunityInviteModal
+            open={communityOpen}
+            recipe={recipe}
+            onClose={() => setCommunityOpen(false)}
+          />
+        )}
+      </Suspense>
       <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
-      <WeChatPoolModal
-        open={poolOpen}
-        onClose={closeAdminModals}
-        user={user}
-        links={wechatLinks}
-        onRefreshLinks={refreshLinks}
-        onOpenStudio={() => openWeChatStudio(null)}
-      />
-      <WeChatStudioModal
-        open={studioOpen}
-        onClose={closeAdminModals}
-        user={user}
-        seedBrief={studioSeedBrief}
-        defaultChannel={activePage}
-        existingLinks={wechatLinks}
-        onRefreshLinks={refreshLinks}
-        onNavigate={handleNavigate}
-        onOpenPoolManager={() => {
-          setStudioOpen(false);
-          setPoolOpen(true);
-        }}
-      />
+      <Suspense fallback={null}>
+        {poolOpen && (
+          <WeChatPoolModal
+            open={poolOpen}
+            onClose={closeAdminModals}
+            user={user}
+            links={wechatLinks}
+            onRefreshLinks={refreshLinks}
+            onOpenStudio={() => openWeChatStudio(null)}
+          />
+        )}
+        {studioOpen && (
+          <WeChatStudioModal
+            open={studioOpen}
+            onClose={closeAdminModals}
+            user={user}
+            seedBrief={studioSeedBrief}
+            defaultChannel={activePage}
+            existingLinks={wechatLinks}
+            onRefreshLinks={refreshLinks}
+            onNavigate={handleNavigate}
+            onOpenPoolManager={() => {
+              setStudioOpen(false);
+              setPoolOpen(true);
+            }}
+          />
+        )}
+      </Suspense>
     </PortalShell>
   );
 }
