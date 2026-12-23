@@ -1,5 +1,44 @@
 [
   {
+    "id": "juejin:20261223-kimi-k32-flash",
+    "title": "Kimi K3.2 Flash 发布：首款 Flash 模型，1M 上下文、原生图片/视频输入",
+    "account": "掘金",
+    "publishedAt": "2026-12-23T08:00:00+08:00",
+    "url": "https://juejin.cn/post/7721649901454000164",
+    "summary": "月之暗面 12 月 22 日发布首款 Flash 模型 Kimi K3.2 Flash，产品端陆续上线 Kimi Work、Kimi Code、kimi.ai 与 Kimi App；API 与开源权重未来数周推出，官方定价输入 ¥2/输出 ¥8 每百万 token。",
+    "tags": [
+      "Kimi",
+      "月之暗面",
+      "Flash"
+    ]
+  },
+  {
+    "id": "xnews:20261223-daily",
+    "title": "AI每日精选 · 2026-12-23：Kimi Flash 登场，Mistral 开放权重反击科研门控",
+    "account": "船长 · AI 新闻",
+    "publishedAt": "2026-12-23T08:00:00+08:00",
+    "url": "https://xnews.0xenzyme.dev/Daily/2026-12-23-x-ai-daily/",
+    "summary": "Kimi K3.2 Flash 上线；Mistral 成立 Discovery 科研团队，Mistral 5 Flash/Nano 开放权重已上 Hugging Face；Claude 上线登录保存 Beta 与 3D Builds；三家前沿实验室同日披露自主 AI 安全防线。",
+    "tags": [
+      "Kimi",
+      "Mistral",
+      "Claude"
+    ]
+  },
+  {
+    "id": "aiknow:20261223-morning",
+    "title": "AI Know 早报 12.23：GPT-Ada 从零造芯片，Claude 5.6 同步推进",
+    "account": "AI Know 早报",
+    "publishedAt": "2026-12-23T08:00:00+08:00",
+    "url": "https://aiknow.org.cn/daily/ai-morning/2026-12-23.html",
+    "summary": "OpenAI GPT-Ada 与 Voyager 计划、Anthropic Claude Sonnet/Opus 5.6、DeepSeek 转向向普通用户收费、Kimi K3.2 Flash 上线，竞争从模型参数转向芯片—算力—电力全栈成本。",
+    "tags": [
+      "OpenAI",
+      "Claude",
+      "Kimi"
+    ]
+  },
+  {
     "id": "ifanr:20261222-gpt-ada",
     "title": "早报｜GPT-Ada和Claude 5.6同日放大招，曝DeepSeek将首次向用户收费",
     "account": "爱范儿",
@@ -13,19 +52,6 @@
     ]
   },
   {
-    "id": "mydrivers:20261221-hy41",
-    "title": "腾讯混元新模型Hy4.1 flash开放公测！成本仅为Hy4的1/12",
-    "account": "快科技",
-    "publishedAt": "2026-12-21T12:00:00+08:00",
-    "url": "https://news.mydrivers.com/1/1175/1175011.htm",
-    "summary": "腾讯混元Hy4.1 flash开放公测申请，官方称日常办公任务以Hy4的1/12成本略优于Hy4；通过WorkBuddy白名单体验，报名截止12月22日12时。",
-    "tags": [
-      "腾讯混元",
-      "公测",
-      "WorkBuddy"
-    ]
-  },
-  {
     "id": "lininn:20261222-daily",
     "title": "OpenAI GPT-Ada 发布：70 个智能体两天写完 37.5 万行代码【AI 早报 2026-12-22】",
     "account": "AI早报",
@@ -36,6 +62,19 @@
       "OpenAI",
       "Claude",
       "Mistral"
+    ]
+  },
+  {
+    "id": "mydrivers:20261221-hy41",
+    "title": "腾讯混元新模型Hy4.1 flash开放公测！成本仅为Hy4的1/12",
+    "account": "快科技",
+    "publishedAt": "2026-12-21T12:00:00+08:00",
+    "url": "https://news.mydrivers.com/1/1175/1175011.htm",
+    "summary": "腾讯混元Hy4.1 flash开放公测申请，官方称日常办公任务以Hy4的1/12成本略优于Hy4；通过WorkBuddy白名单体验，报名截止12月22日12时。",
+    "tags": [
+      "腾讯混元",
+      "公测",
+      "WorkBuddy"
     ]
   },
   {
@@ -104,6 +143,19 @@
     ]
   },
   {
+    "id": "xinzhiyuan:983e999e0a1d",
+    "title": "不靠喂题，全自动推进优化领域！北大推出前沿自主科研系统",
+    "account": "新智元",
+    "publishedAt": "2026-12-14T16:43:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748782&idx=3&sn=d970150fd3f9a9f4c5312ec25b1e79da",
+    "summary": "北京大学林宙辰教授团队发布自主科研系统昆仑博，该系统能自主感知学科前沿、发现理论缺口并提出猜想，已在六大方向上建立逾50项最优或近最优复杂度速率。",
+    "tags": [
+      "自主科研",
+      "北京大学",
+      "AI数学"
+    ]
+  },
+  {
     "id": "jiqizhixin:787fa4fb236b",
     "title": "带团队这次我选TRAE！专业岗位全配齐，7×24小时在线协作",
     "account": "机器之心",
@@ -129,31 +181,6 @@
     ]
   },
   {
-    "id": "jiqizhixin:1f1f2f71ece8",
-    "title": "显存不够，SSD来凑！古早RTX 3090硬跑DeepSeek V4.1 Flash",
-    "account": "机器之心",
-    "publishedAt": "2026-12-13T12:00:00+08:00",
-    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=2&sn=3cf8c21b75d590c01786a27da71f525a",
-    "summary": "RTX 3090通过SSD扩展显存成功运行DeepSeek V4.1 Flash模型，实现老显卡新用途。",
-    "tags": [
-      "DeepSeek",
-      "显卡优化"
-    ]
-  },
-  {
-    "id": "xinzhiyuan:983e999e0a1d",
-    "title": "不靠喂题，全自动推进优化领域！北大推出前沿自主科研系统",
-    "account": "新智元",
-    "publishedAt": "2026-12-14T16:43:00+08:00",
-    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748782&idx=3&sn=d970150fd3f9a9f4c5312ec25b1e79da",
-    "summary": "北京大学林宙辰教授团队发布自主科研系统昆仑博，该系统能自主感知学科前沿、发现理论缺口并提出猜想，已在六大方向上建立逾50项最优或近最优复杂度速率。",
-    "tags": [
-      "自主科研",
-      "北京大学",
-      "AI数学"
-    ]
-  },
-  {
     "id": "datawhale:498d800c61a1",
     "title": "让 Agent 持续做好一件事，实操指南来了！",
     "account": "Datawhale",
@@ -164,6 +191,18 @@
       "目标工程",
       "Agent",
       "AI趋势"
+    ]
+  },
+  {
+    "id": "jiqizhixin:1f1f2f71ece8",
+    "title": "显存不够，SSD来凑！古早RTX 3090硬跑DeepSeek V4.1 Flash",
+    "account": "机器之心",
+    "publishedAt": "2026-12-13T12:00:00+08:00",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=2&sn=3cf8c21b75d590c01786a27da71f525a",
+    "summary": "RTX 3090通过SSD扩展显存成功运行DeepSeek V4.1 Flash模型，实现老显卡新用途。",
+    "tags": [
+      "DeepSeek",
+      "显卡优化"
     ]
   },
   {

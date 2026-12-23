@@ -19,7 +19,7 @@
     "registerUrl": "https://aistudio.google.com/",
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
     "curlExample": "curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent --header \"x-goog-api-key: $GEMINI_API_KEY\" --header 'Content-Type: application/json' -X POST --data '{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}]}]}'",
-    "lastVerifiedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-23",
     "rankingScore": 53.5,
     "badges": [
       "永久免费层",
@@ -54,29 +54,30 @@
     ]
   },
   {
-    "id": "tencent-hy41-flash-beta",
-    "name": "腾讯混元 Hy4.1 flash 公测（WorkBuddy）",
-    "provider": "腾讯混元",
-    "providerMark": "HY",
-    "model": "Hy4.1 flash（公测显示名 Hy4 flash dev）",
+    "id": "kimi-k32-flash-product",
+    "name": "Kimi K3.2 Flash · 产品端上线（API 未开放）",
+    "provider": "Moonshot AI · Kimi",
+    "providerMark": "KM",
+    "model": "Kimi K3.2 Flash（1M 上下文 · 原生图片/视频输入）",
     "productType": "desktop_ai_app",
     "types": [
       "free"
     ],
-    "freeSummary": "限时公测：官方称日常办公任务以 Hy4 的 1/12 成本略优于 Hy4；报名截止 2026-12-22 12:00，白名单分批开放",
-    "why": "腾讯混元 2026-12-21 宣布 Hy4.1 flash 完成研发并开放公测申请，需提供 WorkBuddy ID，获批后在 WorkBuddy 内选 Hy4 flash dev 体验；暂无公开 API 与定价。",
-    "validity": "限时公测报名（截止 2026-12-22 12:00）",
-    "access": "WorkBuddy 账号 + 报名问卷",
+    "freeSummary": "2026-12-22 起上线 Kimi Work、Kimi Code、kimi.ai 与 Kimi App，产品端随免费额度使用（以产品内额度为准）；API 暂未上线开放平台，官方定价输入 ¥2/输出 ¥8 每百万 token，不是免费 API",
+    "why": "月之暗面首款 Flash 模型，主打速度与成本效率。Kimi 官方开放平台文档（2026-12-23 核查）明确 kimi-k3.2-flash 暂未上线 API 开放平台，全上下文统一单价输入 ¥2.00/MTok、输出 ¥8.00/MTok、缓存命中 ¥0.04/MTok；API 与开源权重官方称未来数周推出。先在产品端免费额度内体验，开发者不要按免费 API 排期。",
+    "validity": "产品端已上线 · API 未来数周（官方未给确切日期）",
+    "access": "Kimi 账号（kimi.ai / Kimi App / Kimi Work / Kimi Code）",
     "originCountry": "China",
-    "availability": "中国大陆",
-    "registerUrl": "https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJEA_wYsACkCNGyNazEgSf",
+    "availability": "中国大陆及 Kimi 产品覆盖地区",
+    "registerUrl": "https://www.kimi.ai/",
     "endpoint": "",
     "curlExample": "",
-    "lastVerifiedAt": "2026-12-22",
-    "rankingScore": 48.0,
+    "lastVerifiedAt": "2026-12-23",
+    "rankingScore": 52.6,
     "badges": [
-      "限时公测",
-      "国内直连"
+      "新模型",
+      "1M 上下文",
+      "API 未开放"
     ]
   },
   {
@@ -273,7 +274,7 @@
     "registerUrl": "https://groq.com/",
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
     "curlExample": "curl https://api.groq.com/openai/v1/chat/completions --header \"Authorization: Bearer $GROQ_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-23",
     "rankingScore": 51.1,
     "badges": [
       "永久免费层",
@@ -338,15 +339,15 @@
     "name": "OpenRouter :free 免费模型聚合变体",
     "provider": "OpenRouter",
     "providerMark": "OR",
-    "model": "20+ 款轮换 :free 模型变体（DeepSeek / Qwen3 / Llama-4 / Gemma 等）",
+    "model": "GLM 5.3:free / INTELLECT-4:free 等轮换 :free 变体（1M 上下文）",
     "productType": "api",
     "types": [
       "api",
       "free",
       "open"
     ],
-    "freeSummary": "永久免费变体：20 RPM · 零充值账号每日 50 次，累计充值 ≥$10 解锁每日 1,000 次免费调用",
-    "why": "OpenRouter 官方聚合 20+ 款模型 ID 以 :free 结尾的免费变体，统一 OpenAI 协议且支持自动容灾路由；免绑卡即可享 50 RPD，一次性充过 $10 余额后可长期解锁 1,000 RPD（不扣免费模型余额）。",
+    "freeSummary": "免费变体：20 RPM · 零充值账号每日 50 次，累计充值 ≥$10 解锁每日 1,000 次；2026-12-23 官方目录核查 GLM 5.3 与 INTELLECT-4 均有 :free 变体（各 1M 上下文）",
+    "why": "OpenRouter 官方模型目录（2026-12-23 核查）中 z-ai/glm-5.3:free 与 prime-intellect/intellect-4:free 均为零价变体、1M 上下文；:free 名单动态轮换，下线不另行通知，接入前先查官方目录确认 ID 仍在。统一 OpenAI 协议，免绑卡 50 次/日，累计买满 $10 信用额度后 1,000 次/日。",
     "validity": "长期免费机制 · 具体 :free 模型名单动态轮换",
     "access": "OpenRouter 账号（免绑卡可起步 50 次/日）",
     "originCountry": "International",
@@ -354,10 +355,10 @@
     "registerUrl": "https://openrouter.ai/",
     "endpoint": "https://openrouter.ai/api/v1/chat/completions",
     "curlExample": "curl https://openrouter.ai/api/v1/chat/completions --header \"Authorization: Bearer $OPENROUTER_API_KEY\" --header 'Content-Type: application/json' --data '{\"model\":\"openrouter/free\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-    "lastVerifiedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-23",
     "rankingScore": 50.8,
     "badges": [
-      "20+ :FREE 模型",
+      "GLM 5.3 :FREE",
       "50-1000 次/日"
     ]
   },
