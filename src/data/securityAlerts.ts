@@ -49,6 +49,40 @@ export function getAlertFreshness(
 
 export const SECURITY_ALERTS: SecurityAlert[] = [
   {
+    id: 'skills-sh-supply-chain-2026-12-22',
+    title: 'skills.sh 供应链投毒预警：9,000+ 假技能刷榜并投放窃密木马',
+    severity: 'critical',
+    highestCveOrGhsa: 'Supply-Chain',
+    cvssScore: 9.2,
+    summary:
+      '安全研究于 2026-12-22 披露 skills.sh 遭遇大规模供应链投毒：9,000+ 个伪造 Agent 技能刷榜传播。安装前务必逐行核查 SKILL.md 与来源仓库，切勿盲目一键安装。',
+    highlights: [
+      'Windows / WSL 环境：诱导执行后投放窃密木马（infostealer），窃取本地凭据与敏感配置。',
+      'macOS / Linux 环境：回传主机名、公网/内网 IP 与用户名等环境指纹信息。',
+    ],
+    patchedVersions: ['无单一补丁版本，需人工核验来源'],
+    actionItems: [
+      '安装任何外部技能前，务必打开 SKILL.md 逐行检查 shell 命令、外链与下载脚本。',
+      '核查作者仓库信誉、提交历史与 star 真实性，切勿仅凭榜单排名一键安装。',
+      '如近期安装过来源不明的 skills.sh 技能，立即卸载排查并轮换相关密钥与令牌。',
+    ],
+    disclosedAt: '2026-12-22',
+    publishedAt: '2026-12-23',
+    expiresAt: '2027-01-22',
+    expiryNote: '供应链投毒批次持续变异，过期后仍建议保留安装前审查 SKILL.md 的习惯。',
+    appliesToPages: ['agents'],
+    sources: [
+      {
+        label: 'The Hacker News',
+        url: 'https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html',
+      },
+      {
+        label: 'StepSecurity',
+        url: 'https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer',
+      },
+    ],
+  },
+  {
     id: 'litellm-proxy-2026-12-18',
     title: 'LiteLLM 代理网关披露 5 个高危漏洞（最高 CVSS 9.9）',
     severity: 'critical',
