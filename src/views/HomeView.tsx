@@ -577,7 +577,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               tabIndex={0}
               role="button"
               aria-label={`查看 ${tpl.title} 详情`}
-              className="group flex flex-col gap-2 cursor-pointer focus:outline-none"
+              className="group flex flex-col gap-2 cursor-pointer focus:outline-none perf-card-cv"
             >
               <div
                 className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 transition-all duration-300 ease-out ${

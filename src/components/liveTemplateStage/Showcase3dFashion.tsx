@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useRafVisibility } from '../../hooks/useRafVisibility';
 import { Layers, RotateCw, Shirt, Sparkles } from 'lucide-react';
 import {
   RGB,
@@ -232,6 +233,7 @@ const BRASS: RGB = [208, 174, 108];
 
 export function Showcase3dFashion() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { shouldAnimate } = useRafVisibility(canvasRef);
   const [outfitId, setOutfitId] = useState<OutfitId>('denim');
   const [colorIdx, setColorIdx] = useState(0);
   const [wire, setWire] = useState(false);
@@ -655,15 +657,17 @@ export function Showcase3dFashion() {
       }
       ctx.setLineDash([]);
 
-      raf = requestAnimationFrame(draw);
+      if (shouldAnimate) {
+        raf = requestAnimationFrame(draw);
+      }
     };
 
-    raf = requestAnimationFrame(draw);
+    draw();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [outfit, color, wire, autoSpin]);
+  }, [outfit, color, wire, autoSpin, shouldAnimate]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);

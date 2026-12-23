@@ -1576,3 +1576,9 @@
   }
   .own-anim-pan,.own-anim-in,.own-anim-pop,.own-anim-float,.own-anim-bar { animation: none; opacity: 1; }
 }
+
+/* Batch P3-A: Skip offscreen layout & paint work for long gallery grids */
+.perf-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
