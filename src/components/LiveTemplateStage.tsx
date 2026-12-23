@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import type { LiveDemoKind, SjTemplate } from '../data/sjGalleryData';
-import { Cad3dViewerStage } from './Cad3dViewerStage';
-import { Showcase3dFashion } from './liveTemplateStage/Showcase3dFashion';
-import { Showcase3dCar } from './liveTemplateStage/Showcase3dCar';
-import { Showcase3dHouse } from './liveTemplateStage/Showcase3dHouse';
+
+const Cad3dViewerStage = lazy(() => import('./Cad3dViewerStage').then((m) => ({ default: m.Cad3dViewerStage })));
+const Showcase3dFashion = lazy(() => import('./liveTemplateStage/Showcase3dFashion').then((m) => ({ default: m.Showcase3dFashion })));
+const Showcase3dCar = lazy(() => import('./liveTemplateStage/Showcase3dCar').then((m) => ({ default: m.Showcase3dCar })));
+const Showcase3dHouse = lazy(() => import('./liveTemplateStage/Showcase3dHouse').then((m) => ({ default: m.Showcase3dHouse })));
+
+const STAGE_3D_FALLBACK = (
+  <div className="w-full h-full flex items-center justify-center rounded-xl bg-slate-900/10 text-xs text-slate-500">
+    正在加载 3D 展示台…
+  </div>
+);
 import {
   WeddingInviteDemo,
   RestaurantOrderDemo,
@@ -141,13 +148,29 @@ export function LiveTemplateStage({
     case 'bento-product-hall':
       return <BentoProductHallDemo deviceMode={deviceMode} />;
     case 'cad-3d-viewer':
-      return <Cad3dViewerStage deviceMode={deviceMode} accent={accent} />;
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <Cad3dViewerStage deviceMode={deviceMode} accent={accent} />
+        </Suspense>
+      );
     case '3d-fashion':
-      return <Showcase3dFashion deviceMode={deviceMode} />;
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <Showcase3dFashion />
+        </Suspense>
+      );
     case '3d-car':
-      return <Showcase3dCar deviceMode={deviceMode} />;
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <Showcase3dCar />
+        </Suspense>
+      );
     case '3d-house':
-      return <Showcase3dHouse deviceMode={deviceMode} />;
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <Showcase3dHouse />
+        </Suspense>
+      );
     default:
       return null;
   }

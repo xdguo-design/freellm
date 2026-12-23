@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AppIcon } from '../components/AppIcon';
 import type { BriefItem, PageId } from '../data/portalData';
 import { filterUserOwnWeChatLinks } from '../data/originalContent';
@@ -22,7 +22,7 @@ import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { SiteRecipeBuilder } from '../components/SiteRecipeBuilder';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { CopyButton } from '../components/PortalUI';
-import { TemplateDetailModal } from '../components/TemplateDetailModal';
+const TemplateDetailModal = lazy(() => import('../components/TemplateDetailModal').then((m) => ({ default: m.TemplateDetailModal })));
 import { DynamicCardCover } from '../components/DynamicCardCover';
 import {
   AISLE_LABELS_EN,
@@ -805,21 +805,25 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       <AdSenseSlot placement="feed" slotId="home-mid-feed" />
 
       {/* Split-Screen Editorial Detail Modal with Live Interactive Demos */}
-      <TemplateDetailModal
-        template={previewTpl}
-        onClose={() => setPreviewTpl(null)}
-        selectedSkillSlugs={recipe.skillSlugs}
-        onToggleSkill={onToggleRecipeSkill}
-        onApplyTemplate={(tpl, paletteIdx) => {
-          applyTemplateToRecipe(tpl, paletteIdx);
-          setPreviewTpl(null);
-        }}
-        onOpenTakeoffPack={(tpl, paletteIdx) => {
-          applyTemplateToRecipe(tpl, paletteIdx);
-          setPreviewTpl(null);
-          onOpenRecipeDrawer?.();
-        }}
-      />
+      {previewTpl && (
+        <Suspense fallback={null}>
+          <TemplateDetailModal
+            template={previewTpl}
+            onClose={() => setPreviewTpl(null)}
+            selectedSkillSlugs={recipe.skillSlugs}
+            onToggleSkill={onToggleRecipeSkill}
+            onApplyTemplate={(tpl, paletteIdx) => {
+              applyTemplateToRecipe(tpl, paletteIdx);
+              setPreviewTpl(null);
+            }}
+            onOpenTakeoffPack={(tpl, paletteIdx) => {
+              applyTemplateToRecipe(tpl, paletteIdx);
+              setPreviewTpl(null);
+              onOpenRecipeDrawer?.();
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Modal 1B: Live Assembly Preview */}
       {assemblyOpen && (
