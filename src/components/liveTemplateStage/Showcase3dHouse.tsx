@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useRafVisibility } from '../../hooks/useRafVisibility';
 import { Eye, Home, Moon, RotateCw, Sun, Sunrise } from 'lucide-react';
 import {
   RGB,
@@ -41,6 +42,7 @@ type FaceItem = { pts: Vec3[]; z: number; fill: string; stroke?: string; lineWid
 
 export function Showcase3dHouse() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { shouldAnimate } = useRafVisibility(canvasRef);
   const [lighting, setLighting] = useState<LightingMode>('dusk');
   const [facadeIdx, setFacadeIdx] = useState(0);
   const [cutaway, setCutaway] = useState(false);
@@ -289,15 +291,17 @@ export function Showcase3dHouse() {
         if (f.glow) ctx.restore();
       }
 
-      raf = requestAnimationFrame(draw);
+      if (shouldAnimate) {
+        raf = requestAnimationFrame(draw);
+      }
     };
 
-    raf = requestAnimationFrame(draw);
+    draw();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [lighting, facade, cutaway, autoSpin]);
+  }, [lighting, facade, cutaway, autoSpin, shouldAnimate]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
