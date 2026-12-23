@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { BRIEFS, type BriefItem, type PageId } from './data/portalData';
 import { getNavConfig } from './data/navConfig';
@@ -62,6 +62,7 @@ function FreeLLMApp() {
   const [activePage, setActivePage] = useState<PageId>(initial.page);
   const [activeSubMenu, setActiveSubMenu] = useState<string>(initial.subMenu);
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [activeBriefId, setActiveBriefId] = useState<string | null>(null);
   const [customBrief, setCustomBrief] = useState<BriefItem | null>(null);
   const [subscribeOpen, setSubscribeOpen] = useState(false);
@@ -282,7 +283,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'home' && (
         <HomeView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           onClearSearch={() => setSearchQuery('')}
           activeSubMenu={activeSubMenu}
           onNavigate={handleNavigate}
@@ -300,7 +301,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'models' && (
         <ModelsView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           activeSubMenu={activeSubMenu}
           onOpenCustomBrief={openCustomBrief}
           wechatLinks={publishedLinks}
@@ -309,7 +310,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'agents' && (
         <AgentsView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           activeSubMenu={activeSubMenu}
           onOpenBrief={openStaticBrief}
           onOpenCustomBrief={openCustomBrief}
@@ -320,7 +321,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'vps' && (
         <VpsView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           activeSubMenu={activeSubMenu}
           onOpenBrief={openStaticBrief}
           onOpenCustomBrief={openCustomBrief}
@@ -330,7 +331,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'skills' && (
         <SkillsView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           activeSubMenu={activeSubMenu}
           onOpenBrief={openStaticBrief}
           onOpenCustomBrief={openCustomBrief}
@@ -343,7 +344,7 @@ function FreeLLMApp() {
       )}
       {activePage === 'ontology' && (
         <OntologyView
-          searchQuery={searchQuery}
+          searchQuery={deferredSearchQuery}
           activeSubMenu={activeSubMenu}
           onOpenBrief={openStaticBrief}
           onOpenCustomBrief={openCustomBrief}
