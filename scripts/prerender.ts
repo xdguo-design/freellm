@@ -10,6 +10,20 @@ import { AGENT_PLAYBOOKS } from '../src/data/agentPlaybooks.ts';
 import { TESTED_SKILL_SHOWCASES, WATER_RIPPLE_SHOWCASE } from '../src/data/skillShowcases.ts';
 import { MODEL_EVAL_DOCS } from '../src/data/modelDocs.ts';
 import { MEDICAL_SEMANTIC_ARTICLES } from '../src/data/medicalSeries.ts';
+import { DETAILS_OWN_AND_MEDICAL } from '../src/data/templateDetails/ownAndMedical.ts';
+import { DETAILS_CREATIVE_AND_EVENTS } from '../src/data/templateDetails/creativeAndEvents.ts';
+import { DETAILS_FOOD_AND_DINING } from '../src/data/templateDetails/foodAndDining.ts';
+import { DETAILS_PERSONAL_RESUMES } from '../src/data/templateDetails/personalResumes.ts';
+import { DETAILS_FAMILY_AND_EDU } from '../src/data/templateDetails/familyAndEdu.ts';
+import { DETAILS_ECOMMERCE_AND_LAUNCH } from '../src/data/templateDetails/ecommerceAndLaunch.ts';
+import { DETAILS_INDUSTRIAL_AND_IOT } from '../src/data/templateDetails/industrialAndIot.ts';
+import { DETAILS_LOCAL_AND_SMB } from '../src/data/templateDetails/localAndSmb.ts';
+import { DETAILS_MAKER_WORKSHOPS } from '../src/data/templateDetails/makerWorkshops.ts';
+import { DETAILS_NORTHEAST_AGRI } from '../src/data/templateDetails/northeastAgri.ts';
+import { DETAILS_NORTHEAST_AGRI_EXTRA } from '../src/data/templateDetails/northeastAgriExtra.ts';
+import { DETAILS_LOCAL_LIVELIHOOD } from '../src/data/templateDetails/localLivelihood.ts';
+import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from '../src/data/templateDetails/localLivelihoodExtra.ts';
+import { DETAILS_PREMIUM_LIFE } from '../src/data/templateDetails/premiumLife.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -32,6 +46,7 @@ const trunc = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1) + '…' 
 
 const NAV = [
   ['/', '首页'],
+  ['/templates/', '模板画廊'],
   ['/offers/', '免费资源'],
   ['/models/', '模型评测'],
   ['/agents/', 'Agent 教程'],
@@ -256,6 +271,84 @@ ${s.skillMdUrl ? `<p>SKILL.md：<a href="${esc(s.skillMdUrl)}">${esc(s.skillMdUr
   });
 }
 
+
+// ---- Templates (gallery) ----
+// Gallery cards previously lived only in a hash-routed SPA modal: no URL,
+// nothing for crawlers to index or for articles to deep-link. Generate one
+// real-path page per VISIBLE template (same quality gate as HomeView:
+// PENDING_ARTWORK_IDS stay hidden until their bespoke covers land).
+const TEMPLATE_DETAILS: Record<string, any> = {
+  ...DETAILS_OWN_AND_MEDICAL, ...DETAILS_CREATIVE_AND_EVENTS, ...DETAILS_FOOD_AND_DINING,
+  ...DETAILS_PERSONAL_RESUMES, ...DETAILS_FAMILY_AND_EDU, ...DETAILS_ECOMMERCE_AND_LAUNCH,
+  ...DETAILS_INDUSTRIAL_AND_IOT, ...DETAILS_LOCAL_AND_SMB, ...DETAILS_MAKER_WORKSHOPS,
+  ...DETAILS_NORTHEAST_AGRI, ...DETAILS_NORTHEAST_AGRI_EXTRA, ...DETAILS_LOCAL_LIVELIHOOD,
+  ...DETAILS_LOCAL_LIVELIHOOD_EXTRA, ...DETAILS_PREMIUM_LIFE,
+};
+const readSrc = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const quotedIds = (block: string) => [...block.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const orderBlock = readSrc('src/data/sjGalleryData.ts').match(/SJ_TEMPLATES_ORDER = \[([\s\S]*?)\];/)?.[1] || '';
+const pendingBlock = readSrc('src/views/HomeView.tsx').match(/PENDING_ARTWORK_IDS = new Set<string>\(\[([\s\S]*?)\]\)/)?.[1] || '';
+const pendingIds = new Set(quotedIds(pendingBlock.replace(/\/\/.*$/gm, '')));
+// Basic card fields parsed from gallery sources (those modules import .jpg
+// covers, so they cannot be imported by tsx directly).
+const cardFields = new Map<string, Record<string, string>>();
+const galleryFiles = [
+  'src/data/ownProducts.ts',
+  ...fs.readdirSync(path.join(ROOT, 'src/data/galleryTemplates'))
+    .filter((f) => f.endsWith('.ts') && !['types.ts', 'heroImages.ts', 'stylesAndEffects.ts', 'radarAndTutorials.ts', 'deployAndKb.ts'].includes(f))
+    .map((f) => `src/data/galleryTemplates/${f}`),
+];
+for (const rel of galleryFiles) {
+  const src = readSrc(rel);
+  const starts = [...src.matchAll(/\bid: '([^']+)'/g)];
+  starts.forEach((m, i) => {
+    const chunk = src.slice(m.index, starts[i + 1]?.index ?? src.length);
+    const field = (name: string) =>
+      chunk.match(new RegExp(`\\b${name}:\\s*'((?:[^'\\\\]|\\\\.)*)'`))?.[1]?.replace(/\\'/g, "'") || '';
+    const tags = chunk.match(/\btags: \[([^\]]*)\]/)?.[1] || '';
+    cardFields.set(m[1], {
+      title: field('title'), shortTitle: field('shortTitle'), style: field('style'),
+      sceneLabel: field('sceneLabel'), featureLabel: field('featureLabel'),
+      prompt: field('prompt'), deploy: field('deploy'), privacy: field('privacy'),
+      tags: quotedIds(tags).join('、'),
+    });
+  });
+}
+const ownIds = [...readSrc('src/data/ownProducts.ts').matchAll(/\bid: '([^']+)'/g)].map((m) => m[1]);
+const visibleTemplateIds = [...ownIds, ...quotedIds(orderBlock)].filter((id) => !pendingIds.has(id) && cardFields.has(id));
+const templatePages = visibleTemplateIds.map((id) => ({ id, card: cardFields.get(id)!, detail: TEMPLATE_DETAILS[id] }));
+add({
+  url: '/templates/',
+  title: 'AI 网站模板画廊',
+  desc: `${templatePages.length} 款可视化网站模板：选样式、拿提示词，让 AI 照着做。覆盖餐饮、本地商家、电商、个人主页、医疗与工业等场景。`,
+  body: `<h1>AI 网站模板画廊</h1><p>共 ${templatePages.length} 款模板。每款有独立页面：适用场景、页面模块、亮点与可直接复制给 AI 的建站提示词。选好样式，把提示词发给 AI 就能开工。</p>${list(
+    templatePages.map((t) => ({ url: `/templates/${t.id}/`, title: t.card.title || t.card.shortTitle, desc: t.detail?.tagline || t.card.sceneLabel })),
+  )}`,
+});
+for (const t of templatePages) {
+  const d = t.detail || {};
+  const title = t.card.title || d.headline || t.card.shortTitle;
+  add({
+    url: `/templates/${t.id}/`,
+    title,
+    desc: d.tagline || t.card.sceneLabel || title,
+    type: 'Article',
+    body: `<p class="meta"><a href="/templates/">模板画廊</a>${d.categoryLabel ? ` / ${esc(d.categoryLabel)}` : ''}${t.card.style ? ` · ${esc(t.card.style)}` : ''}</p><h1>${esc(title)}</h1>${d.headline && d.headline !== title ? `<p><strong>${esc(d.headline)}</strong></p>` : ''}${d.tagline ? `<p>${esc(d.tagline)}</p>` : ''}
+<table>
+${t.card.sceneLabel ? `<tr><th>适用场景</th><td>${esc(t.card.sceneLabel)}</td></tr>` : ''}
+${d.audience ? `<tr><th>适合谁</th><td>${esc(d.audience)}</td></tr>` : ''}
+${t.card.featureLabel ? `<tr><th>核心功能</th><td>${esc(t.card.featureLabel)}</td></tr>` : ''}
+${t.card.tags ? `<tr><th>标签</th><td>${esc(t.card.tags)}</td></tr>` : ''}
+${t.card.deploy ? `<tr><th>部署</th><td>${esc(t.card.deploy)}</td></tr>` : ''}
+</table>
+${(d.creatorNotes || []).map((n: string) => `<p>${esc(n)}</p>`).join('\n')}
+${(d.highlights || []).map((h: any) => `<h2>${esc(h.heading)}</h2><p>${esc(h.body)}</p>`).join('\n')}
+${d.pageModules?.length ? `<h2>页面模块</h2><ul>${d.pageModules.map((m: string) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+${t.card.prompt ? `<h2>建站提示词（复制给 AI 即可开工）</h2><pre>${esc(t.card.prompt)}</pre>` : ''}
+<p>在 <a href="/">FreeLLM 模板画廊</a> 里可以看这款模板的动态效果；免费大模型与每日优惠见 <a href="/offers/">免费资源目录</a>。</p>`,
+  });
+}
+
 // ---- Ontology / medical ----
 const kepu = [
   ['/kepu/semantic-engine-01-static-rdf.html', '语义工程 01：静态 RDF 三元组'],
@@ -318,6 +411,7 @@ const llms = `# FreeLLM (freellm.top)
 - [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。
 - [Agent 教程系列](${SITE}/agents/): ${AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、CodeBuddy 等，独立页 /agents/tools/<id>/），${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
 - [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
+- [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
 - [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
 - [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
 
@@ -353,5 +447,5 @@ const llmsFull = llmsFullSrc
 fs.writeFileSync(path.join(DIST, 'llms-full.txt'), llmsFull);
 
 console.log(
-  `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agent-tools ${AGENT_PLAYBOOKS.length}, agents ${articles.length}+1, skills ${skills.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
+  `prerender: ${pages.length} pages (offers ${offers.length}+1, models ${MODEL_EVAL_DOCS.length}+1, agent-tools ${AGENT_PLAYBOOKS.length}, agents ${articles.length}+1, skills ${skills.length}+1, templates ${templatePages.length}+1, ontology 1, deploy 1), sitemap ${sitemapUrls.length} urls`,
 );
