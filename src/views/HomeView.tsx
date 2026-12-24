@@ -861,6 +861,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   text={livePromptPreview}
                   label={t('复制拼装提示词', 'Copy prompt')}
                   copiedLabel={t('已复制提示词', 'Copied')}
+                  trackSurface="gallery_assembly"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-92"
                 />
                 <button

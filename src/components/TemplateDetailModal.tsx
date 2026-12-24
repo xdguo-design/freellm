@@ -452,6 +452,8 @@ export function TemplateDetailModal({
                   text={template.prompt}
                   label="复制"
                   copiedLabel="已复制"
+                  trackSurface="template_detail"
+                  trackItemId={template.id}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
                 />
               </div>

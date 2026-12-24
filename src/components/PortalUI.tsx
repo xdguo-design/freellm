@@ -9,6 +9,7 @@ import {
   saveSubscriberPreference,
 } from '../lib/firebase';
 import { useI18n } from '../contexts/I18nContext';
+import { trackPromptCopy } from '../utils/track';
 
 export function CopyButton({
   text,
@@ -16,12 +17,17 @@ export function CopyButton({
   copiedLabel = '已复制',
   icon = 'content_copy',
   className = '',
+  trackSurface,
+  trackItemId,
 }: {
   text: string;
   label: string;
   copiedLabel?: string;
   icon?: string;
   className?: string;
+  /** When set, fire a GA4 prompt_copy event for this surface. */
+  trackSurface?: string;
+  trackItemId?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -29,6 +35,7 @@ export function CopyButton({
     if (navigator.clipboard && text) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
+    if (trackSurface) trackPromptCopy(trackSurface, trackItemId);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -273,6 +280,7 @@ export function BriefDrawer({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
+    if (key === 'prompt') trackPromptCopy('brief_prompt', brief.id);
     setCopiedKey(key);
     window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1500);
   };
