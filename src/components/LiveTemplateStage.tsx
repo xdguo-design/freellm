@@ -11,6 +11,8 @@ const STAGE_3D_FALLBACK = (
     正在加载 3D 展示台…
   </div>
 );
+const PoeticDawnSweeperDemo = lazy(() => import('./liveTemplateStage/PoeticLifeDemos').then((m) => ({ default: m.PoeticDawnSweeperDemo })));
+const PoeticSnowClearingDemo = lazy(() => import('./liveTemplateStage/PoeticLifeDemos').then((m) => ({ default: m.PoeticSnowClearingDemo })));
 import {
   WeddingInviteDemo,
   RestaurantOrderDemo,
@@ -169,6 +171,18 @@ export function LiveTemplateStage({
       return (
         <Suspense fallback={STAGE_3D_FALLBACK}>
           <Showcase3dHouse />
+        </Suspense>
+      );
+    case 'poetic-dawn-sweeper':
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <PoeticDawnSweeperDemo deviceMode={deviceMode} />
+        </Suspense>
+      );
+    case 'poetic-snow-clearing':
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <PoeticSnowClearingDemo deviceMode={deviceMode} />
         </Suspense>
       );
     default:
