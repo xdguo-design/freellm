@@ -175,8 +175,6 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   'home-renovation',
   'nori-shopify',
   'b2b-quote-deal',
-  'christmas-qr-tree',
-  'advent-calendar',
   // Also hidden until bespoke unique covers replace reused skill/site artwork
   'smart-factory-iot',
   'alpine-camp-booking',
