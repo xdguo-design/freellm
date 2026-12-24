@@ -37,6 +37,7 @@ const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: 'northeast-agri', label: '东北助农' },
   { key: 'local-livelihood', label: '便民民生' },
   { key: 'life-personal', label: '个人主页·工作台' },
+  { key: 'student-career', label: '大学生求职' },
   { key: 'family-k9', label: '家庭·K-9' },
   { key: 'business', label: '商业·餐饮' },
   { key: 'ecommerce', label: '电商零售' },
@@ -202,7 +203,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       if (onlySaved && !savedSet.has(t.id)) return false;
       // On default Featured tab, show ALL templates ordered with curated featured items first so infinite scroll loads the entire gallery seamlessly
       if (!q && !onlySaved && activeAisle !== 'featured') {
-        if (t.aisle !== activeAisle) return false;
+        if (t.aisle !== activeAisle && !(t.extraAisles || []).includes(activeAisle)) return false;
       }
       if (!q && activeAisle === 'family-k9' && activeStage !== 'all') {
         const hay = `${t.gradeStage || ''} ${t.tags.join(' ')} ${t.title}`;
