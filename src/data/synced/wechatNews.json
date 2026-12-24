@@ -1,5 +1,44 @@
 [
   {
+    "id": "daily:20261224-glm54",
+    "title": "智谱 GLM-5.4 开放权重：约754B，Loop Transformer",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-24T09:00:00+08:00",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "summary": "GLM-5.4 权重 12 月 23 日在 Hugging Face 开放，自定义许可证；官方 API 付费 $1.40/$4.40 每百万 token。",
+    "tags": [
+      "GLM",
+      "智谱",
+      "开源"
+    ]
+  },
+  {
+    "id": "daily:20261224-devin",
+    "title": "Devin Free with ChatGPT：限时 $200 Cloud 额度",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-24T09:00:00+08:00",
+    "url": "https://devin.ai",
+    "summary": "2027-01-03 前领取 $200 Devin Cloud 额度，30 天有效，需 GitHub、无需绑卡。",
+    "tags": [
+      "Devin",
+      "免费额度",
+      "AI编程"
+    ]
+  },
+  {
+    "id": "daily:20261224-venus",
+    "title": "蚂蚁 Agent-Venus 开源：125BA6B / 35BA3B",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-24T09:00:00+08:00",
+    "url": "https://huggingface.co",
+    "summary": "蚂蚁 Agent-Venus 权重开源，两个规格可选。",
+    "tags": [
+      "Agent",
+      "开源",
+      "蚂蚁"
+    ]
+  },
+  {
     "id": "juejin:20261223-kimi-k32-flash",
     "title": "Kimi K3.2 Flash 发布：首款 Flash 模型，1M 上下文、原生图片/视频输入",
     "account": "掘金",
