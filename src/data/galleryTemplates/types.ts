@@ -45,7 +45,9 @@ export type LiveDemoKind =
   | 'cad-3d-viewer'
   | '3d-fashion'
   | '3d-car'
-  | '3d-house';
+  | '3d-house'
+  | 'poetic-dawn-sweeper'
+  | 'poetic-snow-clearing';
 
 export interface SjTemplate {
   id: string;
