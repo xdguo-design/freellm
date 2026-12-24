@@ -10,6 +10,7 @@ import { TPL_NORTHEAST_AGRI } from './galleryTemplates/northeastAgri';
 import { TPL_NORTHEAST_AGRI_EXTRA } from './galleryTemplates/northeastAgriExtra';
 import { TPL_LOCAL_LIVELIHOOD } from './galleryTemplates/localLivelihood';
 import { TPL_LOCAL_LIVELIHOOD_EXTRA } from './galleryTemplates/localLivelihoodExtra';
+import { TPL_PREMIUM_LIFE } from './galleryTemplates/premiumLife';
 
 export {
   isTemplateNew,
@@ -45,6 +46,10 @@ export {
 } from './galleryTemplates/deployAndKb';
 
 const SJ_TEMPLATES_ORDER = [
+  'popcorn-coffee-cafe',
+  'stray-cat-rescue',
+  'missing-person-notice',
+  'sunset-bench-couple',
   'agri-northeast-rice',
   'agri-changbai-specialty',
   'agri-grain-coop',
@@ -170,6 +175,7 @@ const SJ_TEMPLATES_UNORDERED: SjTemplate[] = [
   ...TPL_NORTHEAST_AGRI_EXTRA,
   ...TPL_LOCAL_LIVELIHOOD,
   ...TPL_LOCAL_LIVELIHOOD_EXTRA,
+  ...TPL_PREMIUM_LIFE,
 ];
 
 const SJ_TEMPLATES_BY_ID = new Map(SJ_TEMPLATES_UNORDERED.map((t) => [t.id, t]));
