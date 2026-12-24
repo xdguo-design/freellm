@@ -11,6 +11,7 @@ import { TPL_NORTHEAST_AGRI_EXTRA } from './galleryTemplates/northeastAgriExtra'
 import { TPL_LOCAL_LIVELIHOOD } from './galleryTemplates/localLivelihood';
 import { TPL_LOCAL_LIVELIHOOD_EXTRA } from './galleryTemplates/localLivelihoodExtra';
 import { TPL_PREMIUM_LIFE } from './galleryTemplates/premiumLife';
+import { TPL_STUDENT_CAREER } from './galleryTemplates/studentCareer';
 
 export {
   isTemplateNew,
@@ -46,6 +47,9 @@ export {
 } from './galleryTemplates/deployAndKb';
 
 const SJ_TEMPLATES_ORDER = [
+  'student-graduate-resume',
+  'student-intern-resume',
+  'student-postgrad-interview',
   'popcorn-coffee-cafe',
   'stray-cat-rescue',
   'missing-person-notice',
@@ -176,6 +180,7 @@ const SJ_TEMPLATES_UNORDERED: SjTemplate[] = [
   ...TPL_LOCAL_LIVELIHOOD,
   ...TPL_LOCAL_LIVELIHOOD_EXTRA,
   ...TPL_PREMIUM_LIFE,
+  ...TPL_STUDENT_CAREER,
 ];
 
 const SJ_TEMPLATES_BY_ID = new Map(SJ_TEMPLATES_UNORDERED.map((t) => [t.id, t]));
