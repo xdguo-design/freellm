@@ -1,5 +1,83 @@
 [
   {
+    "id": "glm-5-4-open-weights",
+    "name": "智谱 GLM-5.4 开放权重",
+    "provider": "智谱 Z.ai",
+    "providerMark": "GL",
+    "model": "GLM-5.4 · 约754B · Loop Transformer",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "权重已于 2026-12-23 在 Hugging Face 开放（zai-org/GLM-5.4，自定义许可证），可自部署；官方 API 为付费（$1.40/$4.40 每百万 token）",
+    "why": "开放权重可免费下载自部署，适合有算力者；API 不是免费层，不要误以为免费调用",
+    "validity": "权重长期开放 · 自定义许可证以 HF 页面为准",
+    "access": "Hugging Face 下载；自部署需大显存",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://huggingface.co/zai-org/GLM-5.4",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-24",
+    "rankingScore": 53.5,
+    "badges": [
+      "2026-12-24 核实"
+    ]
+  },
+  {
+    "id": "devin-free-with-chatgpt",
+    "name": "Devin Free with ChatGPT · $200 Cloud 额度",
+    "provider": "Devin / Cognition",
+    "providerMark": "DV",
+    "model": "Devin Cloud · 30 天 $200 额度",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "限时：2027-01-03 前领取 $200 Devin Cloud 额度，30 天有效，需 GitHub 账号、无需绑卡",
+    "why": "限时大额免费额度，适合试 AI 编程 Agent；过期未领即失效",
+    "validity": "限时领取至 2027-01-03 · 额度 30 天有效",
+    "access": "GitHub 账号领取，无需绑卡",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://devin.ai",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-24",
+    "rankingScore": 53.5,
+    "badges": [
+      "2026-12-24 核实"
+    ]
+  },
+  {
+    "id": "agent-venus-open-weights",
+    "name": "蚂蚁 Agent-Venus 开源权重",
+    "provider": "蚂蚁集团",
+    "providerMark": "AV",
+    "model": "Agent-Venus 125BA6B / 35BA3B",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "权重已在 Hugging Face 开源，两个规格可选，可自部署",
+    "why": "开源 Agent 模型，可免费下载研究与自部署",
+    "validity": "权重长期开放 · 许可证以 HF 页面为准",
+    "access": "Hugging Face 下载",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://huggingface.co",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-24",
+    "rankingScore": 53.5,
+    "badges": [
+      "2026-12-24 核实"
+    ]
+  },
+  {
     "id": "google-ai-studio-free",
     "name": "Google AI Studio / Gemini API 永久免费层",
     "provider": "Google AI Studio",

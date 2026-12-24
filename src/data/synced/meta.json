@@ -1,17 +1,17 @@
 {
   "syncedFrom": "https://github.com/xdguo-design/freellm",
-  "syncedAt": "2026-12-23",
+  "syncedAt": "2026-12-24",
   "stats": {
-    "totalOffers": 41,
+    "totalOffers": 44,
     "totalCuratedModels": 29,
     "totalSkills": 98,
     "totalFeaturedAgents": 16,
     "totalLatencyEndpoints": 20
   },
   "dailyHeadline": {
-    "date": "2026-12-23",
-    "titleZh": "2026年12月23日：Kimi K3.2 Flash 上线产品端，免费模型额度与 OpenRouter :free 名单更新",
-    "summaryZh": "今日重点：月之暗面首款 Flash 模型 Kimi K3.2 Flash 已上线 Kimi Work、Kimi Code、kimi.ai 与 Kimi App（1M 上下文、原生图片/视频输入，产品端随免费额度使用；API 暂未上线开放平台，官方定价输入 ¥2/输出 ¥8 每百万 token）；OpenRouter 官方模型目录中 GLM 5.3 与 INTELLECT-4 均有 :free 免费变体（1M 上下文，20 RPM、零充值 50 次/日）；Mistral 成立 Discovery 科研团队并开放权重 Mistral 5 Flash/Nano；腾讯混元 Hy4.1 flash 公测报名已于 12 月 22 日 12 时截止，相关条目已下架。"
+    "date": "2026-12-24",
+    "titleZh": "2026年12月24日：GLM-5.4 开放权重，Devin 送 $200 额度，蚂蚁 Agent-Venus 开源",
+    "summaryZh": "今日重点：智谱 GLM-5.4 权重 12 月 23 日开放（约754B、Loop Transformer，API 付费）；Devin「Free with ChatGPT」限时送 $200 Cloud 额度/30天，2027-01-03 前领取、需 GitHub、无需绑卡；蚂蚁 Agent-Venus 开源。OpenRouter :free 与 Groq 额度无变化。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
