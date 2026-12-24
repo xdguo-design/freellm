@@ -466,19 +466,19 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
 // ---- llms.txt (real paths, counts from data) ----
 const llms = `# FreeLLM (freellm.top)
 
-> 截至 ${TODAY}，FreeLLM 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
+> FreeLLM 首页是 AI 网站模板画廊（门面）：选样式、复制同款提示词给任意 AI 即可建站。第二层截至 ${TODAY} 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
 
 - XML 站点地图: [sitemap.xml](${SITE}/sitemap.xml)
 - 全量上下文文档: [llms-full.txt](${SITE}/llms-full.txt)
 
 ## 核心频道入口（真实路径，可索引）
 
+- [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
+- [大学生求职简历专区](${SITE}/student-resume/): 应届/实习/考研复试简历模板 + 免费 AI 工具 + 免费发布网页的一条龙教程。
 - [免费 AI 资源目录](${SITE}/offers/): ${offers.length} 条免费 API/工具资源，每条独立页标注免费机制、访问条件与核验日期。
 - [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。
 - [Agent 教程系列](${SITE}/agents/): ${AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、CodeBuddy 等，独立页 /agents/tools/<id>/），${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
 - [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
-- [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
-- [大学生求职简历专区](${SITE}/student-resume/): 应届/实习/考研复试简历模板 + 免费 AI 工具 + 免费发布网页的一条龙教程。
 - [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
 - [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
 
