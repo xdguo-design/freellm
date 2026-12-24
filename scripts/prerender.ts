@@ -24,6 +24,7 @@ import { DETAILS_NORTHEAST_AGRI_EXTRA } from '../src/data/templateDetails/northe
 import { DETAILS_LOCAL_LIVELIHOOD } from '../src/data/templateDetails/localLivelihood.ts';
 import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from '../src/data/templateDetails/localLivelihoodExtra.ts';
 import { DETAILS_PREMIUM_LIFE } from '../src/data/templateDetails/premiumLife.ts';
+import { DETAILS_STUDENT_CAREER } from '../src/data/templateDetails/studentCareer.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -47,6 +48,7 @@ const trunc = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1) + '…' 
 const NAV = [
   ['/', '首页'],
   ['/templates/', '模板画廊'],
+  ['/student-resume/', '大学生求职'],
   ['/offers/', '免费资源'],
   ['/models/', '模型评测'],
   ['/agents/', 'Agent 教程'],
@@ -282,7 +284,7 @@ const TEMPLATE_DETAILS: Record<string, any> = {
   ...DETAILS_PERSONAL_RESUMES, ...DETAILS_FAMILY_AND_EDU, ...DETAILS_ECOMMERCE_AND_LAUNCH,
   ...DETAILS_INDUSTRIAL_AND_IOT, ...DETAILS_LOCAL_AND_SMB, ...DETAILS_MAKER_WORKSHOPS,
   ...DETAILS_NORTHEAST_AGRI, ...DETAILS_NORTHEAST_AGRI_EXTRA, ...DETAILS_LOCAL_LIVELIHOOD,
-  ...DETAILS_LOCAL_LIVELIHOOD_EXTRA, ...DETAILS_PREMIUM_LIFE,
+  ...DETAILS_LOCAL_LIVELIHOOD_EXTRA, ...DETAILS_PREMIUM_LIFE, ...DETAILS_STUDENT_CAREER,
 };
 const readSrc = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const quotedIds = (block: string) => [...block.matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -349,6 +351,70 @@ ${t.card.prompt ? `<h2>建站提示词（复制给 AI 即可开工）</h2><pre>$
   });
 }
 
+
+// ---- Student career zone （大学生求职专区） ----
+// 一条龙：选简历模板 → 复制提示词 → 免费 AI 生成 → 换真实经历 →
+// 导出 PDF + 免费发布网页 → 面试递链接。免费工具条目直接取 offers 数据，
+// 额度以官方页为准，不在文案里写死数字。
+const STUDENT_TEMPLATE_IDS = [
+  'student-graduate-resume', 'student-intern-resume', 'student-postgrad-interview',
+  'personal-resume', 'personal-homepage', 'terminal-resume', 'editorial-bio',
+  'zine-cv', 'swiss-arch-portfolio', 'hp-graffiti-resume',
+];
+const studentTemplates = STUDENT_TEMPLATE_IDS
+  .map((id) => templatePages.find((t) => t.id === id))
+  .filter(Boolean) as typeof templatePages;
+const STUDENT_TOOL_IDS = [
+  'kimi-k32-flash-product', 'claude-sonnet-5-6-free', 'trae', 'codebuddy',
+  'zhipu-glm-4-7-flash-free-api', 'google-ai-studio-free',
+];
+const studentTools = STUDENT_TOOL_IDS
+  .map((id) => offers.find((o) => o.id === id))
+  .filter(Boolean);
+add({
+  url: '/student-resume/',
+  title: '大学生求职简历专区：免费 AI + 简历模板提示词，做出漂亮简历并免费发布',
+  desc: '应届求职、找实习、考研复试三套大学生简历模板，复制提示词丢给免费 AI 工具，换上自己的真实经历，导出 PDF 并免费发布成网页链接，面试递链接。',
+  type: 'Article',
+  date: TODAY,
+  body: `<p class="meta"><a href="/templates/">模板画廊</a> / 大学生求职</p>
+<h1>大学生求职简历专区：不用花钱，做出一份漂亮简历</h1>
+<p>找实习、校招、考研复试，简历都是第一关。这条路全程免费：选一套简历模板，复制它的提示词，丢给免费 AI 工具生成网页，把内容换成你自己的真实经历，再导出 PDF 投递、免费发布成链接面试时递过去。不用买简历会员，不用学代码。</p>
+<h2>第一步：按你的阶段选模板</h2>
+<p>大四找工作选应届简历，大二大三找实习选实习简历，考研复试选自我介绍页。想更有个性的，下面还有终端风、杂志风、拼贴风等已有模板可选——每套都带可直接复制的提示词。</p>
+${list(studentTemplates.map((t) => ({ url: `/templates/${t.id}/`, title: t.card.title || t.card.shortTitle, desc: t.detail?.tagline || t.card.sceneLabel })))}
+<h2>第二步：把提示词丢给免费 AI</h2>
+<p>打开模板页，复制「建站提示词」，粘贴到下面任意一个免费 AI 工具里发送，它就会生成简历网页的代码或预览。额度与可用性以各官方页面为准，本站<a href="/offers/">免费资源目录</a>每日核查更新。</p>
+${list(studentTools.map((o: any) => ({ url: `/offers/${o.id}/`, title: o.name, desc: o.freeSummary })))}
+<h2>第三步：换成你自己的真实经历</h2>
+<ul>
+<li>把学校、专业、项目、成绩逐项换成你的真实信息；模板里的示例数字一个都不要留。</li>
+<li>每段经历写清三件事：做了什么、用了什么工具、结果是多少。没有数字就写清交付了什么，千万别编——面试一追问就露馅。</li>
+<li>技能只写真会用的。不会的删掉，会一点的如实标注水平。</li>
+<li>让 AI 帮你改措辞可以，让它替你编经历不行；改完自己通读一遍，确认每句都经得起问。</li>
+</ul>
+<h2>第四步：导出 PDF + 免费发布成网页</h2>
+<ul>
+<li><strong>导出 PDF</strong>：用浏览器打开生成的简历页，打印（Ctrl/Cmd + P）选「另存为 PDF」，网申附件和纸质简历就有了。</li>
+<li><strong>GitHub Pages（免费）</strong>：注册 GitHub，新建仓库，把 AI 生成的 index.html 上传，仓库 Settings → Pages 选 main 分支，几分钟后就有 username.github.io 链接。</li>
+<li><strong>Cloudflare Pages（免费）</strong>：注册 Cloudflare，Pages 里直接上传文件夹或连 GitHub 仓库，自动给一个 pages.dev 链接，国内打开通常更快。</li>
+<li><strong>Vercel（免费）</strong>：用 GitHub 登录 Vercel，导入仓库一键部署，得到 vercel.app 链接。</li>
+</ul>
+<p>发布前检查：链接在手机上打开排版正常、电话邮箱没写错、没有留下模板示例内容。</p>
+<h2>第五步：面试时这样用</h2>
+<ul>
+<li>招聘软件和邮件里附上链接，HR 点开就是排版好的简历页，比附件更容易被打开。</li>
+<li>双选会、面试现场把链接做成二维码印在纸质简历角落，面试官扫码看项目细节。</li>
+<li>考研复试提前联系导师，邮件里附自我介绍页链接，导师先认识你，复试时更有话聊。</li>
+<li>面试前用免费 AI 模拟提问：把简历内容发给它，让它按岗位出题，你逐题练答，答不上来的就是要补的功课。</li>
+</ul>
+<h2>常见问题</h2>
+<p><strong>真的全程免费吗？</strong>模板提示词免费，上面列的 AI 工具都有免费额度，GitHub Pages / Cloudflare Pages / Vercel 都有免费托管档。额度规则以各官方页面为准。</p>
+<p><strong>不会代码能做吗？</strong>能。你要做的只有复制提示词、把经历发给 AI、按步骤上传文件。卡在哪一步，就把报错原样发给 AI 问它。</p>
+<p><strong>简历能写得「好看一点」吗？</strong>排版和措辞可以优化，经历和数字必须真实。夸大到面试答不上来，等于自己挖坑。</p>
+<p>更多免费模型与工具见 <a href="/offers/">免费资源目录</a>，全部模板见 <a href="/templates/">模板画廊</a>。</p>`,
+});
+
 // ---- Ontology / medical ----
 const kepu = [
   ['/kepu/semantic-engine-01-static-rdf.html', '语义工程 01：静态 RDF 三元组'],
@@ -412,6 +478,7 @@ const llms = `# FreeLLM (freellm.top)
 - [Agent 教程系列](${SITE}/agents/): ${AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、CodeBuddy 等，独立页 /agents/tools/<id>/），${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
 - [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
 - [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
+- [大学生求职简历专区](${SITE}/student-resume/): 应届/实习/考研复试简历模板 + 免费 AI 工具 + 免费发布网页的一条龙教程。
 - [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
 - [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
 
