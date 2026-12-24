@@ -1,6 +1,7 @@
 export type SjAisleKey =
   | 'featured'
   | 'life-personal'
+  | 'student-career'
   | 'family-k9'
   | 'business'
   | 'ecommerce'
@@ -54,6 +55,8 @@ export interface SjTemplate {
   title: string;
   cat: string;
   aisle: Exclude<SjAisleKey, 'featured'>;
+  /** 次级专区：同一模板同时出现在另一个分类（如大学生求职专区复用已有简历模板） */
+  extraAisles?: Array<Exclude<SjAisleKey, 'featured'>>;
   /** Curated 12 templates shown on the default homepage view */
   featured?: boolean;
   style: string;
