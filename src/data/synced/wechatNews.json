@@ -1,5 +1,18 @@
 [
   {
+    "id": "daily:20261225-nochange",
+    "title": "12月25日免费模型核查：额度无实质变化，Devin $200 仍可领",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-25T09:00:00+08:00",
+    "url": "https://freellm.top/#models",
+    "summary": "OpenRouter :free 与 Groq 免费层额度无变化；Devin $200 Cloud 额度领取至 2027-01-03。",
+    "tags": [
+      "免费模型",
+      "Devin",
+      "OpenRouter"
+    ]
+  },
+  {
     "id": "daily:20261224-glm54",
     "title": "智谱 GLM-5.4 开放权重：约754B，Loop Transformer",
     "account": "freellm 每日",
