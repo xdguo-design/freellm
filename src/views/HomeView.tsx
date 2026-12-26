@@ -433,29 +433,20 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               {
                 icon: 'home',
                 title: t('个人主页 / 工作站', 'Personal site / workstation'),
-                desc: t('介绍自己、放作品、做自己的小站', 'Introduce yourself, show work, build your hub'),
-                action: () => {
-                  setActiveAisle('life-personal');
-                  setActiveStage('all');
-                  document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                },
+                desc: t('五步方案：选样子到免费上线', '5-step plan: pick a look to free launch'),
+                href: '/personal-site/',
               },
               {
                 icon: 'storefront',
                 title: t('小店宣传页', 'Shop promo page'),
-                desc: t('餐饮小店、本地商家，菜单和招牌页', 'Menus and storefront pages for local shops'),
-                action: () => {
-                  setActiveAisle('business');
-                  setActiveStage('all');
-                  document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                },
+                desc: t('五步方案：菜单电话一页说清', '5-step plan: menu & contact on one page'),
+                href: '/shop-page/',
               },
             ] as const
           ).map((goal) => (
-            <button
+            <a
               key={goal.title}
-              type="button"
-              onClick={goal.action}
+              href={goal.href}
               className="group flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm transition-colors hover:border-light-primary min-w-0"
             >
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
@@ -468,7 +459,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{goal.desc}</span>
               </span>
               <span aria-hidden="true" className="ml-auto shrink-0 text-slate-400 group-hover:text-light-primary">→</span>
-            </button>
+            </a>
           ))}
           <a
             href="/student-resume/"
