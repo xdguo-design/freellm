@@ -21,6 +21,7 @@ import { DETAILS_LOCAL_LIVELIHOOD } from './templateDetails/localLivelihood';
 import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from './templateDetails/localLivelihoodExtra';
 import { DETAILS_PREMIUM_LIFE } from './templateDetails/premiumLife';
 import { DETAILS_STUDENT_CAREER } from './templateDetails/studentCareer';
+import { DETAILS_HANDCRAFT_SHOPS } from './templateDetails/handcraftShops';
 
 export type { SjTemplateDetail, SjTemplateHighlight, SjTemplatePalette };
 
@@ -40,6 +41,7 @@ export const CURATED_DETAILS: Record<string, Partial<SjTemplateDetail>> = {
   ...DETAILS_LOCAL_LIVELIHOOD_EXTRA,
   ...DETAILS_PREMIUM_LIFE,
   ...DETAILS_STUDENT_CAREER,
+  ...DETAILS_HANDCRAFT_SHOPS,
 };
 
 export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
