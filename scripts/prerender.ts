@@ -48,6 +48,8 @@ const trunc = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1) + '…' 
 const NAV = [
   ['/', '首页'],
   ['/templates/', '模板画廊'],
+  ['/personal-site/', '个人主页'],
+  ['/shop-page/', '小店宣传页'],
   ['/student-resume/', '大学生求职'],
   ['/offers/', '免费资源'],
   ['/models/', '模型评测'],
@@ -89,6 +91,11 @@ function layout(p: Page): string {
 <meta property="og:description" content="${esc(trunc(p.desc))}" />
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JMK4R9519M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JMK4R9519M');
+function copyPrompt(btn){var pre=btn.parentElement.querySelector('pre');var txt=pre?pre.innerText:'';function done(){btn.textContent='已复制，去发给 AI 吧';try{gtag('event','prompt_copy',{surface:btn.dataset.surface||'prerender',item_id:btn.dataset.item||''})}catch(e){}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else{fallback()}
+function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}</script>
 <style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 20px 64px;line-height:1.8;color:#1e293b}nav a{margin-right:16px;color:#1d4ed8;text-decoration:none}h1{font-size:28px;line-height:1.4}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;vertical-align:top}th{background:#f8fafc;width:180px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px}.meta{color:#64748b;font-size:14px}footer{margin-top:48px;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}
 .card{display:block;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:#1e293b;background:#fff}
@@ -97,7 +104,16 @@ function layout(p: Page): string {
 .card .noimg{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eff6ff,#f0fdfa);color:#64748b;font-size:13px;padding:12px;text-align:center}
 .card .pad{display:block;padding:12px 14px}
 .card .ttl{font-weight:600;line-height:1.45}
-.card .dsc{display:block;color:#64748b;font-size:13px;line-height:1.6;margin-top:4px}</style>
+.card .dsc{display:block;color:#64748b;font-size:13px;line-height:1.6;margin-top:4px}
+.hero{background:linear-gradient(135deg,#eff6ff,#f0fdfa);border:1px solid #dbeafe;border-radius:16px;padding:24px;margin:16px 0}
+.hero h1{margin:0 0 8px}.hero p{margin:0;color:#475569}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
+.steps b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;align-items:center;justify-content:center;font-size:12px;margin-right:6px}
+.stepbox{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin:16px 0}
+.stepbox h2{margin-top:0}.get{background:#f0fdfa;border-radius:10px;padding:10px 14px;color:#115e59}
+.copybtn{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:14px}
+@media(max-width:640px){body{padding:16px 14px 48px}h1{font-size:24px}nav a{margin-right:10px;font-size:14px}}</style>
 </head>
 <body>
 <nav>${NAV.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
@@ -445,6 +461,143 @@ ${list(studentTools.map((o: any) => ({ url: `/offers/${o.id}/`, title: o.name, d
 <p>更多免费模型与工具见 <a href="/offers/">免费资源目录</a>，全部模板见 <a href="/templates/">模板画廊</a>。</p>`,
 });
 
+
+// ---- Solution pages （打包方案：个人主页/工作站 + 小店宣传页） ----
+// Same five-step path as the student zone, for the two other homepage goals:
+// pick a real gallery template -> copy its prompt to a free AI -> swap in
+// your own content -> launch free -> keep editing later. Template cards and
+// free-tool entries come from the same data as the gallery/offers, so links,
+// covers and quotas stay truthful; no invented numbers or sales claims.
+const templateCards = (ids: string[]) =>
+  `<div class="cards">${ids
+    .map((id) => templatePages.find((t) => t.id === id))
+    .filter(Boolean)
+    .map((t: any) => {
+      const ttl = t.card.title || t.card.shortTitle;
+      const dsc = t.detail?.tagline || t.card.sceneLabel || '';
+      const thumb = t.card.cover
+        ? `<img src="${esc(t.card.cover)}" alt="${esc(ttl)}" loading="lazy" />`
+        : `<span class="noimg">${esc(t.card.style || '模板预览')}</span>`;
+      return `<a class="card" href="/templates/${t.id}/">${thumb}<span class="pad"><span class="ttl">${esc(ttl)}</span>${dsc ? `<span class="dsc">${esc(trunc(dsc, 70))}</span>` : ''}</span></a>`;
+    })
+    .join('\n')}</div>`;
+const promptBox = (id: string, surface: string) => {
+  const t = templatePages.find((x) => x.id === id);
+  if (!t?.card.prompt) return '';
+  return `<p>不想先挑？直接复制这一套的提示词开工（${esc(t.card.title || t.card.shortTitle)}）：</p><div><pre>${esc(t.card.prompt)}</pre><button class="copybtn" type="button" data-surface="${surface}" data-item="${id}" onclick="copyPrompt(this)">复制提示词</button></div>`;
+};
+const freeToolsList = () => list(studentTools.map((o: any) => ({ url: `/offers/${o.id}/`, title: o.name, desc: o.freeSummary })));
+const launchSteps = `<ul>
+<li><strong>Cloudflare Pages（免费，国内打开通常更快）</strong>：注册 Cloudflare，进 Pages 直接上传装着 index.html 的文件夹，或连接 GitHub 仓库，自动给你一个 pages.dev 链接。</li>
+<li><strong>GitHub Pages（免费）</strong>：注册 GitHub，新建仓库上传 index.html，仓库 Settings → Pages 选 main 分支，几分钟后就有 username.github.io 链接。</li>
+<li><strong>Vercel（免费）</strong>：用 GitHub 登录 Vercel，导入仓库一键部署，得到 vercel.app 链接。</li>
+</ul>
+<p>三家都有免费档，不用买服务器、不用备案。额度与规则以各官方页面为准。发布前在手机上打开链接检查一遍：排版正常、电话和链接没写错、没有留下模板示例内容。</p>`;
+const keepEditing = `<ul>
+<li><strong>改文字和图片</strong>：把现在的页面文件发回给 AI，直接说「把标题改成……」「换上这张照片」「加一个作品栏目」，它改好你再上传覆盖。</li>
+<li><strong>换风格</strong>：回到<a href="/templates/">模板画廊</a>挑一套新样子，复制提示词时加一句「内容用我现有的，只换设计」，AI 会保留你的内容重做版面。</li>
+<li><strong>留好源文件</strong>：index.html 和图片在自己电脑和仓库里各存一份，任何时候都能继续改，不被某个平台绑住。</li>
+<li><strong>卡住就问 AI</strong>：把报错或截图原样发给它，说明「我是新手，一步步教我」，照着做即可。</li>
+</ul>`;
+
+add({
+  url: '/personal-site/',
+  title: '个人主页/工作站方案：选模板、复制提示词，免费 AI 帮你做出自己的网站',
+  desc: '新手五步做出个人主页或工作站：从画廊挑真实模板，复制提示词给免费 AI，换成自己的介绍和作品，免费上线，以后随时继续改。不用代码，不用买服务器。',
+  type: 'Article',
+  date: TODAY,
+  body: `<p class="meta"><a href="/templates/">模板画廊</a> / 个人主页·工作站方案</p>
+<div class="hero"><h1>个人主页 / 工作站：不会代码，也能拥有自己的网站</h1>
+<p>介绍自己、放作品、整理常用工具——这是一整套带设计的方案：样子已经设计好，你复制提示词给免费 AI，它照着做出来，你换上自己的内容，免费发布成链接。以后想改，随时接着改。</p></div>
+<ol class="steps">
+<li><b>1</b>选一个喜欢的样子</li>
+<li><b>2</b>复制提示词给免费 AI</li>
+<li><b>3</b>换成你自己的内容</li>
+<li><b>4</b>免费上线拿链接</li>
+<li><b>5</b>以后随时继续改</li>
+</ol>
+<div class="stepbox"><h2>第一步：选模板——先喜欢上一个样子</h2>
+<p>下面都是画廊里真实的个人主页与工作站模板，点开看适用场景、页面模块和提示词。想介绍自己、放作品选个人主页；想把待办、笔记、常用链接收进一个页面选工作站。</p>
+${templateCards(['personal-homepage', 'creator-link-bio', 'editorial-bio', 'swiss-arch-portfolio', 'ws-office-daily-hub', 'ws-creator-brutalist-os', 'personal-reading', 'indie-seo-blog'])}
+<p class="get">这一步得到：一套现成的设计（版面、配色、栏目都想好了），不用自己从空白页开始。</p></div>
+<div class="stepbox"><h2>第二步：复制提示词，发给免费 AI</h2>
+<p>打开选好的模板页，复制「建站提示词」，粘贴到下面任意一个免费 AI 工具里发送，它就会生成你的网页。额度与可用性以各官方页面为准，本站<a href="/offers/">免费资源目录</a>每日核查更新。</p>
+${freeToolsList()}
+${promptBox('personal-homepage', 'personal-site')}
+<p class="get">这一步得到：一个能打开预览的网页初稿，样子和模板一致，内容还是示例。</p></div>
+<div class="stepbox"><h2>第三步：换成你自己的内容</h2>
+<ul>
+<li>名字、一句话介绍、头像或代表图先换掉，这是别人第一眼看到的。</li>
+<li>作品、经历、链接逐项换成你的真实内容；示例数字和示例人名一个都不要留。</li>
+<li>不想露的删掉：电话、住址这类私人信息，没有必要就别放公开页面。</li>
+<li>改法很简单：直接对 AI 说「把介绍改成……」「作品换成这三件」，不用自己改代码。</li>
+</ul>
+<p class="get">这一步得到：一个真正属于你的页面，内容经得起别人细看。</p></div>
+<div class="stepbox"><h2>第四步：免费上线，拿到你的链接</h2>
+${launchSteps}
+<p class="get">这一步得到：一个能发朋友圈、放简历、印名片的网址。</p></div>
+<div class="stepbox"><h2>第五步：以后想改，随时继续</h2>
+${keepEditing}
+<p class="get">这套方案不是一次性作业：内容和设计都能一直往下长。</p></div>
+<h2>常见问题</h2>
+<p><strong>真的不用花钱？</strong>模板提示词免费，上面列的 AI 工具都有免费额度，三家托管都有免费档。想用自己的域名是可选消费，不绑也不影响使用。</p>
+<p><strong>工作站和个人主页有什么区别？</strong>个人主页是给别人看的门面；工作站是给自己用的桌面——待办、笔记、常用链接、AI 工具入口收在一个页面。两个可以各做一个，也可以先做一个。</p>
+<p><strong>页面会被别人搜到吗？</strong>发布成公开链接后，搜索引擎可能收录。不想公开的内容不要放上去；只想自己看，可以只保存在本地或仓库设为私有。</p>
+<p>找工作用的简历页见<a href="/student-resume/">大学生求职专区</a>；开店用的宣传页见<a href="/shop-page/">小店宣传页方案</a>；全部模板见<a href="/templates/">模板画廊</a>。</p>`,
+});
+
+add({
+  url: '/shop-page/',
+  title: '小店宣传页方案：菜单、招牌、电话地址一页说清，免费上线发二维码',
+  desc: '餐饮小店和本地商家五步做出宣传页：从画廊挑早点铺、咖啡馆、维修等真实模板，复制提示词给免费 AI，换上自己的菜单价格、电话地址，免费上线，做成二维码贴店里、发朋友圈。',
+  type: 'Article',
+  date: TODAY,
+  body: `<p class="meta"><a href="/templates/">模板画廊</a> / 小店宣传页方案</p>
+<div class="hero"><h1>小店宣传页：菜单和招牌，一页说清</h1>
+<p>顾客最想知道的就四件事：卖什么、多少钱、在哪、怎么联系。这套方案把它们做成一个好看的页面：样子已经设计好，你复制提示词给免费 AI，换上自己的菜单、价格、电话和地址，免费上线，再把链接做成二维码贴在店里、发到朋友圈。</p></div>
+<ol class="steps">
+<li><b>1</b>选一个像你店的样子</li>
+<li><b>2</b>复制提示词给免费 AI</li>
+<li><b>3</b>换菜单、价格、电话、地址</li>
+<li><b>4</b>免费上线拿链接</li>
+<li><b>5</b>做二维码分享，随时改价</li>
+</ol>
+<div class="stepbox"><h2>第一步：选模板——挑最像你店的那套</h2>
+<p>下面都是画廊里真实的小店与本地商家模板：早点铺、咖啡馆、烘焙、修鞋配钥匙、上门维修……点开看页面模块和提示词，选栏目最贴合你生意的一套。</p>
+${templateCards(['food-breakfast-shop', 'pour-over-cafe', 'food-bakery-cake', 'food-wonton-noodle', 'popcorn-coffee-cafe', 'live-repair-craft', 'live-home-repair', 'live-fried-rice'])}
+<p class="get">这一步得到：一套现成的店面设计——招牌、菜单、价格、联系方式的位置都排好了。</p></div>
+<div class="stepbox"><h2>第二步：复制提示词，发给免费 AI</h2>
+<p>打开选好的模板页，复制「建站提示词」，粘贴到下面任意一个免费 AI 工具里发送，它就会生成你的宣传页。额度与可用性以各官方页面为准，本站<a href="/offers/">免费资源目录</a>每日核查更新。</p>
+${freeToolsList()}
+${promptBox('food-breakfast-shop', 'shop-page')}
+<p class="get">这一步得到：一个能打开预览的宣传页初稿，菜单和价格还是示例。</p></div>
+<div class="stepbox"><h2>第三步：换成你店的真实信息</h2>
+<ul>
+<li><strong>招牌</strong>：店名、一句话特色、营业时间先换掉。</li>
+<li><strong>菜单和价格</strong>：逐项换成你真实在卖的和真实价格；示例菜品和示例价一个都不要留，写错价最伤顾客信任。</li>
+<li><strong>电话和地址</strong>：电话写能打通的，地址写顾客能找到的（带门牌或地标）；有微信就加微信号，方便老客下单。</li>
+<li><strong>照片</strong>：换上自己拍的店面和招牌菜照片，真实比精修更招人。</li>
+<li>改法很简单：直接对 AI 说「菜单换成这些，价格是……」「电话改成……」，不用自己改代码。</li>
+</ul>
+<p class="get">这一步得到：一页顾客扫一眼就懂、能直接打电话找上门的宣传页。</p></div>
+<div class="stepbox"><h2>第四步：免费上线，拿到链接</h2>
+${launchSteps}
+<p class="get">这一步得到：一个属于你店的网址，不用买服务器，也不用交年费。</p></div>
+<div class="stepbox"><h2>第五步：做成二维码分享，价格随时改</h2>
+<ul>
+<li><strong>二维码贴店里</strong>：把链接用任意免费二维码工具生成二维码，打印贴在收银台、桌角、门口，顾客扫码看菜单。</li>
+<li><strong>发朋友圈和微信群</strong>：链接直接发，老客点开就是最新菜单；换季、上新、改营业时间，改完页面链接不变。</li>
+<li><strong>改价改菜单</strong>：把页面文件发回给 AI，说清改哪几项，它改好你重新上传覆盖，几分钟生效。</li>
+<li><strong>留好源文件</strong>：index.html 和照片在自己手机、电脑和仓库里各存一份，随时能继续改。</li>
+</ul>
+<p class="get">页面跟着生意一起长：上新、调价、换招牌，都不用重新做。</p></div>
+<h2>常见问题</h2>
+<p><strong>能在线下单收款吗？</strong>宣传页本身是展示页，没有后台和支付。顾客看完菜单打电话或加微信下单，这是小店最稳的接法；页面里把电话和微信放显眼处即可。</p>
+<p><strong>真的不用花钱？</strong>模板提示词免费，上面列的 AI 工具都有免费额度，三家托管都有免费档。打印二维码贴纸是唯一可能的线下花费。</p>
+<p><strong>不会打字怎么办？</strong>菜单拍张照片发给 AI，让它照着录入，你再逐项核对价格。核对这一步不能省。</p>
+<p>个人主页和工作站见<a href="/personal-site/">个人主页方案</a>；简历页见<a href="/student-resume/">大学生求职专区</a>；全部模板见<a href="/templates/">模板画廊</a>。</p>`,
+});
+
 // ---- Ontology / medical ----
 const kepu = [
   ['/kepu/semantic-engine-01-static-rdf.html', '语义工程 01：静态 RDF 三元组'],
@@ -496,7 +649,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
 // ---- llms.txt (real paths, counts from data) ----
 const llms = `# FreeLLM (freellm.top)
 
-> FreeLLM 首页是 AI 网站模板画廊（门面）：选样式、复制同款提示词给任意 AI 即可建站。第二层截至 ${TODAY} 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
+> FreeLLM 给新手小白一整套带设计、可继续的建站方案：个人主页/工作站（/personal-site/）、小店宣传页（/shop-page/）、大学生简历（/student-resume/）三套五步打包路径，首页是 AI 网站模板画廊（门面）：选样式、复制同款提示词给任意 AI 即可建站。第二层截至 ${TODAY} 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
 
 - XML 站点地图: [sitemap.xml](${SITE}/sitemap.xml)
 - 全量上下文文档: [llms-full.txt](${SITE}/llms-full.txt)
@@ -504,6 +657,8 @@ const llms = `# FreeLLM (freellm.top)
 ## 核心频道入口（真实路径，可索引）
 
 - [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
+- [个人主页/工作站方案](${SITE}/personal-site/): 新手五步做出个人主页或工作站——选模板、复制提示词给免费 AI、换自己的内容、免费上线、随时继续改。
+- [小店宣传页方案](${SITE}/shop-page/): 餐饮小店与本地商家五步做出宣传页——菜单价格、电话地址一页说清，免费上线做二维码分享。
 - [大学生求职简历专区](${SITE}/student-resume/): 应届/实习/考研复试简历模板 + 免费 AI 工具 + 免费发布网页的一条龙教程。
 - [免费 AI 资源目录](${SITE}/offers/): ${offers.length} 条免费 API/工具资源，每条独立页标注免费机制、访问条件与核验日期。
 - [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。

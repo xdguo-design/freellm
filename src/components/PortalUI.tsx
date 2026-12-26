@@ -1582,6 +1582,15 @@ export function PortalShell({
             <button type="button" onClick={() => onNavigate('skills')} className="hover:text-light-primary">
               {t('进阶 · 风格与特效', 'Advanced · Effects')}
             </button>
+            <a href="/personal-site/" className="hover:text-light-primary">
+              {t('个人主页方案', 'Personal Site Plan')}
+            </a>
+            <a href="/shop-page/" className="hover:text-light-primary">
+              {t('小店宣传页方案', 'Shop Page Plan')}
+            </a>
+            <a href="/student-resume/" className="hover:text-light-primary">
+              {t('大学生简历专区', 'Student Resume')}
+            </a>
             <button type="button" onClick={() => onNavigate('vps')} className="hover:text-light-primary">
               {t('免费上线', 'Launch Free')}
             </button>
