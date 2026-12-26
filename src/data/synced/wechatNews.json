@@ -5,11 +5,24 @@
     "account": "freellm 每日",
     "publishedAt": "2026-12-26T09:00:00+08:00",
     "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-    "summary": "inclusionAI 原生多模态 MoE，文本/图片/视频输入、1M 上下文，MIT 开放；FP8 权重约 567GB，需 8×H200/B200 级节点自部署，无托管免费 API。",
+    "summary": "inclusionAI 原生多模态 MoE（560B 总参 / 25B 激活），支持图文/视频与 1M 上下文，MIT 开放；FP8 权重约 567GB，无托管免费 API；官方付费 API 输入 ¥2.2 / 输出 ¥8.8 每百万 tokens（缓存 ¥0.22），Artificial Analysis 综合分 41（略高于 DeepSeek V4.1 Flash 1214 的 40）。补充来源：https://www.unite.ai/ant-group-releases-ling-3-3-flash-for-multimodal-agentic-workflows/ 、https://artificialanalysis.ai/models/ling-3-3-flash",
     "tags": [
       "蚂蚁",
       "开源",
       "免费模型"
+    ]
+  },
+  {
+    "id": "daily:20261226-gemini-3-8-flash-pricing",
+    "title": "提醒：Gemini 3.8 Flash 付费层 2027-01-01 起翻倍涨价",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T09:00:00+08:00",
+    "url": "https://pecollective.com/blog/free-llm-api-tiers-compared-2026/",
+    "summary": "2027-01-01 生效：标准输入将从 $0.75 翻倍涨至 $1.50，输出从 $3.75 翻倍涨至 $7.50（含思考 token），缓存价格同步翻倍；免费层仍以 AI Studio 控制台限速为准。补充来源：https://levelup.gitconnected.com/gemini-pricing-doubled-on-december-1-the-old-rate-was-always-called-introductory-c50044830a31",
+    "tags": [
+      "Google",
+      "Gemini",
+      "涨价提醒"
     ]
   },
   {

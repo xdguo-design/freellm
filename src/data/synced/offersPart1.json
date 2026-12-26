@@ -10,8 +10,8 @@
       "api",
       "free"
     ],
-    "freeSummary": "权重 2026-12-24/25 在 Hugging Face 开放（inclusionAI/Ling-3.3-flash，MIT 许可证），原生多模态 MoE，支持文本/图片/视频输入、1M 上下文；无托管免费 API，需自部署（官方配方 8×H200/B200 或 4×GB300）",
-    "why": "MIT 许可证商用最干净；但 FP8 权重约 567GB，普通显卡跑不了，适合有整节点算力者",
+    "freeSummary": "权重 2026-12-24/25 在 Hugging Face 开放（inclusionAI/Ling-3.3-flash，MIT 许可证），原生多模态 MoE，支持文本/图片/视频输入、1M 上下文；无托管免费 API，需自部署（官方配方 8×H200/B200 或 4×GB300）；官方付费 API：输入 ¥2.2 / 输出 ¥8.8 每百万 tokens（缓存 ¥0.22）",
+    "why": "MIT 许可证商用最干净；Artificial Analysis 综合分 41（略高于 DeepSeek V4.1 Flash 1214 的 40）。但 FP8 权重约 567GB，普通显卡跑不了，适合有整节点算力者或直接调用低价官方 API。参考：unite.ai / artificialanalysis.ai/models/ling-3-3-flash",
     "validity": "权重长期开放 · MIT 许可证",
     "access": "Hugging Face / ModelScope 下载；SGLang/vLLM 自部署",
     "originCountry": "International",
@@ -142,7 +142,7 @@
       "free"
     ],
     "freeSummary": "免费层（免绑卡）：Flash / Flash-Lite 等模型输入输出免费，具体 RPM/RPD 以 AI Studio 控制台为准（官方不公布文本模型数字）",
-    "why": "Google Gemini API 官方价格页将免费层的输入、输出和上下文缓存价格列为免费，免海外信用卡即可在 AI Studio 创建 Key。该免费层仍有 RPM/RPD 速率限制，且数据可能用于改进产品。",
+    "why": "Google Gemini API 官方价格页将免费层的输入、输出和上下文缓存价格列为免费，免海外信用卡即可在 AI Studio 创建 Key。该免费层仍有 RPM/RPD 速率限制，且数据可能用于改进产品。【2027-01-01 涨价提醒】付费层标准输入将从 $0.75 翻倍至 $1.50、输出从 $3.75 翻倍至 $7.50（含思考 token），缓存价格同步翻倍（来源：pecollective.com / levelup.gitconnected.com）。",
     "validity": "长期永久免费层 · 限速规则以官方控制台为准",
     "access": "Google 账号（免信用卡）；需稳定海外网络出口",
     "originCountry": "International",
@@ -150,12 +150,13 @@
     "registerUrl": "https://aistudio.google.com/",
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
     "curlExample": "curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent --header \"x-goog-api-key: $GEMINI_API_KEY\" --header 'Content-Type: application/json' -X POST --data '{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}]}]}'",
-    "lastVerifiedAt": "2026-12-23",
+    "lastVerifiedAt": "2026-12-26",
     "rankingScore": 53.5,
     "badges": [
       "永久免费层",
       "1M 上下文",
-      "免信用卡"
+      "免信用卡",
+      "2027-01-01 付费层翻倍"
     ]
   },
   {

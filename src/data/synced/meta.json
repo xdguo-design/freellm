@@ -10,8 +10,8 @@
   },
   "dailyHeadline": {
     "date": "2026-12-26",
-    "titleZh": "2026年12月26日：蚂蚁 Ling-3.3-flash（MIT）与腾讯 Hy4.1 Flash 开放权重，免费 API 额度无变化",
-    "summaryZh": "今日核查（官方模型卡）：蚂蚁 inclusionAI Ling-3.3-flash 560B/25B 激活、1M 上下文、MIT 许可证开放权重（需整节点自部署，无托管免费 API）；腾讯混元 Hy4.1 Flash 220B/约12B 激活、1M 上下文开放权重（含 INT4，Tencent Hy License）。OpenRouter :free 与 Groq 免费层额度与昨日一致；Devin $200 额度仍可领至 2027-01-03。"
+    "titleZh": "2026年12月26日：蚂蚁 Ling-3.3-flash（MIT）补齐 API 定价与跑分，Gemini 3.8 Flash 2027-01-01 涨价提醒",
+    "summaryZh": "今日核查：蚂蚁 inclusionAI Ling-3.3-flash 560B/25B 激活、支持图文/视频与 1M 上下文、MIT 开放权重（需整节点自部署，无托管免费 API），官方 API 定价输入 ¥2.2 / 输出 ¥8.8 每百万 tokens（缓存 ¥0.22），Artificial Analysis 综合分 41（略高于 DeepSeek V4.1 Flash 1214 的 40）。另提醒：Gemini 3.8 Flash 付费层 2027-01-01 起翻倍（输入 $0.75→$1.50、输出 $3.75→$7.50 含思考 token，缓存同步翻倍）。OpenRouter :free 与 Groq 免费层额度与昨日一致；Devin $200 额度仍可领至 2027-01-03。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
