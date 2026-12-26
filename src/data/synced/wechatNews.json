@@ -1,5 +1,44 @@
 [
   {
+    "id": "daily:20261226-ling33",
+    "title": "蚂蚁 Ling-3.3-flash 开放权重：560B/25B 激活，MIT 许可证",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T09:00:00+08:00",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "summary": "inclusionAI 原生多模态 MoE，文本/图片/视频输入、1M 上下文，MIT 开放；FP8 权重约 567GB，需 8×H200/B200 级节点自部署，无托管免费 API。",
+    "tags": [
+      "蚂蚁",
+      "开源",
+      "免费模型"
+    ]
+  },
+  {
+    "id": "daily:20261226-hy41",
+    "title": "腾讯混元 Hy4.1 Flash 开放权重：220B/12B 激活，含 INT4 版",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T09:00:00+08:00",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash",
+    "summary": "12 月 24 日在 HF/ModelScope/AtomGit 开放，1M 上下文、文本+图像输入；Tencent Hy License，大型 MaaS 商用需单独授权，API 付费非免费层。",
+    "tags": [
+      "腾讯混元",
+      "开源",
+      "免费模型"
+    ]
+  },
+  {
+    "id": "daily:20261226-nvidia-nano",
+    "title": "英伟达开源 nano-code2video：代码生成可编辑 Blender 3D 场景",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T09:00:00+08:00",
+    "url": "https://kakue.top/posts/daily/2026-12-26-ai-daily/",
+    "summary": "12 月 25 日宣布开源 nano-code2video 与配套 nano-skill，场景以代码和资产文件组织、便于后续修改；演示成本数字为团队口径。",
+    "tags": [
+      "英伟达",
+      "Agent",
+      "开源"
+    ]
+  },
+  {
     "id": "daily:20261225-nochange",
     "title": "12月25日免费模型核查：额度无实质变化，Devin $200 仍可领",
     "account": "freellm 每日",

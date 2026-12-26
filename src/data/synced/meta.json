@@ -1,17 +1,17 @@
 {
   "syncedFrom": "https://github.com/xdguo-design/freellm",
-  "syncedAt": "2026-12-25",
+  "syncedAt": "2026-12-26",
   "stats": {
-    "totalOffers": 44,
+    "totalOffers": 46,
     "totalCuratedModels": 29,
     "totalSkills": 98,
     "totalFeaturedAgents": 16,
     "totalLatencyEndpoints": 20
   },
   "dailyHeadline": {
-    "date": "2026-12-25",
-    "titleZh": "2026年12月25日：免费模型额度无实质变化，Devin $200 额度仍可领至 2027-01-03",
-    "summaryZh": "今日核查：OpenRouter :free（20 RPM，50/日，累计购 $10 额度后 1,000/日）与 Groq 免费层（10 RPM、100 次/日、200K tokens/日）无变化；Devin「Free with ChatGPT」$200 Cloud 额度仍可领取，2027-01-03 前领取、30 天有效、需 GitHub、无需绑卡。无新免费模型上线，不凑数发帖。"
+    "date": "2026-12-26",
+    "titleZh": "2026年12月26日：蚂蚁 Ling-3.3-flash（MIT）与腾讯 Hy4.1 Flash 开放权重，免费 API 额度无变化",
+    "summaryZh": "今日核查（官方模型卡）：蚂蚁 inclusionAI Ling-3.3-flash 560B/25B 激活、1M 上下文、MIT 许可证开放权重（需整节点自部署，无托管免费 API）；腾讯混元 Hy4.1 Flash 220B/约12B 激活、1M 上下文开放权重（含 INT4，Tencent Hy License）。OpenRouter :free 与 Groq 免费层额度与昨日一致；Devin $200 额度仍可领至 2027-01-03。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
