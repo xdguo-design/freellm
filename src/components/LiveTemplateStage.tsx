@@ -5,6 +5,8 @@ const Cad3dViewerStage = lazy(() => import('./Cad3dViewerStage').then((m) => ({ 
 const Showcase3dFashion = lazy(() => import('./liveTemplateStage/Showcase3dFashion').then((m) => ({ default: m.Showcase3dFashion })));
 const Showcase3dCar = lazy(() => import('./liveTemplateStage/Showcase3dCar').then((m) => ({ default: m.Showcase3dCar })));
 const Showcase3dHouse = lazy(() => import('./liveTemplateStage/Showcase3dHouse').then((m) => ({ default: m.Showcase3dHouse })));
+const CreatorComicStudioDemo = lazy(() => import('./liveTemplateStage/CreatorMediaDemos').then((m) => ({ default: m.CreatorComicStudioDemo })));
+const CreatorAiMusicDemo = lazy(() => import('./liveTemplateStage/CreatorMediaDemos').then((m) => ({ default: m.CreatorAiMusicDemo })));
 
 const STAGE_3D_FALLBACK = (
   <div className="w-full h-full flex items-center justify-center rounded-xl bg-slate-900/10 text-xs text-slate-500">
@@ -169,6 +171,18 @@ export function LiveTemplateStage({
       return (
         <Suspense fallback={STAGE_3D_FALLBACK}>
           <Showcase3dHouse />
+        </Suspense>
+      );
+    case 'creator-comic-studio':
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <CreatorComicStudioDemo deviceMode={deviceMode} />
+        </Suspense>
+      );
+    case 'creator-ai-music-lab':
+      return (
+        <Suspense fallback={STAGE_3D_FALLBACK}>
+          <CreatorAiMusicDemo deviceMode={deviceMode} />
         </Suspense>
       );
     default:
