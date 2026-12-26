@@ -222,8 +222,11 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       );
     });
     if (!q && activeAisle === 'featured') {
+      // Beginner-first: in-house medical products sink below curated templates
+      // on the default view (still visible under the medical aisle).
       return [...list].sort(
         (a, b) =>
+          Number(Boolean(a.ownProductIcon)) - Number(Boolean(b.ownProductIcon)) ||
           Number(isTemplateNew(b)) - Number(isTemplateNew(a)) ||
           Number(Boolean(b.featured)) - Number(Boolean(a.featured))
       );
@@ -380,16 +383,23 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Ultra-compact gallery header — zero clutter, immediately showcases Row 1 */}
-      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
-        <div className="flex flex-col gap-1 min-w-0">
-          <h1 className="font-headline text-[26px] leading-[1.2] md:text-[34px] font-semibold text-slate-900 tracking-tight text-balance">
-            {t('先喜欢上一个样子，再把它变成你的。', 'Pick a look you love, then make it yours.')}
+      {/* Beginner-first hero: outcome promise + goal entries + 3-step path */}
+      <section className="flex flex-col gap-5 pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="flex flex-col gap-1.5 min-w-0">
+          <h1 className="font-headline text-[28px] leading-[1.2] md:text-[38px] font-semibold text-slate-900 tracking-tight text-balance">
+            {t('不会代码，也能拥有自己的网站', 'No code needed — own your own website')}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm md:text-[15px] text-slate-600 text-pretty">
+            {t(
+              '先喜欢上一个样子，再把它变成你的。个人主页、工作站、简历、小店宣传页——选好设计，复制提示词给免费 AI，改成自己的内容，免费上线，以后想改随时继续。',
+              'Pick a look you love, then make it yours. Personal sites, workstations, resumes and shop pages — choose a design, copy the prompt to a free AI, swap in your content, launch free, and keep editing anytime.'
+            )}
+          </p>
+          <p className="text-xs text-slate-400 tabular-nums">
             {lang === 'en'
-              ? `${VETTED_TEMPLATES.length} verified templates (${liveDemoCount} with live interactive demos). Click any card to preview palettes and copy prompts.`
-              : `共 ${VETTED_TEMPLATES.length} 套图文核验卡片（含 ${liveDemoCount} 套可在线互动样板），点开即可查看详情、试穿配色并复制同款提示词。`}
+              ? `${VETTED_TEMPLATES.length} verified templates (${liveDemoCount} with live interactive demos).`
+              : `共 ${VETTED_TEMPLATES.length} 套图文核验模板（含 ${liveDemoCount} 套可在线互动样板）`}
           </p>
         </div>
 
@@ -414,6 +424,90 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             <span>{t('随便看看', 'Surprise me')}</span>
           </button>
         </div>
+        </div>
+
+        {/* Three goal entries: start from what you want to make */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {(
+            [
+              {
+                icon: 'home',
+                title: t('个人主页 / 工作站', 'Personal site / workstation'),
+                desc: t('介绍自己、放作品、做自己的小站', 'Introduce yourself, show work, build your hub'),
+                action: () => {
+                  setActiveAisle('life-personal');
+                  setActiveStage('all');
+                  document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                },
+              },
+              {
+                icon: 'storefront',
+                title: t('小店宣传页', 'Shop promo page'),
+                desc: t('餐饮小店、本地商家，菜单和招牌页', 'Menus and storefront pages for local shops'),
+                action: () => {
+                  setActiveAisle('business');
+                  setActiveStage('all');
+                  document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                },
+              },
+            ] as const
+          ).map((goal) => (
+            <button
+              key={goal.title}
+              type="button"
+              onClick={goal.action}
+              className="group flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm transition-colors hover:border-light-primary min-w-0"
+            >
+              <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
+                <AppIcon name={goal.icon} className="text-[19px]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary">
+                  {goal.title}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{goal.desc}</span>
+              </span>
+              <span aria-hidden="true" className="ml-auto shrink-0 text-slate-400 group-hover:text-light-primary">→</span>
+            </button>
+          ))}
+          <a
+            href="/student-resume/"
+            className="group flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm transition-colors hover:border-light-primary min-w-0"
+          >
+            <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
+              <AppIcon name="description" className="text-[19px]" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-title text-[15px] font-semibold text-slate-900 group-hover:text-light-primary">
+                {t('简历 / 作品集', 'Resume / portfolio')}
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                {t('大学生求职一条龙：模板到免费发布', 'Student career path: template to free publishing')}
+              </span>
+            </span>
+            <span aria-hidden="true" className="ml-auto shrink-0 text-slate-400 group-hover:text-light-primary">→</span>
+          </a>
+        </div>
+
+        {/* 3-step path strip */}
+        <ol className="flex flex-col gap-2 rounded-xl border border-sj-outline-variant bg-white/70 px-4 py-3 text-[13px] text-slate-600 sm:flex-row sm:items-center sm:gap-3">
+          {[
+            t('选一个喜欢的样子', 'Pick a look you love'),
+            t('复制提示词，发给免费 AI', 'Copy the prompt to a free AI'),
+            t('改成自己的内容，免费上线', 'Swap in your content, launch free'),
+          ].map((step, i) => (
+            <li key={step} className="flex items-center gap-2 min-w-0">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-light-primary text-[11px] font-bold text-white tabular-nums">
+                {i + 1}
+              </span>
+              <span className="font-medium text-slate-700">{step}</span>
+              {i < 2 && <span aria-hidden="true" className="hidden text-slate-300 sm:inline">→</span>}
+            </li>
+          ))}
+          <li className="text-xs text-slate-400 sm:ml-auto">
+            {t('不用买服务器 · 以后想改随时继续', 'No server to buy · keep editing anytime')}
+          </li>
+        </ol>
       </section>
 
       {/* Clean category bar matching reference screenshot */}
@@ -761,8 +855,8 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
               {t(
-                '包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与右上角「我的起飞包」实时同步。',
-                'Switch palettes, pick feature blocks, AI copilot, and storage — synced live with My Pack in the header.'
+                '包含主题色板切换、功能积木勾选、AI 搭档与存储策略配置，与右上角「我的建站方案」实时同步。',
+                'Switch palettes, pick feature blocks, AI copilot, and storage — synced live with My Site Plan in the header.'
               )}
             </p>
           </div>

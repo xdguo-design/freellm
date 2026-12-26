@@ -23,6 +23,7 @@ import {
   SKILL_SHOWCASE_IMAGES,
 } from '../utils/mediaRegistry';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
+import { useI18n } from '../contexts/I18nContext';
 
 const ROUTE_TEXT: Record<'tokyo' | 'sg' | 'lax', string> = {
   tokyo: '当前选中：Tokyo CN2 GIA · 晚高峰 RTT 38ms · 丢包 0.1%',
@@ -104,6 +105,7 @@ export function VpsView({
   wechatLinks: WeChatLinkEntry[];
   onOpenPoolManager?: () => void;
 }) {
+  const { t } = useI18n();
   const [regionFilter, setRegionFilter] = useState<'all' | 'global' | 'cn'>('all');
   const [activeHost, setActiveHost] = useState<SjDeployHost | null>(null);
   const [artFilter, setArtFilter] = useState<'all' | 'original' | 'external'>('all');
@@ -180,6 +182,63 @@ export function VpsView({
 
   return (
     <>
+      {/* Beginner first: free launch in 3 steps, no server to buy */}
+      <section
+        aria-label={t('免费上线你的页面', 'Launch your page for free')}
+        className="rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 p-5 md:p-6 shadow-sm flex flex-col gap-4"
+      >
+        <div className="flex flex-col gap-1">
+          <h2 className="font-headline text-2xl text-light-on-surface tracking-tight">
+            {t('免费上线你的页面，不用买服务器', 'Launch your page free — no server to buy')}
+          </h2>
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            {t(
+              '个人主页、简历、宣传页都是静态页面，下面三家都有免费档，选一家就够。VPS 和延迟测速是进阶内容，在页面下方，不看也不影响上线。',
+              'Personal sites, resumes and promo pages are static — any of these three free tiers is enough. VPS and latency tests are advanced material further down; skip them freely.'
+            )}
+          </p>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {[
+            {
+              title: t('① 选一家免费托管', '1. Pick a free host'),
+              desc: t(
+                'GitHub Pages、Cloudflare Pages、Vercel 三选一，注册免费账号。国内打开优先 Cloudflare Pages。',
+                'GitHub Pages, Cloudflare Pages or Vercel — create a free account. Cloudflare Pages usually opens fastest in China.'
+              ),
+            },
+            {
+              title: t('② 上传或连接你的页面', '2. Upload or connect your page'),
+              desc: t(
+                '把 AI 生成的 index.html 上传，或把 GitHub 仓库连上，平台自动发布，不用写命令。',
+                'Upload the index.html your AI made, or connect your GitHub repo — it publishes automatically, no commands.'
+              ),
+            },
+            {
+              title: t('③ 拿到链接，发给别人', '3. Get your link and share it'),
+              desc: t(
+                '平台会给一个免费链接（如 username.github.io），发朋友圈、印二维码都可以。改完重新上传，链接不变。',
+                'You get a free link (e.g. username.github.io) to share or print as a QR code. Re-upload to update; the link stays.'
+              ),
+            },
+          ].map((step) => (
+            <li key={step.title} className="rounded-lg bg-sj-surface-low border border-sj-outline-variant/70 p-4 min-w-0">
+              <p className="font-title text-[15px] font-semibold text-light-on-surface">{step.title}</p>
+              <p className="mt-1 font-body text-xs leading-relaxed text-light-on-surface-variant">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <div>
+          <button
+            type="button"
+            onClick={() => scrollTo('section-free-hosting')}
+            className="px-4 py-2 rounded-lg bg-light-primary text-white font-label text-xs whitespace-nowrap"
+          >
+            {t('看三家免费托管怎么选 ↓', 'Compare the free hosts ↓')}
+          </button>
+        </div>
+      </section>
+
       {/* SJ.HTML Deploy Dual-Column Hero */}
       <section className="rounded-xl bg-light-surface-container-lowest/95 border border-sj-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
