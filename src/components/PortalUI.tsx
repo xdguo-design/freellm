@@ -1119,7 +1119,7 @@ export function PortalShell({
     }
   }, [searchOpen]);
 
-  const isMoreActive = activePage === 'skills' || activePage === 'vps' || activePage === 'ontology';
+  const isMoreActive = activePage === 'models' || activePage === 'agents' || activePage === 'skills' || activePage === 'ontology';
 
   const navLinkClass = (active: boolean) =>
     `whitespace-nowrap shrink-0 font-label text-label-lg py-5 border-b-2 transition-colors duration-100 ${
@@ -1177,25 +1177,26 @@ export function PortalShell({
             </button>
             <button
               type="button"
-              aria-current={activePage === 'models' ? 'page' : undefined}
+              title={t('一步步选好样式、功能和免费上线方式', 'Pick style, features and free hosting step by step')}
               onClick={() => {
                 setMoreOpen(false);
-                onNavigate('models');
+                onNavigate('home', 'site-builder');
               }}
-              className={navLinkClass(activePage === 'models')}
+              className={navLinkClass(false)}
             >
-              {t('模型介绍', 'Models')}
+              {t('建站方案', 'Site Plan')}
             </button>
             <button
               type="button"
-              aria-current={activePage === 'agents' ? 'page' : undefined}
+              aria-current={activePage === 'vps' ? 'page' : undefined}
+              title={t('不用买服务器，把页面免费发到网上', 'Put your page online free — no server to buy')}
               onClick={() => {
                 setMoreOpen(false);
-                onNavigate('agents');
+                onNavigate('vps');
               }}
-              className={navLinkClass(activePage === 'agents')}
+              className={navLinkClass(activePage === 'vps')}
             >
-              {t('教程与技巧', 'Guides')}
+              {t('免费上线', 'Launch Free')}
             </button>
 
             <div
@@ -1211,7 +1212,7 @@ export function PortalShell({
                 onClick={() => setMoreOpen((v) => !v)}
                 className={`inline-flex items-center gap-1 ${navLinkClass(isMoreActive)}`}
               >
-                <span>{t('更多', 'More')}</span>
+                <span>{t('进阶', 'Advanced')}</span>
                 <AppIcon
                   name="expand_more"
                   className={`text-[16px] transition-transform ${
@@ -1221,13 +1222,14 @@ export function PortalShell({
               </button>
 
               {moreOpen && (
-                <div role="menu" aria-label={t('更多栏目', 'More sections')} className="absolute right-0 lg:left-0 top-full pt-1.5 w-48 z-50">
+                <div role="menu" aria-label={t('进阶栏目（给开发者和进阶用户）', 'Advanced sections')} className="absolute right-0 lg:left-0 top-full pt-1.5 w-56 z-50">
                   <div className="rounded-lg bg-light-surface-container-lowest border border-sj-outline-variant shadow-xl py-1.5 flex flex-col">
                     {(
                       [
+                        { id: 'models', icon: 'neurology', label: t('模型介绍 · 免费额度', 'Models · free tiers') },
+                        { id: 'agents', icon: 'menu_book', label: t('教程与技巧 · AI 助手', 'Guides · AI agents') },
                         { id: 'skills', icon: 'auto_awesome', label: t('风格与特效', 'Effects & Skills') },
-                        { id: 'vps', icon: 'cloud_upload', label: t('上线部署', 'Deploy') },
-                        { id: 'ontology', icon: 'menu_book', label: t('AI 知识库', 'Knowledge Base') },
+                        { id: 'ontology', icon: 'account_tree', label: t('AI 知识库', 'Knowledge Base') },
                       ] as const
                     ).map((item) => {
                       const active = activePage === item.id;
@@ -1302,13 +1304,14 @@ export function PortalShell({
               <button
                 type="button"
                 onClick={onOpenRecipeDrawer}
+                title={t('你选好的样式、提示词和上线方式都在这里', 'Your chosen style, prompt and launch plan live here')}
                 className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-92 transition-opacity font-label text-label-sm sm:text-label-md whitespace-nowrap shrink-0"
               >
                 <AppIcon name="inventory_2" className="text-[16px] sm:text-[17px]" />
                 <span className="hidden sm:inline">
-                  {recipeCount > 0 ? t('我的起飞包', 'My Pack') : t('示例起飞包', 'Starter Pack')}
+                  {recipeCount > 0 ? t('我的建站方案', 'My Site Plan') : t('示例建站方案', 'Sample Site Plan')}
                 </span>
-                <span className="sm:hidden">{t('起飞包', 'Pack')}</span>
+                <span className="sm:hidden">{t('建站方案', 'Plan')}</span>
                 {recipeCount > 0 && (
                   <span className="font-mono text-[11px] sm:text-[12px] tabular-nums opacity-90">({recipeCount})</span>
                 )}
@@ -1333,13 +1336,54 @@ export function PortalShell({
             aria-label={t('移动端导航', 'Mobile navigation')}
             className="md:hidden px-4 pb-4 pt-2 border-t border-sj-outline-variant bg-light-surface-container-lowest flex flex-col gap-1.5"
           >
+            <p className="px-3 pt-1 text-xs font-semibold text-light-on-surface-variant">
+              {t('新手主线', 'Start here')}
+            </p>
             {(
               [
-                { id: 'home', label: t('画廊', 'Gallery'), icon: 'dashboard' },
-                { id: 'models', label: t('模型介绍', 'Models'), icon: 'neurology' },
-                { id: 'agents', label: t('教程与技巧', 'Guides'), icon: 'menu_book' },
+                { id: 'home', label: t('画廊 · 选样子', 'Gallery · pick a look'), icon: 'dashboard' },
+                { id: 'vps', label: t('免费上线 · 不用买服务器', 'Launch free · no server needed'), icon: 'cloud_upload' },
+              ] as const
+            ).map((item) => {
+              const active = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onNavigate(item.id);
+                  }}
+                  className={`flex items-center gap-2.5 px-3 py-2.5 rounded text-left font-label text-label-lg ${
+                    active
+                      ? 'bg-sj-primary-container text-sj-on-primary-container'
+                      : 'text-light-on-surface-variant hover:bg-sj-surface-low'
+                  }`}
+                >
+                  <AppIcon name={item.icon} className="text-[18px]" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigate('home', 'site-builder');
+              }}
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded text-left font-label text-label-lg text-light-on-surface-variant hover:bg-sj-surface-low"
+            >
+              <AppIcon name="tune" className="text-[18px]" />
+              <span>{t('建站方案 · 一步步选好', 'Site plan · step by step')}</span>
+            </button>
+            <p className="px-3 pt-2 text-xs font-semibold text-light-on-surface-variant">
+              {t('进阶（开发者 / 进阶用户）', 'Advanced')}
+            </p>
+            {(
+              [
+                { id: 'models', label: t('模型介绍 · 免费额度', 'Models · free tiers'), icon: 'neurology' },
+                { id: 'agents', label: t('教程与技巧 · AI 助手', 'Guides · AI agents'), icon: 'menu_book' },
                 { id: 'skills', label: t('风格与特效', 'Effects & Skills'), icon: 'auto_awesome' },
-                { id: 'vps', label: t('上线部署', 'Deploy'), icon: 'cloud_upload' },
                 { id: 'ontology', label: t('AI 知识库', 'Knowledge Base'), icon: 'account_tree' },
               ] as const
             ).map((item) => {
@@ -1530,19 +1574,19 @@ export function PortalShell({
               {t('画廊', 'Gallery')}
             </button>
             <button type="button" onClick={() => onNavigate('models')} className="hover:text-light-primary">
-              {t('模型介绍', 'Models')}
+              {t('进阶 · 模型介绍', 'Advanced · Models')}
             </button>
             <button type="button" onClick={() => onNavigate('agents')} className="hover:text-light-primary">
-              {t('教程与技巧', 'Guides')}
+              {t('进阶 · 教程与技巧', 'Advanced · Guides')}
             </button>
             <button type="button" onClick={() => onNavigate('skills')} className="hover:text-light-primary">
-              {t('风格与特效', 'Effects & Skills')}
+              {t('进阶 · 风格与特效', 'Advanced · Effects')}
             </button>
             <button type="button" onClick={() => onNavigate('vps')} className="hover:text-light-primary">
-              {t('上线部署', 'Deploy')}
+              {t('免费上线', 'Launch Free')}
             </button>
             <button type="button" onClick={() => onNavigate('ontology')} className="hover:text-light-primary">
-              {t('AI 知识库', 'Knowledge Base')}
+              {t('进阶 · AI 知识库', 'Advanced · Knowledge')}
             </button>
             {onOpenCommunity && (
               <button
