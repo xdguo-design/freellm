@@ -1,5 +1,58 @@
 [
   {
+    "id": "ling-3-3-flash-open-weights",
+    "name": "蚂蚁 inclusionAI Ling-3.3-flash 开放权重",
+    "provider": "蚂蚁集团 inclusionAI",
+    "providerMark": "LI",
+    "model": "Ling-3.3-flash · 560B 总参 / 25B 激活 · 1M 上下文",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "权重 2026-12-24/25 在 Hugging Face 开放（inclusionAI/Ling-3.3-flash，MIT 许可证），原生多模态 MoE，支持文本/图片/视频输入、1M 上下文；无托管免费 API，需自部署（官方配方 8×H200/B200 或 4×GB300）",
+    "why": "MIT 许可证商用最干净；但 FP8 权重约 567GB，普通显卡跑不了，适合有整节点算力者",
+    "validity": "权重长期开放 · MIT 许可证",
+    "access": "Hugging Face / ModelScope 下载；SGLang/vLLM 自部署",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-26",
+    "rankingScore": 53.5,
+    "badges": [
+      "2026-12-26 核实",
+      "MIT"
+    ]
+  },
+  {
+    "id": "hy4-1-flash-open-weights",
+    "name": "腾讯混元 Hy4.1 Flash 开放权重",
+    "provider": "腾讯混元",
+    "providerMark": "HY",
+    "model": "Hy4.1 Flash · 220B 总参 / 约12B 激活 · 1M 上下文",
+    "productType": "api",
+    "types": [
+      "api",
+      "free"
+    ],
+    "freeSummary": "权重 2026-12-24 在 Hugging Face/ModelScope/AtomGit 开放（tencent/Hy4.1-flash，另有 INT4 版），文本+图像输入、1M 上下文；Tencent Hy License，大型 MaaS 商用需单独授权；API 为付费、非免费层",
+    "why": "国产多模态 MoE 可自部署，INT4 版降低显存门槛；注意许可证商用门槛",
+    "validity": "权重长期开放 · Tencent Hy License 以官方页面为准",
+    "access": "Hugging Face / ModelScope 下载；vLLM/SGLang 自部署",
+    "originCountry": "International",
+    "availability": "Global; free tier and model availability may vary by region",
+    "registerUrl": "https://huggingface.co/tencent/Hy4.1-flash",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-26",
+    "rankingScore": 53.5,
+    "badges": [
+      "2026-12-26 核实"
+    ]
+  },
+  {
     "id": "glm-5-4-open-weights",
     "name": "智谱 GLM-5.4 开放权重",
     "provider": "智谱 Z.ai",
