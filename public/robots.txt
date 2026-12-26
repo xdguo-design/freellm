@@ -2,39 +2,94 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Allow Generative AI Search & Answer Engines (GEO)
+# 国际主流生成式 AI 搜索与引用爬虫（GEO 显式放行）
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
 
 User-agent: Anthropic-ai
 Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+
+# 国内主流搜索引擎与 AI 助手爬虫（豆包/字节、百度/文心、神马/夸克、搜狗、360）
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /api/
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /api/
+
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
 
 Sitemap: https://freellm.top/sitemap.xml
 
-# GEO Indexes (llmstxt.org)
+# AI 上下文索引（llmstxt.org）
 # https://freellm.top/llms.txt
 # https://freellm.top/llms-full.txt

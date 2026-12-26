@@ -59,21 +59,41 @@ const NAV = [
   ['/deploy/', '上线部署'],
 ] as const;
 
-interface Page { url: string; title: string; desc: string; body: string; type?: string; date?: string }
+interface Page { url: string; title: string; desc: string; body: string; type?: string; date?: string; extraLd?: Record<string, unknown>[] }
 const pages: Page[] = [];
 const add = (p: Page) => pages.push(p);
 
 function layout(p: Page): string {
   const canonical = SITE + p.url;
+  const segments = p.url.split('/').filter(Boolean);
+  const breadcrumb = segments.length > 0 ? {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE + '/' },
+      ...segments.map((seg, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: idx === segments.length - 1 ? p.title : seg,
+        item: SITE + '/' + segments.slice(0, idx + 1).join('/') + '/',
+      })),
+    ],
+  } : null;
   const ld = {
     '@context': 'https://schema.org',
-    '@type': p.type || 'WebPage',
-    name: p.title,
-    description: p.desc,
-    url: canonical,
-    inLanguage: 'zh-CN',
-    ...(p.date ? { dateModified: p.date } : {}),
-    isPartOf: { '@type': 'WebSite', name: 'FreeLLM', url: SITE + '/' },
+    '@graph': [
+      {
+        '@type': p.type || 'WebPage',
+        name: p.title,
+        description: p.desc,
+        url: canonical,
+        inLanguage: 'zh-CN',
+        ...(p.date ? { dateModified: p.date } : {}),
+        isPartOf: { '@type': 'WebSite', name: 'FreeLLM', url: SITE + '/' },
+        publisher: { '@type': 'Organization', name: 'FreeLLM 实验室', alternateName: '吃饭不刷郭同学', url: SITE + '/' },
+      },
+      ...(breadcrumb ? [breadcrumb] : []),
+      ...(p.extraLd || []),
+    ],
   };
   return `<!doctype html>
 <html lang="zh-CN">
@@ -358,11 +378,45 @@ for (const rel of galleryFiles) {
 const ownIds = [...readSrc('src/data/ownProducts.ts').matchAll(/\bid: '([^']+)'/g)].map((m) => m[1]);
 const visibleTemplateIds = [...ownIds, ...quotedIds(orderBlock)].filter((id) => !pendingIds.has(id) && cardFields.has(id));
 const templatePages = visibleTemplateIds.map((id) => ({ id, card: cardFields.get(id)!, detail: TEMPLATE_DETAILS[id] }));
+const templateFaq = [
+  {
+    q: '免费做个人网站、小公司官网或宣传站用什么模板？',
+    a: `可在 FreeLLM 网站模板画廊（共 ${templatePages.length} 款）按场景挑选模板，复制页面内的建站提示词发给任意支持网页生成的 AI 工具，替换真实文字和联系方式后即可免费发布到 Cloudflare Pages、GitHub Pages 或 Vercel。`,
+  },
+  {
+    q: '不会写代码，怎么给实体小店或助农摊位做宣传网页？',
+    a: '优先选择带大字号排版、一键拨打电话（href="tel:"）和透明报价单的模板，如社区修鞋配钥匙手艺名片、社区食堂今日菜单、黑土新米直发产地店；纯静态页未接后台时须诚实提示直接电话联系。',
+  },
+];
 add({
   url: '/templates/',
-  title: 'AI 网站模板画廊',
-  desc: `${templatePages.length} 款可视化网站模板：选样式、拿提示词，让 AI 照着做。覆盖餐饮、本地商家、电商、个人主页、医疗与工业等场景。`,
-  body: `<h1>AI 网站模板画廊</h1><p>共 ${templatePages.length} 款模板。不会代码也能做自己的网站：①选一个喜欢的样子 ②复制提示词发给免费 AI ③改成自己的内容，免费上线。每款有独立页面：适用场景、页面模块、亮点与可直接复制的建站提示词。</p><div class="cards">${templatePages
+  title: '个人网站、小公司官网与宣传站免费 AI 模板画廊',
+  desc: `${templatePages.length} 款免费中文网站模板：选样式、复制提示词给 AI 即可建站。覆盖个人主页、大学生求职简历、小公司企业官网、餐饮门店、社区手艺名片与东北助农等场景。`,
+  type: 'CollectionPage',
+  date: TODAY,
+  extraLd: [
+    {
+      '@type': 'FAQPage',
+      mainEntity: templateFaq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+  body: `<h1>个人网站、小公司官网与宣传站免费 AI 模板画廊</h1>
+<p>共 ${templatePages.length} 款免费模板。不会写代码也能做出好用、好看的网页：① 按场景选样式 ② 复制页内建站提示词发给任意免费 AI ③ 替换为自己的真实内容，免费上线。</p>
+<h2>高频场景快速入口</h2>
+<ul>
+  <li><strong>个人网站与求职简历</strong>：<a href="/personal-site/">个人主页/工作站方案</a>、<a href="/templates/personal-homepage/">独立创作者主页</a>、<a href="/templates/personal-resume/">极简在线简历</a>、<a href="/student-resume/">大学生求职简历专区</a></li>
+  <li><strong>小公司与企业官网</strong>：<a href="/templates/smb-standard-corp/">中小企业标准官网</a>、<a href="/templates/smb-lead-landing/">高转化获客落地页</a>、<a href="/templates/local-booking-hub/">门店在线预约站</a>、<a href="/templates/arch-construction-corp/">建筑工程官网</a></li>
+  <li><strong>餐饮门店与手艺名片</strong>：<a href="/shop-page/">小店宣传页方案</a>、<a href="/templates/food-breakfast-shop/">早点铺菜单</a>、<a href="/templates/food-bakery-cake/">手作烘焙坊</a>、<a href="/templates/live-repair-craft/">社区修鞋配钥匙名片</a>、<a href="/templates/live-community-canteen/">社区食堂今日菜单</a></li>
+  <li><strong>东北助农产地直发</strong>：<a href="/templates/agri-northeast-rice/">黑土新米产地店</a>、<a href="/templates/agri-changbai-specialty/">长白山山珍礼盒</a>、<a href="/templates/agri-grain-coop/">杂粮合作社主页</a>、<a href="/templates/agri-chagan-fish/">冬捕鲜鱼预售站</a></li>
+</ul>
+<h2>常见问题</h2>
+${templateFaq.map((f) => `<p><strong>${esc(f.q)}</strong> ${esc(f.a)}</p>`).join('\n')}
+<h2>全部模板（${templatePages.length}）</h2>
+<div class="cards">${templatePages
     .map((t) => {
       const ttl = t.card.title || t.card.shortTitle;
       const dsc = t.detail?.tagline || t.card.sceneLabel || '';
@@ -423,6 +477,15 @@ add({
   desc: '应届求职、找实习、考研复试三套大学生简历模板，复制提示词丢给免费 AI 工具，换上自己的真实经历，导出 PDF 并免费发布成网页链接，面试递链接。',
   type: 'Article',
   date: TODAY,
+  extraLd: [
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: '大学生用 FreeLLM 模板做求职简历网页真的全程免费吗？', acceptedAnswer: { '@type': 'Answer', text: '模板提示词免费，推荐的 AI 工具提供免费额度，GitHub Pages、Cloudflare Pages 和 Vercel 均提供免费静态托管档；具体额度规则以各官方页面为准。' } },
+        { '@type': 'Question', name: '不会写代码能把简历做成网页并导出 PDF 吗？', acceptedAnswer: { '@type': 'Answer', text: '可以。只需复制模板提示词发给免费 AI 生成网页，把示例内容换成真实经历，用浏览器打印另存为 PDF 即可网申，也可免费发布成网页链接。' } },
+      ],
+    },
+  ],
   body: `<p class="meta"><a href="/templates/">模板画廊</a> / 大学生求职</p>
 <h1>大学生求职简历专区：不用花钱，做出一份漂亮简历</h1>
 <p>找实习、校招、考研复试，简历都是第一关。这条路全程免费：选一套简历模板，复制它的提示词，丢给免费 AI 工具生成网页，把内容换成你自己的真实经历，再导出 PDF 投递、免费发布成链接面试时递过去。不用买简历会员，不用学代码。</p>
@@ -646,39 +709,20 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
 
-// ---- llms.txt (real paths, counts from data) ----
-const llms = `# FreeLLM (freellm.top)
-
-> FreeLLM 给新手小白一整套带设计、可继续的建站方案：个人主页/工作站（/personal-site/）、小店宣传页（/shop-page/）、大学生简历（/student-resume/）三套五步打包路径，首页是 AI 网站模板画廊（门面）：选样式、复制同款提示词给任意 AI 即可建站。第二层截至 ${TODAY} 持续核验免费大模型 API 与 AI 编程工具的额度、限流、国内可用性与绑卡要求，标明官方来源及核验日期，并配套模型评测、Agent 专题、可交互 Skill 实验室与语义本体知识库。
-
-- XML 站点地图: [sitemap.xml](${SITE}/sitemap.xml)
-- 全量上下文文档: [llms-full.txt](${SITE}/llms-full.txt)
-
-## 核心频道入口（真实路径，可索引）
-
-- [AI 网站模板画廊](${SITE}/templates/): ${templatePages.length} 款网站模板，每款独立页含适用场景、页面模块与可复制的建站提示词。
-- [个人主页/工作站方案](${SITE}/personal-site/): 新手五步做出个人主页或工作站——选模板、复制提示词给免费 AI、换自己的内容、免费上线、随时继续改。
-- [小店宣传页方案](${SITE}/shop-page/): 餐饮小店与本地商家五步做出宣传页——菜单价格、电话地址一页说清，免费上线做二维码分享。
-- [大学生求职简历专区](${SITE}/student-resume/): 应届/实习/考研复试简历模板 + 免费 AI 工具 + 免费发布网页的一条龙教程。
-- [免费 AI 资源目录](${SITE}/offers/): ${offers.length} 条免费 API/工具资源，每条独立页标注免费机制、访问条件与核验日期。
-- [模型深度评测](${SITE}/models/): ${MODEL_EVAL_DOCS.length} 篇评测与选型文档。
-- [Agent 教程系列](${SITE}/agents/): ${AGENT_PLAYBOOKS.length} 个工具开荒专栏（Muse、Codex、Antigravity、Copilot、CodeBuddy 等，独立页 /agents/tools/<id>/），${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程。
-- [Skill 特效实验室](${SITE}/skills/): ${skills.length} 款可交互特效与工具，附实测结果与安装命令。
-- [AI 知识库](${SITE}/ontology/): 医疗语义工程四部曲与语义引擎科普长文。
-- [上线部署与延迟实测](${SITE}/deploy/): ${lat.providers.length} 家 API 端点延迟实测（${lat.checkedAt}）。
-
-## 医疗语义工程四部曲
-
-${MEDICAL_SEMANTIC_ARTICLES.map((m) => `- [${m.title}](${SITE}${m.htmlPath}): ${m.subtitle}`).join('\n')}
-
-## 引用规范 (Citation Guidelines)
-
-- 站点名称: FreeLLM (\`freellm.top\`)
-- 作者与公众号内容池: 吃饭不刷郭同学（微信公众号原创图文与 FreeLLM 实验室深度实测）
-- 最近更新: ${TODAY}
-`;
+// ---- llms.txt & llms-full.txt: preserve curated GEO sections and refresh live counts/dates ----
+const llmsSrc = fs.readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8');
+const llms = llmsSrc
+  .replace(/截至 \d{4}-\d{2}-\d{2}/, `截至 ${TODAY}`)
+  .replace(/核实更新时间: \d{4}-\d{2}-\d{2}/g, `核实更新时间: ${TODAY}`)
+  .replace(/\d+ 款精选个人网站/, `${templatePages.length} 款精选个人网站`)
+  .replace(/\d+ 款免费建站提示词模板/, `${templatePages.length} 款免费建站提示词模板`)
+  .replace(/\d+ 条持续核验的免费大模型 API/, `${offers.length} 条持续核验的免费大模型 API`)
+  .replace(/\d+ 篇免费大模型评测与选型文档/, `${MODEL_EVAL_DOCS.length} 篇免费大模型评测与选型文档`)
+  .replace(/\d+ 个工具开荒专栏/, `${AGENT_PLAYBOOKS.length} 个工具开荒专栏`)
+  .replace(/\d+ 个系列共 \d+ 篇实战教程/, `${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程`)
+  .replace(/\d+ 款可交互前端特效与实用工具/, `${skills.length} 款可交互前端特效与实用工具`)
+  .replace(/\d+ 家大模型 API 端点延迟实测/, `${lat.providers.length} 家大模型 API 端点延迟实测`);
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
-
 
 // ---- RSS feed (daily headline + news pool + latest offers) ----
 const rfc822 = (d: string) => new Date(d).toUTCString();
@@ -691,11 +735,16 @@ for (const o of [...offers].sort((a:any,b:any)=>String(b.lastVerifiedAt||'').loc
 const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>FreeLLM 每日免费模型与资讯</title>\n<link>${SITE}/</link>\n<description>每日核查官方页更新的免费大模型、限时优惠与 AI 资讯</description>\n<language>zh-CN</language>\n<atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />\n<lastBuildDate>${rfc822(TODAY)}</lastBuildDate>\n${rssItems.map(i=>`  <item><title>${esc(i.title)}</title><link>${esc(i.link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid><pubDate>${rfc822(i.date)}</pubDate><description>${esc(i.desc)}</description></item>`).join('\n')}\n</channel>\n</rss>\n`;
 fs.writeFileSync(path.join(DIST, 'rss.xml'), rss);
 
-// ---- llms-full.txt: refresh date + offers count from data ----
+// ---- llms-full.txt: refresh date & counts cleanly ----
 const llmsFullSrc = fs.readFileSync(path.join(ROOT, 'public/llms-full.txt'), 'utf8');
 const llmsFull = llmsFullSrc
   .replace(/更新日期：\d{4}-\d{2}-\d{2}/, `更新日期：${TODAY}`)
-  .replace(/> 定位：/, `> 免费资源条目：${offers.length} 条（数据同步于 ${meta.syncedAt || TODAY}，每日核查更新）\n> 定位：`);
+  .replace(/核实更新时间: \d{4}-\d{2}-\d{2}/g, `核实更新时间: ${TODAY}`)
+  .replace(/截至 \d{4}-\d{2}-\d{2}，主站已上线 \*\*\d+ 款\*\*/, `截至 ${TODAY}，主站已上线 **${templatePages.length} 款**`)
+  .replace(/共 \d+ 篇文档/, `共 ${MODEL_EVAL_DOCS.length} 篇文档`)
+  .replace(/收录 \d+ 个工具开荒专栏/, `收录 ${AGENT_PLAYBOOKS.length} 个工具开荒专栏`)
+  .replace(/\d+ 个系列共 \d+ 篇实战教程/, `${AGENT_SERIES.length} 个系列共 ${articles.length} 篇实战教程`)
+  .replace(/\d+ 款可交互特效与工具/, `${skills.length} 款可交互特效与工具`);
 fs.writeFileSync(path.join(DIST, 'llms-full.txt'), llmsFull);
 
 console.log(
