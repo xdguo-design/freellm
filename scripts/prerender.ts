@@ -89,7 +89,15 @@ function layout(p: Page): string {
 <meta property="og:description" content="${esc(trunc(p.desc))}" />
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
-<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 20px 64px;line-height:1.8;color:#1e293b}nav a{margin-right:16px;color:#1d4ed8;text-decoration:none}h1{font-size:28px;line-height:1.4}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;vertical-align:top}th{background:#f8fafc;width:180px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px}.meta{color:#64748b;font-size:14px}footer{margin-top:48px;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px}</style>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 20px 64px;line-height:1.8;color:#1e293b}nav a{margin-right:16px;color:#1d4ed8;text-decoration:none}h1{font-size:28px;line-height:1.4}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;vertical-align:top}th{background:#f8fafc;width:180px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px}.meta{color:#64748b;font-size:14px}footer{margin-top:48px;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}
+.card{display:block;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:#1e293b;background:#fff}
+.card:hover{border-color:#1d4ed8}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#f1f5f9}
+.card .noimg{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eff6ff,#f0fdfa);color:#64748b;font-size:13px;padding:12px;text-align:center}
+.card .pad{display:block;padding:12px 14px}
+.card .ttl{font-weight:600;line-height:1.45}
+.card .dsc{display:block;color:#64748b;font-size:13px;line-height:1.6;margin-top:4px}</style>
 </head>
 <body>
 <nav>${NAV.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
@@ -300,8 +308,20 @@ const galleryFiles = [
     .filter((f) => f.endsWith('.ts') && !['types.ts', 'heroImages.ts', 'stylesAndEffects.ts', 'radarAndTutorials.ts', 'deployAndKb.ts'].includes(f))
     .map((f) => `src/data/galleryTemplates/${f}`),
 ];
+// Cover thumbnails: gallery modules import cover images (img: imgX), which
+// vite emits to dist/assets/<stem>-<hash>.<ext>. Map import var -> source
+// file stem, then resolve the hashed asset already present in dist.
+const distAssets = fs.existsSync(path.join(DIST, 'assets')) ? fs.readdirSync(path.join(DIST, 'assets')) : [];
+const resolveCover = (stem: string) => {
+  if (!stem) return '';
+  const hit = distAssets.find((f) => f.startsWith(stem + '-') && /\.(jpe?g|png|webp|avif|svg)$/i.test(f));
+  return hit ? `/assets/${hit}` : '';
+};
 for (const rel of galleryFiles) {
   const src = readSrc(rel);
+  const importStems = new Map<string, string>(
+    [...src.matchAll(/import\s+(\w+)\s+from\s+'[^']*\/([^/'.]+)\.[a-z]+'/g)].map((m) => [m[1], m[2]]),
+  );
   const starts = [...src.matchAll(/\bid: '([^']+)'/g)];
   starts.forEach((m, i) => {
     const chunk = src.slice(m.index, starts[i + 1]?.index ?? src.length);
@@ -313,6 +333,9 @@ for (const rel of galleryFiles) {
       sceneLabel: field('sceneLabel'), featureLabel: field('featureLabel'),
       prompt: field('prompt'), deploy: field('deploy'), privacy: field('privacy'),
       tags: quotedIds(tags).join('、'),
+      cover:
+        chunk.match(/\bimg:\s*'(\/[^']+)'/)?.[1] ||
+        resolveCover(importStems.get(chunk.match(/\bimg:\s*(\w+)/)?.[1] || '') || ''),
     });
   });
 }
@@ -323,9 +346,16 @@ add({
   url: '/templates/',
   title: 'AI 网站模板画廊',
   desc: `${templatePages.length} 款可视化网站模板：选样式、拿提示词，让 AI 照着做。覆盖餐饮、本地商家、电商、个人主页、医疗与工业等场景。`,
-  body: `<h1>AI 网站模板画廊</h1><p>共 ${templatePages.length} 款模板。每款有独立页面：适用场景、页面模块、亮点与可直接复制给 AI 的建站提示词。选好样式，把提示词发给 AI 就能开工。</p>${list(
-    templatePages.map((t) => ({ url: `/templates/${t.id}/`, title: t.card.title || t.card.shortTitle, desc: t.detail?.tagline || t.card.sceneLabel })),
-  )}`,
+  body: `<h1>AI 网站模板画廊</h1><p>共 ${templatePages.length} 款模板。不会代码也能做自己的网站：①选一个喜欢的样子 ②复制提示词发给免费 AI ③改成自己的内容，免费上线。每款有独立页面：适用场景、页面模块、亮点与可直接复制的建站提示词。</p><div class="cards">${templatePages
+    .map((t) => {
+      const ttl = t.card.title || t.card.shortTitle;
+      const dsc = t.detail?.tagline || t.card.sceneLabel || '';
+      const thumb = t.card.cover
+        ? `<img src="${esc(t.card.cover)}" alt="${esc(ttl)}" loading="lazy" />`
+        : `<span class="noimg">${esc(t.card.style || '模板预览')}</span>`;
+      return `<a class="card" href="/templates/${t.id}/">${thumb}<span class="pad"><span class="ttl">${esc(ttl)}</span>${dsc ? `<span class="dsc">${esc(trunc(dsc, 70))}</span>` : ''}</span></a>`;
+    })
+    .join('\n')}</div>`,
 });
 for (const t of templatePages) {
   const d = t.detail || {};
