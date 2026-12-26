@@ -12,6 +12,7 @@ import { TPL_LOCAL_LIVELIHOOD } from './galleryTemplates/localLivelihood';
 import { TPL_LOCAL_LIVELIHOOD_EXTRA } from './galleryTemplates/localLivelihoodExtra';
 import { TPL_PREMIUM_LIFE } from './galleryTemplates/premiumLife';
 import { TPL_STUDENT_CAREER } from './galleryTemplates/studentCareer';
+import { TPL_CREATOR_MEDIA } from './galleryTemplates/creatorMedia';
 
 export {
   isTemplateNew,
@@ -47,6 +48,9 @@ export {
 } from './galleryTemplates/deployAndKb';
 
 const SJ_TEMPLATES_ORDER = [
+  'creator-comic-studio',
+  'creator-ai-music-lab',
+  'creator-self-media-desk',
   'student-graduate-resume',
   'student-intern-resume',
   'student-postgrad-interview',
@@ -181,6 +185,7 @@ const SJ_TEMPLATES_UNORDERED: SjTemplate[] = [
   ...TPL_LOCAL_LIVELIHOOD_EXTRA,
   ...TPL_PREMIUM_LIFE,
   ...TPL_STUDENT_CAREER,
+  ...TPL_CREATOR_MEDIA,
 ];
 
 const SJ_TEMPLATES_BY_ID = new Map(SJ_TEMPLATES_UNORDERED.map((t) => [t.id, t]));
