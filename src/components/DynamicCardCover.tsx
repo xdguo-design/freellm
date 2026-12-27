@@ -4,7 +4,6 @@ import type { SjTemplate } from '../data/sjGalleryData';
 import { CrystalCube3D } from './CrystalCube3D';
 import { OwnProductCover } from './OwnProductCover';
 import { LiveCoverOverlay, hasLiveCoverOverlay } from './gallery/LiveCoverOverlays';
-import { PureCodeLiveCover, hasPureCodeLiveCover } from './gallery/PureCodeLiveCovers';
 import imgWeddingSunset from '../assets/images/wedding_seaside_sunset_1797692641661.jpg';
 import imgWeddingCeremony from '../assets/images/wedding_coastal_ceremony_1797692646025.jpg';
 import imgWeddingRings from '../assets/images/wedding_wave_rings_1797692639903.jpg';
@@ -98,11 +97,6 @@ function DynamicCardCoverInner({
   eager?: boolean;
 }) {
   const shouldAnimate = useContext(CoverAnimateContext);
-
-  // 0a) 纯代码动态微缩 UI/场景封面（原定 GIF/视频升级的 4 张封面，零二进制依赖）
-  if (hasPureCodeLiveCover(template.id)) {
-    return <PureCodeLiveCover id={template.id} shouldAnimate={shouldAnimate} />;
-  }
 
   // 0) 站长自研在线产品：专属图标徽章 + 微动效动态封面
   if (template.ownProductIcon) {
