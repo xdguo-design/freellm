@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppIcon } from '../components/AppIcon';
-import freellmData from '../data/freellmSyncedData.json';
+import freellmData from '../data/freellmSyncedData';
 import { AXIOMS, ONTO_TOOLS, STACK_DATA, type BriefItem } from '../data/portalData';
 import {
   filterUserOwnWeChatLinks,

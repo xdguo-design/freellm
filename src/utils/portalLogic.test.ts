@@ -1,3 +1,14 @@
+import { registerHooks } from 'node:module';
+
+registerHooks({
+  load(url, context, nextLoad) {
+    if (/\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i.test(url)) {
+      return { format: 'module', shortCircuit: true, source: 'export default "";' };
+    }
+    return nextLoad(url, context);
+  },
+});
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assignUniqueCovers, BESPOKE_IMAGES } from './mediaRegistry';
@@ -503,7 +514,7 @@ test('findPublishedWeChatUrlForTitle matches published articles and ignores draf
 });
 
 test('freellmSyncedData active offers include 2026-12 additions and exclude deprecated Mistral direct free tier', async () => {
-  const syncedData = (await import('../data/freellmSyncedData.json')).default;
+  const syncedData = (await import('../data/freellmSyncedData')).default;
   const baseline = (await import('../data/wechatSyncedBaseline.json')).default;
   const { buildAutoBatchCatalog, selectUnpushedCatalogItems } = await import('./wechatBatch');
 

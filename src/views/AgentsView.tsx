@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppIcon } from '../components/AppIcon';
-import freellmData from '../data/freellmSyncedData.json';
+import freellmData from '../data/freellmSyncedData';
 import type { BriefItem, PageId } from '../data/portalData';
 import {
   AGENT_SERIES,

@@ -39,7 +39,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import freellmData from '../data/freellmSyncedData.json';
+import freellmData from '../data/freellmSyncedData';
 import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';

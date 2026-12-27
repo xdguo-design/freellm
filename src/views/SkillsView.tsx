@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppIcon } from '../components/AppIcon';
-import freellmData from '../data/freellmSyncedData.json';
+import freellmData from '../data/freellmSyncedData';
 import type { BriefItem } from '../data/portalData';
 import { SKILL_EVAL_DOCS, skillEvalDocToBrief } from '../data/skillDocs';
 import { ORIGINAL_HOME_POSTS, originalPostToBrief } from '../data/originalContent';

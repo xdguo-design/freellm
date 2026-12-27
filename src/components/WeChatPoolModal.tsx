@@ -14,7 +14,7 @@ import {
   type WeChatLinkInput,
 } from '../lib/firebase';
 import { getNavConfig, NAV_TREE } from '../data/navConfig';
-import freellmData from '../data/freellmSyncedData.json';
+import freellmData from '../data/freellmSyncedData';
 import type { PageId } from '../data/portalData';
 import { formatFirebaseAuthError, type AuthErrorGuidance } from '../utils/wechatBatch';
 import { AuthErrorBanner } from './AuthErrorBanner';

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import freellmData from '../../data/freellmSyncedData.json';
+import freellmData from '../../data/freellmSyncedData';
 import { SKILL_EVAL_DOCS } from '../../data/skillDocs';
 import { SJ_EFFECTS, type SjEffectItem } from '../../data/sjGalleryData';
 import {
