@@ -24,6 +24,7 @@ import { AdSenseSlot } from '../components/AdSenseSlot';
 import { CopyButton } from '../components/PortalUI';
 const TemplateDetailModal = lazy(() => import('../components/TemplateDetailModal').then((m) => ({ default: m.TemplateDetailModal })));
 import { DynamicCardCover } from '../components/DynamicCardCover';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import {
   AISLE_LABELS_EN,
   K9_STAGE_LABELS_EN,
@@ -46,6 +47,46 @@ const AISLE_TABS: Array<{ key: SjAisleKey; label: string }> = [
   { key: 'industrial', label: '工业·B2B' },
   { key: '3d-event', label: '3D·活动' },
 ];
+
+function RevealGalleryCard({
+  eager,
+  staggerIndex,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
+  onKeyDown,
+  ariaLabel,
+  children,
+}: {
+  eager: boolean;
+  staggerIndex: number;
+  onClick: () => void;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+  onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => void;
+  ariaLabel: string;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLElement | null>(null);
+  const revealed = useScrollReveal(ref, { eager });
+  const delayMs = eager ? 0 : (staggerIndex % 4) * 45;
+  return (
+    <article
+      ref={ref}
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onKeyDown={onKeyDown}
+      tabIndex={0}
+      role="button"
+      aria-label={ariaLabel}
+      style={{ '--reveal-delay': `${delayMs}ms` } as React.CSSProperties}
+      className={`group motion-reveal ${revealed ? 'is-revealed' : ''} motion-card flex flex-col gap-2 cursor-pointer focus:outline-none perf-card-cv`}
+    >
+      {children}
+    </article>
+  );
+}
 
 const K9_STAGE_FILTERS = [
   { key: 'all', label: '全部学段' },
@@ -384,7 +425,8 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
   return (
     <div className="flex flex-col gap-8">
       {/* Beginner-first hero: outcome promise + goal entries + 3-step path */}
-      <section className="flex flex-col gap-5 pt-1">
+      <section className="motion-hero-surface flex flex-col gap-5 pt-1">
+        <div className="motion-hero-aurora" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5 min-w-0">
           <h1 className="font-headline text-[28px] leading-[1.2] md:text-[38px] font-semibold text-slate-900 tracking-tight text-balance">
@@ -410,7 +452,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               setQuizStep(0);
               setQuizOpen(true);
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors whitespace-nowrap"
+            className="motion-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-400 whitespace-nowrap"
           >
             <AppIcon name="help_outline" className="text-[15px]" />
             <span>{t('帮我挑', 'Pick for me')}</span>
@@ -418,7 +460,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           <button
             type="button"
             onClick={handleRandomPick}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors whitespace-nowrap"
+            className="motion-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap"
           >
             <AppIcon name="shuffle" className="text-[15px]" />
             <span>{t('随便看看', 'Surprise me')}</span>
@@ -447,7 +489,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             <a
               key={goal.title}
               href={goal.href}
-              className="group flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm transition-colors hover:border-light-primary min-w-0"
+              className="group motion-goal-card flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
             >
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
                 <AppIcon name={goal.icon} className="text-[19px]" />
@@ -463,7 +505,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           ))}
           <a
             href="/student-resume/"
-            className="group flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm transition-colors hover:border-light-primary min-w-0"
+            className="group motion-goal-card flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
           >
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
               <AppIcon name="description" className="text-[19px]" />
@@ -519,7 +561,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                     setActiveAisle(tab.key);
                     if (tab.key !== 'family-k9') setActiveStage('all');
                   }}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13.5px] transition-colors whitespace-nowrap shrink-0 ${
+                  className={`motion-pill px-3.5 py-1.5 rounded-lg text-[13.5px] whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-slate-200/85 text-slate-950 font-semibold'
                       : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80'
@@ -536,7 +578,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               type="button"
               onClick={() => setOnlySaved((v) => !v)}
               aria-pressed={onlySaved}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap tabular-nums ${
+              className={`motion-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap tabular-nums ${
                 onlySaved
                   ? 'bg-amber-50 border-amber-300 text-amber-800'
                   : 'bg-white/90 border-slate-200 text-slate-600 hover:text-slate-950'
@@ -625,7 +667,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   key={st.key}
                   type="button"
                   onClick={() => setActiveStage(st.key)}
-                  className={`px-3 py-1 rounded-full text-xs transition-colors whitespace-nowrap ${
+                  className={`motion-pill px-3 py-1 rounded-full text-xs whitespace-nowrap ${
                     active
                       ? 'bg-light-primary text-white font-semibold'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-light-primary/60'
@@ -640,15 +682,21 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       </section>
 
       {/* Clean 4-Column Infinite-Scroll Gallery Grid (Manus-grade hairline borders + ruler-aligned tags) */}
-      <section aria-label="场景模板作品画廊" className="-mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start">
+      <section
+        key={`${activeAisle}-${activeStage}-${activeStyle}-${onlySaved ? 's' : 'a'}`}
+        aria-label="场景模板作品画廊"
+        className="motion-stage-fade -mx-2 px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 items-start"
+      >
         {visibleTemplates.map((tpl, idx) => {
           const isPicked = selectedTemplate?.id === tpl.id;
           const isNew = idx < 6 && isTemplateNew(tpl);
           const isSaved = savedSet.has(tpl.id);
           const isFeaturedStar = tpl.featuredBadge === '编辑精选' && !isNew && !tpl.ownProductIcon;
           return (
-            <article
+            <RevealGalleryCard
               key={tpl.id}
+              eager={idx < 4}
+              staggerIndex={idx}
               onClick={() => setPreviewTpl(tpl)}
               onMouseEnter={() => setHoveredCardId(tpl.id)}
               onMouseLeave={() => setHoveredCardId((prev) => (prev === tpl.id ? null : prev))}
@@ -658,13 +706,10 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   setPreviewTpl(tpl);
                 }
               }}
-              tabIndex={0}
-              role="button"
-              aria-label={`查看 ${tpl.title} 详情`}
-              className="group flex flex-col gap-2 cursor-pointer focus:outline-none perf-card-cv"
+              ariaLabel={`查看 ${tpl.title} 详情`}
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 transition-all duration-300 ease-out ${
+                className={`motion-card-sheen relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 transition-shadow duration-300 ease-out ${
                   isPicked
                     ? 'ring-2 ring-light-primary shadow-md'
                     : 'shadow-[0_0_0_0.5px_rgba(15,23,42,0.10)] group-hover:shadow-[0_8px_24px_rgba(15,23,42,0.10)] group-focus-visible:ring-2 group-focus-visible:ring-light-primary'
@@ -676,7 +721,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                 >
                   预览加载中...
                 </div>
-                <div className="relative z-[1] w-full h-full">
+                <div className="motion-card-media relative z-[1] w-full h-full">
                   <DynamicCardCover template={tpl} hovered={hoveredCardId === tpl.id} eager={idx < 4} />
                 </div>
 
@@ -757,7 +802,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
                   ))}
                 </div>
               </div>
-            </article>
+            </RevealGalleryCard>
           );
         })}
 
@@ -817,7 +862,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => Math.min(prev + 12, filteredTemplates.length))}
-                className="px-5 py-2 rounded-full border border-sj-outline-variant bg-white text-xs font-semibold text-slate-700 hover:border-light-primary hover:text-light-primary transition-colors shadow-sm"
+                className="motion-pill px-5 py-2 rounded-full border border-sj-outline-variant bg-white text-xs font-semibold text-slate-700 hover:border-light-primary hover:text-light-primary shadow-sm"
               >
                 {lang === 'en'
                   ? `Load more (${filteredTemplates.length - visibleTemplates.length} left)`
@@ -918,9 +963,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           onClick={(e) => {
             if (e.target === e.currentTarget) setAssemblyOpen(false);
           }}
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
+          className="motion-modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
         >
-          <div className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl">
+          <div className="motion-modal-panel w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl">
             <header className="px-6 py-4 border-b border-sj-outline-variant flex items-center justify-between gap-4">
               <h2
                 id="assembly-dialog-title"
@@ -974,9 +1019,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           onClick={(e) => {
             if (e.target === e.currentTarget) setQuizOpen(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
+          className="motion-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/45 backdrop-blur-[2px]"
         >
-          <div className="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
+          <div className="motion-modal-panel w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-sj-outline-variant shadow-2xl overflow-hidden">
             <header className="px-6 py-4 border-b border-sj-outline-variant flex items-center justify-between gap-4">
               <h2 id="quiz-dialog-title" className="font-headline text-headline-sm text-light-on-surface">
                 {t('不知道怎么说？反向问我 3 题', 'Not sure where to start? Quick 3-step match')}
