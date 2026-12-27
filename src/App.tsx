@@ -263,7 +263,7 @@ function FreeLLMApp() {
       {recipeRestoredNotice && (
         <div
           role="status"
-          className="px-4 py-2.5 rounded-md bg-light-primary/10 border border-light-primary/35 text-light-primary font-label text-label-md flex items-center justify-between gap-2"
+          className="motion-toast-in px-4 py-2.5 rounded-md bg-light-primary/10 border border-light-primary/35 text-light-primary font-label text-label-md flex items-center justify-between gap-2"
         >
           <span>
             {t(
