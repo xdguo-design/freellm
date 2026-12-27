@@ -43,6 +43,7 @@ export type LiveDemoKind =
   | 'zine-cv'
   | 'creator-presskit'
   | 'bento-product-hall'
+  | 'graduate-resume-runner'
   | 'cad-3d-viewer'
   | '3d-fashion'
   | '3d-car'
