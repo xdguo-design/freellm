@@ -51,6 +51,7 @@ import {
   CreatorPresskitDemo,
   BentoProductHallDemo,
 } from './liveTemplateStage/CreatorAndPortfolioDemos';
+import { GraduateResumeRunnerDemo } from './liveTemplateStage/GraduateResumeRunnerDemo';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal
@@ -147,6 +148,8 @@ export function LiveTemplateStage({
       return <CreatorPresskitDemo deviceMode={deviceMode} />;
     case 'bento-product-hall':
       return <BentoProductHallDemo deviceMode={deviceMode} />;
+    case 'graduate-resume-runner':
+      return <GraduateResumeRunnerDemo deviceMode={deviceMode} />;
     case 'cad-3d-viewer':
       return (
         <Suspense fallback={STAGE_3D_FALLBACK}>
