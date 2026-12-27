@@ -64,8 +64,8 @@ export function HeroSky({ alt }: { alt: string }) {
       }
       const open = flying ? smooth(1 - dist / (back ? 7 : 9.5)) : 0;
       const breathe = 1 + 0.02 * Math.sin(ts / 1600);
-      sky.style.setProperty('--mx', `${near}%`);
-      sky.style.setProperty('--my', '58%');
+      sky.style.setProperty('--mx', `${((near + 7.5) / 1.15).toFixed(2)}%`); // 云层115%宽左移7.5%，换算洞心对齐地标
+      sky.style.setProperty('--my', '57.4%');
       sky.style.setProperty('--hr', Math.max(0.001, 11 * open * breathe).toFixed(3));
       raf = requestAnimationFrame(frame);
     };

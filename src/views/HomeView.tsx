@@ -426,7 +426,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
   return (
     <div className="flex flex-col gap-8">
       {/* Beginner-first hero: outcome promise + goal entries + 3-step path */}
-      <section className="motion-hero-surface flex flex-col gap-5 pt-1">
+      <section className="motion-hero-surface hero-panel flex flex-col gap-4">
         <div className="motion-hero-aurora" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5 min-w-0">
