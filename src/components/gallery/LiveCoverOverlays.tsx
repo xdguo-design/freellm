@@ -87,69 +87,46 @@ const OVERLAY_STYLES = `
   50% { transform: scale(1.18); opacity: 1; }
 }
 
-/* 1. Sunset bench couple: graceful seagulls & sparkling golden water bars */
-.lco-gull-1 {
-  transform-origin: center;
-  animation: lcoGullArc1 13s ease-in-out infinite;
+/* 1. Sunset bench couple: realistic optical sun bloom & narrow reflection sparkle */
+.lco-sun-bloom {
+  transform-origin: 203px 102px;
+  animation: lcoSunBloom 5.6s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-.lco-gull-2 {
-  transform-origin: center;
-  animation: lcoGullArc2 16s ease-in-out -5s infinite;
+.lco-sun-halo {
+  transform-origin: 203px 102px;
+  animation: lcoSunHalo 8.2s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-.lco-gull-3 {
-  transform-origin: center;
-  animation: lcoGullArc3 19s ease-in-out -9.5s infinite;
-  will-change: transform, opacity;
+.lco-sky-haze {
+  animation: lcoSkyHaze 9.5s ease-in-out infinite alternate;
+  will-change: opacity;
 }
-.lco-wing-a {
-  transform-origin: 50% 50%;
-  animation: lcoWingFlap 1.9s ease-in-out infinite;
+@keyframes lcoSunBloom {
+  0% { transform: scale(0.92); opacity: 0.42; }
+  100% { transform: scale(1.14); opacity: 0.82; }
 }
-.lco-wing-b {
-  transform-origin: 50% 50%;
-  animation: lcoWingFlap 2.3s ease-in-out -0.7s infinite;
+@keyframes lcoSunHalo {
+  0% { transform: scale(0.95); opacity: 0.2; }
+  100% { transform: scale(1.09); opacity: 0.44; }
 }
-.lco-wing-c {
-  transform-origin: 50% 50%;
-  animation: lcoWingFlap 2.1s ease-in-out -1.4s infinite;
-}
-@keyframes lcoGullArc1 {
-  0% { transform: translate3d(-18px, 6px, 0) scale(0.95); opacity: 0.55; }
-  25% { opacity: 0.92; }
-  50% { transform: translate3d(52px, -10px, 0) scale(1.06); opacity: 0.95; }
-  80% { opacity: 0.78; }
-  100% { transform: translate3d(118px, 4px, 0) scale(0.88); opacity: 0.4; }
-}
-@keyframes lcoGullArc2 {
-  0% { transform: translate3d(16px, 8px, 0) scale(0.85); opacity: 0.45; }
-  28% { opacity: 0.88; }
-  58% { transform: translate3d(-44px, -7px, 0) scale(0.96); opacity: 0.85; }
-  100% { transform: translate3d(-96px, 6px, 0) scale(0.8); opacity: 0.35; }
-}
-@keyframes lcoGullArc3 {
-  0% { transform: translate3d(-10px, 3px, 0) scale(0.78); opacity: 0.4; }
-  35% { opacity: 0.82; }
-  68% { transform: translate3d(42px, -8px, 0) scale(0.88); opacity: 0.8; }
-  100% { transform: translate3d(88px, 2px, 0) scale(0.75); opacity: 0.3; }
-}
-@keyframes lcoWingFlap {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.42); }
+@keyframes lcoSkyHaze {
+  0% { opacity: 0.14; }
+  100% { opacity: 0.34; }
 }
 
-.lco-sea-glint {
+.lco-water-spark {
   transform-origin: center;
-  animation: lcoSeaGlint 3.8s ease-in-out infinite alternate;
+  animation: lcoWaterSpark 3.1s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-.lco-sea-glint-2 { animation-duration: 4.9s; animation-delay: -1.4s; }
-.lco-sea-glint-3 { animation-duration: 4.3s; animation-delay: -2.6s; }
-.lco-sea-glint-4 { animation-duration: 5.4s; animation-delay: -3.5s; }
-@keyframes lcoSeaGlint {
-  0% { transform: translate3d(-8%, 0, 0) scaleX(0.9); opacity: 0.3; }
-  100% { transform: translate3d(8%, 0, 0) scaleX(1.14); opacity: 0.86; }
+.lco-water-spark-2 { animation-duration: 3.7s; animation-delay: -1.1s; }
+.lco-water-spark-3 { animation-duration: 2.9s; animation-delay: -2.0s; }
+.lco-water-spark-4 { animation-duration: 4.1s; animation-delay: -0.6s; }
+.lco-water-spark-5 { animation-duration: 3.4s; animation-delay: -2.5s; }
+@keyframes lcoWaterSpark {
+  0% { transform: translate3d(-1.5px, 0, 0) scaleX(0.76); opacity: 0.18; }
+  100% { transform: translate3d(1.5px, 0, 0) scaleX(1.18); opacity: 0.88; }
 }
 
 /* 2. Popcorn coffee cafe: lush curling white steam + golden sunlit motes */
@@ -278,13 +255,15 @@ const OVERLAY_STYLES = `
   .lco-steam {
     opacity: 0 !important;
   }
-  .lco-gull-1,
-  .lco-gull-2,
-  .lco-gull-3 {
-    opacity: 0.72 !important;
+  .lco-sun-bloom {
+    opacity: 0.48 !important;
   }
-  .lco-sea-glint {
-    opacity: 0.45 !important;
+  .lco-sun-halo,
+  .lco-sky-haze {
+    opacity: 0.22 !important;
+  }
+  .lco-water-spark {
+    opacity: 0.4 !important;
   }
   .lco-ray {
     opacity: 0.26 !important;
@@ -337,7 +316,7 @@ function LiveStatusPill({
   );
 }
 
-/** 1. 海边长椅夕阳：3 只优雅远景海鸥缓速弧线盘旋 + 海面金色波光闪烁 + 右下角状态胶囊 */
+/** 1. 海边长椅夕阳：保留实拍飞鸟与人物纯净度，仅叠加落日光晕呼吸与正下方海面细碎反光 + 右下角胶囊 */
 function SunsetBenchOverlay() {
   return (
     <>
@@ -347,80 +326,66 @@ function SunsetBenchOverlay() {
         className="w-full h-full"
       >
         <defs>
-          <linearGradient id="lcoSeaGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#fde68a" stopOpacity="0" />
-            <stop offset="38%" stopColor="#fef3c7" stopOpacity="0.92" />
-            <stop offset="52%" stopColor="#fde68a" stopOpacity="0.95" />
-            <stop offset="68%" stopColor="#fbbf24" stopOpacity="0.72" />
+          <radialGradient id="lcoSunCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fffbeb" stopOpacity="0.95" />
+            <stop offset="28%" stopColor="#fde68a" stopOpacity="0.62" />
+            <stop offset="62%" stopColor="#fb923c" stopOpacity="0.22" />
             <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="lcoSunHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fed7aa" stopOpacity="0.52" />
+            <stop offset="50%" stopColor="#fb923c" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="lcoSkyWarmHaze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fdba74" stopOpacity="0.32" />
+            <stop offset="48%" stopColor="#fed7aa" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#fb923c" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="lcoReflectSpark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0" />
+            <stop offset="50%" stopColor="#fffbeb" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Upper-mid sunset sky seagulls — kept well clear of top-left/right star icons */}
-        <g className="lco-gull-1" transform="translate(64, 62)">
-          <g className="lco-wing-a">
-            <path
-              d="M-13,2.5 Q-6,-6.5 0,0 Q6,-6.5 13,2.5"
-              fill="none"
-              stroke="#fff7ed"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              opacity="0.32"
-            />
-            <path
-              d="M-13,2.5 Q-6,-6.5 0,0 Q6,-6.5 13,2.5"
-              fill="none"
-              stroke="#3b1d14"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            />
-          </g>
-        </g>
-        <g className="lco-gull-2" transform="translate(220, 56)">
-          <g className="lco-wing-b">
-            <path
-              d="M-10.5,2.2 Q-5,-5.2 0,0 Q5,-5.2 10.5,2.2"
-              fill="none"
-              stroke="#fff7ed"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              opacity="0.28"
-            />
-            <path
-              d="M-10.5,2.2 Q-5,-5.2 0,0 Q5,-5.2 10.5,2.2"
-              fill="none"
-              stroke="#3b1d14"
-              strokeWidth="1.55"
-              strokeLinecap="round"
-            />
-          </g>
-        </g>
-        <g className="lco-gull-3" transform="translate(132, 46)">
-          <g className="lco-wing-c">
-            <path
-              d="M-9,1.8 Q-4.2,-4.4 0,0 Q4.2,-4.4 9,1.8"
-              fill="none"
-              stroke="#fff7ed"
-              strokeWidth="2"
-              strokeLinecap="round"
-              opacity="0.25"
-            />
-            <path
-              d="M-9,1.8 Q-4.2,-4.4 0,0 Q4.2,-4.4 9,1.8"
-              fill="none"
-              stroke="#3b1d14"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </g>
+        {/* Subtle warm atmospheric sky haze breathing in upper sunset */}
+        <rect
+          className="lco-sky-haze"
+          x="0"
+          y="0"
+          width="320"
+          height="108"
+          fill="url(#lcoSkyWarmHaze)"
+          style={{ mixBlendMode: 'screen' }}
+        />
+
+        {/* Optical sun bloom anchored right on the horizon sun (cx=203, cy=102 -> ~63.5%, 51%) */}
+        <g style={{ mixBlendMode: 'screen' }}>
+          <ellipse
+            className="lco-sun-halo"
+            cx="203"
+            cy="102"
+            rx="78"
+            ry="44"
+            fill="url(#lcoSunHaloGrad)"
+          />
+          <circle
+            className="lco-sun-bloom"
+            cx="203"
+            cy="102"
+            r="34"
+            fill="url(#lcoSunCore)"
+          />
         </g>
 
-        {/* Sparkling golden sun-reflection wave bars drifting horizontally across the water */}
+        {/* Warm shimmering reflection sparkles ONLY inside the narrow column below the sun (x=176..226, y=108..136) */}
         <g style={{ mixBlendMode: 'screen' }}>
-          <rect className="lco-sea-glint" x="78" y="108" width="164" height="3.2" rx="1.6" fill="url(#lcoSeaGrad)" />
-          <rect className="lco-sea-glint lco-sea-glint-2" x="98" y="117" width="128" height="2.8" rx="1.4" fill="url(#lcoSeaGrad)" />
-          <rect className="lco-sea-glint lco-sea-glint-3" x="86" y="126" width="146" height="2.4" rx="1.2" fill="url(#lcoSeaGrad)" />
-          <rect className="lco-sea-glint lco-sea-glint-4" x="114" y="135" width="96" height="2" rx="1" fill="url(#lcoSeaGrad)" />
+          <rect className="lco-water-spark" x="184" y="109" width="38" height="2" rx="1" fill="url(#lcoReflectSpark)" />
+          <rect className="lco-water-spark lco-water-spark-2" x="178" y="115" width="44" height="2.2" rx="1.1" fill="url(#lcoReflectSpark)" />
+          <rect className="lco-water-spark lco-water-spark-3" x="186" y="121" width="32" height="1.8" rx="0.9" fill="url(#lcoReflectSpark)" />
+          <rect className="lco-water-spark lco-water-spark-4" x="179" y="127" width="38" height="2" rx="1" fill="url(#lcoReflectSpark)" />
+          <rect className="lco-water-spark lco-water-spark-5" x="185" y="133" width="28" height="1.6" rx="0.8" fill="url(#lcoReflectSpark)" />
         </g>
       </svg>
       <LiveStatusPill label="金婚纪念" tone="amber" />
