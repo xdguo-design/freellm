@@ -506,7 +506,7 @@ ${list(studentTools.map((o: any) => ({ url: `/offers/${o.id}/`, title: o.name, d
 <ul>
 <li><strong>导出 PDF</strong>：用浏览器打开生成的简历页，打印（Ctrl/Cmd + P）选「另存为 PDF」，网申附件和纸质简历就有了。</li>
 <li><strong>GitHub Pages（免费）</strong>：注册 GitHub，新建仓库，把 AI 生成的 index.html 上传，仓库 Settings → Pages 选 main 分支，几分钟后就有 username.github.io 链接。</li>
-<li><strong>Cloudflare Pages（免费）</strong>：注册 Cloudflare，Pages 里直接上传文件夹或连 GitHub 仓库，自动给一个 pages.dev 链接，国内打开通常更快。</li>
+<li><strong>Cloudflare Pages（免费）</strong>：注册 Cloudflare，Pages 里直接上传文件夹或连 GitHub 仓库，自动给一个 pages.dev 链接。</li>
 <li><strong>Vercel（免费）</strong>：用 GitHub 登录 Vercel，导入仓库一键部署，得到 vercel.app 链接。</li>
 </ul>
 <p>发布前检查：链接在手机上打开排版正常、电话邮箱没写错、没有留下模板示例内容。</p>
@@ -551,7 +551,7 @@ const promptBox = (id: string, surface: string) => {
 };
 const freeToolsList = () => list(studentTools.map((o: any) => ({ url: `/offers/${o.id}/`, title: o.name, desc: o.freeSummary })));
 const launchSteps = `<ul>
-<li><strong>Cloudflare Pages（免费，国内打开通常更快）</strong>：注册 Cloudflare，进 Pages 直接上传装着 index.html 的文件夹，或连接 GitHub 仓库，自动给你一个 pages.dev 链接。</li>
+<li><strong>Cloudflare Pages（免费）</strong>：注册 Cloudflare，进 Pages 直接上传装着 index.html 的文件夹，或连接 GitHub 仓库，自动给你一个 pages.dev 链接。</li>
 <li><strong>GitHub Pages（免费）</strong>：注册 GitHub，新建仓库上传 index.html，仓库 Settings → Pages 选 main 分支，几分钟后就有 username.github.io 链接。</li>
 <li><strong>Vercel（免费）</strong>：用 GitHub 登录 Vercel，导入仓库一键部署，得到 vercel.app 链接。</li>
 </ul>
@@ -579,6 +579,7 @@ add({
 <li><b>4</b>免费上线拿链接</li>
 <li><b>5</b>以后随时继续改</li>
 </ol>
+<p>第二步先说清：选好模板后，复制模板页里的「建站提示词」，粘贴到任意一个免费 AI 工具（下方列出）发送，AI 会按这套设计生成你的网页初稿；你再把示例内容换成自己的，免费上线。</p>
 <div class="stepbox"><h2>第一步：选模板——先喜欢上一个样子</h2>
 <p>下面都是画廊里真实的个人主页与工作站模板，点开看适用场景、页面模块和提示词。想介绍自己、放作品选个人主页；想把待办、笔记、常用链接收进一个页面选工作站。</p>
 ${templateCards(['personal-homepage', 'creator-link-bio', 'editorial-bio', 'swiss-arch-portfolio', 'ws-office-daily-hub', 'ws-creator-brutalist-os', 'personal-reading', 'indie-seo-blog'])}
@@ -625,6 +626,7 @@ add({
 <li><b>4</b>免费上线拿链接</li>
 <li><b>5</b>做二维码分享，随时改价</li>
 </ol>
+<p>第二步先说清：选好模板后，复制模板页里的「建站提示词」，粘贴到任意一个免费 AI 工具（下方列出）发送，AI 会按这套设计生成你的宣传页初稿；你再把示例菜单、价格、电话、地址换成自己店的，免费上线做二维码。</p>
 <div class="stepbox"><h2>第一步：选模板——挑最像你店的那套</h2>
 <p>下面都是画廊里真实的小店与本地商家模板：早点铺、咖啡馆、烘焙、修鞋配钥匙、上门维修……点开看页面模块和提示词，选栏目最贴合你生意的一套。</p>
 ${templateCards(['food-breakfast-shop', 'pour-over-cafe', 'food-bakery-cake', 'food-wonton-noodle', 'popcorn-coffee-cafe', 'live-repair-craft', 'live-home-repair', 'live-fried-rice'])}
