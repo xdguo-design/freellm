@@ -365,3 +365,83 @@
     display: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   8. Hero sky banner: C919 over a sea of clouds, northern winter landmarks
+      revealed one city at a time (see HeroSky.tsx). Panorama renders by
+      default; cloud layer + jet are animation overlays only.
+   -------------------------------------------------------------------------- */
+.hero-sky {
+  position: relative;
+  height: 220px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 44px rgba(31, 110, 160, 0.22);
+  background: #cfe4f2;
+  --mx: 15%;
+  --my: 58%;
+  --hr: 0.001;
+}
+.hero-sky-pano {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+  transition: opacity 1.2s ease;
+}
+.hero-sky-pano-back { opacity: 0; }
+.hero-sky.is-return .hero-sky-pano-back { opacity: 1; }
+.hero-sky-cloud {
+  position: absolute;
+  inset: -4% -6%;
+  width: 112%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  animation: heroCloudDrift 46s ease-in-out infinite alternate;
+  -webkit-mask-image:
+    radial-gradient(ellipse calc(var(--hr) * 1%) calc(var(--hr) * 2.7%) at var(--mx) var(--my), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
+    radial-gradient(ellipse calc(var(--hr) * .56%) calc(var(--hr) * 1.6%) at calc(var(--mx) - 5%) calc(var(--my) + 7%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--hr) * .48%) calc(var(--hr) * 1.45%) at calc(var(--mx) + 5%) calc(var(--my) - 6%), transparent 0 50%, rgba(0,0,0,.65) 76%, #000 95%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse calc(var(--hr) * 1%) calc(var(--hr) * 2.7%) at var(--mx) var(--my), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
+    radial-gradient(ellipse calc(var(--hr) * .56%) calc(var(--hr) * 1.6%) at calc(var(--mx) - 5%) calc(var(--my) + 7%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--hr) * .48%) calc(var(--hr) * 1.45%) at calc(var(--mx) + 5%) calc(var(--my) - 6%), transparent 0 50%, rgba(0,0,0,.65) 76%, #000 95%);
+  mask-composite: intersect;
+}
+@keyframes heroCloudDrift {
+  from { transform: translateX(-1.2%) scale(1.02); }
+  to { transform: translateX(1.2%) scale(1.05); }
+}
+.hero-sky-jet {
+  position: absolute;
+  left: 44%;
+  top: 10%;
+  width: 100px;
+  z-index: 5;
+  filter: drop-shadow(0 10px 12px rgba(20, 70, 110, 0.35));
+  will-change: left, top, transform;
+  pointer-events: none;
+}
+/* Water-glass goal entry cards over the aurora hero surface */
+.hero-glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.52));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 28px rgba(31, 110, 160, 0.12), inset 0 1px 0 rgba(255,255,255,.9);
+}
+@media (max-width: 640px) {
+  .hero-sky { height: 150px; border-radius: 18px; }
+  .hero-sky-jet { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky-cloud, .hero-sky-pano-back { display: none; }
+  .hero-sky-jet { left: 44%; top: 10%; }
+}
