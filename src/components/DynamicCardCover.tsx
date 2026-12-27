@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useRafVisibility } from '../hooks/useRafVisibility';
 import type { SjTemplate } from '../data/sjGalleryData';
 import { CrystalCube3D } from './CrystalCube3D';
 import { OwnProductCover } from './OwnProductCover';
+import { LiveCoverOverlay, hasLiveCoverOverlay } from './gallery/LiveCoverOverlays';
 import imgWeddingSunset from '../assets/images/wedding_seaside_sunset_1797692641661.jpg';
 import imgWeddingCeremony from '../assets/images/wedding_coastal_ceremony_1797692646025.jpg';
 import imgWeddingRings from '../assets/images/wedding_wave_rings_1797692639903.jpg';
@@ -62,6 +64,8 @@ export const SARAH_MEDIA = SARAH_POSES;
  * Renders rich, compositor-only animated gallery card covers for key showcase templates
  * so the homepage feels alive instead of a wall of static screenshots.
  */
+const CoverAnimateContext = createContext(true);
+
 export function DynamicCardCover({
   template,
   hovered,
@@ -71,6 +75,29 @@ export function DynamicCardCover({
   hovered: boolean;
   eager?: boolean;
 }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const { shouldAnimate } = useRafVisibility(wrapRef, '120px');
+
+  return (
+    <CoverAnimateContext.Provider value={shouldAnimate}>
+      <div ref={wrapRef} className={`w-full h-full ${shouldAnimate ? '' : 'motion-paused'}`}>
+        <DynamicCardCoverInner template={template} hovered={hovered} eager={eager} />
+      </div>
+    </CoverAnimateContext.Provider>
+  );
+}
+
+function DynamicCardCoverInner({
+  template,
+  hovered,
+  eager = false,
+}: {
+  template: SjTemplate;
+  hovered: boolean;
+  eager?: boolean;
+}) {
+  const shouldAnimate = useContext(CoverAnimateContext);
+
   // 0) 站长自研在线产品：专属图标徽章 + 微动效动态封面
   if (template.ownProductIcon) {
     return <OwnProductCover template={template} hovered={hovered} />;
@@ -773,7 +800,7 @@ export function DynamicCardCover({
     );
   }
 
-  // Default: calm, Manus-grade crisp cover (responds cleanly to hover without distracting generic glows)
+  // Default: calm, Manus-grade crisp cover (with restrained micro-motion overlays for selected static covers)
   return (
     <div className="relative w-full h-full overflow-hidden bg-slate-100">
       <img
@@ -785,21 +812,26 @@ export function DynamicCardCover({
         fetchPriority={eager ? 'high' : undefined}
         className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
       />
+      {hasLiveCoverOverlay(template.id) && (
+        <LiveCoverOverlay id={template.id} shouldAnimate={shouldAnimate} />
+      )}
     </div>
   );
 }
 
 /* ---------------- 1. Seaside Wedding Animated Cover ---------------- */
 function SeasideWeddingCover({ hovered }: { hovered: boolean }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const [slideIdx, setSlideIdx] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const ms = hovered ? 2600 : 3800;
     const id = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % WEDDING_SLIDES.length);
     }, ms);
     return () => window.clearInterval(id);
-  }, [hovered]);
+  }, [hovered, shouldAnimate]);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#E7DED3]">
@@ -957,14 +989,16 @@ function ChristmasTreeLightsCover({ template }: { template: SjTemplate }) {
 
 /* ---------------- 4. Sarah Chen Animated Portrait Cover ---------------- */
 function SarahLivePortraitCover({ template }: { template: SjTemplate }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const [poseIdx, setPoseIdx] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const id = window.setInterval(() => {
       setPoseIdx((p) => (p + 1) % SARAH_POSES.length);
     }, 2400);
     return () => window.clearInterval(id);
-  }, []);
+  }, [shouldAnimate]);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-slate-100">
@@ -1155,14 +1189,16 @@ function TerminalScrollCover({ template }: { template: SjTemplate }) {
 
 /* ---------------- 8. Pixel Pomodoro Real Ticking Timer Cover ---------------- */
 function PomodoroTickCover({ template }: { template: SjTemplate }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const [secondsLeft, setSecondsLeft] = useState(24 * 60 + 58);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const id = window.setInterval(() => {
       setSecondsLeft((prev) => (prev <= 1 ? 25 * 60 : prev - 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [shouldAnimate]);
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const ss = String(secondsLeft % 60).padStart(2, '0');
@@ -1220,15 +1256,17 @@ function PomodoroTickCover({ template }: { template: SjTemplate }) {
 
 /* ---------------- 9. Live Telemetry Heartbeat Cover ---------------- */
 function LiveTelemetryCover({ template }: { template: SjTemplate }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const isLight = template.id === 'device-inspection';
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const id = window.setInterval(() => {
       setTick((t) => t + 1);
     }, 2200);
     return () => window.clearInterval(id);
-  }, []);
+  }, [shouldAnimate]);
 
   const metricText =
     template.id === 'device-inspection'
@@ -1300,14 +1338,16 @@ const STAMP_SLOTS = [
 ];
 
 function StudyPlannerStampCover({ template }: { template: SjTemplate }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const [slotIdx, setSlotIdx] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const id = window.setInterval(() => {
       setSlotIdx((prev) => (prev + 1) % STAMP_SLOTS.length);
     }, 2800);
     return () => window.clearInterval(id);
-  }, []);
+  }, [shouldAnimate]);
 
   const current = STAMP_SLOTS[slotIdx];
 
@@ -1411,12 +1451,14 @@ function AutoLaunchStageCover({ template }: { template: SjTemplate }) {
 
 /* ---------------- 13. PC Workstation Tower Launch Cover ---------------- */
 function PcLaunchStageCover({ template }: { template: SjTemplate }) {
+  const shouldAnimate = useContext(CoverAnimateContext);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const id = window.setInterval(() => setTick((t) => t + 1), 2400);
     return () => window.clearInterval(id);
-  }, []);
+  }, [shouldAnimate]);
 
   const temp = 41 + (tick % 4);
 
@@ -1499,8 +1541,10 @@ function PcLaunchStageCover({ template }: { template: SjTemplate }) {
 /* ---------------- 13b. Real-Time Rotating 3D CAD Viewport Cover ---------------- */
 function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { shouldAnimate, reducedMotion } = useRafVisibility(canvasRef, '120px');
   const hoverRef = useRef(hovered);
   hoverRef.current = hovered;
+  const angleRef = useRef(0.65);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1508,9 +1552,7 @@ function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = reducedMotion;
 
     // Golden-ratio icosahedron vertices & triangular faces
     const phi = (1 + Math.sqrt(5)) / 2;
@@ -1595,14 +1637,15 @@ function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
     ro.observe(canvas);
 
     let raf = 0;
-    let angle = 0.65;
+    let angle = angleRef.current;
     let last = performance.now();
 
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!prefersReduced) {
+      if (shouldAnimate && !prefersReduced) {
         angle += dt * (hoverRef.current ? 1.15 : 0.48);
+        angleRef.current = angle;
       }
 
       const { w, h } = size;
@@ -1759,7 +1802,7 @@ function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
           ctx.fill();
         });
 
-      if (!prefersReduced) {
+      if (shouldAnimate && !prefersReduced) {
         raf = window.requestAnimationFrame(draw);
       }
     };
@@ -1769,7 +1812,7 @@ function Rotating3dModelCover({ hovered }: { hovered: boolean }) {
       window.cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [shouldAnimate, reducedMotion]);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#070A10]">
