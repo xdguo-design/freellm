@@ -24,6 +24,7 @@ import { AdSenseSlot } from '../components/AdSenseSlot';
 import { CopyButton } from '../components/PortalUI';
 const TemplateDetailModal = lazy(() => import('../components/TemplateDetailModal').then((m) => ({ default: m.TemplateDetailModal })));
 import { DynamicCardCover } from '../components/DynamicCardCover';
+import { HeroSky } from '../components/HeroSky';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import {
   AISLE_LABELS_EN,
@@ -468,6 +469,14 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
         </div>
         </div>
 
+        {/* C919 over clouds: northern winter landmarks revealed one city at a time */}
+        <HeroSky
+          alt={t(
+            '北方冰雪地标全景：沈阳故宫、哈尔滨圣索菲亚教堂、北京天坛、长春伪满皇宫、天津之眼，C919 飞过云海依次露出',
+            'Northern winter landmarks under a sea of clouds, revealed one city at a time as a C919 flies over'
+          )}
+        />
+
         {/* Three goal entries: start from what you want to make */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {(
@@ -489,7 +498,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
             <a
               key={goal.title}
               href={goal.href}
-              className="group motion-goal-card flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
+              className="group motion-goal-card hero-glass-card flex items-start gap-3 rounded-xl px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
             >
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
                 <AppIcon name={goal.icon} className="text-[19px]" />
@@ -505,7 +514,7 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           ))}
           <a
             href="/student-resume/"
-            className="group motion-goal-card flex items-start gap-3 rounded-xl border border-sj-outline-variant bg-light-surface-container-lowest/95 px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
+            className="group motion-goal-card hero-glass-card flex items-start gap-3 rounded-xl px-4 py-3.5 text-left shadow-sm hover:border-light-primary hover:shadow-md min-w-0"
           >
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sj-primary-container text-sj-on-primary-container">
               <AppIcon name="description" className="text-[19px]" />
