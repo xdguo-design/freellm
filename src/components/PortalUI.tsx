@@ -41,9 +41,13 @@ export function CopyButton({
   };
 
   return (
-    <button type="button" onClick={handleCopy} className={className}>
+    <button type="button" onClick={handleCopy} className={`motion-pill ${className}`}>
       {icon && (
-        <AppIcon name={copied ? 'check' : icon} className="text-title-sm" />
+        <AppIcon
+          key={copied ? 'check' : icon}
+          name={copied ? 'check' : icon}
+          className={`text-title-sm ${copied ? 'motion-copy-pop' : ''}`}
+        />
       )}
       <span>{copied ? copiedLabel : label}</span>
     </button>
@@ -306,10 +310,10 @@ export function BriefDrawer({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-light-scrim/45 backdrop-blur-[2px]"
+      className="motion-modal-backdrop fixed inset-0 z-50 flex justify-end bg-light-scrim/45 backdrop-blur-[2px]"
     >
       <div
-        className={`w-full ${
+        className={`motion-drawer-panel w-full ${
           hasSections ? 'max-w-2xl' : 'max-w-xl'
         } h-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl p-6 flex flex-col justify-between gap-6 overflow-y-auto`}
       >
@@ -917,9 +921,9 @@ export function SubscribeModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/40 backdrop-blur-[1px]"
+      className="motion-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/40 backdrop-blur-[1px]"
     >
-      <div className="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-5">
+      <div className="motion-modal-panel w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-5">
         <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary">
