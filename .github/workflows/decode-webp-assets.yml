@@ -1,0 +1,56 @@
+name: Decode base64 WebP assets
+
+on:
+  push:
+    paths:
+      - '**.b64'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode-webp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decode .b64 files into .webp
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(git ls-files -z '*.b64')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No .b64 files found."
+            exit 0
+          fi
+          for f in "${files[@]}"; do
+            out="${f%.b64}"
+            if [ "$out" = "$f" ] || [ -z "$out" ]; then
+              out="${f}.webp"
+            fi
+            base64 -d "$f" > "$out"
+            magic=$(head -c 12 "$out" | od -An -tx1 | tr -d ' \n')
+            if [[ "${magic:0:8}" != "52494646" || "${magic:16:8}" != "57454250" ]]; then
+              echo "::error::Decoded file is not a valid WebP: $f"
+              rm -f "$out"
+              exit 1
+            fi
+            echo "Decoded $f -> $out"
+            git rm -q --cached "$f"
+            rm -f "$f"
+            git add "$out"
+          done
+
+      - name: Commit decoded assets
+        run: |
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: decode base64 WebP assets"
+          git push
