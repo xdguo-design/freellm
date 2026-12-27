@@ -72,9 +72,9 @@ export function TemplateDetailModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/50 backdrop-blur-[3px]"
+      className="motion-modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/50 backdrop-blur-[3px]"
     >
-      <div className="w-full max-w-[1180px] h-[92vh] max-h-[840px] rounded-2xl bg-white border border-black/10 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="motion-modal-panel w-full max-w-[1180px] h-[92vh] max-h-[840px] rounded-2xl bg-white border border-black/10 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Stage: Live interactive demo / static artwork + Desktop/Mobile toggle */}
         <div
           className="lg:col-span-7 relative flex flex-col justify-between p-4 sm:p-6 min-h-[300px] lg:min-h-0 transition-colors duration-300 overflow-hidden"
@@ -87,7 +87,7 @@ export function TemplateDetailModal({
                 <button
                   type="button"
                   onClick={() => setStageTab('live')}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                  className={`motion-pill px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${
                     stageTab === 'live'
                       ? 'bg-slate-900 text-white'
                       : 'text-slate-600 hover:text-slate-900'
@@ -100,7 +100,7 @@ export function TemplateDetailModal({
               <button
                 type="button"
                 onClick={() => setStageTab('cover')}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                className={`motion-pill px-3 py-1 rounded-full text-[11px] font-semibold ${
                   stageTab === 'cover'
                     ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:text-slate-900'
@@ -171,7 +171,8 @@ export function TemplateDetailModal({
                   <span className="w-12 h-1 rounded-full bg-slate-600" />
                 </div>
               )}
-              <div className={`w-full ${deviceMode === 'mobile' ? 'h-[calc(100%-20px)]' : 'h-full'}`}>
+              <div key={`${stageTab}-${paletteIdx}`}
+                className={`motion-stage-fade w-full ${deviceMode === 'mobile' ? 'h-[calc(100%-20px)]' : 'h-full'}`}>
                 {stageTab === 'live' && template.ownProductIcon ? (
                   <OwnProductCover template={template} hovered large />
                 ) : stageTab === 'live' && template.liveDemoKind ? (
@@ -247,7 +248,7 @@ export function TemplateDetailModal({
               type="button"
               aria-label="关闭详情"
               onClick={onClose}
-              className="w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors shrink-0"
+              className="motion-pill w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 hover:text-slate-900 shrink-0"
             >
               <AppIcon name="close" className="text-[20px]" />
             </button>
