@@ -97,6 +97,21 @@ export const SJ_DEPLOY_HOSTS: SjDeployHost[] = [
     link: 'https://docs.github.com/en/pages',
   },
   {
+    id: 'solare-vps',
+    name: 'Solare 免费 VPS',
+    short: 'SOL',
+    region: 'global',
+    badge: '免费 KVM 服务器 · 无需绑卡手机号',
+    quota: '1 核 · 5GB 内存 · 25GB 硬盘',
+    img: imgHomeVpsGateway,
+    steps: [
+      '点下方链接用邮箱注册（这是本站邀请链接：你得 5 Sun，本站得 10 Sun），不用手机号、不用绑卡；每天签到攒 Sun，可换端口、备份、内存等配额。',
+      '在创建页选 KVM VPS 节点装 Ubuntu，有 root 能 SSH，适合跑演示站、Docker 小服务和练手；节点满员时先排免费队列等空位。',
+      '先看清限制：共享 IP + 分配端口，不能做代理 / VPN 出口；14 天不登录且没活动会被暂停、再过 7 天删除，重要数据自己备份，别只放这一份。',
+    ],
+    link: 'https://me.solare.cc/r/jd68ecqz',
+  },
+  {
     id: 'nas-local',
     name: '本地直开 / 家庭 NAS',
     short: 'NAS',
