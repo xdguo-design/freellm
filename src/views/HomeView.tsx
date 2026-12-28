@@ -222,6 +222,27 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   'smart-factory-iot',
   'alpine-camp-booking',
   'pc-tower-launch',
+  // Hidden until bespoke high-res .webp covers replace flat placeholder SVGs
+  // northeast-agri (8)
+  'agri-northeast-rice',
+  'agri-changbai-specialty',
+  'agri-grain-coop',
+  'agri-winter-harvest',
+  'agri-chagan-fish',
+  'agri-yanbian-pickle',
+  'agri-berry-honey',
+  'agri-rural-homestay',
+  // local-livelihood (10)
+  'live-repair-craft',
+  'live-home-repair',
+  'live-banquet-booking',
+  'live-afterschool-care',
+  'live-village-bus-parcel',
+  'live-market-stall',
+  'live-community-canteen',
+  'live-car-wash',
+  'live-snack-cart',
+  'live-fried-rice',
 ]);
 
 const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.id));
@@ -560,7 +581,12 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
-            {AISLE_TABS.map((tab) => {
+            {AISLE_TABS.filter((tab) => {
+              if (tab.key === 'featured') return true;
+              return VETTED_TEMPLATES.some(
+                (t) => t.aisle === tab.key || (t.extraAisles || []).includes(tab.key)
+              );
+            }).map((tab) => {
               const active = activeAisle === tab.key;
               return (
                 <button
