@@ -118,6 +118,19 @@
     ]
   },
   {
+    "id": "daily:20261225-llm-jp-4-2-8b-thinking",
+    "title": "LLM-jp-4.2 8B Thinking 开源（Apache 2.0）：Q4 量化仅 5.5GB",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-25T10:00:00+08:00",
+    "url": "https://www.notebookcheck.net/Japan-s-new-8B-AI-model-fits-into-a-5-5-GB-download.1488763.0.html",
+    "summary": "12 月 25 日日本国立信息学研究所（NII）以 Apache 2.0 协议开源：Q4_K_M GGUF 约 5.5GB、65K 上下文、支持 3 档思考深度且开放训练数据。官方自报评测分 67.14（高于其此前 33B 模型），尚未经过独立复现。局限：综合推理与编程能力仍落后于 Qwen3.5-9B / granite-4.2-8b。补充来源：https://emergent.sh/news/nii-releases-open-llm-jp-8b-thinking-model",
+    "tags": [
+      "开源",
+      "端侧模型",
+      "思考模型"
+    ]
+  },
+  {
     "id": "daily:20261225-nochange",
     "title": "12月25日免费模型核查：额度无实质变化，Devin $200 仍可领",
     "account": "freellm 每日",
