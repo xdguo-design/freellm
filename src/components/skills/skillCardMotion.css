@@ -1,0 +1,389 @@
+/* Self-contained pure-GPU motion system for SkillHeroPlayground & SkillCardLivePreview */
+
+.skp-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.skp-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+/* Shared card base */
+.skp-card-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  transform: translateZ(0);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+/* 1. Dual-ring water ripple */
+.skp-fx-ripple::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--skp-px, 50%) var(--skp-py, 50%),
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(125, 211, 252, 0.08) 24%,
+    transparent 56%
+  );
+  animation: skpRippleBreath 4.2s ease-out infinite;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+
+@keyframes skpRippleBreath {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.skp-ripple-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: skpTapRing 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  z-index: 15;
+}
+
+.skp-ripple-ring-outer {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(186, 230, 253, 0.65);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.25);
+  animation: skpTapRing 1180ms 90ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  z-index: 14;
+}
+
+@keyframes skpTapRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.32);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(11.5);
+    opacity: 0;
+  }
+}
+
+/* 2. Silk diagonal specular sweep */
+.skp-fx-shine::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -85%;
+  width: 48%;
+  height: 200%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.08) 68%,
+    transparent 100%
+  );
+  transform: translateX(0) rotate(14deg);
+  animation: skpSilkSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  z-index: 12;
+}
+
+.skp-fx-shine:hover::before {
+  animation-duration: 2.1s;
+}
+
+@keyframes skpSilkSweep {
+  0%,
+  16% {
+    transform: translateX(-18%) rotate(14deg);
+  }
+  62%,
+  100% {
+    transform: translateX(480%) rotate(14deg);
+  }
+}
+
+/* 3. Razor-thin rotating conic border beam */
+.skp-fx-beam {
+  padding: 2px;
+  background: transparent;
+}
+
+.skp-fx-beam::before {
+  content: '';
+  position: absolute;
+  inset: -65%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgba(148, 163, 184, 0.16) 0deg,
+    rgba(148, 163, 184, 0.16) 240deg,
+    #38bdf8 292deg,
+    #fbbf24 326deg,
+    #34d399 350deg,
+    rgba(148, 163, 184, 0.16) 360deg
+  );
+  animation: skpBeamOrbit 4.2s linear infinite;
+  will-change: transform;
+  z-index: 0;
+}
+
+.skp-beam-body {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.1rem - 2px);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes skpBeamOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 4. Three-lobe organic aurora breath */
+.skp-fx-aurora::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 82% 28%, rgba(167, 139, 250, 0.28), transparent 48%),
+    radial-gradient(circle at 48% 88%, rgba(16, 185, 129, 0.28), transparent 50%);
+  filter: blur(8px);
+  animation: skpAuroraWave 6.8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+@keyframes skpAuroraWave {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(5%, -2%, 0) scale(1.09);
+    opacity: 0.84;
+  }
+}
+
+/* 5. Tactile 3D tilt mirror with pointer specular glare */
+.skp-fx-tilt {
+  transform: perspective(860px) rotateX(var(--skp-rx, 0deg)) rotateY(var(--skp-ry, 0deg));
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.skp-fx-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--skp-px, 60%) var(--skp-py, 28%),
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+  z-index: 12;
+}
+
+/* Gallery compact card hover/focus preview frame */
+.skp-card-frame {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.skp-card-overlay-pill {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 20;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(248, 250, 252, 0.94);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 220ms ease, opacity 220ms ease, background-color 220ms ease;
+}
+
+.skp-card-frame:hover .skp-card-overlay-pill,
+.skp-card-frame:focus-within .skp-card-overlay-pill {
+  background: rgba(14, 165, 233, 0.86);
+  border-color: rgba(186, 230, 253, 0.45);
+  transform: translateY(-1px);
+}
+
+.skp-card-hover-shine::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -90%;
+  width: 45%;
+  height: 180%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(0) rotate(14deg);
+  opacity: 0;
+  z-index: 16;
+  transition: opacity 200ms ease;
+}
+
+.skp-card-frame:hover .skp-card-hover-shine::before,
+.skp-card-frame:focus-within .skp-card-hover-shine::before {
+  opacity: 1;
+  animation: skpSilkSweep 1.6s ease-out 1;
+}
+
+.skp-card-hover-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.58);
+  opacity: 0;
+  z-index: 16;
+  transition: opacity 240ms ease;
+}
+
+.skp-card-frame:hover .skp-card-hover-beam::after,
+.skp-card-frame:focus-within .skp-card-hover-beam::after {
+  opacity: 1;
+}
+
+.skp-card-hover-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.2), transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.18), transparent 55%);
+  opacity: 0;
+  z-index: 15;
+  transition: opacity 260ms ease;
+}
+
+.skp-card-frame:hover .skp-card-hover-aurora::after,
+.skp-card-frame:focus-within .skp-card-hover-aurora::after {
+  opacity: 1;
+}
+
+.skp-card-hover-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(56, 189, 248, 0.24) 0%,
+    transparent 58%
+  );
+  opacity: 0;
+  transform: scale(0.75);
+  z-index: 15;
+  transition: opacity 280ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skp-card-frame:hover .skp-card-hover-ripple::after,
+.skp-card-frame:focus-within .skp-card-hover-ripple::after {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+/* Mobile safety at 390px */
+@media (max-width: 480px) {
+  .skp-card-shell {
+    border-radius: 0.95rem;
+  }
+  .skp-beam-body {
+    border-radius: calc(0.95rem - 2px);
+  }
+}
+
+/* Reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .skp-card-shell,
+  .skp-fx-ripple::after,
+  .skp-ripple-ring,
+  .skp-ripple-ring-outer,
+  .skp-fx-shine::before,
+  .skp-fx-beam::before,
+  .skp-fx-aurora::before,
+  .skp-card-hover-shine::before,
+  .skp-card-hover-beam::after,
+  .skp-card-hover-aurora::after,
+  .skp-card-hover-ripple::after,
+  .skp-card-overlay-pill {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .skp-fx-tilt {
+    transform: none !important;
+  }
+}
