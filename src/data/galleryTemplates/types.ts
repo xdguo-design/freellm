@@ -44,6 +44,7 @@ export type LiveDemoKind =
   | 'creator-presskit'
   | 'bento-product-hall'
   | 'graduate-resume-runner'
+  | 'intern-resume-site'
   | 'cad-3d-viewer'
   | '3d-fashion'
   | '3d-car'
