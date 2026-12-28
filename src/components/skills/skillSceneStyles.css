@@ -1,0 +1,253 @@
+/* Pure GPU CSS effect classes for Skills real-scene previews (zero JS loops) */
+
+.sk-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .sk-scene-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-scene-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+  will-change: transform;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sk-scene-card-dark {
+  background: linear-gradient(155deg, #0f172a 0%, #17253a 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+}
+
+/* Water ripple pulse ring on click / idle */
+.sk-scene-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sk-rx, 50%) var(--sk-ry, 50%),
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(56, 189, 248, 0.08) 28%,
+    transparent 62%
+  );
+  animation: skRipplePulse 3.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes skRipplePulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.sk-ripple-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid rgba(56, 189, 248, 0.78);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: skTapRipple 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes skTapRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(10.5);
+    opacity: 0;
+  }
+}
+
+/* Diagonal shine sweep */
+.sk-scene-shine::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -80%;
+  width: 55%;
+  height: 180%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(0) rotate(12deg);
+  animation: skShineSweep 3.8s ease-in-out infinite;
+  will-change: transform;
+  z-index: 2;
+}
+
+@keyframes skShineSweep {
+  0%,
+  18% {
+    transform: translateX(-10%) rotate(12deg);
+  }
+  58%,
+  100% {
+    transform: translateX(460%) rotate(12deg);
+  }
+}
+
+/* Rotating conic border beam */
+.sk-scene-beam {
+  border-color: transparent !important;
+}
+
+.sk-scene-beam::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 255deg,
+    #38bdf8 300deg,
+    #f59e0b 330deg,
+    #22d3ee 360deg
+  );
+  animation: skBeamSpin 4.4s linear infinite;
+  will-change: transform;
+  z-index: 0;
+}
+
+.sk-scene-beam-inner {
+  position: relative;
+  z-index: 1;
+  margin: 2px;
+  border-radius: calc(0.9rem - 2px);
+  overflow: hidden;
+  height: calc(100% - 4px);
+}
+
+@keyframes skBeamSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Aurora breathing glow */
+.sk-scene-aurora::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.32), transparent 46%),
+    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.28), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.24), transparent 52%);
+  animation: skAuroraDrift 7s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  z-index: 0;
+}
+
+@keyframes skAuroraDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.98;
+  }
+}
+
+/* Tilt sheen / depth highlight */
+.sk-scene-tilt {
+  transform: perspective(760px) rotateX(var(--sk-tx, 0deg)) rotateY(var(--sk-ty, 0deg));
+}
+
+.sk-scene-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sk-rx, 65%) var(--sk-ry, 30%),
+    rgba(255, 255, 255, 0.36) 0%,
+    transparent 52%
+  );
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* Subtle shimmer for text / skeleton / editorial effects */
+.sk-scene-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 45%,
+    rgba(56, 189, 248, 0.14) 55%,
+    transparent 78%
+  );
+  background-size: 220% 100%;
+  animation: skShimmerMove 3.2s linear infinite;
+  z-index: 2;
+}
+
+@keyframes skShimmerMove {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+/* Accessibility & offscreen safety */
+@media (prefers-reduced-motion: reduce) {
+  .sk-scene-card,
+  .sk-scene-ripple::after,
+  .sk-ripple-dot,
+  .sk-scene-shine::before,
+  .sk-scene-beam::before,
+  .sk-scene-aurora::before,
+  .sk-scene-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sk-scene-tilt {
+    transform: none !important;
+  }
+}
