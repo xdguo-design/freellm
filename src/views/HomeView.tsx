@@ -243,6 +243,11 @@ const PENDING_ARTWORK_IDS = new Set<string>([
   'live-car-wash',
   'live-snack-cart',
   'live-fried-rice',
+  // Batch hide: remaining flat SVG covers & zero-detail stubs (2026-12-28 audit)
+  '3d-loose-thread',
+  '3d-modern-house',
+  'cad-3d-viewer',
+  'hobby-english-club',
 ]);
 
 const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.id));
