@@ -4,79 +4,403 @@ import { AppIcon } from '../AppIcon';
 
 /* ---------------- 7. 3D 饮品酒单（对应 prototype image_e3da0d48.png）---------------- */
 export function DrinkMenuDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
+  const mobile = deviceMode === 'mobile';
   const [cat, setCat] = useState<'Mocktails' | 'Cocktails'>('Mocktails');
   const [tilt, setTilt] = useState(0);
-  const drinks =
-    cat === 'Mocktails'
-      ? [
-          { name: 'Cranberry Fizz', price: '¥58', desc: '蔓越莓、青柠与苏打气泡，清爽无酒精' },
-          { name: 'Rosemary Citrus Spritz', price: '¥62', desc: '新鲜柚子、迷迭香与接骨木花气泡' },
-          { name: 'Virgin Mojito', price: '¥54', desc: '鲜摘薄荷与冰镇青柠汁，零负担特调' },
-        ]
-      : [
-          { name: 'Spiced Negroni', price: '¥88', desc: '烟熏橙皮与金酒，微苦回甘冬季限定' },
-          { name: 'Yuzu Highball', price: '¥78', desc: '日本柚子与高球气泡，轻盈爽冽' },
-          { name: 'Velvet Espresso', price: '¥92', desc: '现萃意式浓缩融合黑朗姆，丝滑微醺' },
-        ];
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [ice, setIce] = useState<'正常冰' | '少冰' | '去冰'>('正常冰');
+  const [sweet, setSweet] = useState<'正常甜' | '少甜' | '无糖'>('正常甜');
+  const [table, setTable] = useState('');
+  const [orderMsg, setOrderMsg] = useState('');
+
+  const allDrinks = [
+    { id: 'cranberry', cat: 'Mocktails' as const, name: 'Cranberry Fizz', price: 58, desc: '蔓越莓、青柠与苏打气泡，清爽无酒精' },
+    { id: 'rosemary', cat: 'Mocktails' as const, name: 'Rosemary Citrus Spritz', price: 62, desc: '新鲜柚子、迷迭香与接骨木花气泡' },
+    { id: 'mojito', cat: 'Mocktails' as const, name: 'Virgin Mojito', price: 54, desc: '鲜摘薄荷与冰镇青柠汁，零负担特调' },
+    { id: 'pear', cat: 'Mocktails' as const, name: 'Spiced Pear Cooler', price: 56, desc: '香梨、肉桂与姜汁气泡，冬日暖香' },
+    { id: 'negroni', cat: 'Cocktails' as const, name: 'Spiced Negroni', price: 88, desc: '烟熏橙皮与金酒，微苦回甘冬季限定' },
+    { id: 'yuzu', cat: 'Cocktails' as const, name: 'Yuzu Highball', price: 78, desc: '日本柚子与高球气泡，轻盈爽冽' },
+    { id: 'velvet', cat: 'Cocktails' as const, name: 'Velvet Espresso', price: 92, desc: '现萃意式浓缩融合黑朗姆，丝滑微醺' },
+    { id: 'maple', cat: 'Cocktails' as const, name: 'Smoked Maple Old Fashioned', price: 96, desc: '枫糖与烟熏橡木香，慢饮一杯' },
+  ];
+  const drinks = allDrinks.filter((d) => d.cat === cat);
+  const cartItems = allDrinks.filter((d) => (cart[d.id] || 0) > 0);
+  const cartCount = cartItems.reduce((s, d) => s + cart[d.id], 0);
+  const cartTotal = cartItems.reduce((s, d) => s + cart[d.id] * d.price, 0);
+
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const setQty = (id: string, qty: number) => {
+    setCart((c) => {
+      const next = { ...c };
+      if (qty <= 0) delete next[id];
+      else next[id] = Math.min(20, qty);
+      return next;
+    });
+    setOrderMsg('');
+  };
+
+  const submitOrder = () => {
+    if (cartCount === 0) {
+      setOrderMsg('点单篮还是空的，先在酒单里点「加入点单」。');
+      return;
+    }
+    if (!table.trim()) {
+      setOrderMsg('请填写桌号或称呼（示例表单，不会真的发送），方便吧台送到你手边。');
+      return;
+    }
+    const lines = cartItems.map((d) => `${d.name} × ${cart[d.id]}`).join('、');
+    setOrderMsg(
+      `下单成功（示例）：${lines}，${ice} / ${sweet}，合计 ¥${cartTotal.toLocaleString()}。吧台会送到「${table.trim()}」，预计 8 分钟。`
+    );
+    setCart({});
+  };
 
   return (
-    <div className="w-full h-full bg-[#F3ECE1] text-[#3B2E22] p-4 sm:p-5 flex flex-col gap-3 overflow-y-auto">
-      <div className="flex items-center justify-between border-b border-[#E3D7C6] pb-2">
-        <span className="font-serif italic text-base">merry &amp; mix.</span>
-        <div className="flex gap-1.5">
-          {(['Mocktails', 'Cocktails'] as const).map((c) => (
+    <div className="w-full h-full overflow-y-auto scroll-smooth bg-[#F3ECE1] text-[#3B2E22]">
+      {/* 粘性导航 */}
+      <div className="sticky top-0 z-20 bg-[#F3ECE1]/92 backdrop-blur border-b border-[#E3D7C6] px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <button type="button" onClick={() => scrollToId('drink-hero')} className="font-serif italic text-base">
+          merry &amp; mix.
+        </button>
+        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/80 border border-[#E3D7C6] text-[#8A7560]">
+          示例站点
+        </span>
+        <nav className="flex flex-wrap items-center gap-1 ml-auto">
+          {[
+            { id: 'drink-menu', label: '酒单' },
+            { id: 'drink-order', label: '点单' },
+            { id: 'drink-visit', label: '到店' },
+            { id: 'drink-contact', label: '联系' },
+          ].map((n) => (
             <button
-              key={c}
+              key={n.id}
               type="button"
-              onClick={() => {
-                setCat(c);
-                setTilt((t) => (t === 0 ? 12 : -t));
-              }}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                cat === c ? 'bg-[#3B2E22] text-white' : 'bg-white/70 text-[#6A5643]'
-              }`}
+              onClick={() => scrollToId(n.id)}
+              className="px-2 py-1 rounded-full text-[11px] text-[#6A5643] hover:bg-white/80 transition-colors"
             >
-              {c === 'Mocktails' ? '无酒精 Mocktails' : '鸡尾酒 Cocktails'}
+              {n.label}
             </button>
           ))}
-        </div>
+          <button
+            type="button"
+            onClick={() => scrollToId('drink-order')}
+            className="px-2.5 py-1 rounded-full bg-[#3B2E22] text-white text-[11px] font-semibold hover:bg-[#55402E] transition-colors"
+          >
+            点单篮{cartCount > 0 ? ` · ${cartCount} 杯` : ''}
+          </button>
+        </nav>
       </div>
 
-      <div className="flex items-center justify-center py-2">
-        <div
+      {/* Hero */}
+      <section id="drink-hero" className="scroll-mt-14 px-4 sm:px-6 pt-6 pb-5 text-center flex flex-col items-center gap-3">
+        <span className="text-[10px] tracking-[0.25em] text-[#8A623C] font-semibold">HOLIDAY DRINK BAR</span>
+        <h3 className="font-serif italic text-xl sm:text-2xl leading-snug">A little holiday spirit.</h3>
+        <p className="text-xs text-[#7D6A56] leading-relaxed max-w-md">
+          无酒精特调与冬季鸡尾酒各四款，轻点杯盘转个视角，选好冰量甜度就能点单，
+          吧台现调送到桌边。
+        </p>
+        <button
+          type="button"
           onClick={() => setTilt((t) => (t >= 18 ? -18 : t + 18))}
+          aria-label="旋转杯盘视角"
           className="cursor-pointer px-6 py-4 rounded-full bg-white/65 border border-white shadow-[0_14px_30px_rgba(120,90,60,0.12)] flex items-center gap-4 transition-transform duration-500"
           style={{ transform: `perspective(600px) rotateY(${tilt}deg)` }}
         >
           <span className="w-11 h-11 rounded-full bg-amber-100/90 flex items-center justify-center text-amber-800">
             <AppIcon name="local_bar" className="text-[24px]" />
           </span>
-          <div>
-            <p className="font-serif text-sm italic">A little holiday spirit.</p>
-            <p className="text-[11px] text-[#7D6A56]">轻点杯盘体验 3D 旋转视角</p>
+          <span className="text-left">
+            <span className="font-serif text-sm italic block">merry &amp; mix.</span>
+            <span className="text-[11px] text-[#7D6A56] block">轻点杯盘体验 3D 旋转视角</span>
+          </span>
+        </button>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToId('drink-menu')}
+            className="px-4 py-2 rounded-full bg-[#3B2E22] text-white text-xs font-bold hover:bg-[#55402E] transition-colors"
+          >
+            看酒单点单
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToId('drink-visit')}
+            className="px-4 py-2 rounded-full border border-[#C9B79C] text-xs font-semibold text-[#6A5643] hover:bg-white/70 transition-colors"
+          >
+            到店与包场
+          </button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 w-full max-w-md mt-1">
+          {[
+            { num: `${allDrinks.length} 款`, label: '本季酒单' },
+            { num: '4 款', label: '无酒精特调' },
+            { num: '8 分钟', label: '现调出杯' },
+          ].map((s) => (
+            <div key={s.label} className="rounded-xl bg-white/70 border border-[#E5DACA] py-2">
+              <p className="text-sm font-extrabold">{s.num}</p>
+              <p className="text-[10px] text-[#8A7560]">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 酒单 */}
+      <section id="drink-menu" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-[#E3D7C6]">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          <h4 className="font-serif font-bold text-sm">本季酒单</h4>
+          <div className="flex gap-1.5 ml-auto">
+            {(['Mocktails', 'Cocktails'] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setCat(c);
+                  setTilt((t) => (t === 0 ? 12 : -t));
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                  cat === c ? 'bg-[#3B2E22] text-white' : 'bg-white/70 text-[#6A5643] hover:bg-white'
+                }`}
+              >
+                {c === 'Mocktails' ? '无酒精 Mocktails' : '鸡尾酒 Cocktails'}
+              </button>
+            ))}
           </div>
         </div>
-      </div>
+        <div className={`grid gap-2 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          {drinks.map((d) => {
+            const qty = cart[d.id] || 0;
+            return (
+              <div key={d.id} className="rounded-xl bg-white/85 border border-[#E5DACA] p-3 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-semibold text-xs text-[#2E241B]">{d.name}</span>
+                  <span className="text-[11px] font-mono text-[#8A623C]">¥{d.price}</span>
+                </div>
+                <p className="text-[10px] text-[#6E5C4A] leading-relaxed flex-1">{d.desc}</p>
+                <div className="flex items-center gap-2">
+                  {cat === 'Mocktails' && (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">
+                      Alcohol-free
+                    </span>
+                  )}
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setQty(d.id, 1)}
+                      className="ml-auto px-3 py-1.5 rounded-full bg-[#3B2E22] text-white text-[11px] font-semibold hover:bg-[#55402E] transition-colors"
+                    >
+                      加入点单
+                    </button>
+                  ) : (
+                    <span className="ml-auto flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={`减少 ${d.name}`}
+                        onClick={() => setQty(d.id, qty - 1)}
+                        className="w-6 h-6 rounded-full border border-[#C9B79C] text-[#6A5643] hover:bg-white"
+                      >
+                        −
+                      </button>
+                      <span className="font-mono font-bold text-xs w-5 text-center">{qty}</span>
+                      <button
+                        type="button"
+                        aria-label={`增加 ${d.name}`}
+                        onClick={() => setQty(d.id, qty + 1)}
+                        className="w-6 h-6 rounded-full border border-[#C9B79C] text-[#6A5643] hover:bg-white"
+                      >
+                        +
+                      </button>
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-      <div className={`grid gap-2 ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-3'}`}>
-        {drinks.map((d) => (
-          <div key={d.name} className="rounded-xl bg-white/85 border border-[#E5DACA] p-3 flex flex-col gap-1">
-            <div className="flex items-center justify-between gap-1">
-              <span className="font-semibold text-xs text-[#2E241B] truncate">{d.name}</span>
-              <span className="text-[11px] font-mono text-[#8A623C]">{d.price}</span>
-            </div>
-            <p className="text-[10px] text-[#6E5C4A] leading-relaxed">{d.desc}</p>
-            {cat === 'Mocktails' && (
-              <span className="text-[9px] w-fit px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">
-                Alcohol-free
+      {/* 点单篮 / 购物车 */}
+      <section id="drink-order" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-[#E3D7C6]">
+        <h4 className="font-serif font-bold text-sm mb-1">点单篮</h4>
+        <p className="text-[11px] text-[#8A7560] mb-3">增减杯数、选冰量甜度，填桌号就能下单（示例价）。</p>
+        <div className="rounded-xl bg-white/85 border border-[#E5DACA] p-3.5 flex flex-col gap-3 text-xs">
+          {cartItems.length === 0 ? (
+            <p className="text-[11px] text-[#8A7560] leading-relaxed">
+              还没有选饮品。回酒单点「加入点单」，这里会实时算总价。
+            </p>
+          ) : (
+            cartItems.map((d) => (
+              <div key={d.id} className="flex items-center gap-2">
+                <span className="font-semibold text-[#2E241B] flex-1 min-w-0 truncate">{d.name}</span>
+                <span className="font-mono text-[#8A623C]">¥{d.price}</span>
+                <button
+                  type="button"
+                  aria-label={`减少 ${d.name}`}
+                  onClick={() => setQty(d.id, cart[d.id] - 1)}
+                  className="w-6 h-6 rounded-full border border-[#C9B79C] text-[#6A5643] hover:bg-white"
+                >
+                  −
+                </button>
+                <span className="font-mono font-bold w-5 text-center">{cart[d.id]}</span>
+                <button
+                  type="button"
+                  aria-label={`增加 ${d.name}`}
+                  onClick={() => setQty(d.id, cart[d.id] + 1)}
+                  className="w-6 h-6 rounded-full border border-[#C9B79C] text-[#6A5643] hover:bg-white"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQty(d.id, 0)}
+                  className="text-[11px] text-rose-700 hover:underline"
+                >
+                  移除
+                </button>
+                <span className="font-mono font-bold w-14 text-right">¥{(d.price * cart[d.id]).toLocaleString()}</span>
+              </div>
+            ))
+          )}
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#EFE6D6] pt-3">
+            <span className="flex items-center gap-1.5">
+              <span className="font-semibold text-[#6A5643]">冰量</span>
+              {(['正常冰', '少冰', '去冰'] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={() => {
+                    setIce(o);
+                    setOrderMsg('');
+                  }}
+                  className={`px-2 py-1 rounded-full font-semibold transition-colors ${
+                    ice === o ? 'bg-[#3B2E22] text-white' : 'bg-[#F3ECE1] text-[#6A5643] hover:bg-white'
+                  }`}
+                >
+                  {o}
+                </button>
+              ))}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="font-semibold text-[#6A5643]">甜度</span>
+              {(['正常甜', '少甜', '无糖'] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={() => {
+                    setSweet(o);
+                    setOrderMsg('');
+                  }}
+                  className={`px-2 py-1 rounded-full font-semibold transition-colors ${
+                    sweet === o ? 'bg-[#8A623C] text-white' : 'bg-[#F3ECE1] text-[#6A5643] hover:bg-white'
+                  }`}
+                >
+                  {o}
+                </button>
+              ))}
+            </span>
+            <span className="ml-auto text-[#6A5643]">
+              共 {cartCount} 杯 · 合计{' '}
+              <span className="font-mono text-base font-extrabold text-[#2E241B]">
+                ¥{cartTotal.toLocaleString()}
               </span>
-            )}
+            </span>
           </div>
-        ))}
-      </div>
+          <div className="flex flex-wrap gap-2">
+            <input
+              value={table}
+              onChange={(e) => setTable(e.target.value)}
+              placeholder="桌号 / 称呼（示例表单）"
+              className="flex-1 min-w-[160px] rounded-lg bg-[#FBF7EE] border border-[#E3D7C6] px-3 py-2 text-xs placeholder:text-[#B4A189] outline-none focus:border-[#8A623C]"
+            />
+            {cartCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCart({});
+                  setOrderMsg('点单篮已清空，重新选喜欢的吧。');
+                }}
+                className="px-3 py-2 rounded-lg border border-[#C9B79C] text-[#6A5643] font-semibold hover:bg-white transition-colors"
+              >
+                清空
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={submitOrder}
+              className="px-4 py-2 rounded-lg bg-[#3B2E22] text-white text-xs font-bold hover:bg-[#55402E] transition-colors"
+            >
+              提交点单
+            </button>
+          </div>
+          {orderMsg && (
+            <p className="text-[11px] leading-relaxed text-[#55402E] bg-[#F3ECE1] border border-[#E3D7C6] rounded-lg px-2.5 py-2">
+              {orderMsg}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 到店 */}
+      <section id="drink-visit" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-[#E3D7C6]">
+        <h4 className="font-serif font-bold text-sm mb-1">到店小坐</h4>
+        <p className="text-[11px] text-[#8A7560] mb-3">选一种到店方式，会同步到点单篮的备注里。</p>
+        <div className={`grid gap-2 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+          {[
+            { name: '吧台座位', desc: '看调酒师现调，适合一两个人慢慢喝。', action: '预约吧台座位', note: '吧台座位' },
+            { name: '窗边小桌', desc: '看街景与灯火，四人以内最舒服。', action: '预约窗边小桌', note: '窗边小桌' },
+            { name: '无酒精专场', desc: '整单换成 Mocktails，开车也能尽兴。', action: '只看无酒精', note: '' },
+          ].map((s) => (
+            <div key={s.name} className="rounded-xl bg-white/80 border border-[#E5DACA] p-3 flex flex-col gap-1.5">
+              <span className="font-bold text-xs flex items-center gap-1.5">
+                <AppIcon name="local_bar" className="text-[#8A623C]" />
+                {s.name}
+              </span>
+              <p className="text-[11px] text-[#7D6A56] leading-relaxed flex-1">{s.desc}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  if (s.note) {
+                    setTable((t) => (t.includes(s.note) ? t : t ? `${t} · ${s.note}` : s.note));
+                    setOrderMsg(`已备注「${s.note}」，在点单篮补上称呼就能提交。`);
+                    scrollToId('drink-order');
+                  } else {
+                    setCat('Mocktails');
+                    scrollToId('drink-menu');
+                  }
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-[#F3ECE1] text-[#6A5643] text-[11px] font-semibold hover:bg-[#3B2E22] hover:text-white transition-colors"
+              >
+                {s.action}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 页脚 / 联系 */}
+      <footer id="drink-contact" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-[#E3D7C6] flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-serif italic text-base">merry &amp; mix.</span>
+          <button
+            type="button"
+            onClick={() => scrollToId('drink-hero')}
+            className="ml-auto px-2.5 py-1 rounded-full border border-[#C9B79C] text-[11px] text-[#6A5643] hover:bg-white"
+          >
+            回到顶部
+          </button>
+        </div>
+        <p className="text-[11px] text-[#7D6A56] leading-relaxed">
+          联系（示例）：hello@example.com · 微信 MerryMixDemo · 示例市梧桐路 8 号 · 每日 16:00–24:00
+        </p>
+        <p className="text-[10px] text-[#A68F73] leading-relaxed">
+          本页为模板示例站点，酒单、价格与联系方式均为示例，换成你的真实酒单即可营业。饮酒请适量，未成年人请选无酒精特调。
+        </p>
+      </footer>
     </div>
   );
 }
+
 
 /* ---------------- 8. 圣诞二维码树（顺序追光 / 波浪呼吸 / 星闪） ---------------- */
 export function QrTreeDemo() {
@@ -1015,111 +1339,863 @@ export function ClothingRackDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobi
 
 /* ---------------- 10. 圣诞日历拆盲盒活动站 ---------------- */
 export function AdventCalendarDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
-  const [opened, setOpened] = useState<number[]>([1, 2, 12]);
-  const gifts: Record<number, string> = {
-    1: '满 199 减 30 礼券',
-    2: '冬季限定贴纸',
-    3: '买二赠一',
-    4: '包邮特权',
-    5: '热红酒香氛小样',
-    6: '早鸟 88 折',
-    7: '帆布袋兑换券',
-    8: '积分翻倍卡',
-    9: '隐藏款挂件',
-    10: '咖啡试饮券',
-    11: '限定贺卡套装',
-    12: '🎉 今日惊喜：全场 8 折码 WINTER12',
+  const mobile = deviceMode === 'mobile';
+  const gifts: Record<number, { name: string; code: string }> = {
+    1: { name: '满 199 减 30 礼券', code: 'WINTER01' },
+    2: { name: '冬季限定贴纸', code: 'WINTER02' },
+    3: { name: '买二赠一', code: 'WINTER03' },
+    4: { name: '包邮特权', code: 'WINTER04' },
+    5: { name: '热红酒香氛小样', code: 'WINTER05' },
+    6: { name: '早鸟 88 折', code: 'WINTER06' },
+    7: { name: '帆布袋兑换券', code: 'WINTER07' },
+    8: { name: '积分翻倍卡', code: 'WINTER08' },
+    9: { name: '隐藏款挂件', code: 'WINTER09' },
+    10: { name: '咖啡试饮券', code: 'WINTER10' },
+    11: { name: '限定贺卡套装', code: 'WINTER11' },
+    12: { name: '今日惊喜：全场 8 折', code: 'WINTER12' },
   };
-  const [lastMsg, setLastMsg] = useState('点击任意礼盒门拆开今日惊喜');
+  const [opened, setOpened] = useState<number[]>([1, 2, 12]);
+  const [claimed, setClaimed] = useState<number[]>([]);
+  const [lastMsg, setLastMsg] = useState('点击任意礼盒门拆开今日惊喜，已拆的礼物在下方「我的礼物」里领取。');
+  const [contact, setContact] = useState('');
+  const [formMsg, setFormMsg] = useState('');
+
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const openDoor = (day: number) => {
+    if (!opened.includes(day)) setOpened((o) => [...o, day]);
+    setLastMsg(
+      `第 ${day} 扇门：${gifts[day].name}，兑换码 ${gifts[day].code}。到「我的礼物」点领取并复制兑换码。`
+    );
+  };
+
+  const copyCode = async (day: number) => {
+    const code = gifts[day].code;
+    try {
+      await navigator.clipboard.writeText(code);
+      setLastMsg(`兑换码 ${code} 已复制，结账时粘贴即可（示例码）。`);
+    } catch {
+      setLastMsg(`复制失败，请手动记下兑换码：${code}（示例码）。`);
+    }
+  };
+
+  const submitReminder = () => {
+    if (!contact.trim()) {
+      setFormMsg('请填写邮箱或微信（示例表单，不会真的发送），我们才好提醒你拆下一扇门。');
+      return;
+    }
+    setFormMsg(
+      `已订阅开门提醒（示例）：下一扇门开启时通知「${contact.trim()}」。你已拆开 ${opened.length}/12 扇门。`
+    );
+  };
+
+  const resetDemo = () => {
+    setOpened([]);
+    setClaimed([]);
+    setLastMsg('演示已重置，12 扇门全部关上了，从第 1 扇开始拆吧。');
+    setFormMsg('');
+    scrollToId('advent-calendar');
+  };
 
   return (
-    <div className="w-full h-full bg-[#DCEEF8] p-4 flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="font-serif font-bold text-base text-slate-900">Door 12 is ready to open</span>
-        <span className="text-[11px] text-sky-900 bg-white/80 px-2 py-0.5 rounded-full">
-          已解锁 {opened.length}/12
+    <div className="w-full h-full overflow-y-auto scroll-smooth bg-[#DCEEF8] text-slate-800">
+      {/* 粘性导航 */}
+      <div className="sticky top-0 z-20 bg-[#DCEEF8]/92 backdrop-blur border-b border-sky-200/70 px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <button
+          type="button"
+          onClick={() => scrollToId('advent-hero')}
+          className="flex items-center gap-1.5 font-serif font-bold text-[13px] text-slate-900"
+        >
+          <AppIcon name="celebration" className="text-rose-600" />
+          Winter Doors
+        </button>
+        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/80 border border-sky-200 text-sky-900">
+          示例活动站
         </span>
-      </div>
-      <div className={`grid gap-2 my-auto ${deviceMode === 'mobile' ? 'grid-cols-3' : 'grid-cols-4'}`}>
-        {Array.from({ length: 12 }).map((_, i) => {
-          const day = i + 1;
-          const isOpen = opened.includes(day);
-          return (
+        <nav className="flex flex-wrap items-center gap-1 ml-auto">
+          {[
+            { id: 'advent-calendar', label: '拆礼盒' },
+            { id: 'advent-prizes', label: '我的礼物' },
+            { id: 'advent-rules', label: '活动规则' },
+            { id: 'advent-contact', label: '联系' },
+          ].map((n) => (
             <button
-              key={day}
+              key={n.id}
               type="button"
-              onClick={() => {
-                if (!isOpen) setOpened((o) => [...o, day]);
-                setLastMsg(gifts[day] || '惊喜礼遇');
-              }}
-              className={`h-12 sm:h-14 rounded-xl font-bold text-sm transition-all flex items-center justify-center border ${
-                isOpen
-                  ? 'bg-white text-rose-700 border-rose-200 shadow-sm'
-                  : day === 12
-                  ? 'bg-amber-400 text-amber-950 border-amber-500 animate-pulse'
-                  : 'bg-sky-700/85 text-white border-sky-800 hover:bg-sky-600'
-              }`}
+              onClick={() => scrollToId(n.id)}
+              className="px-2 py-1 rounded-full text-[11px] text-sky-900/75 hover:bg-white/80 transition-colors"
             >
-              {isOpen ? '🎁' : day}
+              {n.label}
             </button>
-          );
-        })}
+          ))}
+          <button
+            type="button"
+            onClick={() => scrollToId('advent-prizes')}
+            className="px-2.5 py-1 rounded-full bg-sky-700 text-white text-[11px] font-semibold hover:bg-sky-600 transition-colors"
+          >
+            已解锁 {opened.length}/12
+          </button>
+        </nav>
       </div>
-      <div className="rounded-xl bg-white/90 border border-sky-200 px-3 py-2 text-xs text-slate-800 font-medium">
-        {lastMsg}
-      </div>
+
+      {/* Hero */}
+      <section id="advent-hero" className="scroll-mt-14 px-4 sm:px-6 pt-6 pb-5 text-center flex flex-col items-center gap-3">
+        <span className="text-[10px] tracking-[0.25em] text-sky-800/80 font-semibold">ADVENT CALENDAR</span>
+        <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+          Door 12 is ready to open
+        </h3>
+        <p className="text-xs text-slate-600 leading-relaxed max-w-md">
+          十二扇冬日小门，门后是礼券、贴纸与隐藏款挂件。拆开、领取、复制兑换码，
+          每天回来拆一扇，惊喜不断档。
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToId('advent-calendar')}
+            className="px-4 py-2 rounded-full bg-sky-700 text-white text-xs font-bold hover:bg-sky-600 transition-colors"
+          >
+            去拆礼盒
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToId('advent-rules')}
+            className="px-4 py-2 rounded-full border border-sky-400 text-xs font-semibold text-sky-900 hover:bg-white/70 transition-colors"
+          >
+            看活动规则
+          </button>
+        </div>
+        <div className="w-full max-w-md">
+          <div className="flex justify-between text-[10px] text-sky-900/70 mb-1">
+            <span>拆门进度</span>
+            <span>
+              {opened.length}/12 · 已领取 {claimed.length} 份
+            </span>
+          </div>
+          <div className="h-2 rounded-full bg-white/80 border border-sky-200 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-sky-600 to-rose-500 transition-all duration-500"
+              style={{ width: `${(opened.length / 12) * 100}%` }}
+            />
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-2 w-full max-w-md">
+          {[
+            { num: '12 扇', label: '冬日小门' },
+            { num: '12 份', label: '门后礼物' },
+            { num: '8 折', label: '第 12 门大奖' },
+          ].map((s) => (
+            <div key={s.label} className="rounded-xl bg-white/75 border border-sky-200 py-2">
+              <p className="text-sm font-extrabold text-slate-900">{s.num}</p>
+              <p className="text-[10px] text-slate-500">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 拆礼盒 */}
+      <section id="advent-calendar" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-sky-200/70">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          <h4 className="font-serif font-bold text-sm text-slate-900">拆礼盒日历</h4>
+          <span className="text-[11px] text-sky-900 bg-white/80 px-2 py-0.5 rounded-full">
+            已解锁 {opened.length}/12
+          </span>
+          <button
+            type="button"
+            onClick={resetDemo}
+            className="ml-auto px-2.5 py-1 rounded-full border border-sky-400 text-[11px] font-semibold text-sky-900 hover:bg-white/80 transition-colors"
+          >
+            重置演示
+          </button>
+        </div>
+        <div className={`grid gap-2 ${mobile ? 'grid-cols-3' : 'grid-cols-4'}`}>
+          {Array.from({ length: 12 }).map((_, i) => {
+            const day = i + 1;
+            const isOpen = opened.includes(day);
+            return (
+              <button
+                key={day}
+                type="button"
+                onClick={() => openDoor(day)}
+                aria-label={isOpen ? `第 ${day} 扇门已拆开：${gifts[day].name}` : `拆开第 ${day} 扇门`}
+                className={`h-14 sm:h-16 rounded-xl font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 border px-1 ${
+                  isOpen
+                    ? 'bg-white text-rose-700 border-rose-200 shadow-sm'
+                    : day === 12
+                      ? 'bg-amber-400 text-amber-950 border-amber-500 animate-pulse'
+                      : 'bg-sky-700/85 text-white border-sky-800 hover:bg-sky-600'
+                }`}
+              >
+                {isOpen ? (
+                  <>
+                    <span aria-hidden="true">🎁</span>
+                    <span className="text-[9px] font-semibold leading-tight text-center">{gifts[day].name}</span>
+                  </>
+                ) : (
+                  day
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div className="rounded-xl bg-white/90 border border-sky-200 px-3 py-2 text-xs text-slate-800 font-medium mt-3 leading-relaxed">
+          {lastMsg}
+        </div>
+      </section>
+
+      {/* 我的礼物 */}
+      <section id="advent-prizes" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-sky-200/70">
+        <h4 className="font-serif font-bold text-sm text-slate-900 mb-1">我的礼物</h4>
+        <p className="text-[11px] text-slate-500 mb-3">拆开的礼物都在这里，领取后复制兑换码使用（示例码）。</p>
+        {opened.length === 0 ? (
+          <div className="rounded-xl bg-white/80 border border-sky-200 p-3.5 text-xs text-slate-600 flex flex-wrap items-center gap-2">
+            <span>还没有拆开任何一扇门。</span>
+            <button
+              type="button"
+              onClick={() => scrollToId('advent-calendar')}
+              className="px-3 py-1.5 rounded-full bg-sky-700 text-white text-[11px] font-bold hover:bg-sky-600 transition-colors"
+            >
+              去拆第一扇
+            </button>
+          </div>
+        ) : (
+          <div className={`grid gap-2 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+            {[...opened]
+              .sort((a, b) => a - b)
+              .map((day) => {
+                const isClaimed = claimed.includes(day);
+                return (
+                  <div
+                    key={day}
+                    className={`rounded-xl border p-3 flex flex-col gap-1.5 ${
+                      isClaimed ? 'bg-white/60 border-sky-200' : 'bg-white border-rose-200'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">
+                        第 {day} 门 · {gifts[day].name}
+                      </span>
+                      <span
+                        className={`text-[9px] px-1.5 py-0.5 rounded-full shrink-0 ${
+                          isClaimed ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {isClaimed ? '已领取' : '待领取'}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-sky-900">兑换码 {gifts[day].code}</span>
+                    <div className="flex gap-2 mt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClaimed((c) => (c.includes(day) ? c.filter((d) => d !== day) : [...c, day]));
+                          setLastMsg(
+                            isClaimed
+                              ? `已取消领取「${gifts[day].name}」，兑换码 ${gifts[day].code} 仍可使用。`
+                              : `已领取「${gifts[day].name}」，复制兑换码 ${gifts[day].code} 到结账页使用。`
+                          );
+                        }}
+                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
+                          isClaimed
+                            ? 'bg-sky-100 text-sky-900 hover:bg-sky-200'
+                            : 'bg-rose-600 text-white hover:bg-rose-500'
+                        }`}
+                      >
+                        {isClaimed ? '取消领取' : '领取礼物'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => copyCode(day)}
+                        className="flex-1 px-2.5 py-1.5 rounded-lg border border-sky-300 text-sky-900 text-[11px] font-semibold hover:bg-white transition-colors inline-flex items-center justify-center gap-1"
+                      >
+                        <AppIcon name="content_copy" className="text-[13px]" />
+                        复制兑换码
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        )}
+      </section>
+
+      {/* 规则 + 提醒订阅 */}
+      <section id="advent-rules" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-sky-200/70">
+        <h4 className="font-serif font-bold text-sm text-slate-900 mb-3">活动规则</h4>
+        <div className={`grid gap-2 mb-3 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+          {[
+            { title: '每天拆一扇', desc: '活动期内每天解锁一扇门，错过的门可以补拆。', action: '去拆礼盒', target: 'advent-calendar' },
+            { title: '兑换码结账用', desc: '领取礼物后复制兑换码，结账时粘贴即可抵扣。', action: '看我的礼物', target: 'advent-prizes' },
+            { title: '第 12 门大奖', desc: '最后一扇门是全场 8 折码，记得回来拆。', action: '订阅开门提醒', target: 'advent-reminder' },
+          ].map((r) => (
+            <div key={r.title} className="rounded-xl bg-white/80 border border-sky-200 p-3 flex flex-col gap-1.5">
+              <span className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
+                <AppIcon name="calendar_month" className="text-sky-700" />
+                {r.title}
+              </span>
+              <p className="text-[11px] text-slate-500 leading-relaxed flex-1">{r.desc}</p>
+              <button
+                type="button"
+                onClick={() => scrollToId(r.target)}
+                className="px-2.5 py-1.5 rounded-lg bg-sky-100 text-sky-900 text-[11px] font-semibold hover:bg-sky-700 hover:text-white transition-colors"
+              >
+                {r.action}
+              </button>
+            </div>
+          ))}
+        </div>
+        <div id="advent-reminder" className="scroll-mt-14 rounded-xl bg-white/85 border border-sky-200 p-3.5 flex flex-col gap-2.5 text-xs">
+          <span className="font-bold text-slate-900">开门提醒</span>
+          <div className="flex flex-wrap gap-2">
+            <input
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              placeholder="邮箱 / 微信（示例表单）"
+              className="flex-1 min-w-[180px] rounded-lg bg-[#F4FAFE] border border-sky-200 px-3 py-2 text-xs placeholder:text-slate-400 outline-none focus:border-sky-500"
+            />
+            <button
+              type="button"
+              onClick={submitReminder}
+              className="px-4 py-2 rounded-lg bg-sky-700 text-white text-xs font-bold hover:bg-sky-600 transition-colors"
+            >
+              订阅提醒
+            </button>
+          </div>
+          {formMsg && (
+            <p className="text-[11px] leading-relaxed text-sky-950 bg-sky-100/70 border border-sky-200 rounded-lg px-2.5 py-2">
+              {formMsg}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 页脚 / 联系 */}
+      <footer id="advent-contact" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-sky-200/70 flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-serif font-bold text-[13px] text-slate-900 flex items-center gap-1.5">
+            <AppIcon name="celebration" className="text-rose-600" />
+            Winter Doors
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollToId('advent-hero')}
+            className="ml-auto px-2.5 py-1 rounded-full border border-sky-400 text-[11px] text-sky-900 hover:bg-white/80"
+          >
+            回到顶部
+          </button>
+        </div>
+        <p className="text-[11px] text-slate-600 leading-relaxed">
+          联系（示例）：hello@example.com · 微信 WinterDoorsDemo · 示例市雪松路 12 号
+        </p>
+        <p className="text-[10px] text-slate-400 leading-relaxed">
+          本页为模板示例活动站，礼物、兑换码与联系方式均为示例，换成你的真实活动即可上线。
+        </p>
+      </footer>
     </div>
   );
 }
 
+
 /* ---------------- 11. B2B 客户交易室与询价计算器 ---------------- */
 export function QuoteCalcDemo({ deviceMode, accent }: { deviceMode: 'desktop' | 'mobile'; accent: string }) {
+  const mobile = deviceMode === 'mobile';
   const [kva, setKva] = useState(500);
   const [qty, setQty] = useState(2);
   const [install, setInstall] = useState(true);
+  const [rush, setRush] = useState(false);
+  const [addons, setAddons] = useState<{ id: string; name: string; unit: number; qty: number }[]>([
+    { id: 'monitor', name: '远程监控模块', unit: 6800, qty: 1 },
+  ]);
+  const [customName, setCustomName] = useState('');
+  const [customPrice, setCustomPrice] = useState('');
+  const [contact, setContact] = useState('');
+  const [msg, setMsg] = useState('');
+
+  const presetAddons = [
+    { id: 'monitor', name: '远程监控模块', unit: 6800 },
+    { id: 'maintenance', name: '首年维保服务', unit: 12000 },
+    { id: 'spares', name: '常用备件包', unit: 4500 },
+    { id: 'warranty', name: '延保两年', unit: 9800 },
+    { id: 'training', name: '操作培训（2 天）', unit: 6000 },
+  ];
+
   const unitPrice = 12000 + kva * 28;
-  const total = unitPrice * qty + (install ? 8500 * qty : 0);
+  const equipmentTotal = unitPrice * qty;
+  const installTotal = install ? 8500 * qty : 0;
+  const addonsTotal = addons.reduce((s, a) => s + a.unit * a.qty, 0);
+  const subtotal = equipmentTotal + installTotal + addonsTotal;
+  const rushFee = rush ? Math.round(subtotal * 0.05) : 0;
+  const discount = qty >= 4 ? Math.round((subtotal + rushFee) * 0.05) : 0;
+  const total = subtotal + rushFee - discount;
+
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const quoteText = () =>
+    [
+      'Bramwell 设备报价单（示例）',
+      `生成日期：${new Date().toLocaleDateString('zh-CN')}`,
+      '',
+      `主机：${kva} kVA 机组 × ${qty} 台，单价 ¥${unitPrice.toLocaleString()}，小计 ¥${equipmentTotal.toLocaleString()}`,
+      install
+        ? `现场吊装与调试：¥8,500 × ${qty} 台，小计 ¥${installTotal.toLocaleString()}`
+        : '现场吊装与调试：未包含',
+      ...(addons.length > 0
+        ? addons.map(
+            (a) => `附加项：${a.name} × ${a.qty}，单价 ¥${a.unit.toLocaleString()}，小计 ¥${(a.unit * a.qty).toLocaleString()}`
+          )
+        : ['附加项：无']),
+      rush ? `加急交付（+5%）：¥${rushFee.toLocaleString()}` : '交付周期：标准',
+      discount > 0 ? `批量优惠（4 台起 95 折）：-¥${discount.toLocaleString()}` : '批量优惠：未达到 4 台',
+      '',
+      `估算总价：¥${total.toLocaleString()}`,
+      '',
+      '说明：本报价单由示例站点实时生成，价格为示例价，正式报价以合同为准。',
+      '联系（示例）：sales@example.com · 微信 BramwellDemo',
+    ].join('\n');
+
+  const downloadQuote = () => {
+    const blob = new Blob([quoteText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'bramwell-报价单-示例.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setMsg(`报价单已生成并下载（文本文件），估算总价 ¥${total.toLocaleString()}，可直接转发或打印。`);
+  };
+
+  const copyQuote = async () => {
+    try {
+      await navigator.clipboard.writeText(quoteText());
+      setMsg('报价摘要已复制，粘贴到微信或邮件即可发送（示例价）。');
+    } catch {
+      setMsg('复制失败，请改用「下载报价单」保存文本文件。');
+    }
+  };
+
+  const addPreset = (p: (typeof presetAddons)[number]) => {
+    setAddons((list) =>
+      list.some((a) => a.id === p.id)
+        ? list.map((a) => (a.id === p.id ? { ...a, qty: Math.min(20, a.qty + 1) } : a))
+        : [...list, { ...p, qty: 1 }]
+    );
+    setMsg('');
+  };
+
+  const addCustom = () => {
+    const price = Number(customPrice);
+    if (!customName.trim() || !Number.isFinite(price) || price <= 0) {
+      setMsg('自定义项需要填写名称和大于 0 的单价。');
+      scrollToId('quote-detail');
+      return;
+    }
+    setAddons((list) => [
+      ...list,
+      { id: `custom-${Date.now()}`, name: customName.trim(), unit: Math.round(price), qty: 1 },
+    ]);
+    setCustomName('');
+    setCustomPrice('');
+    setMsg('');
+  };
+
+  const submitInquiry = () => {
+    if (!contact.trim()) {
+      setMsg('请填写公司名或联系方式（示例表单，不会真的发送），销售才能回正式报价。');
+      return;
+    }
+    setMsg(
+      `询价已提交（示例）：${kva} kVA × ${qty} 台${addons.length ? ` + ${addons.length} 项附加服务` : ''}，估算 ¥${total.toLocaleString()}。我们会按「${contact.trim()}」回复正式报价与交期。`
+    );
+  };
 
   return (
-    <div className="w-full h-full bg-[#F2F4F8] p-4 sm:p-5 flex flex-col justify-between gap-3">
-      <div className="flex items-center justify-between">
-        <span className="font-bold text-sm text-slate-900">Bramwell 实时设备报价计算器</span>
-        <span className="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">PDF 提案</span>
+    <div className="w-full h-full overflow-y-auto scroll-smooth bg-[#F2F4F8] text-slate-800">
+      {/* 粘性导航 */}
+      <div className="sticky top-0 z-20 bg-[#F2F4F8]/92 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <button type="button" onClick={() => scrollToId('quote-hero')} className="font-bold text-[13px] text-slate-900">
+          Bramwell
+        </button>
+        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-white border border-slate-300 text-slate-500">
+          示例站点
+        </span>
+        <nav className="flex flex-wrap items-center gap-1 ml-auto">
+          {[
+            { id: 'quote-calc', label: '报价计算' },
+            { id: 'quote-detail', label: '附加项' },
+            { id: 'quote-process', label: '交付流程' },
+            { id: 'quote-contact', label: '联系' },
+          ].map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              onClick={() => scrollToId(n.id)}
+              className="px-2 py-1 rounded-full text-[11px] text-slate-600 hover:bg-white transition-colors"
+            >
+              {n.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={downloadQuote}
+            className="px-2.5 py-1 rounded-full text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-opacity hover:opacity-90"
+            style={{ backgroundColor: accent }}
+          >
+            <AppIcon name="download" className="text-[13px]" />
+            下载报价单
+          </button>
+        </nav>
       </div>
 
-      <div className={`grid gap-3 my-auto ${deviceMode === 'mobile' ? 'grid-cols-1' : 'grid-cols-2'}`}>
-        <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-3">
-          <label className="text-xs text-slate-700 flex flex-col gap-1">
-            <span className="font-semibold">机组功率：{kva} kVA</span>
-            <input type="range" min="100" max="1000" step="50" value={kva} onChange={(e) => setKva(Number(e.target.value))} />
-          </label>
-          <label className="text-xs text-slate-700 flex flex-col gap-1">
-            <span className="font-semibold">采购数量：{qty} 台</span>
-            <input type="range" min="1" max="8" step="1" value={qty} onChange={(e) => setQty(Number(e.target.value))} />
-          </label>
-          <label className="inline-flex items-center gap-2 text-xs text-slate-700">
-            <input type="checkbox" checked={install} onChange={(e) => setInstall(e.target.checked)} className="rounded" />
-            <span>含现场吊装与调试服务</span>
-          </label>
+      {/* Hero */}
+      <section id="quote-hero" className="scroll-mt-14 px-4 sm:px-6 pt-6 pb-5 text-center flex flex-col items-center gap-3">
+        <span className="text-[10px] tracking-[0.25em] font-semibold" style={{ color: accent }}>
+          BRAMWELL POWER SYSTEMS
+        </span>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          实时设备报价，自己先算一遍
+        </h3>
+        <p className="text-xs text-slate-500 leading-relaxed max-w-md">
+          拖动功率与数量，增删维保、备件等附加项，总价实时更新。
+          算好一键下载报价单文本，转发给采购或打印留档都行。
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToId('quote-calc')}
+            className="px-4 py-2 rounded-full text-white text-xs font-bold transition-opacity hover:opacity-90"
+            style={{ backgroundColor: accent }}
+          >
+            开始算价
+          </button>
+          <button
+            type="button"
+            onClick={downloadQuote}
+            className="px-4 py-2 rounded-full border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors inline-flex items-center gap-1"
+          >
+            <AppIcon name="download" className="text-[14px]" />
+            下载当前报价单
+          </button>
         </div>
+        <div className="grid grid-cols-3 gap-2 w-full max-w-md mt-1">
+          {[
+            { num: '100–1000', label: 'kVA 功率范围' },
+            { num: '4 台起', label: '享 95 折' },
+            { num: '实时', label: '总价更新' },
+          ].map((s) => (
+            <div key={s.label} className="rounded-xl bg-white border border-slate-200 py-2">
+              <p className="text-sm font-extrabold text-slate-900">{s.num}</p>
+              <p className="text-[10px] text-slate-500">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2">
-          <div className="text-[11px] text-slate-500 flex justify-between">
-            <span>主机单价</span>
-            <span className="font-mono text-slate-800">¥{unitPrice.toLocaleString()}</span>
+      {/* 报价计算 */}
+      <section id="quote-calc" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-slate-200">
+        <h4 className="font-bold text-sm text-slate-900 mb-1">Bramwell 实时设备报价计算器</h4>
+        <p className="text-[11px] text-slate-500 mb-3">调整配置，右侧明细与总价同步变化（示例价）。</p>
+        <div className={`grid gap-3 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          <div className="rounded-xl bg-white border border-slate-200 p-3.5 flex flex-col gap-3.5">
+            <label className="text-xs text-slate-700 flex flex-col gap-1.5">
+              <span className="font-semibold">机组功率：{kva} kVA</span>
+              <input
+                type="range"
+                min="100"
+                max="1000"
+                step="50"
+                value={kva}
+                onChange={(e) => {
+                  setKva(Number(e.target.value));
+                  setMsg('');
+                }}
+              />
+              <span className="flex justify-between text-[10px] text-slate-400">
+                <span>100 kVA</span>
+                <span>1000 kVA</span>
+              </span>
+            </label>
+            <label className="text-xs text-slate-700 flex flex-col gap-1.5">
+              <span className="font-semibold">
+                采购数量：{qty} 台{qty >= 4 ? '（已享 95 折）' : '（4 台起 95 折）'}
+              </span>
+              <input
+                type="range"
+                min="1"
+                max="8"
+                step="1"
+                value={qty}
+                onChange={(e) => {
+                  setQty(Number(e.target.value));
+                  setMsg('');
+                }}
+              />
+              <span className="flex justify-between text-[10px] text-slate-400">
+                <span>1 台</span>
+                <span>8 台</span>
+              </span>
+            </label>
+            <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={install}
+                onChange={(e) => {
+                  setInstall(e.target.checked);
+                  setMsg('');
+                }}
+                className="rounded"
+              />
+              <span>含现场吊装与调试服务（¥8,500 / 台）</span>
+            </label>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-semibold text-slate-700">交付周期</span>
+              {[
+                { label: '标准交付', value: false },
+                { label: '加急 +5%', value: true },
+              ].map((o) => (
+                <button
+                  key={o.label}
+                  type="button"
+                  onClick={() => {
+                    setRush(o.value);
+                    setMsg('');
+                  }}
+                  className={`px-2.5 py-1.5 rounded-full font-semibold transition-colors ${
+                    rush === o.value ? 'text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                  style={rush === o.value ? { backgroundColor: accent } : undefined}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="text-[11px] text-slate-500 flex justify-between">
-            <span>安装调试</span>
-            <span className="font-mono text-slate-800">¥{(install ? 8500 * qty : 0).toLocaleString()}</span>
-          </div>
-          <div className="border-t border-slate-100 pt-2 flex items-baseline justify-between">
-            <span className="text-xs font-bold text-slate-800">估算总价</span>
-            <span className="font-mono text-lg font-bold" style={{ color: accent }}>
-              ¥{total.toLocaleString()}
-            </span>
+
+          <div className="rounded-xl bg-white border border-slate-200 p-3.5 flex flex-col gap-2">
+            {[
+              { label: `主机单价（${kva} kVA）`, value: `¥${unitPrice.toLocaleString()}` },
+              { label: `主机小计 × ${qty} 台`, value: `¥${equipmentTotal.toLocaleString()}` },
+              { label: '安装调试', value: `¥${installTotal.toLocaleString()}` },
+              { label: `附加项（${addons.length} 项）`, value: `¥${addonsTotal.toLocaleString()}` },
+              ...(rush ? [{ label: '加急交付 +5%', value: `¥${rushFee.toLocaleString()}` }] : []),
+              ...(discount > 0
+                ? [{ label: '批量优惠 95 折', value: `-¥${discount.toLocaleString()}` }]
+                : []),
+            ].map((row) => (
+              <div key={row.label} className="text-[11px] text-slate-500 flex justify-between gap-2">
+                <span>{row.label}</span>
+                <span className="font-mono text-slate-800">{row.value}</span>
+              </div>
+            ))}
+            <div className="border-t border-slate-100 pt-2.5 mt-auto flex items-baseline justify-between">
+              <span className="text-xs font-bold text-slate-800">估算总价</span>
+              <span className="font-mono text-lg font-extrabold" style={{ color: accent }}>
+                ¥{total.toLocaleString()}
+              </span>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={downloadQuote}
+                className="flex-1 py-2 rounded-lg text-white text-xs font-bold inline-flex items-center justify-center gap-1 transition-opacity hover:opacity-90"
+                style={{ backgroundColor: accent }}
+              >
+                <AppIcon name="download" className="text-[14px]" />
+                下载报价单（文本）
+              </button>
+              <button
+                type="button"
+                onClick={copyQuote}
+                className="flex-1 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-1"
+              >
+                <AppIcon name="content_copy" className="text-[14px]" />
+                复制报价摘要
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* 附加项增删 */}
+      <section id="quote-detail" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-slate-200">
+        <h4 className="font-bold text-sm text-slate-900 mb-1">附加项明细</h4>
+        <p className="text-[11px] text-slate-500 mb-3">点预设项加入报价，可改数量、删除，也能加自定义项。</p>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {presetAddons.map((p) => {
+            const inQuote = addons.some((a) => a.id === p.id);
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => addPreset(p)}
+                className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors ${
+                  inQuote
+                    ? 'bg-blue-50 border-blue-300 text-blue-900'
+                    : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400'
+                }`}
+              >
+                {inQuote ? '再加一份 · ' : '+ '}
+                {p.name} ¥{p.unit.toLocaleString()}
+              </button>
+            );
+          })}
+        </div>
+        <div className="rounded-xl bg-white border border-slate-200 p-3.5 flex flex-col gap-2.5 text-xs">
+          {addons.length === 0 ? (
+            <p className="text-[11px] text-slate-500">暂无附加项，点上方预设项或在下方添加自定义项。</p>
+          ) : (
+            addons.map((a) => (
+              <div key={a.id} className="flex items-center gap-2">
+                <span className="font-semibold text-slate-800 flex-1 min-w-0 truncate">{a.name}</span>
+                <span className="font-mono text-slate-500">¥{a.unit.toLocaleString()}</span>
+                <button
+                  type="button"
+                  aria-label={`减少 ${a.name} 数量`}
+                  onClick={() => {
+                    setAddons((list) =>
+                      a.qty <= 1
+                        ? list.filter((x) => x.id !== a.id)
+                        : list.map((x) => (x.id === a.id ? { ...x, qty: x.qty - 1 } : x))
+                    );
+                    setMsg('');
+                  }}
+                  className="w-6 h-6 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-50"
+                >
+                  −
+                </button>
+                <span className="font-mono font-bold w-5 text-center">{a.qty}</span>
+                <button
+                  type="button"
+                  aria-label={`增加 ${a.name} 数量`}
+                  onClick={() => {
+                    setAddons((list) =>
+                      list.map((x) => (x.id === a.id ? { ...x, qty: Math.min(20, x.qty + 1) } : x))
+                    );
+                    setMsg('');
+                  }}
+                  className="w-6 h-6 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-50"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAddons((list) => list.filter((x) => x.id !== a.id));
+                    setMsg('');
+                  }}
+                  className="text-[11px] text-rose-700 hover:underline"
+                >
+                  删除
+                </button>
+                <span className="font-mono font-bold w-20 text-right">
+                  ¥{(a.unit * a.qty).toLocaleString()}
+                </span>
+              </div>
+            ))
+          )}
+          <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+            <input
+              value={customName}
+              onChange={(e) => setCustomName(e.target.value)}
+              placeholder="自定义项名称，如：防雨罩"
+              className="flex-1 min-w-[150px] rounded-lg bg-[#F8FAFC] border border-slate-300 px-3 py-2 text-xs placeholder:text-slate-400 outline-none focus:border-slate-500"
+            />
+            <input
+              value={customPrice}
+              onChange={(e) => setCustomPrice(e.target.value.replace(/[^0-9]/g, ''))}
+              inputMode="numeric"
+              placeholder="单价（元）"
+              className="w-28 rounded-lg bg-[#F8FAFC] border border-slate-300 px-3 py-2 text-xs placeholder:text-slate-400 outline-none focus:border-slate-500"
+            />
+            <button
+              type="button"
+              onClick={addCustom}
+              className="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700 transition-colors"
+            >
+              添加自定义项
+            </button>
+          </div>
+          <div className="flex items-baseline justify-between border-t border-slate-100 pt-2.5">
+            <span className="text-slate-500">附加项小计</span>
+            <span className="font-mono font-extrabold text-slate-900">¥{addonsTotal.toLocaleString()}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 交付流程 */}
+      <section id="quote-process" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-slate-200">
+        <h4 className="font-bold text-sm text-slate-900 mb-3">从算价到交付</h4>
+        <div className={`grid gap-2 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+          {[
+            { step: '1 · 在线算价', desc: '选功率、数量与附加项，下载报价单内部流转。', action: '回到计算器', target: 'quote-calc' },
+            { step: '2 · 销售确认', desc: '提交询价后核对现场条件，给出正式报价与交期。', action: '提交询价', target: 'quote-inquiry' },
+            { step: '3 · 吊装调试', desc: '含安装时工程师到场吊装、接线与带载调试。', action: '看附加服务', target: 'quote-detail' },
+          ].map((s) => (
+            <div key={s.step} className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-1.5">
+              <span className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
+                <span style={{ color: accent }}><AppIcon name="calculate" /></span>
+                {s.step}
+              </span>
+              <p className="text-[11px] text-slate-500 leading-relaxed flex-1">{s.desc}</p>
+              <button
+                type="button"
+                onClick={() => scrollToId(s.target)}
+                className="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold hover:bg-slate-900 hover:text-white transition-colors"
+              >
+                {s.action}
+              </button>
+            </div>
+          ))}
+        </div>
+        <div id="quote-inquiry" className="scroll-mt-14 rounded-xl bg-white border border-slate-200 p-3.5 mt-3 flex flex-col gap-2.5 text-xs">
+          <span className="font-bold text-slate-900">
+            提交询价（当前估算 ¥{total.toLocaleString()}）
+          </span>
+          <div className="flex flex-wrap gap-2">
+            <input
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              placeholder="公司名 / 微信 / 邮箱（示例表单）"
+              className="flex-1 min-w-[190px] rounded-lg bg-[#F8FAFC] border border-slate-300 px-3 py-2 text-xs placeholder:text-slate-400 outline-none focus:border-slate-500"
+            />
+            <button
+              type="button"
+              onClick={submitInquiry}
+              className="px-4 py-2 rounded-lg text-white text-xs font-bold transition-opacity hover:opacity-90"
+              style={{ backgroundColor: accent }}
+            >
+              提交询价
+            </button>
+          </div>
+          {msg && (
+            <p className="text-[11px] leading-relaxed text-slate-700 bg-[#F2F4F8] border border-slate-200 rounded-lg px-2.5 py-2">
+              {msg}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 页脚 / 联系 */}
+      <footer id="quote-contact" className="scroll-mt-14 px-4 sm:px-6 py-5 border-t border-slate-200 flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-bold text-[13px] text-slate-900">Bramwell</span>
+          <button
+            type="button"
+            onClick={() => scrollToId('quote-hero')}
+            className="ml-auto px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] text-slate-600 hover:border-slate-400"
+          >
+            回到顶部
+          </button>
+        </div>
+        <p className="text-[11px] text-slate-500 leading-relaxed">
+          联系（示例）：sales@example.com · 微信 BramwellDemo · 示例市工业路 88 号 · 工作日 9:00–18:00
+        </p>
+        <p className="text-[10px] text-slate-400 leading-relaxed">
+          本页为模板示例站点，设备价格为示例价，正式报价以合同为准；换成你的真实价目即可接询价。
+        </p>
+      </footer>
     </div>
   );
 }

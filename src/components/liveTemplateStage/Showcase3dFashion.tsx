@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RotateCw, Shirt, Sparkles } from 'lucide-react';
+import { Check, Copy, Minus, Plus, RotateCw, Shirt, Sparkles } from 'lucide-react';
 import { useRafVisibility } from '../../hooks/useRafVisibility';
 import { StudioLightEnv, StudioPbrRenderer, clamp, lerp } from './webgl/pbrEngine';
 import { OUTFITS, OutfitId, buildFashionScene } from './webgl/fashionGeometry';
@@ -11,6 +11,32 @@ const VIEWS = [
   { label: '细节', yaw: 0.16, pitch: 0.12, dist: 3.1, targetY: 0.45 },
 ];
 
+const SIZES = [
+  { id: 'S', chest: '96 cm', length: '64 cm', shoulder: '42 cm', stock: '库存充足 · 48 小时内发货' },
+  { id: 'M', chest: '100 cm', length: '66 cm', shoulder: '44 cm', stock: '仅剩 3 件 · 48 小时内发货' },
+  { id: 'L', chest: '104 cm', length: '68 cm', shoulder: '46 cm', stock: '仅剩 1 件 · 48 小时内发货' },
+  { id: 'XL', chest: '108 cm', length: '70 cm', shoulder: '48 cm', stock: '预售 · 约 7 天发货' },
+];
+const fmtYuan = (n: number) => `¥${n.toLocaleString('zh-CN')}`;
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+
 export function Showcase3dFashion() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rendererRef = useRef<StudioPbrRenderer | null>(null);
@@ -21,6 +47,13 @@ export function Showcase3dFashion() {
   const [autoSpin, setAutoSpin] = useState(true);
   const [activeView, setActiveView] = useState(0);
   const [webglError, setWebglError] = useState(false);
+  const [sizeIdx, setSizeIdx] = useState(1);
+  const [qty, setQty] = useState(1);
+  const [giftWrap, setGiftWrap] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [buyerName, setBuyerName] = useState('');
+  const [buyerContact, setBuyerContact] = useState('');
+  const [formMsg, setFormMsg] = useState('');
 
   const camRef = useRef({
     yaw: 0.28, pitch: 0.08, dist: 5.5, targetY: -0.18,
@@ -30,6 +63,24 @@ export function Showcase3dFashion() {
 
   const outfit = OUTFITS.find((o) => o.id === outfitId) ?? OUTFITS[0];
   const color = outfit.colors[colorIdx] ?? outfit.colors[0];
+  const size = SIZES[sizeIdx] ?? SIZES[0];
+  const unitPrice = Number(outfit.price.replace(/[^0-9]/g, '')) || 0;
+  const totalPrice = unitPrice * qty + (giftWrap ? 29 : 0);
+  const orderSummary = `${outfit.title}｜${color.name}｜尺码 ${size.id}｜数量 ${qty}${giftWrap ? '｜礼品包装' : ''}｜示例总价 ${fmtYuan(totalPrice)}（${size.stock}）`;
+
+  const onCopy = async () => {
+    const ok = await copyText(orderSummary);
+    setCopied(ok);
+    setFormMsg(ok ? '订购单已复制，可粘贴发给客服确认库存。' : '复制失败，请长按选中上方订购文字手动复制。');
+    if (ok) window.setTimeout(() => setCopied(false), 2500);
+  };
+  const onSubmitInquiry = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!buyerName.trim()) { setFormMsg('请先填写称呼，再提交咨询。'); return; }
+    if (buyerContact.trim().length < 5) { setFormMsg('请填写可联系的手机号或微信号（至少 5 位）。'); return; }
+    const code = `FS-${Date.now().toString(36).toUpperCase()}`;
+    setFormMsg(`已生成咨询编号 ${code}（示例表单，未发送至服务器）。复制订购单后发给客服即可确认。`);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -158,8 +209,9 @@ export function Showcase3dFashion() {
   }
 
   return (
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[#f3efe8]">
     <div
-      className="relative h-full w-full overflow-hidden text-stone-900 select-none"
+      className="relative min-h-[240px] w-full flex-1 overflow-hidden text-stone-900 select-none"
       style={{
         background: 'radial-gradient(circle at 50% 18%, #f8f5f0 0%, #e4dfd7 58%, #cbc4b9 100%)',
       }}
@@ -263,6 +315,99 @@ export function Showcase3dFashion() {
           </div>
         </div>
       </div>
+    </div>
+
+    {/* Config / spec / order panel */}
+    <section aria-label="选款与订购" className="max-h-[52%] min-h-0 overflow-y-auto border-t border-stone-300/70 bg-[#f7f3ec] text-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 sm:px-4">
+        <h3 className="text-sm font-bold text-stone-900">选款订购 · {outfit.title}</h3>
+        <span className="rounded-full border border-amber-600/40 bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">示例演示 · 商品与价格为虚构示例</span>
+      </div>
+      <div className="grid gap-4 px-3 py-3 sm:px-4 lg:grid-cols-3">
+        <div>
+          <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-stone-500">款式（实时同步 3D）</div>
+          <div className="flex flex-wrap gap-1.5">
+            {OUTFITS.map((item) => (
+              <button key={item.id} type="button" aria-pressed={item.id === outfitId}
+                onClick={() => { setOutfitId(item.id); setColorIdx(0); }}
+                className={`min-h-[38px] rounded-lg border px-2.5 text-[11px] font-semibold transition ${item.id === outfitId ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white/70 text-stone-700 hover:bg-white'}`}>
+                {item.shortLabel}<span className="ml-1 font-normal opacity-80">{item.price}</span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 mb-1.5 text-[11px] font-semibold tracking-wide text-stone-500">颜色（实时同步 3D）</div>
+          <div className="flex flex-wrap items-center gap-2">
+            {outfit.colors.map((sw, i) => (
+              <button key={sw.name} type="button" title={sw.name} aria-label={`颜色 ${sw.name}`} aria-pressed={i === colorIdx} onClick={() => setColorIdx(i)}
+                className={`h-8 w-8 rounded-full border transition ${i === colorIdx ? 'scale-110 border-stone-900 ring-2 ring-stone-900/20' : 'border-white shadow-sm hover:scale-105'}`}
+                style={{ backgroundColor: sw.swatch }} />
+            ))}
+            <span className="text-[11px] text-stone-700">{color.name}</span>
+          </div>
+          <div className="mt-3 mb-1.5 text-[11px] font-semibold tracking-wide text-stone-500">尺码</div>
+          <div className="flex flex-wrap gap-1.5">
+            {SIZES.map((s, i) => (
+              <button key={s.id} type="button" aria-pressed={i === sizeIdx} onClick={() => setSizeIdx(i)}
+                className={`min-h-[38px] min-w-[44px] rounded-lg border px-2.5 text-[11px] font-bold transition ${i === sizeIdx ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white/70 text-stone-700 hover:bg-white'}`}>{s.id}</button>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[11px] text-amber-800">{size.id} 码：{size.stock}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1">
+              <span className="mr-1 text-[11px] font-semibold text-stone-500">数量</span>
+              <button type="button" aria-label="减少数量" onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white/70 hover:bg-white"><Minus className="h-3.5 w-3.5" /></button>
+              <span className="w-8 text-center text-sm font-bold tabular-nums" aria-live="polite">{qty}</span>
+              <button type="button" aria-label="增加数量" onClick={() => setQty((q) => Math.min(9, q + 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white/70 hover:bg-white"><Plus className="h-3.5 w-3.5" /></button>
+            </div>
+            <label className="flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg border border-stone-300 bg-white/60 px-2.5 text-[11px]">
+              <input type="checkbox" checked={giftWrap} onChange={() => setGiftWrap((v) => !v)} className="h-4 w-4 accent-stone-900" />
+              礼品包装 +¥29
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-stone-500">规格参数（随款式 / 尺码更新）</div>
+          <dl className="overflow-hidden rounded-lg border border-stone-300/80 text-[11px]">
+            {[
+              ['款式', outfit.title], ['面料', outfit.fabric], ['版型', outfit.fit],
+              ['颜色', color.name], ['尺码', size.id],
+              ['胸围 / 衣长', `${size.chest} / ${size.length}`], ['肩宽', size.shoulder],
+              ['库存与发货', size.stock],
+            ].map(([k, v], i) => (
+              <div key={k} className={`flex justify-between gap-3 px-2.5 py-1.5 ${i % 2 ? 'bg-white/40' : 'bg-white/75'}`}>
+                <dt className="shrink-0 text-stone-500">{k}</dt><dd className="text-right font-medium text-stone-900">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-[10px] leading-relaxed text-stone-500">拖拽旋转查看全身、背面与细节；尺码表为示例测量值，下单前请与客服确认。</p>
+        </div>
+
+        <div>
+          <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-stone-500">价格与咨询</div>
+          <div className="rounded-lg border border-stone-300/80 bg-white/70 p-2.5 text-[11px] leading-relaxed">
+            <div className="flex justify-between"><span className="text-stone-500">单价 × {qty}</span><span>{fmtYuan(unitPrice * qty)}</span></div>
+            <div className="flex justify-between"><span className="text-stone-500">礼品包装</span><span>{giftWrap ? '¥29' : '¥0'}</span></div>
+            <div className="mt-1 flex items-baseline justify-between border-t border-stone-300/70 pt-1.5">
+              <span className="font-semibold text-stone-900">示例总价</span>
+              <span className="text-lg font-bold text-stone-900">{fmtYuan(totalPrice)}</span>
+            </div>
+            <p className="mt-1 text-stone-700">{orderSummary}</p>
+          </div>
+          <button type="button" onClick={onCopy} className="mt-2 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-stone-900 px-3 text-xs font-bold text-white transition hover:bg-stone-700">
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? '已复制订购单' : '复制订购单'}
+          </button>
+          <form onSubmit={onSubmitInquiry} className="mt-2 grid grid-cols-2 gap-1.5">
+            <label className="sr-only" htmlFor="fashion-buyer-name">称呼</label>
+            <input id="fashion-buyer-name" value={buyerName} onChange={(e) => setBuyerName(e.target.value)} placeholder="称呼" className="min-h-[38px] min-w-0 rounded-lg border border-stone-300 bg-white/80 px-2.5 text-xs text-stone-900 placeholder:text-stone-400" />
+            <label className="sr-only" htmlFor="fashion-buyer-contact">手机号或微信号</label>
+            <input id="fashion-buyer-contact" value={buyerContact} onChange={(e) => setBuyerContact(e.target.value)} placeholder="手机号 / 微信号" className="min-h-[38px] min-w-0 rounded-lg border border-stone-300 bg-white/80 px-2.5 text-xs text-stone-900 placeholder:text-stone-400" />
+            <button type="submit" className="col-span-2 min-h-[38px] rounded-lg border border-stone-900/40 bg-stone-900/5 px-3 text-xs font-bold text-stone-900 transition hover:bg-stone-900/10">提交尺码咨询</button>
+          </form>
+          {formMsg && <p role="status" className="mt-2 rounded-lg bg-emerald-100 px-2.5 py-1.5 text-[11px] leading-relaxed text-emerald-800">{formMsg}</p>}
+        </div>
+      </div>
+    </section>
     </div>
   );
 }
