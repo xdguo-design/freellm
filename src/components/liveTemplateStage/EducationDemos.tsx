@@ -6,6 +6,14 @@ import { AppIcon } from '../AppIcon';
 export function KidsDesktopDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobile' }) {
   const [stars, setStars] = useState(12);
   const [toast, setToast] = useState('轻点图标玩一玩，无广告更安心');
+  const [tasks, setTasks] = useState([
+    { id: 't1', label: '完成 1 次森林动物拼图', reward: 2, done: true },
+    { id: 't2', label: '听完《小猫头鹰找星星》', reward: 2, done: false },
+    { id: 't3', label: '开心数学跳跳乐 5 题', reward: 3, done: false },
+    { id: 't4', label: '画一幅彩虹蜡笔画', reward: 2, done: false },
+  ]);
+  const [guards, setGuards] = useState({ eye: true, noAds: true, remind: false });
+  const [limit, setLimit] = useState(30);
   const apps = [
     { id: 'puzzle', label: '拼图游戏', icon: 'extension', bg: 'bg-sky-500', note: '已打开森林动物 6 块拼图，完成 +2 颗星' },
     { id: 'draw', label: '小小画板', icon: 'palette', bg: 'bg-emerald-500', note: '已打开彩虹蜡笔白板，自由涂鸦中' },
@@ -14,55 +22,169 @@ export function KidsDesktopDemo({ deviceMode }: { deviceMode: 'desktop' | 'mobil
     { id: 'story', label: '睡前故事', icon: 'auto_stories', bg: 'bg-indigo-500', note: '正在朗读《小猫头鹰找星星》' },
     { id: 'math', label: '开心数学', icon: 'calculate', bg: 'bg-rose-500', note: '数字青蛙跳跳乐准备开始' },
   ];
+  const rewards = [
+    { id: 'r1', label: '多听 1 个睡前故事', cost: 5 },
+    { id: 'r2', label: '周末公园野餐券', cost: 20 },
+    { id: 'r3', label: '新蜡笔套装', cost: 30 },
+  ];
+  const doneCount = tasks.filter((t) => t.done).length;
+  const mobile = deviceMode === 'mobile';
+  const go = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
-    <div className="w-full h-full bg-[#FFF7E8] text-slate-800 p-4 sm:p-5 flex flex-col justify-between select-none overflow-hidden">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+    <div className="w-full h-full bg-[#FFF7E8] text-slate-800 select-none overflow-y-auto">
+      {/* 粘性导航 */}
+      <header className="sticky top-0 z-10 bg-[#FFF7E8]/95 backdrop-blur border-b border-amber-200/70 px-4 py-2.5 flex items-center justify-between gap-2">
+        <button type="button" onClick={() => go('kids-hero')} className="flex items-center gap-2 shrink-0">
           <span className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center shadow-sm">
             <AppIcon name="wb_sunny" className="text-[16px]" />
           </span>
-          <span className="font-bold text-sm sm:text-base text-amber-950">宝宝专属游戏桌面</span>
+          <span className="font-bold text-sm text-amber-950">宝宝专属游戏桌面</span>
+        </button>
+        {!mobile && (
+          <nav className="flex items-center gap-1 text-xs font-semibold text-amber-900">
+            {([['kids-apps', '应用'], ['kids-tasks', '今日任务'], ['kids-guard', '家长守护'], ['kids-rewards', '星星兑换']] as const).map(([id, label]) => (
+              <button key={id} type="button" onClick={() => go(id)} className="px-2.5 py-1 rounded-full hover:bg-amber-100">{label}</button>
+            ))}
+          </nav>
+        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold">示例数据</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-amber-200 text-xs font-semibold text-amber-700 shadow-sm">
+            <AppIcon name="star" className="text-[14px] text-amber-500" />
+            <span className="tabular-nums">{stars}</span>
+          </span>
         </div>
-        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-amber-200 text-xs font-semibold text-amber-700 shadow-sm">
-          <AppIcon name="star" className="text-[14px] text-amber-500" />
-          <span className="tabular-nums">{stars}</span>
-        </div>
-      </div>
+      </header>
 
-      <div
-        className={`grid gap-3 my-auto py-3 ${
-          deviceMode === 'mobile' ? 'grid-cols-2' : 'grid-cols-3'
-        }`}
-      >
-        {apps.map((app) => (
-          <button
-            key={app.id}
-            type="button"
-            onClick={() => {
-              setToast(app.note);
-              if (app.id === 'stars' || app.id === 'puzzle' || app.id === 'piano') {
-                setStars((s) => s + 1);
-              }
-            }}
-            className="group rounded-2xl bg-white p-3 sm:p-4 border border-amber-100 shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex flex-col items-center gap-2"
-          >
-            <span
-              className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${app.bg} text-white flex items-center justify-center shadow-inner group-hover:rotate-3 transition-transform`}
-            >
-              <AppIcon name={app.icon} className="text-[24px]" />
+      {/* Hero */}
+      <section id="kids-hero" className="px-4 sm:px-5 pt-5 pb-4">
+        <div className={`grid gap-4 items-center ${mobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
+          <div className={mobile ? '' : 'col-span-7'}>
+            <p className="text-[11px] font-bold tracking-wide text-amber-600 mb-1">无广告 · 护眼锁 · 家长可控（示例站点）</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-amber-950 leading-snug">孩子自己的小桌面，<br />玩得开心，家长放心</h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">拼图、画板、钢琴、故事和数学都在一个桌面里；完成今日任务攒星星，到点自动提醒休息。</p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              <button type="button" onClick={() => { setToast('今日任务开始啦，先选一个应用吧'); go('kids-apps'); }} className="px-4 py-2 rounded-full bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 active:scale-95 transition-all">开始今日任务</button>
+              <button type="button" onClick={() => go('kids-guard')} className="px-4 py-2 rounded-full bg-white border border-amber-300 text-amber-800 text-xs font-bold hover:border-amber-500 active:scale-95 transition-all">家长守护设置</button>
+            </div>
+            <div className="flex gap-4 mt-4 text-center">
+              {[[`${stars}`, '我的星星'], [`${doneCount}/${tasks.length}`, '今日任务'], [`${limit} 分钟`, '每日时长']].map(([v, l]) => (
+                <div key={l}><p className="font-extrabold text-amber-950 text-sm tabular-nums">{v}</p><p className="text-[10px] text-slate-500">{l}</p></div>
+              ))}
+            </div>
+          </div>
+          <div className={`${mobile ? '' : 'col-span-5'} rounded-3xl bg-gradient-to-br from-amber-200 via-orange-100 to-emerald-100 border border-amber-200 p-5 flex flex-col items-center justify-center gap-2 text-center`}>
+            <span className="w-16 h-16 rounded-full bg-white/90 shadow flex items-center justify-center text-amber-500">
+              <AppIcon name="wb_sunny" className="text-[36px]" />
             </span>
-            <span className="text-xs sm:text-sm font-bold text-slate-700">{app.label}</span>
-          </button>
-        ))}
-      </div>
+            <p className="text-xs font-bold text-amber-950">护眼锁 {guards.eye ? '已开启 · 18:40 休息提醒' : '已关闭'}</p>
+            <p className="text-[11px] text-amber-800/80">{toast}</p>
+          </div>
+        </div>
+      </section>
 
-      <div className="rounded-xl bg-white/90 border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-900 shadow-sm">
-        <span className="truncate">{toast}</span>
-        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 whitespace-nowrap shrink-0">
-          护眼锁 18:40
-        </span>
-      </div>
+      {/* 区块1 应用桌面 */}
+      <section id="kids-apps" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <h4 className="font-bold text-sm text-amber-950 mb-1">应用桌面</h4>
+        <p className="text-[11px] text-slate-500 mb-3">轻点任意图标打开，拼图、钢琴和星星奖励会增加星星。</p>
+        <div className={`grid gap-3 ${mobile ? 'grid-cols-2' : 'grid-cols-3'}`}>
+          {apps.map((app) => (
+            <button key={app.id} type="button" onClick={() => { setToast(app.note); if (['stars', 'puzzle', 'piano'].includes(app.id)) setStars((s) => s + 1); }} className="group rounded-2xl bg-white p-3 sm:p-4 border border-amber-100 shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex flex-col items-center gap-2">
+              <span className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${app.bg} text-white flex items-center justify-center shadow-inner group-hover:rotate-3 transition-transform`}>
+                <AppIcon name={app.icon} className="text-[24px]" />
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-slate-700">{app.label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 rounded-xl bg-white/90 border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-900 shadow-sm">
+          <span className="truncate">{toast}</span>
+          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 whitespace-nowrap shrink-0">护眼锁 18:40</span>
+        </div>
+      </section>
+
+      {/* 区块2 今日任务 */}
+      <section id="kids-tasks" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <div className="flex items-center justify-between mb-1">
+          <h4 className="font-bold text-sm text-amber-950">今日任务</h4>
+          <span className="text-[11px] font-semibold text-amber-700">{doneCount}/{tasks.length} 已完成</span>
+        </div>
+        <div className="h-2 rounded-full bg-amber-100 overflow-hidden mb-3">
+          <div className="h-full bg-amber-400 rounded-full transition-all" style={{ width: `${(doneCount / tasks.length) * 100}%` }} />
+        </div>
+        <div className={`grid gap-2.5 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          {tasks.map((t) => (
+            <button key={t.id} type="button" onClick={() => {
+              setTasks((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)));
+              setStars((s) => Math.max(0, s + (t.done ? -t.reward : t.reward)));
+              setToast(t.done ? `已取消「${t.label}」，退回 ${t.reward} 颗星` : `太棒了！「${t.label}」完成，+${t.reward} 颗星`);
+            }} className={`text-left rounded-2xl border p-3 flex items-center gap-3 transition-all active:scale-[0.98] ${t.done ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-amber-100 shadow-sm hover:border-amber-300'}`}>
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${t.done ? 'bg-emerald-500 text-white' : 'bg-amber-50 text-amber-400 border border-amber-200'}`}>
+                <AppIcon name={t.done ? 'check_circle' : 'radio_button_unchecked'} className="text-[15px]" />
+              </span>
+              <span className={`flex-1 text-xs sm:text-sm font-semibold ${t.done ? 'text-emerald-900 line-through' : 'text-slate-700'}`}>{t.label}</span>
+              <span className="text-[11px] font-bold text-amber-600 whitespace-nowrap">+{t.reward} 星</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 区块3 家长守护 */}
+      <section id="kids-guard" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <h4 className="font-bold text-sm text-amber-950 mb-3">家长守护</h4>
+        <div className={`grid gap-3 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          <div className="rounded-2xl bg-white border border-amber-100 shadow-sm p-3 flex flex-col gap-2.5">
+            {([['eye', '护眼锁', '到点提醒休息、降低亮度'], ['noAds', '无广告模式', '桌面内不出现任何广告'], ['remind', '时长提醒', '快到上限时提前 5 分钟提醒']] as const).map(([key, label, desc]) => (
+              <div key={key} className="flex items-center justify-between gap-2">
+                <div><p className="text-xs font-bold text-slate-700">{label}</p><p className="text-[10px] text-slate-500">{desc}</p></div>
+                <button type="button" aria-label={label} onClick={() => { setGuards((g) => ({ ...g, [key]: !g[key] })); setToast(`${label}已${guards[key] ? '关闭' : '开启'}`); }} className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${guards[key] ? 'bg-emerald-500' : 'bg-slate-200'}`}>
+                  <span className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${guards[key] ? 'translate-x-5' : ''}`} />
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-2xl bg-white border border-amber-100 shadow-sm p-3">
+            <p className="text-xs font-bold text-slate-700 mb-1">每日使用时长上限</p>
+            <p className="text-[10px] text-slate-500 mb-2.5">当前 {limit} 分钟，选一个更合适的。</p>
+            <div className="flex flex-wrap gap-1.5">
+              {[15, 30, 45, 60].map((m) => (
+                <button key={m} type="button" onClick={() => { setLimit(m); setToast(`每日时长上限已设为 ${m} 分钟`); }} className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 ${limit === m ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400'}`}>{m} 分钟</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 区块4 星星兑换 */}
+      <section id="kids-rewards" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <h4 className="font-bold text-sm text-amber-950 mb-1">星星兑换</h4>
+        <p className="text-[11px] text-slate-500 mb-3">现在有 {stars} 颗星，攒够就能兑换下面的奖励。</p>
+        <div className={`grid gap-2.5 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+          {rewards.map((r) => (
+            <div key={r.id} className="rounded-2xl bg-white border border-amber-100 shadow-sm p-3 flex flex-col gap-2">
+              <span className="w-9 h-9 rounded-xl bg-yellow-100 text-amber-500 flex items-center justify-center"><AppIcon name="star" className="text-[20px]" /></span>
+              <p className="text-xs font-bold text-slate-700 flex-1">{r.label}</p>
+              <button type="button" onClick={() => {
+                if (stars >= r.cost) { setStars((s) => s - r.cost); setToast(`兑换成功：${r.label}，扣 ${r.cost} 颗星`); }
+                else setToast(`还差 ${r.cost - stars} 颗星，先去完成今日任务吧`);
+              }} className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 ${stars >= r.cost ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
+                {stars >= r.cost ? `${r.cost} 星兑换` : `还差 ${r.cost - stars} 星`}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 页脚 */}
+      <footer className="px-4 sm:px-5 py-5 mt-2 border-t border-amber-200/70 bg-white/60 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <span className="font-bold text-xs text-amber-950">宝宝专属游戏桌面</span>
+          <button type="button" onClick={() => go('kids-hero')} className="text-[11px] font-semibold text-amber-700 hover:underline">回到顶部 ↑</button>
+        </div>
+        <p className="text-[10px] text-slate-500 leading-relaxed">本页面为模板演示（示例数据）：星星、任务与守护设置均为示例，不会保存到真实设备。正式使用时可替换为自家孩子的应用与奖励。</p>
+      </footer>
     </div>
   );
 }
@@ -220,6 +342,17 @@ export function ErrorNotebookDemo({ deviceMode, accent }: { deviceMode: 'desktop
   const [subject, setSubject] = useState<'all' | '数学' | '物理' | '英语'>('all');
   const [masteredIds, setMasteredIds] = useState<string[]>(['e2']);
   const [openHint, setOpenHint] = useState<string | null>('e1');
+  const [quizIdx, setQuizIdx] = useState(0);
+  const [quizPicked, setQuizPicked] = useState<number | null>(null);
+  const [quizScore, setQuizScore] = useState(0);
+  const [plan, setPlan] = useState([
+    { id: 'p1', day: '周一', label: '重做数学 SAS 错题 + 2 道变式', done: true },
+    { id: 'p2', day: '周三', label: '物理单位换算专项 10 题', done: false },
+    { id: 'p3', day: '周五', label: '英语过去时否定句小测', done: false },
+    { id: 'p4', day: '周日', label: '本周错题全部复盘一遍', done: false },
+  ]);
+  const [sheet, setSheet] = useState<string | null>(null);
+  const [notice, setNotice] = useState('点「开始今日重练」从未掌握的错题开始');
   const items = [
     {
       id: 'e1',
@@ -243,89 +376,244 @@ export function ErrorNotebookDemo({ deviceMode, accent }: { deviceMode: 'desktop
       hint: '先将 500mA 换算为 0.5A，再代入 U = I × R 计算电压。',
     },
   ];
+  const quizzes = [
+    { from: '来自数学错题 · SAS', q: '两边和其中一边的对角对应相等，能判定全等吗？', opts: ['能，这是 SAS', '不能，角必须是夹角', '能，这是 SSS'], ans: 1, why: 'SAS 的 A 是两边的夹角，对角相等不能判定全等。' },
+    { from: '来自英语错题 · 过去时', q: "She didn't ___ to school yesterday.", opts: ['went', 'go', 'goes'], ans: 1, why: "didn't 后接动词原形 go。" },
+    { from: '来自物理错题 · 单位换算', q: '电流 500mA、电阻 10Ω，电压是多少？', opts: ['5000V', '5V', '0.05V'], ans: 1, why: '500mA = 0.5A，U = 0.5 × 10 = 5V。' },
+  ];
   const filtered = subject === 'all' ? items : items.filter((i) => i.subject === subject);
+  const unmastered = items.filter((i) => !masteredIds.includes(i.id));
+  const rate = Math.round((masteredIds.length / items.length) * 100);
+  const quiz = quizzes[quizIdx];
+  const mobile = deviceMode === 'mobile';
+  const go = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const makeSheet = () => {
+    const list = unmastered.length ? unmastered : items;
+    const text = ['错题重练卷（示例）', '', ...list.map((i, n) => `${n + 1}. [${i.subject}] ${i.title}
+   思路：${i.hint}`)].join(String.fromCharCode(10));
+    setSheet(text);
+    setNotice(`已生成重练卷：共 ${list.length} 题${unmastered.length ? '（未掌握）' : '（已全部掌握，含全部题目）'}，可下载保存`);
+  };
+  const downloadSheet = () => {
+    if (!sheet) return;
+    const url = URL.createObjectURL(new Blob([sheet], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '错题重练卷.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    setNotice('重练卷已下载为文本文件');
+  };
 
   return (
-    <div className="w-full h-full bg-[#F4F6FA] p-4 sm:p-5 flex flex-col gap-3 overflow-y-auto">
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span className="font-bold text-sm text-slate-900">我的错题集 · {masteredIds.length}/{items.length} 已掌握</span>
-        <div className="flex gap-1">
-          {(['all', '数学', '物理', '英语'] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setSubject(s)}
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
-                subject === s ? 'text-white' : 'bg-white text-slate-600 border border-slate-200'
-              }`}
-              style={subject === s ? { backgroundColor: accent } : undefined}
-            >
-              {s === 'all' ? '全部' : s}
-            </button>
-          ))}
+    <div className="w-full h-full bg-[#F4F6FA] overflow-y-auto">
+      {/* 粘性导航 */}
+      <header className="sticky top-0 z-10 bg-[#F4F6FA]/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <button type="button" onClick={() => go('err-hero')} className="flex items-center gap-2 shrink-0">
+          <span className="w-7 h-7 rounded-lg text-white flex items-center justify-center" style={{ backgroundColor: accent }}>
+            <AppIcon name="menu_book" className="text-[16px]" />
+          </span>
+          <span className="font-bold text-sm text-slate-900">我的错题集</span>
+        </button>
+        {!mobile && (
+          <nav className="flex items-center gap-1 text-xs font-semibold text-slate-600">
+            {([['err-overview', '概览'], ['err-list', '错题列表'], ['err-quiz', '举一反三'], ['err-plan', '复习计划']] as const).map(([id, label]) => (
+              <button key={id} type="button" onClick={() => go(id)} className="px-2.5 py-1 rounded-full hover:bg-white">{label}</button>
+            ))}
+          </nav>
+        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold">示例数据</span>
+          <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 tabular-nums">{masteredIds.length}/{items.length} 已掌握</span>
         </div>
-      </div>
+      </header>
 
-      <div className="flex flex-col gap-2.5">
-        {filtered.map((item) => {
-          const done = masteredIds.includes(item.id);
-          const expanded = openHint === item.id;
-          return (
-            <div
-              key={item.id}
-              className={`rounded-xl bg-white border p-3 flex flex-col gap-2 transition-all ${
-                done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
-                      {item.subject}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">
-                      {item.reason}
-                    </span>
-                  </div>
-                  <p className={`text-xs sm:text-sm font-semibold ${done ? 'text-emerald-900 line-through' : 'text-slate-900'}`}>
-                    {item.title}
-                  </p>
+      {/* Hero */}
+      <section id="err-hero" className="px-4 sm:px-5 pt-5 pb-4">
+        <div className={`grid gap-4 items-center ${mobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
+          <div className={mobile ? '' : 'col-span-7'}>
+            <p className="text-[11px] font-bold tracking-wide mb-1" style={{ color: accent }}>错因归类 · 举一反三 · 复习计划（示例站点）</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">把错题变成提分清单，<br />每一道都弄懂再放过</h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">按学科和错因整理错题，看思路提示、做变式练习、排复习计划，掌握一道划掉一道。</p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              <button type="button" onClick={() => {
+                const first = unmastered[0];
+                if (first) { setSubject('all'); setOpenHint(first.id); setNotice(`先攻克：${first.title}`); }
+                else setNotice('全部错题已掌握，去举一反三巩固一下吧');
+                go('err-list');
+              }} className="px-4 py-2 rounded-full text-white text-xs font-bold shadow-sm active:scale-95 transition-all" style={{ backgroundColor: accent }}>开始今日重练</button>
+              <button type="button" onClick={() => go('err-plan')} className="px-4 py-2 rounded-full bg-white border border-slate-300 text-slate-700 text-xs font-bold active:scale-95 transition-all">查看复习计划</button>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-3">{notice}</p>
+          </div>
+          <div className={`${mobile ? '' : 'col-span-5'} rounded-2xl bg-white border border-slate-200 shadow-sm p-4`}>
+            <div className="flex items-end justify-between mb-1">
+              <span className="text-xs font-bold text-slate-700">掌握率</span>
+              <span className="text-2xl font-extrabold tabular-nums" style={{ color: accent }}>{rate}%</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden mb-3">
+              <div className="h-full rounded-full transition-all" style={{ width: `${rate}%`, backgroundColor: accent }} />
+            </div>
+            <div className="grid grid-cols-3 text-center">
+              {[[`${items.length}`, '错题总数'], [`${masteredIds.length}`, '已掌握'], [`${unmastered.length}`, '待攻克']].map(([v, l]) => (
+                <div key={l}><p className="font-extrabold text-slate-900 tabular-nums">{v}</p><p className="text-[10px] text-slate-500">{l}</p></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 区块1 概览 / 错因分布 */}
+      <section id="err-overview" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <h4 className="font-bold text-sm text-slate-900 mb-1">错因概览</h4>
+        <p className="text-[11px] text-slate-500 mb-3">点任意学科卡片，下面的错题列表会只看这一科。</p>
+        <div className={`grid gap-2.5 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+          {(['数学', '物理', '英语'] as const).map((s) => {
+            const list = items.filter((i) => i.subject === s);
+            const done = list.filter((i) => masteredIds.includes(i.id)).length;
+            return (
+              <button key={s} type="button" onClick={() => { setSubject(subject === s ? 'all' : s); go('err-list'); }} className={`text-left rounded-xl bg-white border p-3 transition-all active:scale-[0.98] ${subject === s ? 'border-blue-400 ring-1 ring-blue-200' : 'border-slate-200 hover:border-slate-300'}`}>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-bold text-slate-800">{s}</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">{list[0].reason}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMasteredIds((prev) =>
-                      prev.includes(item.id) ? prev.filter((x) => x !== item.id) : [...prev, item.id]
-                    )
-                  }
-                  className={`px-2 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap shrink-0 ${
-                    done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {done ? '已掌握 ✓' : '标记掌握'}
-                </button>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => setOpenHint(expanded ? null : item.id)}
-                  className="text-[11px] font-medium text-blue-600 hover:underline"
-                >
-                  {expanded ? '收起思路提示' : '查看思路提示'}
-                </button>
-                {deviceMode === 'desktop' && (
-                  <span className="text-[10px] text-slate-400">可导出 A4 重练卷</span>
+                <p className="text-[11px] text-slate-500 mb-2">{done}/{list.length} 已掌握{subject === s ? ' · 正在筛选，再点取消' : ''}</p>
+                <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${(done / list.length) * 100}%` }} />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 区块2 错题列表 */}
+      <section id="err-list" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+          <h4 className="font-bold text-sm text-slate-900">错题列表</h4>
+          <div className="flex gap-1">
+            {(['all', '数学', '物理', '英语'] as const).map((s) => (
+              <button key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${subject === s ? 'text-white' : 'bg-white text-slate-600 border border-slate-200'}`} style={subject === s ? { backgroundColor: accent } : undefined}>
+                {s === 'all' ? '全部' : s}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-2.5">
+          {filtered.map((item) => {
+            const done = masteredIds.includes(item.id);
+            const expanded = openHint === item.id;
+            return (
+              <div key={item.id} className={`rounded-xl bg-white border p-3 flex flex-col gap-2 transition-all ${done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">{item.subject}</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">{item.reason}</span>
+                    </div>
+                    <p className={`text-xs sm:text-sm font-semibold ${done ? 'text-emerald-900 line-through' : 'text-slate-900'}`}>{item.title}</p>
+                  </div>
+                  <button type="button" onClick={() => {
+                    setMasteredIds((prev) => (prev.includes(item.id) ? prev.filter((x) => x !== item.id) : [...prev, item.id]));
+                    setNotice(done ? `「${item.title}」已移回待攻克` : `「${item.title}」已标记掌握`);
+                  }} className={`px-2 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap shrink-0 ${done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+                    {done ? '已掌握 ✓' : '标记掌握'}
+                  </button>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button type="button" onClick={() => setOpenHint(expanded ? null : item.id)} className="text-[11px] font-medium text-blue-600 hover:underline">
+                    {expanded ? '收起思路提示' : '查看思路提示'}
+                  </button>
+                  <button type="button" onClick={() => { setQuizIdx(items.findIndex((i) => i.id === item.id)); setQuizPicked(null); go('err-quiz'); }} className="text-[11px] font-medium text-blue-600 hover:underline">
+                    做一道举一反三 →
+                  </button>
+                </div>
+                {expanded && (
+                  <p className="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">思路：{item.hint}</p>
                 )}
               </div>
-              {expanded && (
-                <p className="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
-                  思路：{item.hint}
-                </p>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 区块3 举一反三 */}
+      <section id="err-quiz" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <div className="flex items-center justify-between mb-3">
+          <h4 className="font-bold text-sm text-slate-900">举一反三练习</h4>
+          <span className="text-[11px] font-semibold text-slate-500 tabular-nums">第 {quizIdx + 1}/{quizzes.length} 题 · 答对 {quizScore} 题</span>
+        </div>
+        <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 flex flex-col gap-3">
+          <p className="text-[10px] font-bold text-blue-600">{quiz.from}</p>
+          <p className="text-sm font-bold text-slate-900">{quiz.q}</p>
+          <div className={`grid gap-2 ${mobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            {quiz.opts.map((opt, i) => {
+              const isCorrect = quizPicked !== null && i === quiz.ans;
+              const isWrong = quizPicked === i && i !== quiz.ans;
+              return (
+                <button key={opt} type="button" onClick={() => {
+                  if (quizPicked !== null) return;
+                  setQuizPicked(i);
+                  if (i === quiz.ans) setQuizScore((s) => s + 1);
+                }} className={`p-2.5 rounded-xl text-xs font-bold text-left transition-all active:scale-[0.98] ${isCorrect ? 'bg-emerald-600 text-white' : isWrong ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-slate-50 text-slate-700 border border-slate-200 hover:border-blue-400'}`}>
+                  {String.fromCharCode(65 + i)}. {opt}{isCorrect ? ' ✓' : isWrong ? ' ✕' : ''}
+                </button>
+              );
+            })}
+          </div>
+          {quizPicked !== null && (
+            <p className={`text-[11px] rounded-lg px-2.5 py-1.5 border ${quizPicked === quiz.ans ? 'bg-emerald-50 border-emerald-100 text-emerald-800' : 'bg-amber-50 border-amber-100 text-amber-800'}`}>
+              {quizPicked === quiz.ans ? '答对了！' : '再想想，正确答案已标绿。'}{quiz.why}
+            </p>
+          )}
+          <div className="flex justify-end">
+            <button type="button" onClick={() => { setQuizPicked(null); setQuizIdx((n) => (n + 1) % quizzes.length); }} className="px-3 py-1.5 rounded-lg text-white text-xs font-bold active:scale-95 transition-all" style={{ backgroundColor: accent }}>下一题 →</button>
+          </div>
+        </div>
+      </section>
+
+      {/* 区块4 复习计划 + 重练卷 */}
+      <section id="err-plan" className="px-4 sm:px-5 py-4 scroll-mt-14">
+        <h4 className="font-bold text-sm text-slate-900 mb-3">本周复习计划</h4>
+        <div className={`grid gap-3 ${mobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          <div className="flex flex-col gap-2">
+            {plan.map((p) => (
+              <button key={p.id} type="button" onClick={() => {
+                setPlan((prev) => prev.map((x) => (x.id === p.id ? { ...x, done: !x.done } : x)));
+                setNotice(p.done ? `${p.day}计划已取消完成` : `${p.day}计划已完成：${p.label}`);
+              }} className={`text-left rounded-xl border p-3 flex items-center gap-3 transition-all active:scale-[0.98] ${p.done ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-slate-200 hover:border-slate-300'}`}>
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${p.done ? 'bg-emerald-500 text-white' : 'bg-slate-50 text-slate-400 border border-slate-200'}`}>
+                  <AppIcon name={p.done ? 'check_circle' : 'radio_button_unchecked'} className="text-[15px]" />
+                </span>
+                <span className="text-[11px] font-bold text-slate-500 shrink-0">{p.day}</span>
+                <span className={`text-xs font-semibold ${p.done ? 'text-emerald-900 line-through' : 'text-slate-700'}`}>{p.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col gap-2.5">
+            <p className="text-xs font-bold text-slate-800">生成重练卷</p>
+            <p className="text-[11px] text-slate-500 leading-relaxed">把{unmastered.length ? ` ${unmastered.length} 道未掌握错题` : '全部错题'}连同思路提示生成一份重练卷，可下载保存打印。</p>
+            <div className="flex gap-2 flex-wrap">
+              <button type="button" onClick={makeSheet} className="px-3 py-1.5 rounded-lg text-white text-xs font-bold active:scale-95 transition-all" style={{ backgroundColor: accent }}>生成重练卷</button>
+              {sheet && (
+                <button type="button" onClick={downloadSheet} className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold active:scale-95 transition-all">下载文本版</button>
               )}
             </div>
-          );
-        })}
-      </div>
+            {sheet && <pre className="text-[10px] leading-relaxed text-slate-600 bg-slate-50 border border-slate-100 rounded-lg p-2.5 whitespace-pre-wrap max-h-36 overflow-y-auto">{sheet}</pre>}
+          </div>
+        </div>
+      </section>
+
+      {/* 页脚 */}
+      <footer className="px-4 sm:px-5 py-5 mt-2 border-t border-slate-200 bg-white/70 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <span className="font-bold text-xs text-slate-900">我的错题集</span>
+          <button type="button" onClick={() => go('err-hero')} className="text-[11px] font-semibold text-blue-600 hover:underline">回到顶部 ↑</button>
+        </div>
+        <p className="text-[10px] text-slate-500 leading-relaxed">本页面为模板演示（示例数据）：错题、练习与复习计划均为示例，掌握状态只保存在当前页面。正式使用时可替换为自己的错题。</p>
+      </footer>
     </div>
   );
 }
