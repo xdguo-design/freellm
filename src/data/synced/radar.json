@@ -1,5 +1,21 @@
 [
   {
+    "id": "unlimited-code",
+    "date": "2026-12-26",
+    "name": "Unlimited Code",
+    "repo": "https://productintelhub.com/products/unlimited-code",
+    "license": "MIT",
+    "channel": "agents",
+    "installCmd": "纯浏览器运行（免登录免安装，亦支持对接 Ollama / LM Studio）",
+    "wechatUrl": "",
+    "tags": [
+      "早期实验风险",
+      "零登录浏览器端"
+    ],
+    "title": "零登录纯浏览器端免费编程 Agent（早期观察）",
+    "summary": "默认免密钥网关约 200 次/小时/IP 并支持免费模型自动回退，也可接入 Ollama / LM Studio。早期实验风险提示：极新项目（约 33 Stars）、暂无正式 Release，且纯浏览器端运行、无本地 Shell 权限。"
+  },
+  {
     "id": "mksglu-context-mode",
     "date": "2026-12-14",
     "name": "mksglu / context-mode",
