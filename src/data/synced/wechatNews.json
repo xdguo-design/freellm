@@ -1,5 +1,31 @@
 [
   {
+    "id": "daily:20261226-vercel-auto-routing",
+    "title": "Vercel AI Gateway 开放 Auto Routing（vercel/auto）公测：四档自动路由",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T10:00:00+08:00",
+    "url": "https://emergent.sh/news/vercel-ai-gateway-auto-routing-public-beta",
+    "summary": "12 月 26 日开启公测：通过 vercel/decision 在 Light / Standard / Advanced / Frontier 四档模型间按复杂度自动路由，并保持多轮会话缓存亲和性。无额外路由加价（仅收目标模型与分类调用费），兼容 AI SDK 6+ 及 OpenAI / Anthropic 协议。局限：暂不支持 BYOK（自带密钥）。补充来源：https://aiweekly.co/alerts/vercel-opens-ai-gateway-auto-routing-public-beta-with-four-tiers",
+    "tags": [
+      "Vercel",
+      "模型路由",
+      "省钱攻略"
+    ]
+  },
+  {
+    "id": "daily:20261226-unlimited-code",
+    "title": "早期观察：Unlimited Code（MIT）零登录纯浏览器端编程 Agent",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-26T09:30:00+08:00",
+    "url": "https://xerj.org/science/unlimited-code-browser-coding-agent-free-models",
+    "summary": "12 月 24–26 日出现的新兴免费浏览器端编程工具：免登录、默认免密钥网关约 200 次/小时/IP，支持多免费模型自动回退，亦可直连本地 Ollama / LM Studio。风险提示：极早期实验项目（约 33 Stars、尚无正式 Release），仅运行在浏览器内，无本地 Shell 执行权限。补充来源：https://productintelhub.com/products/unlimited-code",
+    "tags": [
+      "早期实验",
+      "浏览器编程",
+      "免费工具"
+    ]
+  },
+  {
     "id": "daily:20261226-ling33",
     "title": "蚂蚁 Ling-3.3-flash 开放权重：560B/25B 激活，MIT 许可证",
     "account": "freellm 每日",
