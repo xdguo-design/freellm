@@ -387,9 +387,11 @@
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow: 0 18px 44px rgba(31, 110, 160, 0.22);
   background: #cfe4f2;
-  --mx: 15%;
-  --my: 58%;
-  --hr: 0.001;
+  --mx: 19.6; --my: 58; --rx: 0.001; --ry: 0.001;
+  --ax: 0; --ay: 0; --arx: 0.001; --ary: 0.001;
+  --bx: 0; --by: 0; --brx: 0.001; --bry: 0.001;
+  --cx: 0; --cy: 0; --crx: 0.001; --cry: 0.001;
+  --dx: 0; --dy: 0; --drx: 0.001; --dry: 0.001;
 }
 .hero-sky-pano {
   position: absolute;
@@ -415,14 +417,18 @@
   pointer-events: none;
   animation: heroCloudDrift 46s ease-in-out infinite alternate;
   -webkit-mask-image:
-    radial-gradient(ellipse calc(var(--hr) * 1%) calc(var(--hr) * 2.7%) at var(--mx) var(--my), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
-    radial-gradient(ellipse calc(var(--hr) * .56%) calc(var(--hr) * 1.6%) at calc(var(--mx) - 5%) calc(var(--my) + 7%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
-    radial-gradient(ellipse calc(var(--hr) * .48%) calc(var(--hr) * 1.45%) at calc(var(--mx) + 5%) calc(var(--my) - 6%), transparent 0 50%, rgba(0,0,0,.65) 76%, #000 95%);
+    radial-gradient(ellipse calc(var(--rx) * 1%) calc(var(--ry) * 1%) at calc(var(--mx) * 1%) calc(var(--my) * 1%), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
+    radial-gradient(ellipse calc(var(--arx) * 1%) calc(var(--ary) * 1%) at calc((var(--mx) + var(--ax)) * 1%) calc((var(--my) + var(--ay)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--brx) * 1%) calc(var(--bry) * 1%) at calc((var(--mx) + var(--bx)) * 1%) calc((var(--my) + var(--by)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--crx) * 1%) calc(var(--cry) * 1%) at calc((var(--mx) + var(--cx)) * 1%) calc((var(--my) + var(--cy)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--drx) * 1%) calc(var(--dry) * 1%) at calc((var(--mx) + var(--dx)) * 1%) calc((var(--my) + var(--dy)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse calc(var(--hr) * 1%) calc(var(--hr) * 2.7%) at var(--mx) var(--my), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
-    radial-gradient(ellipse calc(var(--hr) * .56%) calc(var(--hr) * 1.6%) at calc(var(--mx) - 5%) calc(var(--my) + 7%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
-    radial-gradient(ellipse calc(var(--hr) * .48%) calc(var(--hr) * 1.45%) at calc(var(--mx) + 5%) calc(var(--my) - 6%), transparent 0 50%, rgba(0,0,0,.65) 76%, #000 95%);
+    radial-gradient(ellipse calc(var(--rx) * 1%) calc(var(--ry) * 1%) at calc(var(--mx) * 1%) calc(var(--my) * 1%), transparent 0 58%, rgba(0,0,0,.55) 78%, #000 96%),
+    radial-gradient(ellipse calc(var(--arx) * 1%) calc(var(--ary) * 1%) at calc((var(--mx) + var(--ax)) * 1%) calc((var(--my) + var(--ay)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--brx) * 1%) calc(var(--bry) * 1%) at calc((var(--mx) + var(--bx)) * 1%) calc((var(--my) + var(--by)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--crx) * 1%) calc(var(--cry) * 1%) at calc((var(--mx) + var(--cx)) * 1%) calc((var(--my) + var(--cy)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%),
+    radial-gradient(ellipse calc(var(--drx) * 1%) calc(var(--dry) * 1%) at calc((var(--mx) + var(--dx)) * 1%) calc((var(--my) + var(--dy)) * 1%), transparent 0 52%, rgba(0,0,0,.6) 76%, #000 95%);
   mask-composite: intersect;
 }
 @keyframes heroCloudDrift {
@@ -433,7 +439,7 @@
   position: absolute;
   left: 44%;
   top: 10%;
-  width: 100px;
+  width: 68px;
   z-index: 5;
   filter: drop-shadow(0 10px 12px rgba(20, 70, 110, 0.35));
   will-change: left, top, transform;
@@ -450,7 +456,7 @@
 @media (max-width: 640px) {
   .hero-panel { padding: 16px 14px 14px; border-radius: 22px; }
   .hero-sky { height: 140px; border-radius: 16px; }
-  .hero-sky-jet { width: 70px; }
+  .hero-sky-jet { width: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-sky-cloud, .hero-sky-pano-back { display: none; }
