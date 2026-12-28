@@ -285,7 +285,7 @@ export function VpsView({
           <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-sj-outline-variant/70">
             {(
               [
-                { id: 'all', label: '全部平台 (6)' },
+                { id: 'all', label: '全部平台 (7)' },
                 { id: 'global', label: '境外出海' },
                 { id: 'cn', label: '中国大陆 / 私密' },
               ] as const
@@ -316,9 +316,9 @@ export function VpsView({
         </div>
       </section>
 
-      {/* 6 Free Hosting Platform Cards */}
+      {/* 7 Free Hosting Platform Cards */}
       <div className="sticky top-[60px] md:top-[64px] z-40"><SectionNav ariaLabel="部署板块目录" items={[{id:'section-free-hosting',label:'免费托管方案',hot:true},{id:'section-deploy-security',label:'选出口与安全自检'},{id:'section-endpoint-latency',label:'延迟实测',hot:true},{id:'section-vps-hardware',label:'VPS 硬件评测'},{id:'section-route-lab',label:'路由实验室'}]} /></div>
-      <section id="section-free-hosting" aria-label="6 大免费托管与本地部署方案" className="scroll-mt-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+      <section id="section-free-hosting" aria-label="7 大免费托管与本地部署方案" className="scroll-mt-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
         {filteredHosts.map((host) => (
           <article
             key={host.id}
