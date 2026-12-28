@@ -52,6 +52,7 @@ import {
   BentoProductHallDemo,
 } from './liveTemplateStage/CreatorAndPortfolioDemos';
 import { GraduateResumeRunnerDemo } from './liveTemplateStage/GraduateResumeRunnerDemo';
+import { InternResumeDemo } from './liveTemplateStage/InternResumeDemo';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal
@@ -150,6 +151,8 @@ export function LiveTemplateStage({
       return <BentoProductHallDemo deviceMode={deviceMode} />;
     case 'graduate-resume-runner':
       return <GraduateResumeRunnerDemo deviceMode={deviceMode} />;
+    case 'intern-resume-site':
+      return <InternResumeDemo deviceMode={deviceMode} />;
     case 'cad-3d-viewer':
       return (
         <Suspense fallback={STAGE_3D_FALLBACK}>
