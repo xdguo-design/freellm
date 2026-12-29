@@ -1,5 +1,45 @@
 [
   {
+    "id": "daily:20261229-free-deadlines-dots",
+    "title": "12月29日免费模型额度核实：七牛每日1亿、TokenHub每模型100万到12月31日，Dots API免费体验",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T09:00:00+08:00",
+    "url": "https://freellm.top/#models",
+    "summary": "12月29日按官方页核实并更新免费额度目录：七牛云 Conatus 实名每日1亿Token至12月31日23:59；腾讯云TokenHub每语言模型100万Token、12月31日前领、有效期1年（注意冻结金）；小红书Dots API dots3-note-prev当前免费体验、512K上下文、单Key 60 RPM/150万TPM，截止未公布。3条10月已过期优惠已下架，目录现47条。",
+    "tags": [
+      "免费模型",
+      "免费额度",
+      "限时优惠",
+      "free LLM API"
+    ]
+  },
+  {
+    "id": "daily:20261229-kimi-k32-flash-api-live",
+    "title": "Kimi K3.2 Flash API 已上线：1M上下文，¥2/¥8每百万Token（付费，非免费API）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T08:50:00+08:00",
+    "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+    "summary": "Kimi官方文档12月28日更新、12月29日核实：kimi-k3.2-flash已可在开放平台调用，1M上下文、原生图片/视频输入、五档reasoning_effort；输入¥2.00、输出¥8.00、缓存命中¥0.04每百万Token，最低充值10元。产品端可随免费额度体验，API本身付费。",
+    "tags": [
+      "Kimi",
+      "API上线",
+      "付费API"
+    ]
+  },
+  {
+    "id": "daily:20261229-magi-2-weights",
+    "title": "Sand.ai MAGI-2 482B音视频权重开放：非商用免费，推理需8张约240GB显存GPU",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T08:40:00+08:00",
+    "url": "https://huggingface.co/sand-ai/MAGI-2",
+    "summary": "官方Hugging Face模型卡12月29日核实：MAGI-2为482B总参、约27B激活的音视频生成模型，540p/720p视频与立体声同出。MAGI Model Community License v1.0下非商用免费，任何商用含营利组织内部评估需书面授权；官方称推理需8张约240GB显存GPU。",
+    "tags": [
+      "视频模型",
+      "权重开放",
+      "非商用免费"
+    ]
+  },
+  {
     "id": "daily:20261228-cline-acquired-by-replit",
     "title": "避坑提醒：Cline 已被 Replit 收购，Credits 与 ClinePass 将于 2027-01-15 停用",
     "account": "freellm 每日",

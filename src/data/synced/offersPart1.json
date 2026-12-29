@@ -1,5 +1,120 @@
 [
   {
+    "id": "qiniu-conatus-free-100m-daily",
+    "name": "七牛云 Conatus · 实名每日 1 亿 Token 免费（至 12 月 31 日）",
+    "provider": "七牛云 Qiniu",
+    "providerMark": "七牛",
+    "model": "qiniu/conatus-free · 1M 上下文 · 128K 最大输出",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "2026-12-29 官方活动页核实：完成实名认证后每日免费 1 亿 Token（输入+输出，缓存输入也计入），每日 00:00 北京时间重置、不结转；活动至 2026-12-31 23:59，额度用尽直接报错，不扣余额、不自动转付费。",
+    "why": "年底窗口只剩 2 天，适合把批处理、长文档和代码库扫描排进窗口；底层为匿名融合模型，重要任务先小流量验证质量。任意一笔大于 100 元且已到账的充值可升至每日 10 亿 Token，多笔不累计，不建议只为升档充值。",
+    "validity": "限时活动至 2026-12-31 23:59（北京时间）· 到期停调",
+    "access": "七牛云账号 + 实名认证 + 控制台创建 API Key；同账号所有 Key 共享额度",
+    "originCountry": "China",
+    "availability": "七牛云账号；未实名或受风控限制的账号不可调用",
+    "registerUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
+    "endpoint": "https://api.qnaigc.com/v1/chat/completions",
+    "curlExample": "curl https://api.qnaigc.com/v1/chat/completions -H \"Authorization: Bearer $QINIU_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"qiniu/conatus-free\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
+    "lastVerifiedAt": "2026-12-29",
+    "rankingScore": 56.0,
+    "badges": [
+      "12月31日截止",
+      "每日1亿Token",
+      "2026-12-29 核实"
+    ]
+  },
+  {
+    "id": "xiaohongshu-dots-api-free-trial",
+    "name": "小红书 Dots API · dots3-note-prev 当前免费体验",
+    "provider": "小红书 Dots Studio",
+    "providerMark": "Dots",
+    "model": "dots3-note-prev · 512K 上下文（524,288 Token）",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "2026-12-29 官方接口文档核实：当前免费体验、暂不收费，恢复收费前将通过官网及 API 页面提前告知，官方未公布截止日；标价输入 $0.14 / 输出 $0.28 每百万 Token。单 Key 限流 60 RPM、1,500,000 TPM。",
+    "why": "可直接接进 Agent 或编程工具试用，但这是限时免费体验、不是永久免费档，生产流量不要只押这一条。认证头不是 Bearer，而是 api-key；只支持 Bearer 的客户端需先测试连接。",
+    "validity": "当前免费体验 · 截止日官方未公布，恢复收费前提前告知",
+    "access": "Dots API 开放平台创建 API Key；请求头使用 api-key",
+    "originCountry": "China",
+    "availability": "Dots API 开放平台账号；可用地区与账号资格以官方页面为准",
+    "registerUrl": "https://dots.ai/platform/docs",
+    "endpoint": "https://note3-prev-api.askdiandian.com/v1/chat/completions",
+    "curlExample": "curl https://note3-prev-api.askdiandian.com/v1/chat/completions -H \"api-key: $DOTS_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"dots3-note-prev\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
+    "lastVerifiedAt": "2026-12-29",
+    "rankingScore": 55.6,
+    "badges": [
+      "当前免费体验",
+      "512K上下文",
+      "2026-12-29 核实"
+    ]
+  },
+  {
+    "id": "tencent-tokenhub-new-user-1m-per-model",
+    "name": "腾讯云 TokenHub 新人包 · 每语言模型 100 万 Token（12 月 31 日前领）",
+    "provider": "腾讯云 TokenHub",
+    "providerMark": "腾讯",
+    "model": "TokenHub 语言模型 · 每模型 100 万 Token · 有效期 1 年",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "2026-12-29 官方文档核实：本期活动至 2026-12-31，所有语言模型均提供 100 万 Token 免费体验额度、有效期 1 年，每个主账号每模型限领一次；可在模型广场领取，支持免费体验的模型首次调用时也可自动领取。",
+    "why": "领取窗口只剩 2 天，但额度领后 1 年有效，适合先领近期会用的模型。注意官方规则：每领取一个模型的免费资源包或开启后付费，会自动冻结部分账户金额（混元语言模型 30 美元、其他语言模型 10 美元），余额或授信不足会领取失败；免费额度用尽且未开启后付费时服务自动停止。",
+    "validity": "领取至 2026-12-31 · 额度自领取起有效期 1 年",
+    "access": "腾讯云主账号开通 TokenHub 后在模型广场领取；注意账户金额冻结规则",
+    "originCountry": "China",
+    "availability": "腾讯云 TokenHub 主账号；地区与模型清单以控制台为准",
+    "registerUrl": "https://www.tencentcloud.com/ko/document/product/1300/80423",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-29",
+    "rankingScore": 55.2,
+    "badges": [
+      "12月31日前领",
+      "每模型100万Token",
+      "2026-12-29 核实"
+    ]
+  },
+  {
+    "id": "sand-ai-magi-2-open-weights",
+    "name": "Sand.ai MAGI-2 权重开放 · 482B 音视频模型（非商用免费）",
+    "provider": "Sand.ai",
+    "providerMark": "MAGI",
+    "model": "MAGI-2 · 482B 总参 / 约 27B 激活 · 540p/720p 音视频同出",
+    "productType": "api",
+    "types": [
+      "free",
+      "open"
+    ],
+    "freeSummary": "2026-12-29 官方 Hugging Face 模型卡核实：权重已开放下载，MAGI Model Community License v1.0 下个人学习创作、非营利教学、学术研究与非营利开源项目可免费使用；任何商用（含营利组织内部评估）需另行书面授权。",
+    "why": "能一次生成视频与立体声，但门槛极高：官方称推理需 8 张约 240GB 显存的 GPU，80GB/141GB 卡装不下权重；且不得用模型或输出训练其他模型。适合研究机构与有集群的非商用实验，不适合普通电脑或公司直接试用。",
+    "validity": "权重已开放 · 非商用免费，商用需书面授权",
+    "access": "Hugging Face 下载 sand-ai/MAGI-2；推理代码在 SandAI-org/MAGI-2",
+    "originCountry": "International",
+    "availability": "Global download; non-commercial use only without a separate written license",
+    "registerUrl": "https://huggingface.co/sand-ai/MAGI-2",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-29",
+    "rankingScore": 54.8,
+    "badges": [
+      "权重开放",
+      "非商用免费",
+      "2026-12-29 核实"
+    ]
+  },
+  {
     "id": "ling-3-3-flash-open-weights",
     "name": "蚂蚁 inclusionAI Ling-3.3-flash 开放权重",
     "provider": "蚂蚁集团 inclusionAI",
@@ -187,29 +302,30 @@
   },
   {
     "id": "kimi-k32-flash-product",
-    "name": "Kimi K3.2 Flash · 产品端上线（API 未开放）",
+    "name": "Kimi K3.2 Flash · 产品端免费额度，API 已上线（付费）",
     "provider": "Moonshot AI · Kimi",
     "providerMark": "KM",
     "model": "Kimi K3.2 Flash（1M 上下文 · 原生图片/视频输入）",
     "productType": "desktop_ai_app",
     "types": [
-      "free"
+      "free",
+      "api"
     ],
-    "freeSummary": "2026-12-22 起上线 Kimi Work、Kimi Code、kimi.ai 与 Kimi App，产品端随免费额度使用（以产品内额度为准）；API 暂未上线开放平台，官方定价输入 ¥2/输出 ¥8 每百万 token，不是免费 API",
-    "why": "月之暗面首款 Flash 模型，主打速度与成本效率。Kimi 官方开放平台文档（2026-12-23 核查）明确 kimi-k3.2-flash 暂未上线 API 开放平台，全上下文统一单价输入 ¥2.00/MTok、输出 ¥8.00/MTok、缓存命中 ¥0.04/MTok；API 与开源权重官方称未来数周推出。先在产品端免费额度内体验，开发者不要按免费 API 排期。",
-    "validity": "产品端已上线 · API 未来数周（官方未给确切日期）",
-    "access": "Kimi 账号（kimi.ai / Kimi App / Kimi Work / Kimi Code）",
+    "freeSummary": "2026-12-29 官方文档核实：Kimi 产品端可随免费额度体验（以产品内额度为准）；开放平台 API 已上线，模型 ID 为 kimi-k3.2-flash，1M 上下文、原生图片/视频输入，付费定价输入 ¥2.00 / 输出 ¥8.00 每百万 Token，缓存命中 ¥0.04，不是免费 API。",
+    "why": "API 状态已从“未开放”更新为已上线：官方文档更新于 2026-12-28，调用前账户需有可用余额、最低充值 10 元；支持 low/medium/high/xhigh/max 五档 reasoning_effort 且思考模式始终开启。免费体验仍在 Kimi 产品端，开发者不要把 API 当免费额度排期。",
+    "validity": "产品端已上线 · API 已上线（付费）· 开源权重状态以官方为准",
+    "access": "Kimi 账号体验产品端；API 需开放平台账号、可用余额与 API Key",
     "originCountry": "China",
     "availability": "中国大陆及 Kimi 产品覆盖地区",
-    "registerUrl": "https://www.kimi.ai/",
+    "registerUrl": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
     "endpoint": "",
     "curlExample": "",
-    "lastVerifiedAt": "2026-12-23",
+    "lastVerifiedAt": "2026-12-29",
     "rankingScore": 52.6,
     "badges": [
-      "新模型",
-      "1M 上下文",
-      "API 未开放"
+      "API已上线",
+      "1M上下文",
+      "API付费"
     ]
   },
   {
