@@ -10,8 +10,8 @@
   },
   "dailyHeadline": {
     "date": "2026-12-28",
-    "titleZh": "2026年12月28日：免费额度无实质变化，Kimi K3.2 Flash 上 OpenRouter（付费），Gemini 3.8 Flash 1月1日涨价在即",
-    "summaryZh": "今日核查（12月28日）：OpenRouter :free 仍 20 RPM、50/天（累计购 $10 后 1000/天），Groq 免费层 gpt-oss-120b 等仍 10 RPM、100/天、200K tokens/天，与昨日一致，无新的实质免费额度。Kimi K3.2 Flash 已于 12月25日上 OpenRouter（moonshotai/kimi-k3.2-flash，付费 $0.30/$1.20 每百万 tokens、缓存读 $0.006、1.0M 上下文），不是免费 API，免费体验在 Kimi 产品端。提醒：Gemini 3.8 Flash 付费层 2027-01-01 起翻倍（输入 $0.75→$1.50、输出 $3.75→$7.50）；Devin $200 额度仍可领至 2027-01-03。"
+    "titleZh": "2026年12月28日：Cline 已被 Replit 收购（Credits 1月15日停用），Kimi K3.2 Flash 上 OpenRouter（付费），Gemini 3.8 Flash 涨价在即",
+    "summaryZh": "今日核查（12月28日）：OpenRouter :free 仍 20 RPM、50/天（累计购 $10 后 1000/天），Groq 免费层 gpt-oss-120b 等仍 10 RPM、100/天、200K tokens/天，与昨日一致，无新的实质免费额度。Kimi K3.2 Flash 已于 12月25日上 OpenRouter（moonshotai/kimi-k3.2-flash，付费 $0.30/$1.20 每百万 tokens、缓存读 $0.006、1.0M 上下文），不是免费 API，免费体验在 Kimi 产品端。提醒：Gemini 3.8 Flash 付费层 2027-01-01 起翻倍（输入 $0.75→$1.50、输出 $3.75→$7.50）；Devin $200 额度仍可领至 2027-01-03。 避坑提醒：Cline 已被 Replit 收购（2026-12-16 起关闭新注册/充值并废弃 Cloud 任务），Cline Credits 与 ClinePass 将于 2027-01-15 停用；Apache 2.0 开源插件与 CLI 仍可用，建议切换至 openrouter/free 或 cline local。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
