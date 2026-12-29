@@ -40,6 +40,20 @@
     ]
   },
   {
+    "id": "daily:20261228-cline-acquired-by-replit",
+    "title": "避坑提醒：Cline 已被 Replit 收购，Credits 与 ClinePass 将于 2027-01-15 停用",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-28T18:00:00+08:00",
+    "url": "https://replit.com/news/replit-acquires-cline",
+    "summary": "官方公告（2026-12-16）：Cline 已被 Replit 收购，即日起关闭新账号注册与充值并废弃 Cloud 任务；Cline Credits 与 ClinePass 将于 2027 年 1 月 15 日停用（迁移说明见 https://docs.cline.bot/joining-replit ）。免费替代路径：Apache 2.0 开源插件和 CLI 仍可正常使用，可直接切换至 openrouter/free 免费模型或通过 cline local 一键跑本地权重。",
+    "tags": [
+      "Cline",
+      "Replit",
+      "避坑提醒",
+      "开源"
+    ]
+  },
+  {
     "id": "daily:20261228-free-tier-recheck",
     "title": "12月28日免费模型额度核查：OpenRouter/Groq 无变化，无新免费额度",
     "account": "freellm 每日",
