@@ -30,9 +30,9 @@ import { CopyButton } from '../components/PortalUI';
 import { WeChatLinkGrid } from '../components/WeChatLinkGrid';
 import { AdSenseSlot } from '../components/AdSenseSlot';
 import { AiCodingPlayground } from '../components/AiCodingPlayground';
+import { SkillsVfxShowcase } from '../components/SkillsVfxShowcase';
 import { isSafeExternalUrl, type WeChatLinkEntry } from '../lib/firebase';
 import {
-  classifyShowcaseAction,
   EFFECT_CLIENT_FILTERS,
   FLAGSHIP_PACK_PRESETS,
   formatStars,
@@ -42,7 +42,6 @@ import {
   HOT_SEARCH_KEYWORDS,
   INITIAL_BATCH_SIZE,
   MCP_CONFIG_JSON,
-  PLAYGROUND_PREVIEW_LEVELS,
   renderLiveDemo,
   SJ_EFFECT_TABS,
   SoftLazyStage,
@@ -88,15 +87,23 @@ export function SkillsView({
     setLocalSearch(searchQuery);
   }, [searchQuery]);
 
-  // Sub-nav & collapsible 8-level playground state
-  const [currentSectionId, setCurrentSectionId] = useState<string>(activeSubMenu || 'verified-skills');
+  // Sub-nav & collapsible archive drawer states (visual effects take 90%+ of the page)
+  const [currentSectionId, setCurrentSectionId] = useState<string>(activeSubMenu || 'mcp-radar');
   const [playgroundOpen, setPlaygroundOpen] = useState<boolean>(activeSubMenu === 'vibe-playground');
+  const [verifiedSkillsOpen, setVerifiedSkillsOpen] = useState<boolean>(activeSubMenu === 'verified-skills');
+  const [docsArchiveOpen, setDocsArchiveOpen] = useState<boolean>(
+    activeSubMenu === 'mcp-config' || activeSubMenu === 'skill-articles'
+  );
 
   useEffect(() => {
     if (!activeSubMenu) return;
     setCurrentSectionId(activeSubMenu);
     if (activeSubMenu === 'vibe-playground') {
       setPlaygroundOpen(true);
+    } else if (activeSubMenu === 'verified-skills') {
+      setVerifiedSkillsOpen(true);
+    } else if (activeSubMenu === 'mcp-config' || activeSubMenu === 'skill-articles') {
+      setDocsArchiveOpen(true);
     }
   }, [activeSubMenu]);
 
@@ -310,110 +317,40 @@ ${skill.description}
     setCurrentSectionId(subId);
     if (subId === 'vibe-playground') {
       setPlaygroundOpen(true);
+    } else if (subId === 'verified-skills') {
+      setVerifiedSkillsOpen(true);
+    } else if (subId === 'mcp-config' || subId === 'skill-articles') {
+      setDocsArchiveOpen(true);
     }
     requestAnimationFrame(() => {
       setTimeout(() => {
         document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
+      }, 40);
     });
   };
 
   return (
     <div className="flex flex-col gap-8 pb-32">
-      {/* === TOP HERO: Editorial Positioning + Inline Live Search + Quick Classification === */}
-      <section className="rounded-2xl bg-white/95 border border-sj-outline-variant p-6 lg:p-8 flex flex-col gap-6 shadow-[0_2px_18px_rgba(15,23,42,0.045)]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="flex flex-col gap-2.5 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary/10 border border-light-secondary/25 text-light-secondary text-[11px] font-semibold">
-                <AppIcon name="verified" className="text-[13px]" />
-                <span>核验目录 · 拒绝空壳代码</span>
-              </span>
-              <span className="font-mono text-[11px] text-slate-500">
-                Claude Code · Cursor · Gemini CLI · 微信公众号
-              </span>
-            </div>
-            <h1 className="font-headline text-3xl lg:text-[2.35rem] leading-tight text-slate-900 tracking-tight text-balance">
-              Verified Agent Skills 与前端交互积木展厅
-            </h1>
-            <p className="text-sm text-slate-600 leading-relaxed text-pretty">
-              清晰分流两类核心资产：上方聚焦 <strong>{allVerifiedSkills.length} 款已核验开源 Agent Skills</strong>（Anthropic / Obra Superpowers / Vercel / Blader 全量中文解读），下方提供 <strong>{UNIFIED_SHOWCASES.length} 款可交互前端动效与公众号零 JS SVG 积木</strong>（含自研水波纹画布与 12 款光学舞台），每张卡片均提供真实 CLI / SVG / SKILL.md 规范。
-            </p>
-          </div>
+      {/* === TOP HERO & 12 REAL GITHUB OPEN-SOURCE VFX REPOS === */}
+      <SkillsVfxShowcase
+        onJumpToOptical={() => {
+          setEffectsViewMode('optical');
+          jumpToSection('mcp-radar', 'section-mcp-radar');
+        }}
+        onJumpToCatalog={() => {
+          setEffectsViewMode('catalog');
+          jumpToSection('mcp-radar', 'section-mcp-radar');
+        }}
+        onJumpToVerified={() => jumpToSection('verified-skills', 'section-verified-skills')}
+      />
 
-          {/* Honest, Non-Overlapping Inventory Counters */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5 shrink-0">
-            {[
-              { value: String(allVerifiedSkills.length), label: '核验开源 Skills', accent: 'text-light-primary' },
-              { value: String(UNIFIED_SHOWCASES.length), label: '交互动效 & SVG', accent: 'text-light-secondary' },
-              { value: String(SKILL_EVAL_DOCS.length), label: '实测深度长文', accent: 'text-slate-900' },
-              { value: '8 关', label: '免登录编程工坊', accent: 'text-slate-900' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="px-3.5 py-2.5 rounded-xl bg-sj-surface border border-sj-outline-variant/80 flex flex-col gap-0.5 min-w-[112px]"
-              >
-                <span className={`font-mono text-lg font-bold tabular-nums leading-tight ${stat.accent}`}>
-                  {stat.value}
-                </span>
-                <span className="text-[11px] text-slate-500 whitespace-nowrap">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Inline Real-Time Search + Quick Keyword Pills */}
-        <div className="flex flex-col md:flex-row md:items-center gap-3 pt-4 border-t border-sj-outline-variant/70">
-          <div className="relative flex-1">
-            <AppIcon name="search" className="text-[19px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              value={localSearch}
-              onChange={(e) => setLocalSearch(e.target.value)}
-              aria-label="实时搜索 Verified Skills、前端动效与公众号 SVG"
-              placeholder="实时搜索 30 款核验 Skills / 64 款交互积木（如 context-mode、安全审计、React、水波纹、SVG）..."
-              className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-sj-surface border border-sj-outline-variant text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-light-primary focus:outline-none transition-colors"
-            />
-            {localSearch && (
-              <button
-                type="button"
-                onClick={() => setLocalSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300/80 text-[11px] font-medium text-slate-700"
-              >
-                清空
-              </button>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-medium text-slate-400 mr-0.5 whitespace-nowrap">快搜：</span>
-            {HOT_SEARCH_KEYWORDS.map((kw) => {
-              const active = localSearch.trim().toLowerCase() === kw.toLowerCase();
-              return (
-                <button
-                  key={kw}
-                  type="button"
-                  onClick={() => setLocalSearch(active ? '' : kw)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-light-primary text-white border-light-primary'
-                      : 'bg-white text-slate-600 border-sj-outline-variant hover:border-light-primary/60 hover:text-light-primary'
-                  }`}
-                >
-                  {kw}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* === STICKY SECONDARY SUB-NAV BAR (synced with activeSubMenu & navConfig anchors) === */}
+      {/* === STICKY SECONDARY SUB-NAV BAR (harmonized light glass surface) === */}
       <nav
         aria-label="风格与特效二级导航"
         className="sticky top-[68px] z-30 -mx-1 px-1"
       >
-        <div className="rounded-xl bg-white/92 backdrop-blur-md border border-sj-outline-variant shadow-[0_6px_22px_rgba(15,23,42,0.06)] px-2.5 py-2 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1.5">
+        <div className="rounded-xl bg-white/88 backdrop-blur-md border border-slate-200/85 shadow-[0_4px_18px_rgba(15,23,42,0.05)] px-2.5 py-2 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1">
             {SUB_NAV_ITEMS.map((item) => {
               const active = currentSectionId === item.id;
               return (
@@ -421,17 +358,17 @@ ${skill.description}
                   key={item.id}
                   type="button"
                   onClick={() => jumpToSection(item.id, item.anchor)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     active
                       ? 'bg-light-primary text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-sj-surface-low'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
                   <AppIcon name={item.icon} className="text-[15px]" />
                   <span>{item.label}</span>
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
-                      active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                    className={`font-mono text-[10px] tabular-nums ${
+                      active ? 'text-white/80' : 'text-slate-400'
                     }`}
                   >
                     {item.count}
@@ -449,13 +386,490 @@ ${skill.description}
       </nav>
 
       {/* ========================================================================= */}
-      {/* SECTION 1: VERIFIED AGENT SKILLS (Bento Top 4 + Full 30 Open-Source Grid) */}
+      {/* SECTION 2: INTERACTIVE FRONTEND VFX & WECHAT ZERO-JS SVG GALLERY (64)     */}
+      {/* ========================================================================= */}
+      <section
+        id="section-mcp-radar"
+        aria-label="前端交互动效与公众号零 JS SVG 积木展厅"
+        className="flex flex-col gap-5 scroll-mt-32"
+      >
+        <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-slate-200/85 p-5 flex flex-col gap-4 shadow-[0_2px_18px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="font-headline text-xl sm:text-2xl text-slate-900 tracking-tight">
+                交互动效库
+              </h2>
+              <span className="text-xs text-slate-500 tabular-nums">
+                {UNIFIED_SHOWCASES.length} 款可预览积木
+              </span>
+            </div>
+
+            {/* Sub-mode Switcher: Full 64 Blocks / 12 Optical Stages / 8 WeChat SVG */}
+            <div
+              role="tablist"
+              aria-label="展厅视图模式"
+              className="inline-flex p-1 rounded-xl bg-slate-100/90 self-start lg:self-auto gap-1 shrink-0"
+            >
+              {(
+                [
+                  { id: 'catalog', label: `全部积木 (${UNIFIED_SHOWCASES.length})` },
+                  { id: 'optical', label: `12 款光学舞台` },
+                  { id: 'wechat', label: `公众号 SVG (8)` },
+                ] as const
+              ).map((m) => {
+                const active = effectsViewMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setEffectsViewMode(m.id);
+                      if (m.id === 'wechat') setFuncCat('wechat-svg');
+                      else if (m.id === 'catalog' && funcCat === 'wechat-svg') setFuncCat('all');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Inline Real-Time Search + Hot Keywords */}
+          <div className="flex flex-col md:flex-row md:items-center gap-3">
+            <div className="relative flex-1">
+              <AppIcon name="search" className="text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={localSearch}
+                onChange={(e) => setLocalSearch(e.target.value)}
+                aria-label="搜索特效、光学舞台、公众号 SVG 或 Agent Skills"
+                placeholder="搜效果或关键词（如 极光、玻璃、视差、SVG、安全审计）..."
+                className="w-full pl-10 pr-20 py-2 rounded-xl bg-slate-50/85 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-light-primary focus:outline-none transition-colors"
+              />
+              {localSearch && (
+                <button
+                  type="button"
+                  onClick={() => setLocalSearch('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-[11px] font-medium text-slate-700"
+                >
+                  清空
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {HOT_SEARCH_KEYWORDS.map((kw) => {
+                const active = localSearch.trim().toLowerCase() === kw.toLowerCase();
+                return (
+                  <button
+                    key={kw}
+                    type="button"
+                    onClick={() => setLocalSearch(active ? '' : kw)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-light-primary text-white border-light-primary'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-light-primary/50 hover:text-slate-900'
+                    }`}
+                  >
+                    {kw}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Target Page + Slot Selector Bar (Clean light surface) */}
+          <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 flex flex-col lg:flex-row lg:items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="text-xs font-medium text-slate-600 whitespace-nowrap">
+                目标页面
+              </span>
+              <select
+                aria-label="选择要加特效的页面"
+                value={targetPageId}
+                onChange={(e) => setTargetPageId(e.target.value)}
+                className="min-w-0 max-w-[230px] px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:border-light-primary focus:ring-0"
+              >
+                {SJ_TEMPLATES.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 flex-1">
+              <span className="text-xs font-medium text-slate-600 mr-1 whitespace-nowrap">
+                应用部位
+              </span>
+              {SJ_EFFECT_SLOTS.map((slot) => {
+                const active = targetSlot === slot;
+                return (
+                  <button
+                    key={slot}
+                    type="button"
+                    onClick={() => setTargetSlot(slot)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-light-secondary text-white'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                    }`}
+                  >
+                    {slot}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Sub-filters depending on view mode */}
+          {effectsViewMode === 'optical' ? (
+            <div role="tablist" aria-label="12 款光学舞台分类" className="flex flex-wrap items-center gap-1.5">
+              {SJ_EFFECT_TABS.map((tab) => {
+                const active = sjCat === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSjCat(tab.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+                      active
+                        ? 'bg-light-primary text-white border-light-primary'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-light-primary/50 hover:text-slate-900'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+              <span className="text-xs text-slate-400 ml-auto">
+                与 64 款积木共享光学预览，不重复计入总数
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              {effectsViewMode === 'catalog' && (
+                <div role="tablist" aria-label="交互积木分类" className="flex flex-wrap items-center gap-1.5">
+                  {FUNC_TABS.map((tab) => {
+                    const active = funcCat === tab.id;
+                    const count = categoryCounts[tab.id];
+                    const labelText = tab.id === 'all' ? tab.label : `${tab.label} (${count})`;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setFuncCat(tab.id);
+                          if (tab.id === 'all') setVisibleLimit(INITIAL_BATCH_SIZE);
+                        }}
+                        title={tab.desc}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+                          active
+                            ? 'bg-light-primary text-white border-light-primary'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-light-primary/50 hover:text-slate-900'
+                        }`}
+                      >
+                        {labelText}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {effectsViewMode === 'catalog' && (
+                <div className="flex flex-wrap items-center gap-1 shrink-0">
+                  {EFFECT_CLIENT_FILTERS.map((client) => {
+                    const active = effectClientFilter === client;
+                    return (
+                      <button
+                        key={client}
+                        type="button"
+                        onClick={() => setEffectClientFilter(client)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors ${
+                          active
+                            ? 'bg-slate-900 text-white'
+                            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                        }`}
+                      >
+                        {client}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {(effectsViewMode === 'wechat' || funcCat === 'wechat-svg' || effectClientFilter === '微信公众号') && (
+            <div className="p-4 rounded-xl bg-teal-50/75 border border-teal-200/80 flex flex-col gap-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-light-secondary">
+                  {WECHAT_TECH_GUIDE.ruleTitle}
+                </span>
+                <span className="text-xs text-slate-600">
+                  下方 8 款均可在「详情」中一键复制零 JS SVG 源码
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                {WECHAT_TECH_GUIDE.wechatRule} 技术长文推荐：{WECHAT_TECH_GUIDE.recommendedFour.join(' · ')}。
+              </p>
+              <p className="text-xs text-slate-500">{WECHAT_TECH_GUIDE.cautionNote}</p>
+            </div>
+          )}
+        </div>
+
+        {/* Mode A: 12 Optical Stages View (Cohesive porcelain museum-mat frames) */}
+        {effectsViewMode === 'optical' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredSjEffects.map((eff) => {
+              const isFocused = focusedItem.id === eff.id;
+              return (
+                <article
+                  key={eff.id}
+                  onMouseMove={handleSpotlightMove}
+                  onClick={() =>
+                    setFocusedItem({
+                      id: eff.id,
+                      title: eff.title,
+                      slug: eff.mappedSkillSlug,
+                      prompt: eff.lockedPrompt,
+                    })
+                  }
+                  className={`rounded-2xl bg-white text-slate-900 border overflow-hidden cursor-pointer shadow-[0_2px_14px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 ${
+                    isFocused
+                      ? 'border-light-primary ring-2 ring-light-primary/20'
+                      : 'border-slate-200/85 hover:border-light-primary/40'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <PremiumEffectStage effect={eff} />
+                  </div>
+                  <div className="px-4 py-2.5 border-t border-slate-100 bg-white flex items-center justify-between gap-2">
+                    <h3 className="text-[13px] font-medium text-slate-900 truncate">
+                      {eff.title}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFocusedItem({
+                          id: eff.id,
+                          title: eff.title,
+                          slug: eff.mappedSkillSlug,
+                          prompt: eff.lockedPrompt,
+                        });
+                        setPreviewEffect(eff);
+                      }}
+                      className="px-3 py-1 rounded-full bg-slate-100 hover:bg-light-primary hover:text-white text-[11px] font-medium text-slate-700 whitespace-nowrap shrink-0 transition-colors"
+                    >
+                      详情
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : visibleShowcases.length === 0 ? (
+          <div className="p-10 rounded-2xl bg-white/95 border border-dashed border-slate-300 text-center flex flex-col items-center gap-3">
+            <p className="text-sm text-slate-500">
+              当前筛选下暂无匹配「{localSearch || effectClientFilter}」的交互积木。
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFuncCat('all');
+                setEffectClientFilter('全部客户端');
+                setLocalSearch('');
+              }}
+              className="px-4 py-2 rounded-xl bg-light-primary text-white text-xs font-medium"
+            >
+              重置查看全部 {UNIFIED_SHOWCASES.length} 款
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* Mode B & C: Unified 64 Interactive Blocks (Cohesive porcelain museum-mat frames) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+              {visibleShowcases.map((skill, idx) => {
+                const isFocused = focusedItem.id === skill.id;
+                const lockedSkillPrompt = `[Skill: ${skill.slug}] 仅在指定部位注入「${skill.name}」（${skill.tagline}），遵守：${skill.pitfallTip}`;
+                return (
+                  <article
+                    key={skill.id}
+                    onMouseMove={handleSpotlightMove}
+                    onClick={(e) => {
+                      if ((e.target as HTMLElement).closest('button, input, a, canvas, select')) {
+                        return;
+                      }
+                      setFocusedItem({
+                        id: skill.id,
+                        title: skill.name,
+                        slug: skill.slug,
+                        prompt: lockedSkillPrompt,
+                      });
+                    }}
+                    className={`rounded-2xl bg-white text-slate-900 border overflow-hidden cursor-pointer shadow-[0_2px_14px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition-all duration-300 ${
+                      isFocused
+                        ? 'border-light-primary ring-2 ring-light-primary/20'
+                        : 'border-slate-200/85 hover:border-light-primary/40'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <SoftLazyStage eager={idx < 9} label={skill.name} heightClass="h-56">
+                        {renderLiveDemo(skill.demoKind)}
+                      </SoftLazyStage>
+                    </div>
+                    <div className="px-4 py-2.5 border-t border-slate-100 bg-white flex items-center justify-between gap-2">
+                      <h3 className="text-[13px] font-medium text-slate-900 truncate">
+                        {skill.name}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFocusedItem({
+                            id: skill.id,
+                            title: skill.name,
+                            slug: skill.slug,
+                            prompt: lockedSkillPrompt,
+                          });
+                          openSkillBrief(skill, idx);
+                        }}
+                        className="px-3 py-1 rounded-full bg-slate-100 hover:bg-light-primary hover:text-white text-[11px] font-medium text-slate-700 whitespace-nowrap shrink-0 transition-colors"
+                      >
+                        详情
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {shouldPaginate && (
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white/95 border border-sj-outline-variant shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+                <span className="text-xs text-slate-600 tabular-nums">
+                  已展示 {visibleShowcases.length} / {filteredShowcases.length} 款交互积木（按需加载保障 60fps）
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {remainingCount > 0 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit((n) => n + 9)}
+                        className="px-4 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold whitespace-nowrap transition-colors"
+                      >
+                        加载下 {Math.min(9, remainingCount)} 款 →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit(filteredShowcases.length)}
+                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
+                      >
+                        展开全部 ({filteredShowcases.length})
+                      </button>
+                    </>
+                  ) : (
+                    filteredShowcases.length > INITIAL_BATCH_SIZE && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit(INITIAL_BATCH_SIZE)}
+                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
+                      >
+                        收起至精选 {INITIAL_BATCH_SIZE} 款
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 3: COLLAPSIBLE 8-LEVEL AI CODING PLAYGROUND (Non-disruptive)      */}
+      {/* ========================================================================= */}
+      <section
+        id="section-vibe-playground"
+        aria-label="免登录 8 关 AI 编程自学工坊"
+        className="scroll-mt-32 flex flex-col gap-4"
+      >
+        <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-slate-200/85 p-5 flex flex-col gap-3 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <span className="text-light-primary font-medium">互动体验工坊</span>
+                <span aria-hidden="true">·</span>
+                <span>默认折叠</span>
+              </div>
+              <h2 className="font-headline text-xl text-slate-900">
+                能玩的 AI 编程自学工坊（免登录 8 关沙盒）
+              </h2>
+            </div>
+            <button
+              type="button"
+              aria-expanded={playgroundOpen}
+              onClick={() => setPlaygroundOpen((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                playgroundOpen
+                  ? 'border border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                  : 'bg-light-primary text-white hover:bg-light-primary-container'
+              }`}
+            >
+              <AppIcon name={playgroundOpen ? 'expand_less' : 'play_arrow'} className="text-[16px]" />
+              <span>{playgroundOpen ? '收起 8 关工坊' : '展开 8 关互动工坊'}</span>
+            </button>
+          </div>
+        </div>
+
+        {playgroundOpen && <AiCodingPlayground />}
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 1 (COLLAPSED COLLECTION): VERIFIED AGENT SKILLS (30)              */}
       {/* ========================================================================= */}
       <section
         id="section-verified-skills"
-        aria-label="Verified Agent Skills 精选与全量核验目录"
-        className="flex flex-col gap-7 scroll-mt-32"
+        aria-label="Verified Agent Skills 开源合集"
+        className="flex flex-col gap-5 scroll-mt-32"
       >
+        <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-slate-200/85 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span className="text-light-secondary font-medium">开源 Agent 技能合集</span>
+              <span aria-hidden="true">·</span>
+              <span>{allVerifiedSkills.length} 款 · Anthropic / Obra / Vercel / Blader</span>
+            </div>
+            <h2 className="font-headline text-xl text-slate-900">
+              Verified Agent Skills 合集（{allVerifiedSkills.length} 款 CLI / 文档 / 工程技能）
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-expanded={verifiedSkillsOpen}
+            onClick={() => setVerifiedSkillsOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              verifiedSkillsOpen
+                ? 'border border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                : 'bg-slate-900 text-white hover:bg-slate-800'
+            }`}
+          >
+            <AppIcon name={verifiedSkillsOpen ? 'expand_less' : 'expand_more'} className="text-[16px]" />
+            <span>{verifiedSkillsOpen ? '收起技能合集' : `展开 ${allVerifiedSkills.length} 款技能合集`}</span>
+          </button>
+        </div>
+
+        {verifiedSkillsOpen && (
+        <>
         {/* 1A: Asymmetric Bento Top 4 Flagship Skills Strip */}
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -960,575 +1374,53 @@ ${skill.description}
             </div>
           )}
         </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* SECTION 2: INTERACTIVE FRONTEND VFX & WECHAT ZERO-JS SVG GALLERY (64)     */}
-      {/* ========================================================================= */}
-      <section
-        id="section-mcp-radar"
-        aria-label="前端交互动效与公众号零 JS SVG 积木展厅"
-        className="flex flex-col gap-6 scroll-mt-32"
-      >
-        <div className="rounded-2xl bg-white/95 border border-sj-outline-variant p-5 lg:p-6 flex flex-col gap-5 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="flex flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-light-secondary">
-                  FRONTEND VFX & WECHAT 0-JS SVG STUDIO
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-sj-surface-low text-light-primary font-mono text-[11px] font-semibold">
-                  共 {UNIFIED_SHOWCASES.length} 款可交互积木（含水波纹）
-                </span>
-              </div>
-              <h2 className="font-headline text-2xl lg:text-[1.9rem] text-slate-900 tracking-tight">
-                前端动效与公众号零 JS SVG 积木展厅
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                独立分流自上方 Agent Skills：每张卡片均可现场点击/悬停试玩，诚实区分「CLI 命令」「Prompt 规范」与「公众号 SVG 源码」，并提供目标页面与挂载部位锁定。
-              </p>
-            </div>
-
-            {/* Sub-mode Switcher: Full 64 Blocks / 12 Optical Stages / 8 WeChat SVG */}
-            <div
-              role="tablist"
-              aria-label="展厅视图模式"
-              className="inline-flex p-1 rounded-xl bg-sj-surface border border-sj-outline-variant self-start lg:self-auto gap-1 shrink-0"
-            >
-              {(
-                [
-                  { id: 'catalog', label: `全部积木 (${UNIFIED_SHOWCASES.length})` },
-                  { id: 'optical', label: `12 款光学舞台` },
-                  { id: 'wechat', label: `公众号 SVG (8)` },
-                ] as const
-              ).map((m) => {
-                const active = effectsViewMode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setEffectsViewMode(m.id);
-                      if (m.id === 'wechat') setFuncCat('wechat-svg');
-                      else if (m.id === 'catalog' && funcCat === 'wechat-svg') setFuncCat('all');
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                      active
-                        ? 'bg-slate-900 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Target Page + Slot Selector Bar (Scoped cleanly to VFX studio!) */}
-          <div className="p-3.5 rounded-xl bg-sj-surface-low/75 border border-sj-outline-variant/80 flex flex-col lg:flex-row lg:items-center gap-3.5">
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-semibold text-light-primary whitespace-nowrap">
-                01 目标页面
-              </span>
-              <select
-                aria-label="选择要加特效的页面"
-                value={targetPageId}
-                onChange={(e) => setTargetPageId(e.target.value)}
-                className="min-w-0 max-w-[240px] px-3 py-1.5 rounded-lg bg-white border border-sj-outline-variant text-xs font-medium text-slate-800 focus:border-light-primary focus:ring-0"
-              >
-                {SJ_TEMPLATES.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 flex-1">
-              <span className="text-xs font-semibold text-light-secondary mr-1 whitespace-nowrap">
-                02 挂载部位
-              </span>
-              {SJ_EFFECT_SLOTS.map((slot) => {
-                const active = targetSlot === slot;
-                return (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setTargetSlot(slot)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                      active
-                        ? 'bg-light-primary text-white'
-                        : 'bg-white border border-sj-outline-variant text-slate-600 hover:text-slate-900 hover:border-slate-300'
-                    }`}
-                  >
-                    {slot}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Sub-filters depending on view mode */}
-          {effectsViewMode === 'optical' ? (
-            <div role="tablist" aria-label="12 款光学舞台分类" className="flex flex-wrap items-center gap-2">
-              {SJ_EFFECT_TABS.map((tab) => {
-                const active = sjCat === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSjCat(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
-                      active
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-white text-slate-600 border-sj-outline-variant hover:border-slate-400 hover:text-slate-900'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-              <span className="text-[11px] text-slate-500 ml-auto">
-                这 12 款为上方 64 款积木中的代表光学舞台预览，不重复计入总数
-              </span>
-            </div>
-          ) : (
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              {effectsViewMode === 'catalog' && (
-                <div role="tablist" aria-label="交互积木分类" className="flex flex-wrap items-center gap-2">
-                  {FUNC_TABS.map((tab) => {
-                    const active = funcCat === tab.id;
-                    const count = categoryCounts[tab.id];
-                    const labelText = tab.id === 'all' ? tab.label : `${tab.label} (${count})`;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => {
-                          setFuncCat(tab.id);
-                          if (tab.id === 'all') setVisibleLimit(INITIAL_BATCH_SIZE);
-                        }}
-                        title={tab.desc}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
-                          active
-                            ? 'bg-light-primary text-white border-light-primary'
-                            : 'bg-white text-slate-600 border-sj-outline-variant hover:border-light-primary/60 hover:text-slate-900'
-                        }`}
-                      >
-                        {labelText}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {effectsViewMode === 'catalog' && (
-                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                  {EFFECT_CLIENT_FILTERS.map((client) => {
-                    const active = effectClientFilter === client;
-                    return (
-                      <button
-                        key={client}
-                        type="button"
-                        onClick={() => setEffectClientFilter(client)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors ${
-                          active
-                            ? 'bg-slate-900 text-white'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                        }`}
-                      >
-                        {client}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {(effectsViewMode === 'wechat' || funcCat === 'wechat-svg' || effectClientFilter === '微信公众号') && (
-            <div className="p-4 rounded-xl bg-sj-surface-low/80 border border-sj-outline-variant flex flex-col gap-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-light-secondary">
-                  {WECHAT_TECH_GUIDE.ruleTitle}
-                </span>
-                <span className="text-xs text-slate-500">
-                  下方 8 款均支持卡片底部一键复制零 JS SVG 源码
-                </span>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
-                {WECHAT_TECH_GUIDE.wechatRule} 技术长文推荐：{WECHAT_TECH_GUIDE.recommendedFour.join(' · ')}。
-              </p>
-              <p className="text-xs text-slate-500">{WECHAT_TECH_GUIDE.cautionNote}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Mode A: 12 Optical Stages View */}
-        {effectsViewMode === 'optical' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredSjEffects.map((eff) => {
-              const isFocused = focusedItem.id === eff.id;
-              const inPack = selectedSkillSlugs.includes(eff.mappedSkillSlug);
-              const linkedSkill = UNIFIED_SHOWCASES.find((s) => s.slug === eff.mappedSkillSlug);
-              return (
-                <article
-                  key={eff.id}
-                  onMouseMove={handleSpotlightMove}
-                  onClick={() =>
-                    setFocusedItem({
-                      id: eff.id,
-                      title: eff.title,
-                      slug: eff.mappedSkillSlug,
-                      prompt: eff.lockedPrompt,
-                    })
-                  }
-                  className={`rounded-2xl bg-white/95 border overflow-hidden flex flex-col justify-between cursor-pointer shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] skill-card-lift skill-spotlight-card ${
-                    isFocused
-                      ? 'border-light-primary ring-2 ring-light-primary/20'
-                      : 'border-sj-outline-variant hover:border-light-primary/60'
-                  }`}
-                >
-                  <div className="relative z-10">
-                    <div className="border-b border-sj-outline-variant/60 overflow-hidden">
-                      <PremiumEffectStage effect={eff} />
-                    </div>
-                    <div className="p-4 flex flex-col gap-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono text-slate-500 truncate">
-                          {linkedSkill?.sourceRef || eff.mappedSkillSlug}
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-light-secondary/10 text-[11px] font-semibold text-light-secondary shrink-0 whitespace-nowrap">
-                          {eff.badge}
-                        </span>
-                      </div>
-                      <h3 className="font-title text-[15px] font-semibold text-slate-900 truncate">
-                        {eff.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">{eff.desc}</p>
-                      <p className="text-[11px] font-mono text-slate-500 bg-sj-surface px-2.5 py-1.5 rounded-lg border border-sj-outline-variant/60">
-                        {eff.spec}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 px-4 py-3 border-t border-sj-outline-variant/60 bg-slate-50/70 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <CopyButton
-                        text={`请仅在「${targetPage.title}」的「${targetSlot}」部位注入以下官方 Skill 特效，其余布局与配色保持原样：\n${eff.lockedPrompt}`}
-                        label="复制 Prompt"
-                        copiedLabel="已复制"
-                        icon="content_copy"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-terminal-bg text-on-terminal text-[11px] font-medium whitespace-nowrap"
-                      />
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setFocusedItem({
-                            id: eff.id,
-                            title: eff.title,
-                            slug: eff.mappedSkillSlug,
-                            prompt: eff.lockedPrompt,
-                          });
-                          setPreviewEffect(eff);
-                        }}
-                        className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
-                      >
-                        详情
-                      </button>
-                    </div>
-                    {onToggleRecipeSkill && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleRecipeSkill(eff.mappedSkillSlug);
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors ${
-                          inPack
-                            ? 'bg-light-primary/10 border-light-primary text-light-primary'
-                            : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
-                        }`}
-                      >
-                        <AppIcon name={inPack ? 'check' : 'add'} className="text-[13px]" />
-                        <span>{inPack ? '已入包' : '起飞包'}</span>
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : visibleShowcases.length === 0 ? (
-          <div className="p-10 rounded-2xl bg-white/95 border border-dashed border-slate-300 text-center flex flex-col items-center gap-3">
-            <p className="text-sm text-slate-500">
-              当前筛选下暂无匹配「{localSearch || effectClientFilter}」的交互积木。
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setFuncCat('all');
-                setEffectClientFilter('全部客户端');
-                setLocalSearch('');
-              }}
-              className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold"
-            >
-              重置查看全部 {UNIFIED_SHOWCASES.length} 款
-            </button>
-          </div>
-        ) : (
-          <>
-            {/* Mode B & C: Unified 64 Interactive Blocks (or 8 WeChat SVG) with Upgraded Conversion Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {visibleShowcases.map((skill, idx) => {
-                const inRecipe = selectedSkillSlugs.includes(skill.slug);
-                const isFocused = focusedItem.id === skill.id;
-                const lockedSkillPrompt = `[Skill: ${skill.slug}] 仅在指定部位注入「${skill.name}」（${skill.tagline}），遵守：${skill.pitfallTip}`;
-                const action = classifyShowcaseAction(skill);
-                return (
-                  <article
-                    key={skill.id}
-                    onMouseMove={handleSpotlightMove}
-                    onClick={(e) => {
-                      if ((e.target as HTMLElement).closest('button, input, a, canvas, select')) {
-                        return;
-                      }
-                      setFocusedItem({
-                        id: skill.id,
-                        title: skill.name,
-                        slug: skill.slug,
-                        prompt: lockedSkillPrompt,
-                      });
-                    }}
-                    className={`rounded-2xl bg-white/95 border overflow-hidden flex flex-col justify-between cursor-pointer shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)] skill-card-lift skill-spotlight-card ${
-                      isFocused
-                        ? 'border-light-primary ring-2 ring-light-primary/20'
-                        : 'border-sj-outline-variant hover:border-light-primary/60'
-                    }`}
-                  >
-                    <div className="relative z-10 flex flex-col">
-                      <div className="border-b border-sj-outline-variant/60">
-                        <SoftLazyStage eager={idx < 6} label={skill.name}>
-                          {renderLiveDemo(skill.demoKind)}
-                        </SoftLazyStage>
-                      </div>
-
-                      <div className="p-4 flex flex-col gap-2.5">
-                        {/* Source Endorsement + Engine Pill */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sj-surface border border-sj-outline-variant/80 text-[11px] font-semibold text-slate-700 truncate max-w-[62%]">
-                            {skill.sourceRef}
-                          </span>
-                          <span className="font-mono text-[10.5px] text-light-secondary font-medium shrink-0 whitespace-nowrap">
-                            {skill.engineLabel}
-                          </span>
-                        </div>
-
-                        {/* Title & Tagline */}
-                        <div className="flex flex-col gap-1">
-                          <h3 className="font-title text-[15px] font-semibold text-slate-900 leading-snug line-clamp-1">
-                            {skill.name}
-                          </h3>
-                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                            {skill.tagline}
-                          </p>
-                        </div>
-
-                        {/* Measured Outcome / Performance Indicator */}
-                        <div className="px-2.5 py-2 rounded-lg bg-light-secondary-container/25 border border-light-secondary/20 flex items-start gap-1.5">
-                          <AppIcon name="speed" className="text-[14px] text-light-secondary mt-0.5 shrink-0" />
-                          <span className="text-[11px] text-slate-700 leading-relaxed line-clamp-2">
-                            {skill.measuredOutcome}
-                          </span>
-                        </div>
-
-                        {/* Client Compatibility Badges */}
-                        <div className="flex flex-wrap items-center gap-1">
-                          {skill.compatibility.map((c) => (
-                            <span
-                              key={c}
-                              className="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-600"
-                            >
-                              {c}
-                            </span>
-                          ))}
-                          {skill.skillMdUrl && (
-                            <span className="px-1.5 py-0.5 rounded bg-light-primary/10 font-mono text-[10px] text-light-primary font-semibold">
-                              真实 SKILL.md
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Honest Footer Action Bar: Direct CLI / SVG / Prompt Copy + Drawer + Takeoff Pack */}
-                    <div className="relative z-10 px-4 py-3 border-t border-sj-outline-variant/60 bg-slate-50/75 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <CopyButton
-                          text={action.copyText}
-                          label={action.copyLabel}
-                          copiedLabel="已复制"
-                          icon={action.kind === 'svg' ? 'code' : action.kind === 'cli' ? 'terminal' : 'content_copy'}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
-                            action.kind === 'svg'
-                              ? 'bg-light-secondary text-white hover:opacity-90'
-                              : action.kind === 'cli'
-                                ? 'bg-terminal-bg text-on-terminal hover:bg-slate-800'
-                                : 'bg-white border border-sj-outline-variant text-slate-800 hover:border-light-primary hover:text-light-primary'
-                          }`}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setFocusedItem({
-                              id: skill.id,
-                              title: skill.name,
-                              slug: skill.slug,
-                              prompt: lockedSkillPrompt,
-                            });
-                            openSkillBrief(skill, idx);
-                          }}
-                          className="text-xs font-medium text-light-primary hover:underline whitespace-nowrap"
-                        >
-                          规范详情
-                        </button>
-                      </div>
-
-                      {onToggleRecipeSkill && (
-                        <button
-                          type="button"
-                          onClick={() => onToggleRecipeSkill(skill.slug)}
-                          aria-pressed={inRecipe}
-                          className={`inline-flex items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap border transition-colors ${
-                            inRecipe
-                              ? 'bg-light-primary/10 border-light-primary text-light-primary'
-                              : 'bg-white border-sj-outline-variant text-slate-700 hover:border-light-primary hover:text-light-primary'
-                          }`}
-                        >
-                          <AppIcon name={inRecipe ? 'check' : 'add'} className="text-[13px]" />
-                          <span>{inRecipe ? '已入包' : '起飞包'}</span>
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            {shouldPaginate && (
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white/95 border border-sj-outline-variant shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-                <span className="text-xs text-slate-600 tabular-nums">
-                  已展示 {visibleShowcases.length} / {filteredShowcases.length} 款交互积木（按需加载保障 60fps）
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {remainingCount > 0 ? (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setVisibleLimit((n) => n + 9)}
-                        className="px-4 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold whitespace-nowrap transition-colors"
-                      >
-                        加载下 {Math.min(9, remainingCount)} 款 →
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setVisibleLimit(filteredShowcases.length)}
-                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
-                      >
-                        展开全部 ({filteredShowcases.length})
-                      </button>
-                    </>
-                  ) : (
-                    filteredShowcases.length > INITIAL_BATCH_SIZE && (
-                      <button
-                        type="button"
-                        onClick={() => setVisibleLimit(INITIAL_BATCH_SIZE)}
-                        className="px-3.5 py-1.5 rounded-xl border border-sj-outline-variant bg-white hover:border-slate-400 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors"
-                      >
-                        收起至精选 {INITIAL_BATCH_SIZE} 款
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
-          </>
+        </>
         )}
-      </section>
-
-      {/* ========================================================================= */}
-      {/* SECTION 3: COLLAPSIBLE 8-LEVEL AI CODING PLAYGROUND (Non-disruptive)      */}
-      {/* ========================================================================= */}
-      <section
-        id="section-vibe-playground"
-        aria-label="免登录 8 关 AI 编程自学工坊"
-        className="scroll-mt-32 flex flex-col gap-4"
-      >
-        <div className="rounded-2xl bg-gradient-to-r from-white via-white to-sj-surface-low/80 border border-sj-outline-variant p-5 lg:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex flex-col gap-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[11px] font-semibold">
-                  <AppIcon name="sports_esports" className="text-[13px]" />
-                  <span>互动体验工坊 · 默认折叠不打断选品</span>
-                </span>
-              </div>
-              <h2 className="font-headline text-xl lg:text-2xl text-slate-900">
-                能玩的 AI 编程自学工坊（免登录 8 关沙盒）
-              </h2>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                动手拖动滑块与拨动开关，5 分钟玩懂 Token 水杯、Temperature、Vibe Coding、MCP 插座、Git 后悔药、.env 防泄密与 GEO 曝光。
-              </p>
-            </div>
-            <button
-              type="button"
-              aria-expanded={playgroundOpen}
-              onClick={() => setPlaygroundOpen((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                playgroundOpen
-                  ? 'border border-sj-outline-variant bg-white text-slate-700 hover:border-slate-400'
-                  : 'bg-light-primary text-white hover:bg-light-primary-container shadow-xs'
-              }`}
-            >
-              <AppIcon name={playgroundOpen ? 'expand_less' : 'play_arrow'} className="text-[16px]" />
-              <span>{playgroundOpen ? '收起 8 关工坊' : '展开 8 关互动工坊'}</span>
-            </button>
-          </div>
-
-          {!playgroundOpen && (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {PLAYGROUND_PREVIEW_LEVELS.map((lv) => (
-                <span
-                  key={lv}
-                  className="px-2.5 py-1 rounded-lg bg-sj-surface border border-sj-outline-variant/80 font-mono text-[11px] text-slate-600"
-                >
-                  {lv}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {playgroundOpen && <AiCodingPlayground />}
       </section>
 
       <AdSenseSlot placement="feed" />
 
       {/* ========================================================================= */}
-      {/* SECTION 4: MCP CONFIG TEMPLATE + HIGH-POTENTIAL OPEN-SOURCE RADAR         */}
+      {/* COLLAPSED TEXT ARCHIVE: MCP CONFIG + RADAR + EVALUATION ARTICLES          */}
       {/* ========================================================================= */}
       <section
-        id="section-mcp-config"
-        aria-label="MCP 客户端配置与高潜开源雷达"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-32"
+        id="section-docs-archive"
+        aria-label="MCP 配置与实测文档归档"
+        className="flex flex-col gap-5 scroll-mt-32"
       >
+        <div className="rounded-2xl bg-white/88 backdrop-blur-md border border-slate-200/85 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span className="font-medium text-slate-600">文字文档与配置归档</span>
+              <span aria-hidden="true">·</span>
+              <span>MCP 配置 · {(freellmData.radar || []).length} 条开源雷达 · {SKILL_EVAL_DOCS.length + skillOriginalPosts.length} 篇长文</span>
+            </div>
+            <h2 className="font-headline text-xl text-slate-900">
+              MCP 客户端配置、开源雷达与实测文字归档
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-expanded={docsArchiveOpen}
+            onClick={() => setDocsArchiveOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              docsArchiveOpen
+                ? 'border border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                : 'bg-slate-900 text-white hover:bg-slate-800'
+            }`}
+          >
+            <AppIcon name={docsArchiveOpen ? 'expand_less' : 'expand_more'} className="text-[16px]" />
+            <span>{docsArchiveOpen ? '收起文字归档' : '展开配置与文章'}</span>
+          </button>
+        </div>
+
+        {docsArchiveOpen && (
+        <div className="flex flex-col gap-6">
+        <div
+          id="section-mcp-config"
+          aria-label="MCP 客户端配置与高潜开源雷达"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-32"
+        >
         <div className="lg:col-span-5 rounded-2xl bg-white/95 border border-sj-outline-variant p-6 flex flex-col gap-4 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
           <div className="flex items-center justify-between border-b border-sj-outline-variant/70 pb-3">
             <div>
@@ -1629,7 +1521,7 @@ ${skill.description}
             </div>
           </div>
         )}
-      </section>
+        </div>
 
       {/* ========================================================================= */}
       {/* SECTION 5: EVALUATION LONG-FORM ARTICLES (Full Sections + Live GIFs)      */}
@@ -1746,6 +1638,9 @@ ${skill.description}
             </article>
           ))}
         </div>
+        </section>
+      </div>
+      )}
       </section>
 
       {channelWechatLinks.length > 0 && (
@@ -1863,11 +1758,11 @@ ${skill.description}
             <button
               type="button"
               onClick={() => setDockExpanded(true)}
-              className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terminal-bg/95 text-on-terminal border border-white/15 shadow-xl text-xs font-medium hover:bg-terminal-bg transition-colors"
+              className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md text-slate-900 border border-slate-200 shadow-[0_8px_28px_rgba(15,23,42,0.12)] text-xs font-medium hover:border-light-primary transition-colors"
             >
-              <span className="w-2 h-2 rounded-full bg-terminal-accent" aria-hidden="true" />
               <span className="truncate max-w-[160px] sm:max-w-[240px]">已锁定：{focusedItem.title}</span>
-              <span className="text-terminal-accent">展开</span>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="text-light-primary">展开</span>
             </button>
           </div>
         )}

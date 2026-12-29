@@ -12,6 +12,117 @@ export interface SjTemplateHighlight {
   previewIndex?: number;
 }
 
+export interface SjTemplateDesignDetail {
+  title: string;
+  why: string;
+}
+
+export interface SjTemplateDesignDna {
+  paletteInspiration: string;
+  typographyRhythm: string;
+  mobileFriendliness: string;
+}
+
+export interface HighlightMinerWidgetConfig {
+  kind: 'highlight-miner';
+  title: string;
+  subtitle: string;
+  traits: Array<{ id: string; label: string; sentence: string }>;
+  checklist: string[];
+}
+
+export interface AvailabilityBadgeWidgetConfig {
+  kind: 'availability-badge';
+  title: string;
+  subtitle: string;
+  comparePairs: Array<{ label: string; bland: string; vivid: string }>;
+}
+
+export interface SpeechTimerWidgetConfig {
+  kind: 'speech-timer';
+  title: string;
+  subtitle: string;
+  segments: Array<{ label: string; seconds: number }>;
+  checklist: string[];
+}
+
+export interface ComboCalculatorWidgetConfig {
+  kind: 'combo-calculator';
+  title: string;
+  subtitle: string;
+  popcornOptions: Array<{ id: string; label: string; price: number }>;
+  drinkOptions: Array<{ id: string; label: string; price: number }>;
+  snackPrice: number;
+  comboDiscount: number;
+}
+
+export interface ReadinessQuizWidgetConfig {
+  kind: 'readiness-quiz';
+  title: string;
+  subtitle: string;
+  items: string[];
+  highNote: string;
+  midNote: string;
+  lowNote: string;
+}
+
+export interface NoticeCheckerWidgetConfig {
+  kind: 'notice-checker';
+  title: string;
+  subtitle: string;
+  items: string[];
+  rawSample: string;
+  structuredSample: string;
+}
+
+export interface ElderFontPreviewWidgetConfig {
+  kind: 'elder-font-preview';
+  title: string;
+  subtitle: string;
+  sampleText: string;
+  sampleMeta: string;
+  checklist: string[];
+}
+
+export interface RiceCalculatorWidgetConfig {
+  kind: 'rice-calculator';
+  title: string;
+  subtitle: string;
+  defaultUnitPricePerKg: number;
+}
+
+export interface SoakConverterWidgetConfig {
+  kind: 'soak-converter';
+  title: string;
+  subtitle: string;
+  items: Array<{
+    id: string;
+    label: string;
+    ratio: number;
+    waterTip: string;
+    dishTip: string;
+  }>;
+}
+
+export interface SampleChecklistWidgetConfig {
+  kind: 'sample-checklist';
+  title: string;
+  subtitle: string;
+  grains: Array<{ id: string; label: string; ratioHint: string }>;
+}
+
+export type SjTemplateInteractiveWidget =
+  | HighlightMinerWidgetConfig
+  | AvailabilityBadgeWidgetConfig
+  | SpeechTimerWidgetConfig
+  | ComboCalculatorWidgetConfig
+  | ReadinessQuizWidgetConfig
+  | NoticeCheckerWidgetConfig
+  | ElderFontPreviewWidgetConfig
+  | RiceCalculatorWidgetConfig
+  | SoakConverterWidgetConfig
+  | SampleChecklistWidgetConfig;
+
 export interface SjTemplateDetail {
   curator: string;
   curatorInitial: string;
@@ -19,8 +130,15 @@ export interface SjTemplateDetail {
   categoryLabel: string;
   headline: string;
   tagline: string;
+  issueNo?: string;
+  readTime?: string;
+  pullQuote?: string;
   creatorNotes: string[];
   highlights: SjTemplateHighlight[];
+  designDetails?: SjTemplateDesignDetail[];
+  interactiveWidget?: SjTemplateInteractiveWidget;
+  pitfalls?: string[];
+  designDna?: SjTemplateDesignDna;
   pageModules: string[];
   audience: string;
   estimatedTime: string;

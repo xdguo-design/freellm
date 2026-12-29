@@ -100,25 +100,33 @@ export interface SyncedVerifiedSkill {
   lastCheckedAt: string;
 }
 
-export const UNIFIED_SHOWCASES: UnifiedShowcaseItem[] = [
-  { ...WATER_RIPPLE_SHOWCASE, demoKind: 'water-ripple' },
-  ...TESTED_SKILL_SHOWCASES,
+const FEATURED_DEMO_PRIORITY: UnifiedDemoKind[] = [
+  'aurora',
+  'glass',
+  'hologram',
+  'bento-grid',
+  'split-compare',
+  'skeleton-blur',
+  'blur-text',
+  'scroll-progress',
+  'sticky-stack',
 ];
 
-export const INITIAL_BATCH_SIZE = 9;
+export const UNIFIED_SHOWCASES: UnifiedShowcaseItem[] = [...TESTED_SKILL_SHOWCASES].sort((a, b) => {
+  const ia = FEATURED_DEMO_PRIORITY.indexOf(a.demoKind);
+  const ib = FEATURED_DEMO_PRIORITY.indexOf(b.demoKind);
+  const pa = ia === -1 ? 999 : ia;
+  const pb = ib === -1 ? 999 : ib;
+  return pa - pb;
+});
+
+export const INITIAL_BATCH_SIZE = 18;
 
 export const SUB_NAV_ITEMS = [
   {
-    id: 'verified-skills',
-    anchor: 'section-verified-skills',
-    label: 'Verified Agent Skills',
-    count: `${freellmData.skills.length}`,
-    icon: 'verified',
-  },
-  {
     id: 'mcp-radar',
     anchor: 'section-mcp-radar',
-    label: '前端动效 & SVG 积木',
+    label: '交互动效库',
     count: `${UNIFIED_SHOWCASES.length}`,
     icon: 'auto_awesome',
   },
@@ -128,6 +136,13 @@ export const SUB_NAV_ITEMS = [
     label: '8 关编程工坊',
     count: '8 关',
     icon: 'sports_esports',
+  },
+  {
+    id: 'verified-skills',
+    anchor: 'section-verified-skills',
+    label: 'Verified Agent Skills',
+    count: `${freellmData.skills.length}`,
+    icon: 'verified',
   },
   {
     id: 'mcp-config',
@@ -237,7 +252,7 @@ export const FUNC_TABS: Array<{ id: SkillFuncCat; label: string; desc: string }>
 
 export const EFFECT_CLIENT_FILTERS = ['全部客户端', 'Claude Code', 'Cursor', 'Gemini CLI', '微信公众号'] as const;
 
-export const HOT_SEARCH_KEYWORDS = ['context-mode', '安全审计', '水波纹', 'frontend-design', 'React', '公众号 SVG'];
+export const HOT_SEARCH_KEYWORDS = ['玻璃', '极光', '视差', '跑马灯', '公众号 SVG', 'Bento'];
 
 export const MCP_CONFIG_JSON = `{
   "mcpServers": {
@@ -426,21 +441,21 @@ export function SoftLazyStage({
   }, [hydrated]);
 
   return (
-    <div ref={hostRef} className={`w-full ${heightClass} bg-[#0B111A] overflow-hidden relative`}>
+    <div ref={hostRef} className={`w-full ${heightClass} bg-[#EFF5F8] overflow-hidden relative`}>
       {hydrated ? (
         <div className="w-full h-full [&>*]:!h-full [&>*]:!rounded-none [&>*]:!border-0">
           {children}
         </div>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-6 text-center bg-gradient-to-br from-[#0F172A] via-[#131F35] to-[#0D1A2B]">
-          <span className="text-sm font-medium text-white/75">{label}</span>
+        <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-6 text-center bg-gradient-to-br from-[#F4F8FA] via-[#E8F2F6] to-[#DCEBF2]">
+          <span className="text-sm font-medium text-slate-700">{label}</span>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setHydrated(true);
             }}
-            className="px-4 py-1.5 rounded-full bg-white/12 border border-white/20 text-white text-xs hover:bg-white/20 transition-colors"
+            className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs hover:border-light-primary hover:text-light-primary transition-colors"
           >
             点击预览动效
           </button>

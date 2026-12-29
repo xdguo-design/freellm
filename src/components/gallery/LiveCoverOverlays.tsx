@@ -197,52 +197,45 @@ const OVERLAY_STYLES = `
   100% { transform: translate3d(18px, -28px, 0); opacity: 0.16; }
 }
 
-/* 4. Student graduate resume: unmistakable diagonal glass sheen + luminous bars */
+/* 4. Student graduate resume: restrained editorial light sheen + quiet hairline frame */
 .lco-resume-sweep {
   position: absolute;
-  inset: -10%;
+  inset: -12%;
   background: linear-gradient(
-    112deg,
-    rgba(255, 255, 255, 0) 34%,
-    rgba(186, 230, 253, 0.28) 45%,
-    rgba(255, 255, 255, 0.62) 50%,
-    rgba(186, 230, 253, 0.22) 55%,
-    rgba(255, 255, 255, 0) 66%
+    114deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 252, 245, 0.36) 50%,
+    rgba(255, 255, 255, 0) 62%
   );
-  transform: translate3d(-125%, 0, 0);
-  animation: lcoResumeSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform: translate3d(-120%, 0, 0);
+  animation: lcoResumeSweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform, opacity;
 }
 @keyframes lcoResumeSweep {
-  0%, 38% { transform: translate3d(-125%, 0, 0); opacity: 0; }
-  48% { opacity: 0.96; }
-  82% { transform: translate3d(125%, 0, 0); opacity: 0.82; }
-  100% { transform: translate3d(125%, 0, 0); opacity: 0; }
+  0%, 46% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  58% { opacity: 0.85; }
+  88% { transform: translate3d(120%, 0, 0); opacity: 0.7; }
+  100% { transform: translate3d(120%, 0, 0); opacity: 0; }
 }
 
 .lco-resume-rim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28), inset 0 0 22px rgba(14, 165, 233, 0.12);
-  animation: lcoRimPulse 3.6s ease-in-out infinite alternate;
-  will-change: opacity;
-}
-@keyframes lcoRimPulse {
-  0% { opacity: 0.35; }
-  100% { opacity: 0.9; }
+  box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.14);
+  opacity: 0.75;
 }
 
 .lco-bar-glow {
   transform-origin: left center;
   will-change: transform, opacity;
-  animation: lcoBarBreathe 3.2s ease-in-out infinite alternate;
+  animation: lcoBarBreathe 4.2s ease-in-out infinite alternate;
 }
-.lco-bar-glow-2 { animation-delay: -1.0s; animation-duration: 3.7s; }
-.lco-bar-glow-3 { animation-delay: -2.0s; animation-duration: 4.1s; }
+.lco-bar-glow-2 { animation-delay: -1.4s; animation-duration: 4.8s; }
+.lco-bar-glow-3 { animation-delay: -2.6s; animation-duration: 5.2s; }
 @keyframes lcoBarBreathe {
-  0% { opacity: 0.32; transform: scaleX(0.9); }
-  100% { opacity: 0.88; transform: scaleX(1.06); }
+  0% { opacity: 0.18; transform: scaleX(0.96); }
+  100% { opacity: 0.48; transform: scaleX(1.02); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -527,7 +520,7 @@ function GardenSunbeamOverlay() {
   );
 }
 
-/** 4. 应届生求职简历：斜向玻璃柔光扫过 + 边缘微光呼吸 + 右侧高亮条 + 右下角状态胶囊 */
+/** 4. 应届生求职简历：克制的纸感微光扫过 + 细线边框 + 安静的副题角标 */
 function ResumeGlassOverlay() {
   return (
     <>
@@ -540,21 +533,20 @@ function ResumeGlassOverlay() {
       >
         <defs>
           <linearGradient id="lcoBarGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
-            <stop offset="58%" stopColor="#60a5fa" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.96" />
+            <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.16" />
+            <stop offset="65%" stopColor="#60a5fa" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.65" />
           </linearGradient>
         </defs>
 
-        {/* Right-side luminous breathing accent bars */}
         <g style={{ mixBlendMode: 'screen' }}>
           <rect
             className="lco-bar-glow"
             x="212"
             y="66"
             width="68"
-            height="4.5"
-            rx="2.25"
+            height="4"
+            rx="2"
             fill="url(#lcoBarGrad)"
           />
           <rect
@@ -562,8 +554,8 @@ function ResumeGlassOverlay() {
             x="212"
             y="92"
             width="54"
-            height="4.5"
-            rx="2.25"
+            height="4"
+            rx="2"
             fill="url(#lcoBarGrad)"
           />
           <rect
@@ -571,13 +563,15 @@ function ResumeGlassOverlay() {
             x="212"
             y="118"
             width="62"
-            height="4.5"
-            rx="2.25"
+            height="4"
+            rx="2"
             fill="url(#lcoBarGrad)"
           />
         </g>
       </svg>
-      <LiveStatusPill label="在线可约 · 投递中" tone="emerald" />
+      <span className="lco-pill">
+        <span>点点滴滴 · 精品手账</span>
+      </span>
     </>
   );
 }
