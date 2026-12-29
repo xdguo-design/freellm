@@ -1,0 +1,299 @@
+/* Self-contained GPU styles for SkillBeforeAfterSlider & SkillExtendedScenes */
+
+.skc-slider-shell {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.skc-layer-base {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.skc-layer-after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: clip-path;
+  pointer-events: none;
+}
+
+.skc-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.96) 22%,
+    rgba(56, 189, 248, 0.95) 50%,
+    rgba(255, 255, 255, 0.96) 78%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.36);
+}
+
+.skc-handle-btn {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.28),
+    0 0 0 3px rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.skc-handle-btn:hover,
+.skc-handle-btn:focus-visible {
+  outline: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.34),
+    0 0 0 4px rgba(56, 189, 248, 0.45);
+}
+
+.skc-corner-badge {
+  position: absolute;
+  top: 0.65rem;
+  z-index: 12;
+  pointer-events: none;
+  padding: 0.2rem 0.58rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.skc-badge-before {
+  left: 0.65rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.skc-badge-after {
+  right: 0.65rem;
+  color: #f0f9ff;
+  background: rgba(14, 165, 233, 0.86);
+  border: 1px solid rgba(186, 230, 253, 0.46);
+}
+
+/* Self-contained GPU effects for SkillExtendedScenes */
+.skc-ext-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  transform: translateZ(0);
+}
+
+.skc-fx-ripple::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--skc-px, 50%) var(--skc-py, 50%),
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(125, 211, 252, 0.09) 26%,
+    transparent 58%
+  );
+  animation: skcRippleBreath 3.8s ease-out infinite;
+  will-change: transform, opacity;
+  z-index: 3;
+}
+
+@keyframes skcRippleBreath {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.78;
+  }
+  72% {
+    transform: scale(1.26);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+.skc-fx-shine::before {
+  content: '';
+  position: absolute;
+  top: -45%;
+  left: -82%;
+  width: 50%;
+  height: 190%;
+  pointer-events: none;
+  background: linear-gradient(
+    114deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translateX(0) rotate(14deg);
+  animation: skcShineSweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  z-index: 4;
+}
+
+@keyframes skcShineSweep {
+  0%,
+  16% {
+    transform: translateX(-16%) rotate(14deg);
+  }
+  62%,
+  100% {
+    transform: translateX(460%) rotate(14deg);
+  }
+}
+
+.skc-fx-beam {
+  padding: 2px;
+  background: transparent;
+}
+
+.skc-fx-beam::before {
+  content: '';
+  position: absolute;
+  inset: -65%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgba(148, 163, 184, 0.14) 0deg,
+    rgba(148, 163, 184, 0.14) 244deg,
+    #38bdf8 292deg,
+    #f59e0b 328deg,
+    #34d399 352deg,
+    rgba(148, 163, 184, 0.14) 360deg
+  );
+  animation: skcBeamSpin 4.2s linear infinite;
+  will-change: transform;
+  z-index: 0;
+}
+
+.skc-beam-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.15rem - 2px);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes skcBeamSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.skc-fx-aurora::before {
+  content: '';
+  position: absolute;
+  inset: -28%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 22%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.26), transparent 48%),
+    radial-gradient(circle at 50% 86%, rgba(16, 185, 129, 0.28), transparent 52%);
+  filter: blur(8px);
+  animation: skcAuroraDrift 6.5s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+
+@keyframes skcAuroraDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(5%, 3%, 0) scale(1.08);
+    opacity: 0.96;
+  }
+}
+
+.skc-fx-tilt {
+  transform: perspective(840px) rotateX(var(--skc-rx, 0deg)) rotateY(var(--skc-ry, 0deg));
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.skc-fx-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--skc-px, 65%) var(--skc-py, 26%),
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 56%
+  );
+  mix-blend-mode: soft-light;
+  z-index: 4;
+}
+
+@media (max-width: 480px) {
+  .skc-slider-shell,
+  .skc-ext-card {
+    border-radius: 0.95rem;
+  }
+  .skc-beam-inner {
+    border-radius: calc(0.95rem - 2px);
+  }
+  .skc-handle-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skc-fx-ripple::after,
+  .skc-fx-shine::before,
+  .skc-fx-beam::before,
+  .skc-fx-aurora::before,
+  .skc-handle-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  .skc-fx-tilt {
+    transform: none !important;
+  }
+}
