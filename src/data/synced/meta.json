@@ -10,8 +10,8 @@
   },
   "dailyHeadline": {
     "date": "2026-12-30",
-    "titleZh": "2026年12月30日免费模型：MiniCPM-o 5.5 权重开源（Apache-2.0）、MOBIUS-1 Flash 免费 API；七牛/TokenHub 明天截止",
-    "summaryZh": "今日核查（12月30日，官方页）：OpenBMB MiniCPM-o 5.5 已于 12-29 开源权重（35B-A3B 全双工音视频 Agent，Apache-2.0 含商用，BF16/GGUF/GPTQ/AWQ，Hugging Face 与 ModelScope 可下）；vLLM Semantic Router MOBIUS-1 Flash（约 8.39B 决策模型，12-28 发布）提供免费托管 API 与 Apache-2.0 权重，免费层开日志、敏感内容勿送。截止提醒：七牛 Conatus 每日 1 亿 Token 与腾讯 TokenHub 每模型 100 万新人包都到 12-31 截止；Gemini 3.8 Flash 付费层 2027-01-01 起涨价。OpenRouter :free 仍 20 RPM、50/天（累计购 $10 后 1000/天），Groq 免费层仍 10 RPM、100/天、200K tokens/天，无变化。目录现 49 条。"
+    "titleZh": "置顶：2027 年 1 月 API 涨价与退场提醒（Gemini 翻倍 / tts-1、gpt-4o、gpt-4.1 退场 / glm-5.3:free 404）",
+    "summaryZh": "2027 年 1 月关键节点提醒（12月30日核实）：01-01 Gemini 3.8 / 3.6 Flash API 标准层由 $0.75/$3.75 翻倍至 $1.50/$7.50 每百万 Token（Batch/Flex/Priority 同步翻倍）；01-06 OpenAI tts-1 系列退场；01-07 OpenRouter z-ai/glm-5.3:free 与 ~z-ai/glm-latest:free 返回 404；01-14 OpenAI gpt-4o 与 gpt-4.1 退场。其余核查：MiniCPM-o 5.5 开源权重（Apache-2.0）、MOBIUS-1 Flash 免费 API（开日志）；七牛每日 1 亿 Token 与腾讯 TokenHub 新人包明日（12-31）截止。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
