@@ -1,5 +1,47 @@
 [
   {
+    "id": "daily:20261230-minicpm-o-5-5-open-weights",
+    "title": "OpenBMB MiniCPM-o 5.5 权重开源：35B-A3B 全双工音视频 Agent，Apache-2.0 含商用",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-30T09:00:00+08:00",
+    "url": "https://github.com/OpenBMB/MiniCPM-o",
+    "summary": "2026年12月30日核实官方仓库：MiniCPM-o 5.5 于12月29日开源，博客、权重与部署指南公开，代码与权重 Apache-2.0；35B总参/约3B激活MoE，边听边看边说边调用工具，权重在 Hugging Face 与 ModelScope（BF16/GGUF/GPTQ/AWQ）。BF16约72GB，普通电脑需用量化版或租卡；基准为官方自报未独立复现。",
+    "tags": [
+      "开源模型",
+      "MiniCPM",
+      "全双工",
+      "Apache-2.0"
+    ]
+  },
+  {
+    "id": "daily:20261230-mobius-1-flash-free-api",
+    "title": "MOBIUS-1 Flash：9B 决策模型免费托管 API + Apache-2.0 权重（免费层开日志，敏感内容勿送）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-30T08:55:00+08:00",
+    "url": "https://vllm-sr.ai/docs/model-runtime/supported-models/mobius/overview/",
+    "summary": "2026年12月30日核实官方文档：vLLM Semantic Router 12月28日发布 MOBIUS-1 Flash（约8.39B），Apache-2.0权重（INT4约12GB显存可跑），免费托管API在 app.vllm-sr.ai 领Key调 /v1/decisions，单请求最多4096个问题。它是决策模型不是聊天模型，适合路由/分类/审核打标；免费层开启请求日志。",
+    "tags": [
+      "免费API",
+      "决策模型",
+      "开源",
+      "free LLM API"
+    ]
+  },
+  {
+    "id": "daily:20261230-deadlines-dec31",
+    "title": "明天截止：七牛每日1亿Token、腾讯TokenHub每模型100万只到12月31日；Gemini 3.8 Flash 1月1日涨价",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-30T08:50:00+08:00",
+    "url": "https://freellm.top/#models",
+    "summary": "12月30日核实：七牛云 Conatus 实名每日1亿Token至12月31日23:59停调；腾讯云 TokenHub 每语言模型100万Token新人包12月31日前领取、有效期1年（注意冻结金）；Gemini 3.8 Flash 付费层2027年1月1日起价格翻倍。OpenRouter :free仍50/天、Groq免费层仍10 RPM/100天，无变化。免费额度目录现49条。",
+    "tags": [
+      "免费额度",
+      "限时优惠",
+      "截止提醒",
+      "free LLM API"
+    ]
+  },
+  {
     "id": "daily:20261229-llada3-live-open-voice",
     "title": "蚂蚁 inclusionAI 开源 LLaDA3.0-Live：7.9B MoE 全双工中英语音模型（仅权重，暂无托管API）",
     "account": "freellm 每日",

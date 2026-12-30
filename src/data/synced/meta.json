@@ -1,17 +1,17 @@
 {
   "syncedFrom": "https://github.com/xdguo-design/freellm",
-  "syncedAt": "2026-12-29",
+  "syncedAt": "2026-12-30",
   "stats": {
-    "totalOffers": 47,
+    "totalOffers": 49,
     "totalCuratedModels": 29,
     "totalSkills": 98,
     "totalFeaturedAgents": 16,
     "totalLatencyEndpoints": 20
   },
   "dailyHeadline": {
-    "date": "2026-12-29",
-    "titleZh": "2026年12月29日免费模型额度：七牛每日1亿、TokenHub每模型100万只到12月31日，Dots API仍免费体验",
-    "summaryZh": "今日核查（12月29日，官方页）：新增收录七牛云 Conatus 实名每日 1 亿 Token（至 12-31 23:59）、腾讯云 TokenHub 每语言模型 100 万 Token 新人包（12-31 前领、有效期 1 年，注意冻结金）、小红书 Dots API dots3-note-prev 当前免费体验（512K、单 Key 60 RPM，截止未公布），并下架 3 条已过期优惠。Kimi K3.2 Flash API 已上线但为付费（¥2/¥8 每百万 Token）；Sand.ai MAGI-2 482B 音视频权重开放、仅非商用免费。OpenRouter :free 仍 50/天（累计购 $10 后 1000/天），Groq 免费层仍 10 RPM、100/天。 补充核实：蚂蚁 inclusionAI 开源 LLaDA3.0-Live 全双工中英语音模型（7.9B MoE / 1.3B 激活，暂无托管 API、基准自报、商用授权待明确）；OpenRouter z-ai/glm-5.3:free 及 ~z-ai/glm-latest:free 将于 2027-01-07 停用（剩 9 天，届时返回 404），建议切至 prime-intellect/intellect-4:free 或 openrouter/free。"
+    "date": "2026-12-30",
+    "titleZh": "2026年12月30日免费模型：MiniCPM-o 5.5 权重开源（Apache-2.0）、MOBIUS-1 Flash 免费 API；七牛/TokenHub 明天截止",
+    "summaryZh": "今日核查（12月30日，官方页）：OpenBMB MiniCPM-o 5.5 已于 12-29 开源权重（35B-A3B 全双工音视频 Agent，Apache-2.0 含商用，BF16/GGUF/GPTQ/AWQ，Hugging Face 与 ModelScope 可下）；vLLM Semantic Router MOBIUS-1 Flash（约 8.39B 决策模型，12-28 发布）提供免费托管 API 与 Apache-2.0 权重，免费层开日志、敏感内容勿送。截止提醒：七牛 Conatus 每日 1 亿 Token 与腾讯 TokenHub 每模型 100 万新人包都到 12-31 截止；Gemini 3.8 Flash 付费层 2027-01-01 起涨价。OpenRouter :free 仍 20 RPM、50/天（累计购 $10 后 1000/天），Groq 免费层仍 10 RPM、100/天、200K tokens/天，无变化。目录现 49 条。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
