@@ -1,5 +1,19 @@
 [
   {
+    "id": "daily:20261230-jan2027-api-alerts",
+    "title": "置顶：2027 年 1 月 API 涨价与退场提醒（Gemini 翻倍、OpenAI tts-1/gpt-4o/4.1 退场、glm-5.3:free 404）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-30T21:20:00+08:00",
+    "url": "https://alloypress.com/news/gemini-flash-api-price-increase-january-1",
+    "summary": "2026年12月30日核实汇总，请提前切换以免报错或账单翻倍：① 2027-01-01：Gemini 3.8 / 3.6 Flash API 标准层由 $0.75/$3.75 翻倍至 $1.50/$7.50（每百万 Token，Batch/Flex/Priority 同步翻倍），详见 https://www.vgentive.com/insights/gemini-api-price-increase-2027 ；② 2027-01-06：OpenAI tts-1 系列退场；③ 2027-01-07：OpenRouter z-ai/glm-5.3:free 与 ~z-ai/glm-latest:free 返回 404；④ 2027-01-14：OpenAI gpt-4o 与 gpt-4.1 退场。",
+    "tags": [
+      "置顶",
+      "涨价提醒",
+      "停用提醒",
+      "API避坑"
+    ]
+  },
+  {
     "id": "daily:20261229-telegram-tinyasr-apache2",
     "title": "Telegram TinyASR 开源（Apache 2.0）：75 种语言、单语言包 30–38 MiB 纯 CPU 离线语音识别",
     "account": "freellm 每日",
