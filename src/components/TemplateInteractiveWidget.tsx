@@ -13,6 +13,7 @@ import type {
   SjTemplateInteractiveWidget,
   SoakConverterWidgetConfig,
   SpeechTimerWidgetConfig,
+  WebStoryBuilderWidgetConfig,
 } from '../data/templateDetails/types';
 
 const STORAGE_PREFIX = 'freellm_tpl_widget_v1_';
@@ -1226,6 +1227,129 @@ function SampleChecklistWidget({
   );
 }
 
+/* 11. 全画廊通用：一屏开场白 & 纸媒对比实验室 */
+function WebStoryBuilderWidget({
+  templateId,
+  config,
+  accent,
+}: {
+  templateId: string;
+  config: WebStoryBuilderWidgetConfig;
+  accent: string;
+}) {
+  const initial = {
+    angleId: config.angles[0]?.id || '',
+    mode: 'web' as 'paper' | 'web',
+    checked: [] as number[],
+  };
+  const [state, setState] = useState(() => loadWidgetState(templateId, initial));
+
+  useEffect(() => {
+    setState(loadWidgetState(templateId, initial));
+  }, [templateId]);
+
+  const update = (patch: Partial<typeof initial>) => {
+    const next = { ...state, ...patch };
+    setState(next);
+    saveWidgetState(templateId, next);
+  };
+
+  const toggleCheck = (idx: number) => {
+    const checked = state.checked.includes(idx)
+      ? state.checked.filter((i) => i !== idx)
+      : [...state.checked, idx];
+    update({ checked });
+  };
+
+  const selectedAngle = config.angles.find((a) => a.id === state.angleId) || config.angles[0];
+
+  return (
+    <WidgetShell
+      title={config.title}
+      subtitle={config.subtitle}
+      meta={`清单 ${state.checked.length} / ${config.checklist.length}`}
+    >
+      <div className="flex flex-wrap gap-1.5">
+        {config.angles.map((angle) => {
+          const active = angle.id === selectedAngle?.id;
+          return (
+            <button
+              key={angle.id}
+              type="button"
+              onClick={() => update({ angleId: angle.id })}
+              className="px-3 py-1.5 rounded-lg text-xs border transition-colors"
+              style={
+                active
+                  ? { backgroundColor: accent, borderColor: accent, color: '#fff', fontWeight: 600 }
+                  : { backgroundColor: '#fff', borderColor: 'rgba(120,113,108,0.28)', color: '#44403C' }
+              }
+            >
+              {angle.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {selectedAngle && (
+        <div className="rounded-xl border border-stone-200/80 bg-white p-3.5 flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-medium text-stone-500">可复制的开场白 / 转发配文</span>
+            <CopyButton
+              text={selectedAngle.lead}
+              label="复制配文"
+              copiedLabel="已复制"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+            />
+          </div>
+          <p className="text-[13px] leading-[1.78] text-stone-800">{selectedAngle.lead}</p>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-2 pt-2 border-t border-stone-200/75">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-stone-700">
+            {config.comparePair.label} · 写法对比
+          </span>
+          <div className="inline-flex rounded-lg border border-stone-200 bg-white p-0.5 text-[11px]">
+            <button
+              type="button"
+              onClick={() => update({ mode: 'paper' })}
+              className={`px-2.5 py-1 rounded-md transition-colors ${
+                state.mode === 'paper' ? 'bg-stone-800 text-white font-medium' : 'text-stone-500'
+              }`}
+            >
+              纸媒旧写法
+            </button>
+            <button
+              type="button"
+              onClick={() => update({ mode: 'web' })}
+              className="px-2.5 py-1 rounded-md transition-colors"
+              style={
+                state.mode === 'web'
+                  ? { backgroundColor: accent, color: '#fff', fontWeight: 600 }
+                  : { color: '#78716C' }
+              }
+            >
+              网页新表达
+            </button>
+          </div>
+        </div>
+        <p className="rounded-xl border border-stone-200/80 bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-stone-700">
+          {state.mode === 'paper' ? config.comparePair.paper : config.comparePair.web}
+        </p>
+      </div>
+
+      <PersistedChecklist
+        items={config.checklist}
+        checked={state.checked}
+        onToggle={toggleCheck}
+        accent={accent}
+        label="上线前检查清单"
+      />
+    </WidgetShell>
+  );
+}
+
 export function TemplateInteractiveWidget({
   templateId,
   widget,
@@ -1256,6 +1380,8 @@ export function TemplateInteractiveWidget({
       return <SoakConverterWidget templateId={templateId} config={widget} accent={accent} />;
     case 'sample-checklist':
       return <SampleChecklistWidget templateId={templateId} config={widget} accent={accent} />;
+    case 'web-story-builder':
+      return <WebStoryBuilderWidget templateId={templateId} config={widget} accent={accent} />;
     default:
       return null;
   }

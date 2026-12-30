@@ -21,6 +21,7 @@ import { DETAILS_LOCAL_LIVELIHOOD } from './templateDetails/localLivelihood';
 import { DETAILS_LOCAL_LIVELIHOOD_EXTRA } from './templateDetails/localLivelihoodExtra';
 import { DETAILS_PREMIUM_LIFE } from './templateDetails/premiumLife';
 import { DETAILS_STUDENT_CAREER } from './templateDetails/studentCareer';
+import { enrichTemplateDetail } from './templateDetails/webNativeEnricher';
 
 export type { SjTemplateDetail, SjTemplateHighlight, SjTemplatePalette };
 
@@ -68,7 +69,7 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
     });
 
   if (custom) {
-    return {
+    return enrichTemplateDetail(tpl, {
       curator: custom.curator || 'FreeLLM 编辑部',
       curatorInitial: custom.curatorInitial || 'F',
       curatorColor: custom.curatorColor || tpl.defaultColors.accent,
@@ -81,6 +82,8 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
       creatorNotes: custom.creatorNotes || [],
       highlights: sanitizeHighlights(custom.highlights || []),
       designDetails: custom.designDetails,
+      beyondPaper: custom.beyondPaper,
+      shareKit: custom.shareKit,
       interactiveWidget: custom.interactiveWidget,
       pitfalls: custom.pitfalls,
       designDna: custom.designDna,
@@ -88,10 +91,10 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
       audience: custom.audience || tpl.sceneLabel,
       estimatedTime: custom.estimatedTime || '按实际资料与模块数而定',
       palettes: paletteList,
-    };
+    });
   }
 
-  return {
+  return enrichTemplateDetail(tpl, {
     curator: 'FreeLLM 精选',
     curatorInitial: 'F',
     curatorColor: tpl.defaultColors.accent,
@@ -120,5 +123,5 @@ export function getTemplateDetail(tpl: SjTemplate): SjTemplateDetail {
     audience: tpl.sceneLabel,
     estimatedTime: '按实际资料与模块数而定',
     palettes: paletteList,
-  };
+  });
 }

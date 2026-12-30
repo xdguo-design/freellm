@@ -35,7 +35,6 @@ import {
   QuoteCalcDemo,
 } from './liveTemplateStage/BusinessAnd3dDemos';
 import {
-  SmartDashboardDemo,
   OntologyMonitorDemo,
   DeviceInspectDemo,
   PediatricClinicDemo,
@@ -53,6 +52,8 @@ import {
 } from './liveTemplateStage/CreatorAndPortfolioDemos';
 import { GraduateResumeRunnerDemo } from './liveTemplateStage/GraduateResumeRunnerDemo';
 import { InternResumeDemo } from './liveTemplateStage/InternResumeDemo';
+import { SafetyInspectionDemo } from './liveTemplateStage/SafetyInspectionDemo';
+import { DynamicMediaStage } from './DynamicMediaStage';
 
 /**
  * Interactive mini-app preview rendered inside the left stage of TemplateDetailModal
@@ -69,23 +70,7 @@ export function LiveTemplateStage({
 }) {
   const kind: LiveDemoKind | undefined = template.liveDemoKind;
   if (!kind) {
-    // Graceful dynamic showcase shell for visual-only templates
-    return (
-      <div className="relative w-full h-full overflow-hidden rounded-xl bg-slate-900/5 group">
-        <img
-          src={template.img}
-          alt={template.title}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover transition-transform duration-[4500ms] ease-out group-hover:scale-[1.06]"
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent flex items-center justify-between gap-2 text-white">
-          <span className="text-[11px] font-medium opacity-90 truncate">{template.featureLabel}</span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm whitespace-nowrap">
-            {deviceMode === 'mobile' ? '手机视口' : '桌面视口'}
-          </span>
-        </div>
-      </div>
-    );
+    return <DynamicMediaStage template={template} deviceMode={deviceMode} accent={accent} />;
   }
 
   switch (kind) {
@@ -124,7 +109,7 @@ export function LiveTemplateStage({
     case 'quote-calc':
       return <QuoteCalcDemo deviceMode={deviceMode} accent={accent} />;
     case 'smart-dashboard':
-      return <SmartDashboardDemo deviceMode={deviceMode} />;
+      return <SafetyInspectionDemo deviceMode={deviceMode} accent={accent} />;
     case 'ontology-monitor':
       return <OntologyMonitorDemo deviceMode={deviceMode} />;
     case 'device-inspect':

@@ -23,6 +23,20 @@ export interface SjTemplateDesignDna {
   mobileFriendliness: string;
 }
 
+export interface SjBeyondPaperRow {
+  dimension: string;
+  paper: string;
+  web: string;
+}
+
+export interface SjShareKit {
+  hook: string;
+  xiaohongshu: string;
+  moments: string;
+  videoScript: Array<{ time: string; beat: string; line: string }>;
+  hashtags: string[];
+}
+
 export interface HighlightMinerWidgetConfig {
   kind: 'highlight-miner';
   title: string;
@@ -111,6 +125,15 @@ export interface SampleChecklistWidgetConfig {
   grains: Array<{ id: string; label: string; ratioHint: string }>;
 }
 
+export interface WebStoryBuilderWidgetConfig {
+  kind: 'web-story-builder';
+  title: string;
+  subtitle: string;
+  angles: Array<{ id: string; label: string; lead: string }>;
+  comparePair: { label: string; paper: string; web: string };
+  checklist: string[];
+}
+
 export type SjTemplateInteractiveWidget =
   | HighlightMinerWidgetConfig
   | AvailabilityBadgeWidgetConfig
@@ -121,7 +144,8 @@ export type SjTemplateInteractiveWidget =
   | ElderFontPreviewWidgetConfig
   | RiceCalculatorWidgetConfig
   | SoakConverterWidgetConfig
-  | SampleChecklistWidgetConfig;
+  | SampleChecklistWidgetConfig
+  | WebStoryBuilderWidgetConfig;
 
 export interface SjTemplateDetail {
   curator: string;
@@ -136,6 +160,8 @@ export interface SjTemplateDetail {
   creatorNotes: string[];
   highlights: SjTemplateHighlight[];
   designDetails?: SjTemplateDesignDetail[];
+  beyondPaper?: SjBeyondPaperRow[];
+  shareKit?: SjShareKit;
   interactiveWidget?: SjTemplateInteractiveWidget;
   pitfalls?: string[];
   designDna?: SjTemplateDesignDna;

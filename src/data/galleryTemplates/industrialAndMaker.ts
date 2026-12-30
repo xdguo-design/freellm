@@ -1,5 +1,5 @@
 import type { SjTemplate } from './types';
-import imgSmartDashboard from '../../assets/images/tpl_smart_dashboard_uniq.jpg';
+import imgSmartDashboard from '../../assets/images/safety_inspection_cover_1798555096353.jpg';
 import imgOntologyMonitor from '../../assets/images/home_ontology_bridge_1797573635001.jpg';
 import imgDeviceInspect from '../../assets/images/tpl_device_inspect_uniq.jpg';
 import imgSmartFarm from '../../assets/images/cover_rag_hybrid_1797399022912.jpg';
@@ -245,25 +245,25 @@ export const TPL_INDUSTRIAL_AND_MAKER: SjTemplate[] = [
   {
     id: 'smart-city-dashboard',
     recipeThemeId: 'biz-dark-ai-saas',
-    shortTitle: '智慧大屏',
-    title: '智慧城市与园区运营指挥大屏',
+    shortTitle: '安全巡检大屏',
+    title: '生产安全巡检与隐患闭环指挥大屏',
     cat: 'engineering',
     aisle: 'dashboard',
     featured: true,
     liveDemoKind: 'smart-dashboard',
-    style: '暗夜电影',
+    style: '工业安全',
     img: imgSmartDashboard,
     secondaryImgs: [],
-    tags: ['智慧大屏', '3D 地图', '实时 KPI'],
+    tags: ['安全巡检', '隐患闭环', '风险看板'],
     featuredBadge: '编辑精选',
     privacy: '企业内网',
     deploy: '内网 / 私有部署',
     effectsCount: 3,
-    sceneLabel: '城市治理、产业园区、能耗与安防可视化大屏',
-    featureLabel: '动态 KPI 数字 + 脉冲地图 + 实时曲线图',
-    prompt: '设计一块 16:9 深海蓝智慧园区运营指挥大屏，中间是发光 3D 园区地图，两侧整齐排列人口、能耗、空气质量、工单响应趋势图表与告警列表',
+    sceneLabel: '厂区配电、消防水泵、危化品暂存与高空作业巡检',
+    featureLabel: '红黄绿风险分区 + 隐患 4 步闭环 + 现场登记',
+    prompt: '设计一块沉稳深岩灰 16:9 生产安全巡检指挥大屏，聚焦配电室、消防泵房、危化品暂存间与高空作业 4 大风险区，砍掉无关天气交通指标，支持点击分区看读数、隐患从发现→派单→整改→复核闭环流转与现场巡检补录',
     recommendedSkills: ['magnetic-constellation', 'border-beam-spotlight'],
-    defaultColors: { bg: '#08111F', surface: '#0E1C33', accent: '#38BDF8', label: '指挥冰蓝' },
+    defaultColors: { bg: '#0B1220', surface: '#121C2E', accent: '#F59E0B', label: '安全琥珀' },
   },
   {
     id: 'ontology-device-monitor',

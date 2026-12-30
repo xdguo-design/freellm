@@ -6,6 +6,7 @@ import { LiveTemplateStage } from './LiveTemplateStage';
 import { OwnProductCover, OwnProductIcon } from './OwnProductCover';
 import { CopyButton } from './PortalUI';
 import { TemplateInteractiveWidget } from './TemplateInteractiveWidget';
+import { NewMediaShareSheet } from './NewMediaShareSheet';
 
 function hexToHairline(hex: string, alpha = 0.28): string {
   const clean = hex.replace('#', '');
@@ -44,16 +45,23 @@ export function TemplateDetailModal({
   const [stageTab, setStageTab] = useState<'live' | 'cover' | 'sub0' | 'sub1'>('live');
   const [paletteIdx, setPaletteIdx] = useState(0);
   const [activeAnchor, setActiveAnchor] = useState<string>('tpl-sec-story');
+  const [shareOpen, setShareOpen] = useState(false);
+  const shareOpenRef = useRef(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    shareOpenRef.current = shareOpen;
+  }, [shareOpen]);
 
   useEffect(() => {
     if (!template) return;
     setDeviceMode('desktop');
     setPaletteIdx(0);
     setActiveAnchor('tpl-sec-story');
-    setStageTab(template.liveDemoKind || template.ownProductIcon ? 'live' : 'cover');
+    setShareOpen(false);
+    setStageTab('live');
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
@@ -64,7 +72,13 @@ export function TemplateDetailModal({
     openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     window.requestAnimationFrame(() => closeBtnRef.current?.focus());
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (shareOpenRef.current) {
+          setShareOpen(false);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -132,20 +146,24 @@ export function TemplateDetailModal({
           {/* Top view switcher */}
           <div className="flex items-center justify-between gap-2 z-10">
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/85 backdrop-blur-md border border-black/5 shadow-sm">
-              {(template.liveDemoKind || template.ownProductIcon) && (
-                <button
-                  type="button"
-                  onClick={() => setStageTab('live')}
-                  className={`motion-pill px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${
-                    stageTab === 'live'
-                      ? 'bg-slate-900 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <AppIcon name="play_circle" className="text-[13px]" />
-                  <span>{template.ownProductIcon ? '产品动态' : '动态演示'}</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setStageTab('live')}
+                className={`motion-pill px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${
+                  stageTab === 'live'
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <AppIcon name="play_circle" className="text-[13px]" />
+                <span>
+                  {template.ownProductIcon
+                    ? '产品动态'
+                    : template.liveDemoKind
+                    ? '动态演示'
+                    : '短片对比'}
+                </span>
+              </button>
               <button
                 type="button"
                 onClick={() => setStageTab('cover')}
@@ -224,7 +242,7 @@ export function TemplateDetailModal({
                 className={`motion-stage-fade w-full ${deviceMode === 'mobile' ? 'h-[calc(100%-20px)]' : 'h-full'}`}>
                 {stageTab === 'live' && template.ownProductIcon ? (
                   <OwnProductCover template={template} hovered large />
-                ) : stageTab === 'live' && template.liveDemoKind ? (
+                ) : stageTab === 'live' ? (
                   <LiveTemplateStage
                     template={template}
                     deviceMode={deviceMode}
@@ -253,6 +271,8 @@ export function TemplateDetailModal({
                 ? '站长自研产品 · 右侧有功能说明与核心模块'
                 : stageTab === 'live' && template.liveDemoKind
                 ? '可直接在左侧点击、滑动体验交互效果'
+                : stageTab === 'live'
+                ? '可切换短片分镜、纸媒对比与新媒体滑屏，也支持换上本地素材'
                 : `${template.style} · ${template.privacy}`}
             </span>
 
@@ -288,19 +308,29 @@ export function TemplateDetailModal({
         {/* Right Editorial Panel */}
         <div className="lg:col-span-5 flex flex-col min-h-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200/80">
           {/* Sticky Top Header */}
-          <header className="px-6 py-3.5 border-b border-stone-200/80 bg-[#FFFFFF] flex items-center justify-between gap-3 shrink-0">
+          <header className="px-6 py-3 border-b border-stone-200/80 bg-[#FFFFFF] flex items-center justify-between gap-2 shrink-0">
             <span className="text-sm font-medium text-stone-500 truncate">
               {template.shortTitle}
             </span>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              aria-label="关闭详情"
-              onClick={onClose}
-              className="motion-pill w-8 h-8 rounded-lg hover:bg-stone-100 inline-flex items-center justify-center text-stone-500 hover:text-stone-900 shrink-0"
-            >
-              <AppIcon name="close" className="text-[20px]" />
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShareOpen(true)}
+                className="motion-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-[#FAF8F4] hover:bg-stone-100 text-stone-800 text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <AppIcon name="share" className="text-[15px]" />
+                <span>传播海报</span>
+              </button>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                aria-label="关闭详情"
+                onClick={onClose}
+                className="motion-pill w-8 h-8 rounded-lg hover:bg-stone-100 inline-flex items-center justify-center text-stone-500 hover:text-stone-900 shrink-0"
+              >
+                <AppIcon name="close" className="text-[20px]" />
+              </button>
+            </div>
           </header>
 
           {/* Hairline Chapter Anchor Navigation */}
@@ -488,6 +518,35 @@ export function TemplateDetailModal({
                   </div>
                 </section>
               )}
+
+              {detail.beyondPaper && detail.beyondPaper.length > 0 && (
+                <section className="flex flex-col gap-2.5 pt-3 border-t border-stone-200/75">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-stone-900">比纸媒强在哪</h3>
+                    <span className="text-[11px] text-stone-400">纸媒 / PDF vs 网页互动版</span>
+                  </div>
+                  <div className="rounded-2xl border border-stone-200/80 bg-[#FAF8F4] divide-y divide-stone-200/70 overflow-hidden">
+                    {detail.beyondPaper.map((row) => (
+                      <div key={row.dimension} className="p-3.5 flex flex-col gap-1.5">
+                        <span
+                          className="text-[11px] font-semibold tracking-wide"
+                          style={{ color: activeAccent }}
+                        >
+                          {row.dimension}
+                        </span>
+                        <p className="text-xs leading-relaxed text-stone-500">
+                          <span className="text-stone-400 mr-1.5">纸媒局限：</span>
+                          {row.paper}
+                        </p>
+                        <p className="text-[13px] leading-relaxed text-stone-900 font-medium">
+                          <span className="font-normal text-stone-500 mr-1.5">网页破局：</span>
+                          {row.web}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* 专属可交互小组件 */}
@@ -652,6 +711,28 @@ export function TemplateDetailModal({
               <p className="rounded-xl bg-stone-900 text-stone-100 p-3.5 text-xs leading-relaxed font-mono">
                 {template.prompt}
               </p>
+
+              {/* New-Media Viral Share Studio CTA */}
+              <button
+                type="button"
+                onClick={() => setShareOpen(true)}
+                className="mt-2 w-full rounded-xl border border-stone-200/90 bg-[#FAF8F4] hover:bg-stone-100 px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors"
+              >
+                <div className="min-w-0">
+                  <span className="block text-[13px] font-semibold text-stone-900">
+                    生成 3:4 小红书封面 / 9:16 朋友圈海报
+                  </span>
+                  <span className="block text-[11px] text-stone-500 mt-0.5 truncate">
+                    含配套图文与 15 秒短视频口播脚本，一键导出 PNG
+                  </span>
+                </div>
+                <span
+                  className="text-xs font-semibold shrink-0"
+                  style={{ color: activeAccent }}
+                >
+                  打开 →
+                </span>
+              </button>
             </section>
           </div>
 
@@ -679,6 +760,14 @@ export function TemplateDetailModal({
           </footer>
         </div>
       </div>
+
+      <NewMediaShareSheet
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        template={template}
+        detail={detail}
+        accent={activeAccent}
+      />
     </div>
   );
 }

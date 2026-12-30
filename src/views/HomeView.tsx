@@ -588,8 +588,9 @@ const VETTED_TEMPLATES = SJ_TEMPLATES.filter((t) => !PENDING_ARTWORK_IDS.has(t.i
           <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
             {AISLE_TABS.filter((tab) => {
               if (tab.key === 'featured') return true;
+              const aisleKey = tab.key;
               return VETTED_TEMPLATES.some(
-                (t) => t.aisle === tab.key || (t.extraAisles || []).includes(tab.key)
+                (t) => t.aisle === aisleKey || (t.extraAisles || []).includes(aisleKey)
               );
             }).map((tab) => {
               const active = activeAisle === tab.key;
