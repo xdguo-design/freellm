@@ -1,5 +1,62 @@
 [
   {
+    "id": "openbmb-minicpm-o-5-5-open-weights",
+    "name": "OpenBMB MiniCPM-o 5.5 权重开源 · 35B-A3B 全双工音视频 Agent（Apache-2.0）",
+    "provider": "OpenBMB / 面壁智能",
+    "providerMark": "CPM",
+    "model": "MiniCPM-o 5.5 · 35B 总参 / 约 3B 激活 MoE · 边听边看边说边调用工具",
+    "productType": "api",
+    "types": [
+      "free",
+      "open"
+    ],
+    "freeSummary": "2026-12-30 核实官方 GitHub 仓库：MiniCPM-o 5.5 已于 2026-12-29 开源，博客、模型权重与部署指南均已公开，代码与权重 Apache-2.0（含商用）；权重在 Hugging Face（openbmb/MiniCPM-o-5_5）与 ModelScope，提供 BF16 与 GGUF/GPTQ/AWQ 量化版。此前 12-23 先上线的是托管 API。",
+    "why": "首个原生全双工全模态 Agent 模型（官方自述）：持续听音频、看视频的同时说话、推理并调用工具。BF16 权重约 72GB，普通电脑跑不动全精度；量化版约 24GB 量级，适合有大显存显卡或租卡自部署。基准分数为官方自报，尚未独立复现，商用前先在自己的场景实测。",
+    "validity": "权重已开源 · Apache-2.0 免费商用",
+    "access": "Hugging Face / ModelScope 下载 openbmb/MiniCPM-o-5_5；部署指南见官方 GitHub OpenBMB/MiniCPM-o",
+    "originCountry": "China",
+    "availability": "全球可下载；自部署需大显存，托管 API 另见官方平台",
+    "registerUrl": "https://github.com/OpenBMB/MiniCPM-o",
+    "endpoint": "",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-30",
+    "rankingScore": 57.0,
+    "badges": [
+      "12月29日开源",
+      "Apache-2.0",
+      "2026-12-30 核实"
+    ]
+  },
+  {
+    "id": "vllm-sr-mobius-1-flash-free-api",
+    "name": "vLLM Semantic Router MOBIUS-1 Flash · 9B 决策模型免费托管 API + Apache-2.0 权重",
+    "provider": "vLLM Semantic Router",
+    "providerMark": "MOBIUS",
+    "model": "vllm-sr/mobius-1-flash · 约 8.39B · 读文本/图片/视频回答类型化问题，不生成文本",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "open"
+    ],
+    "freeSummary": "2026-12-30 核实官方文档：MOBIUS-1 Flash 于 2026-12-28 发布，Apache-2.0 权重（BF16/FP8/INT4，INT4 版约 12GB 显存可跑），并提供免费托管 API（app.vllm-sr.ai 领免费 Key，/v1/decisions 接口）；单请求最多 4096 个问题。注意：免费托管层开启请求日志，客户原文等敏感内容不要送进去，敏感场景请自部署。",
+    "why": "它不是聊天模型：一次读入材料，批量回答选择/是-否/打分等类型化问题并给出概率，适合路由、分类、审核、打标等 Agent 决策环节，省掉逐条调大模型的成本。免费 API 限额以 app.vllm-sr.ai/api/info 实时显示为准。",
+    "validity": "权重 Apache-2.0 永久免费 · 免费托管 API 限额以官方实时页为准",
+    "access": "app.vllm-sr.ai/keys 领免费 Key 调 /v1/decisions；或 Hugging Face 下载 vllm-sr/mobius-1-flash 自部署",
+    "originCountry": "International",
+    "availability": "Global; free hosted tier logs requests — self-host for sensitive data",
+    "registerUrl": "https://vllm-sr.ai/docs/model-runtime/supported-models/mobius/overview/",
+    "endpoint": "https://app.vllm-sr.ai/v1/decisions",
+    "curlExample": "",
+    "lastVerifiedAt": "2026-12-30",
+    "rankingScore": 56.5,
+    "badges": [
+      "免费API",
+      "Apache-2.0",
+      "2026-12-30 核实"
+    ]
+  },
+  {
     "id": "qiniu-conatus-free-100m-daily",
     "name": "七牛云 Conatus · 实名每日 1 亿 Token 免费（至 12 月 31 日）",
     "provider": "七牛云 Qiniu",
