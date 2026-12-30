@@ -1,5 +1,33 @@
 [
   {
+    "id": "daily:20261229-telegram-tinyasr-apache2",
+    "title": "Telegram TinyASR 开源（Apache 2.0）：75 种语言、单语言包 30–38 MiB 纯 CPU 离线语音识别",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T23:30:00+08:00",
+    "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/",
+    "summary": "2026年12月29日核实：Telegram 开源端侧语音识别模型 TinyASR（Apache 2.0），覆盖 75 种语言，单个语言包仅 30–38 MiB，支持纯 CPU 离线推理，商用友好且可直接闭源嵌入。避坑提示：英/德/法/西语识别表现仍略逊于 Apple Speech；crates.io 上的包仍为 GPL-3.0 协议，需使用 Apache 2.0 授权请从 GitHub 源码构建。另见 https://www.testingcatalog.com/telegrams-tinyasr-is-now-trending-on-hugging-face/",
+    "tags": [
+      "TinyASR",
+      "语音识别",
+      "端侧模型",
+      "Apache-2.0"
+    ]
+  },
+  {
+    "id": "daily:20261229-simeronai-marlin-4b-apache2",
+    "title": "SimeronAI Marlin-4B 开源（Apache 2.0，2.6 GB）：M4 Max 实测 114.9 tok/s，Ollama/LM Studio 直跑",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T23:20:00+08:00",
+    "url": "https://mlq.ai/news/marlin-4b-26-gb-model-beats-gemma-3-12b-at-1149-toks-on-m4-max/",
+    "summary": "2026年12月29日核实：SimeronAI 开源基于 Qwen3.5-4B 的循环推理变体 Marlin-4B（Apache 2.0，约 2.6 GB），采用无参数 KV 记忆机制，可直接在 Ollama / LM Studio 中运行，M4 Max 实测速度达 114.9 tok/s。避坑提示：官方给出的 6 项基准平均分 66.0% 为自报成绩尚未独立复现，且 MATH-500 表现仍落后于 9B/12B 基线模型。另见 https://emergent.sh/news/simeronai-open-sources-marlin-4b-looped-model",
+    "tags": [
+      "Marlin-4B",
+      "端侧模型",
+      "开源",
+      "Apache-2.0"
+    ]
+  },
+  {
     "id": "daily:20261230-minicpm-o-5-5-open-weights",
     "title": "OpenBMB MiniCPM-o 5.5 权重开源：35B-A3B 全双工音视频 Agent，Apache-2.0 含商用",
     "account": "freellm 每日",
