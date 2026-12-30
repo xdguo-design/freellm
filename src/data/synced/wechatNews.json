@@ -1,5 +1,33 @@
 [
   {
+    "id": "daily:20261229-llada3-live-open-voice",
+    "title": "蚂蚁 inclusionAI 开源 LLaDA3.0-Live：7.9B MoE 全双工中英语音模型（仅权重，暂无托管API）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T16:30:00+08:00",
+    "url": "https://neurohive.io/en/news/llada3-0-live-ant-group-open-full-duplex-voice-model/",
+    "summary": "2026年12月29日核实：蚂蚁集团 inclusionAI 开源 LLaDA3.0-Live 全双工中英语音模型，总参 7.9B MoE、每 token 激活 1.3B；支持边听边说、随时打断及向后台 Agent 委派任务，覆盖 8 种情绪与 9 种中文方言（含粤语）。避坑提示：目前暂无托管 API，基准成绩均为官方自报尚未独立复现，商用授权条款尚不明确。另见 https://superpowerdaily.com/posts/ant-s-inclusionai-publishes-a-downloadable-voice-model-that-listens-while-speaking",
+    "tags": [
+      "语音模型",
+      "开源",
+      "全双工",
+      "inclusionAI"
+    ]
+  },
+  {
+    "id": "daily:20261229-openrouter-glm-53-free-sunset",
+    "title": "避坑提醒：OpenRouter z-ai/glm-5.3:free 将于 2027-01-07 停用（剩 9 天，届时返回 404）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-29T16:20:00+08:00",
+    "url": "https://openrouter.ai/z-ai/glm-5.3:free",
+    "summary": "2026年12月29日核实：OpenRouter 免费端点 z-ai/glm-5.3:free 及其别名 ~z-ai/glm-latest:free 将于 2027 年 1 月 7 日停用（距今剩 9 天），届时调用将直接返回 404。建议提前切换至 prime-intellect/intellect-4:free 或自动路由 openrouter/free；状态参考 https://manifest.build/models/openrouter/z-ai/glm-5.3-free/",
+    "tags": [
+      "OpenRouter",
+      "避坑提醒",
+      "免费模型",
+      "停用提醒"
+    ]
+  },
+  {
     "id": "daily:20261229-free-deadlines-dots",
     "title": "12月29日免费模型额度核实：七牛每日1亿、TokenHub每模型100万到12月31日，Dots API免费体验",
     "account": "freellm 每日",
