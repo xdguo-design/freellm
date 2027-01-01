@@ -1,17 +1,17 @@
 {
   "syncedFrom": "https://github.com/xdguo-design/freellm",
-  "syncedAt": "2026-12-30",
+  "syncedAt": "2027-01-01",
   "stats": {
-    "totalOffers": 49,
+    "totalOffers": 50,
     "totalCuratedModels": 29,
     "totalSkills": 98,
     "totalFeaturedAgents": 16,
     "totalLatencyEndpoints": 20
   },
   "dailyHeadline": {
-    "date": "2026-12-30",
-    "titleZh": "置顶：2027 年 1 月 API 涨价与退场提醒（Gemini 翻倍 / tts-1、gpt-4o、gpt-4.1 退场 / glm-5.3:free 404）",
-    "summaryZh": "2027 年 1 月关键节点提醒（12月30日核实）：01-01 Gemini 3.8 / 3.6 Flash API 标准层由 $0.75/$3.75 翻倍至 $1.50/$7.50 每百万 Token（Batch/Flex/Priority 同步翻倍）；01-06 OpenAI tts-1 系列退场；01-07 OpenRouter z-ai/glm-5.3:free 与 ~z-ai/glm-latest:free 返回 404；01-14 OpenAI gpt-4o 与 gpt-4.1 退场。其余核查：MiniCPM-o 5.5 开源权重（Apache-2.0）、MOBIUS-1 Flash 免费 API（开日志）；七牛每日 1 亿 Token 与腾讯 TokenHub 新人包明日（12-31）截止。"
+    "date": "2027-01-01",
+    "titleZh": "七牛 Conatus 每日1亿延期至1月31日；Sybil 全目录免费到北京时间1月2日01:00；TokenHub 新人包领取已截止",
+    "summaryZh": "2027年1月1日核实：七牛云 Conatus 官方活动页已更新，实名每日1亿Token免费活动延期至2027-01-31 23:59（单笔充值>100元升每日10亿），不是原定的12月31日截止；Sybil 开放模型目录聊天与API免费至2027-01-01 09:00太平洋时间（北京时间01-02 01:00），之后无免费档，未付费请求可能被存储；腾讯云 TokenHub 每模型100万Token新人包领取窗口已于12月31日截止，已领取额度1年内有效。OpenRouter :free仍20 RPM、50/天（累计购$10后1000/天），Groq免费层仍10 RPM、100/天。免费额度目录现50条。"
   },
   "latency": {
     "checkedAt": "2026-12-10",
