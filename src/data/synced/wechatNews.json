@@ -1,5 +1,49 @@
 [
   {
+    "id": "daily:20270101-qiniu-conatus-extended",
+    "title": "七牛 Conatus 每日1亿Token免费延期至2027年1月31日（1月1日官方页核实）",
+    "account": "freellm 每日",
+    "publishedAt": "2027-01-01T09:00:00+08:00",
+    "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+    "summary": "2027年1月1日核实：七牛云 Conatus 官方活动页显示活动进行中，结束时间已更新为2027-01-31 23:59，实名认证每日1亿Token、单笔充值大于100元升每日10亿，额度每日00:00重置不结转，用尽直接报错不扣余额。"
+  },
+  {
+    "id": "daily:20270101-sybil-last-day-tokenhub-closed",
+    "title": "Sybil 全目录免费最后一天：北京时间1月2日01:00截止；TokenHub 新人包领取已截止",
+    "account": "freellm 每日",
+    "publishedAt": "2027-01-01T08:55:00+08:00",
+    "url": "https://sybil.com/pricing",
+    "summary": "2027年1月1日核实：Sybil 开放模型目录聊天与API免费至2027-01-01 09:00太平洋时间（北京时间01-02 01:00），之后无免费档，未付费请求可能被存储；腾讯云 TokenHub 每模型100万Token新人包领取已于2026-12-31截止，已领取额度1年内有效。"
+  },
+  {
+    "id": "daily:20261231-year-end-deadlines",
+    "title": "今天截止：七牛每日1亿Token、腾讯TokenHub每模型100万；免费模型额度年末清单（12月31日核实）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-31T09:00:00+08:00",
+    "url": "https://freellm.top/#models",
+    "summary": "2026年12月31日核实：七牛云 Conatus 实名每日1亿Token至今日23:59停调；腾讯云 TokenHub 每语言模型100万Token新人包今日前领取、有效期1年（注意冻结金：混元30美元/其他10美元）。AMD Token Factory d3/d3-flash 北京时间2027-01-01 00:00退役改用Clef；Gemini 3.8 Flash付费层01-01涨价。OpenRouter :free仍50/天、Groq免费层仍10 RPM/100天，无变化。",
+    "tags": [
+      "免费额度",
+      "限时优惠",
+      "截止提醒",
+      "free LLM API"
+    ]
+  },
+  {
+    "id": "daily:20261231-sybil-free-until-jan1",
+    "title": "Sybil 开放模型目录免费到北京时间1月2日01:00，之后无免费档（未付费请求可能被存储）",
+    "account": "freellm 每日",
+    "publishedAt": "2026-12-31T08:55:00+08:00",
+    "url": "https://sybil.com/pricing",
+    "summary": "2026年12月31日核实：Sybil 目录内开放权重模型在网页聊天与 OpenAI 兼容 API（api.hub.sybil.com/v1）免费至2027-01-01 09:00太平洋时间，即北京时间01-02 01:00；之后无免费档，需付费计划或预付额度。免费期有速率/并发限制（数字未公布），且未付费请求可能被存储，敏感内容不要送。模型数量以官方目录实时显示为准。",
+    "tags": [
+      "免费API",
+      "限时免费",
+      "开放模型",
+      "free LLM API"
+    ]
+  },
+  {
     "id": "daily:20261230-jan2027-api-alerts",
     "title": "置顶：2027 年 1 月 API 涨价与退场提醒（Gemini 翻倍、OpenAI tts-1/gpt-4o/4.1 退场、glm-5.3:free 404）",
     "account": "freellm 每日",

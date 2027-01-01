@@ -1,5 +1,34 @@
 [
   {
+    "id": "sybil-free-until-2027-01-01",
+    "name": "Sybil · 开放模型目录聊天与 API 限时免费（至北京时间 1 月 2 日 01:00）",
+    "provider": "Sybil",
+    "providerMark": "SYBIL",
+    "model": "目录内开放权重模型 · OpenAI 兼容 API · 模型清单以官方目录为准",
+    "productType": "api",
+    "types": [
+      "api",
+      "free",
+      "promo"
+    ],
+    "freeSummary": "2026-12-31 核实：Sybil 目录内开放权重模型在网页聊天与 API 免费至 2027-01-01 09:00 太平洋时间（北京时间 01-02 01:00），之后无免费档，需付费计划或预付额度。免费期有速率与并发限制（具体数字未公布，以账号显示为准）。",
+    "why": "窗口只剩约1天，适合集中跑批处理与模型横评；注意官方条款：未付费请求可能被存储，敏感内容不要送进去。",
+    "validity": "限时免费至 2027-01-01 09:00 太平洋时间（北京时间 01-02 01:00）· 之后无免费档",
+    "access": "sybil.com 注册后创建 API Key，OpenAI 兼容接口 api.hub.sybil.com/v1",
+    "originCountry": "International",
+    "availability": "Global; unpaid requests may be stored during free period",
+    "registerUrl": "https://sybil.com/pricing",
+    "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+    "curlExample": "",
+    "lastVerifiedAt": "2027-01-01",
+    "rankingScore": 55.8,
+    "badges": [
+      "限时免费",
+      "1月2日01:00截止",
+      "2026-12-31 核实"
+    ]
+  },
+  {
     "id": "openbmb-minicpm-o-5-5-open-weights",
     "name": "OpenBMB MiniCPM-o 5.5 权重开源 · 35B-A3B 全双工音视频 Agent（Apache-2.0）",
     "provider": "OpenBMB / 面壁智能",
@@ -58,7 +87,7 @@
   },
   {
     "id": "qiniu-conatus-free-100m-daily",
-    "name": "七牛云 Conatus · 实名每日 1 亿 Token 免费（至 12 月 31 日）",
+    "name": "七牛云 Conatus · 实名每日 1 亿 Token 免费（延期至 2027 年 1 月 31 日）",
     "provider": "七牛云 Qiniu",
     "providerMark": "七牛",
     "model": "qiniu/conatus-free · 1M 上下文 · 128K 最大输出",
@@ -68,16 +97,16 @@
       "free",
       "promo"
     ],
-    "freeSummary": "2026-12-29 官方活动页核实：完成实名认证后每日免费 1 亿 Token（输入+输出，缓存输入也计入），每日 00:00 北京时间重置、不结转；活动至 2026-12-31 23:59，额度用尽直接报错，不扣余额、不自动转付费。",
-    "why": "年底窗口只剩 2 天，适合把批处理、长文档和代码库扫描排进窗口；底层为匿名融合模型，重要任务先小流量验证质量。任意一笔大于 100 元且已到账的充值可升至每日 10 亿 Token，多笔不累计，不建议只为升档充值。",
-    "validity": "限时活动至 2026-12-31 23:59（北京时间）· 到期停调",
+    "freeSummary": "2027-01-01 官方活动页核实：活动已延期至 2027-01-31 23:59。完成实名认证后每日免费 1 亿 Token（输入+输出，缓存输入也计入），每日 00:00 北京时间重置、不结转；额度用尽直接报错，不扣余额、不自动转付费。",
+    "why": "延期后窗口还有一个月，适合把批处理、长文档和代码库扫描排进窗口；底层为匿名融合模型，重要任务先小流量验证质量。任意一笔大于 100 元且已到账的充值可升至每日 10 亿 Token，多笔不累计，不建议只为升档充值。",
+    "validity": "限时活动延期至 2027-01-31 23:59（北京时间）· 到期停调",
     "access": "七牛云账号 + 实名认证 + 控制台创建 API Key；同账号所有 Key 共享额度",
     "originCountry": "China",
     "availability": "七牛云账号；未实名或受风控限制的账号不可调用",
     "registerUrl": "https://www.qiniu.com/ai/free-models/conatus-2026",
     "endpoint": "https://api.qnaigc.com/v1/chat/completions",
     "curlExample": "curl https://api.qnaigc.com/v1/chat/completions -H \"Authorization: Bearer $QINIU_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\":\"qiniu/conatus-free\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}'",
-    "lastVerifiedAt": "2026-12-29",
+    "lastVerifiedAt": "2027-01-01",
     "rankingScore": 56.0,
     "badges": [
       "12月31日截止",
@@ -116,7 +145,7 @@
   },
   {
     "id": "tencent-tokenhub-new-user-1m-per-model",
-    "name": "腾讯云 TokenHub 新人包 · 每语言模型 100 万 Token（12 月 31 日前领）",
+    "name": "腾讯云 TokenHub 新人包 · 每语言模型 100 万 Token（领取已截止，已领额度1年有效）",
     "provider": "腾讯云 TokenHub",
     "providerMark": "腾讯",
     "model": "TokenHub 语言模型 · 每模型 100 万 Token · 有效期 1 年",
@@ -128,14 +157,14 @@
     ],
     "freeSummary": "2026-12-29 官方文档核实：本期活动至 2026-12-31，所有语言模型均提供 100 万 Token 免费体验额度、有效期 1 年，每个主账号每模型限领一次；可在模型广场领取，支持免费体验的模型首次调用时也可自动领取。",
     "why": "领取窗口只剩 2 天，但额度领后 1 年有效，适合先领近期会用的模型。注意官方规则：每领取一个模型的免费资源包或开启后付费，会自动冻结部分账户金额（混元语言模型 30 美元、其他语言模型 10 美元），余额或授信不足会领取失败；免费额度用尽且未开启后付费时服务自动停止。",
-    "validity": "领取至 2026-12-31 · 额度自领取起有效期 1 年",
+    "validity": "领取已于 2026-12-31 截止 · 已领取额度自领取起有效期 1 年",
     "access": "腾讯云主账号开通 TokenHub 后在模型广场领取；注意账户金额冻结规则",
     "originCountry": "China",
     "availability": "腾讯云 TokenHub 主账号；地区与模型清单以控制台为准",
     "registerUrl": "https://www.tencentcloud.com/ko/document/product/1300/80423",
     "endpoint": "",
     "curlExample": "",
-    "lastVerifiedAt": "2026-12-29",
+    "lastVerifiedAt": "2027-01-01",
     "rankingScore": 55.2,
     "badges": [
       "12月31日前领",
